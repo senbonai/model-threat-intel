@@ -210,7 +210,10 @@ pub fn check(
     check_subjects(rec, &mut out);
     check_sources(rec, &mut out);
     check_body(rec, &mut out);
-    for reason in guard::scan(text) {
+    for reason in guard::scan(text)
+        .into_iter()
+        .chain(guard::scan_commands(&guard::outside_descriptions(text)))
+    {
         out.push(format!("the content guard refuses this file: {reason}"));
     }
     out
@@ -618,6 +621,22 @@ mod tests {
     fn the_guard_is_applied_to_the_whole_file() {
         let bad = GOOD.replace("First line.", "Run `curl x`.\n```\nfence\n```");
         assert!(has(&reasons(&bad), "content guard"));
+    }
+
+    #[test]
+    fn a_title_and_summary_may_name_a_command_as_a_description() {
+        let title = GOOD.replace("An example", "A hidden PowerShell line in a template");
+        assert!(!has(&reasons(&title), "content guard"));
+        let summary = GOOD.replace("First line.", "It runs powershell, curl and iex on load.");
+        assert!(!has(&reasons(&summary), "content guard"));
+    }
+
+    #[test]
+    fn a_command_outside_the_descriptions_is_still_refused() {
+        let in_sources = GOOD.replace("Example Labs", "Example Labs curl x");
+        assert!(has(&reasons(&in_sources), "command text 'curl'"));
+        let in_corrections = GOOD.replace("## Corrections\n", "## Corrections\nRun iex now.\n");
+        assert!(has(&reasons(&in_corrections), "command text 'iex'"));
     }
 
     #[test]

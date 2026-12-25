@@ -1,9 +1,14 @@
 //! The content guard. A record carries ids, hashes, counts and citations.
 //! It never carries a payload, template text, code or a command, so any of
 //! those shapes is refused before the file is accepted.
+//!
+//! A record title and its summary describe a threat in words, so they are
+//! exempt from the command phrase check. Every other check covers the whole
+//! file, and the command phrase check covers everything except those two
+//! descriptions.
 
 /// Phrases that only appear in commands or in shell and loader text.
-const SHELL_PHRASES: [&str; 12] = [
+const COMMAND_PHRASES: [&str; 12] = [
     "powershell",
     "invoke-webrequest",
     "iex ",
@@ -21,15 +26,10 @@ const SHELL_PHRASES: [&str; 12] = [
 /// A base64 run this long that is not plain hex is treated as an encoded payload.
 const BASE64_RUN: usize = 80;
 
-/// Returns one reason for each shape the text contains. Empty means clean.
+/// Shapes that no part of a record may carry: fences, shell prompts, dunder
+/// names and encoded runs. Returns one reason per shape found, empty when clean.
 pub fn scan(text: &str) -> Vec<String> {
     let mut found = Vec::new();
-    let lower = text.to_ascii_lowercase();
-    for phrase in SHELL_PHRASES {
-        if lower.contains(phrase) {
-            found.push(format!("contains the command text '{}'", phrase.trim()));
-        }
-    }
     if text.contains("```") {
         found.push("contains a code fence".into());
     }
@@ -43,6 +43,33 @@ pub fn scan(text: &str) -> Vec<String> {
         found.push("contains a long base64 run".into());
     }
     found
+}
+
+/// Command phrases, checked on everything except the title and the summary.
+pub fn scan_commands(text: &str) -> Vec<String> {
+    let lower = text.to_ascii_lowercase();
+    COMMAND_PHRASES
+        .iter()
+        .filter(|phrase| lower.contains(*phrase))
+        .map(|phrase| format!("contains the command text '{}'", phrase.trim()))
+        .collect()
+}
+
+/// The text with the title line and the Summary section removed.
+pub fn outside_descriptions(text: &str) -> String {
+    let mut out = String::new();
+    let mut in_summary = false;
+    for line in text.lines() {
+        if line.starts_with("## ") {
+            in_summary = line.trim_end() == "## Summary";
+        }
+        if in_summary || line.starts_with("title = ") {
+            continue;
+        }
+        out.push_str(line);
+        out.push('\n');
+    }
+    out
 }
 
 fn has_dunder_name(text: &str) -> bool {
@@ -62,11 +89,12 @@ mod tests {
     #[test]
     fn plain_prose_is_clean() {
         assert!(scan("A model that runs code when it is loaded.").is_empty());
+        assert!(scan_commands("A model that runs code when it is loaded.").is_empty());
     }
 
     #[test]
-    fn command_phrases_are_refused() {
-        let found = scan("Run powershell now and then iex and curl and wget and sh");
+    fn command_phrases_are_refused_by_the_command_check() {
+        let found = scan_commands("Run powershell now and then iex and curl and wget and sh");
         assert!(found.iter().any(|f| f.contains("powershell")));
         assert!(found.iter().any(|f| f.contains("'iex'")));
         assert!(found.iter().any(|f| f.contains("'curl'")));
@@ -74,9 +102,17 @@ mod tests {
     }
 
     #[test]
+    fn command_phrases_are_not_part_of_the_shape_scan() {
+        assert!(scan("Run powershell and curl now").is_empty());
+    }
+
+    #[test]
     fn every_phrase_in_the_list_is_caught() {
-        for phrase in SHELL_PHRASES {
-            assert!(!scan(&format!("x {phrase} y")).is_empty(), "{phrase}");
+        for phrase in COMMAND_PHRASES {
+            assert!(
+                !scan_commands(&format!("x {phrase} y")).is_empty(),
+                "{phrase}"
+            );
         }
     }
 
@@ -106,5 +142,16 @@ mod tests {
         assert!(scan(&format!("digest {long_hex}")).is_empty());
         let short = "Q".repeat(20);
         assert!(scan(&short).is_empty());
+    }
+
+    #[test]
+    fn descriptions_are_removed_from_the_command_surface() {
+        let text = "+++\ntitle = \"Run powershell\"\n+++\n\n## Summary\nUses curl here.\n\n## Sources\n\nsee powershell\n";
+        let surface = outside_descriptions(text);
+        assert!(!surface.contains("title ="));
+        assert!(!surface.contains("curl"));
+        assert!(surface.contains("see powershell"));
+        assert!(!scan_commands(&surface).is_empty());
+        assert!(scan_commands(&outside_descriptions("## Summary\nx curl y\n")).is_empty());
     }
 }
