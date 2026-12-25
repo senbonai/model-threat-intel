@@ -1,0 +1,187 @@
+name: collect
+
+# Two jobs. The daily collect opens one pull request per day's batch and merges
+# it only when the merge policy allows (docs/collector.md). The weekly recheck
+# marks removed model repositories and opens a pull request for review; it never merges.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+    - cron: "29 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "collect or recheck"
+        required: true
+        default: collect
+        type: choice
+        options:
+          - collect
+          - recheck
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archive-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '17 5 * * *') ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Build the collector
+        run: cargo build --release --locked
+      - name: Collect candidates
+        id: collect
+        run: |
+          set +e
+          target/release/mti collect --root . --tickets "$RUNNER_TEMP/tickets.json" > "$RUNNER_TEMP/collect.txt" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/collect.txt"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then
+            echo "::error::mti collect failed with exit code $code; see the log above"
+            exit "$code"
+          fi
+      - name: Gates
+        run: |
+          set -e
+          target/release/mti validate
+          target/release/mti build --check
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+          tools/infra-gate/check.sh --hashed --tree
+          tools/infra-gate/check.sh --hashed --history
+      - name: Open the pull request
+        id: pr
+        if: steps.collect.outputs.code == '0' || steps.collect.outputs.code == '3'
+        run: |
+          set -eu
+          if git diff --quiet -- records dist README.md && [ -z "$(git ls-files --others --exclude-standard -- records)" ]; then
+            echo "No new candidates today."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          branch="collect/$(date -u +%F)"
+          git config user.name "model-threat-intel collector"
+          git config user.email "collector@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add records dist README.md
+          git commit -m "Collect candidate records for $(date -u +%F)" -m "The collector found public advisories and feed posts that the archive does not hold yet. Each one is written as a record that cites its sources, so a person can check it against the primary source. Records the merge policy holds carry a ticket in the pull request."
+          git push origin "$branch"
+          body="$RUNNER_TEMP/pr-body.md"
+          {
+            echo "Candidate records from the collector, for the day's batch."
+            echo
+            echo "Collector exit code: ${{ steps.collect.outputs.code }} (3 means a source did not answer; see the log)."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/collect.txt"
+            echo '```'
+          } > "$body"
+          pr_url=$(gh pr create --base dev --head "$branch" --title "Collect candidate records for $(date -u +%F)" --body-file "$body")
+          echo "url=$pr_url" >> "$GITHUB_OUTPUT"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          held=$(jq '.tickets | length' "$RUNNER_TEMP/tickets.json")
+          jq --arg u "$pr_url" '.pull_request = $u | .tickets |= map(.pull_request = $u)' "$RUNNER_TEMP/tickets.json" > "$RUNNER_TEMP/tickets-linked.json"
+          mv "$RUNNER_TEMP/tickets-linked.json" "$RUNNER_TEMP/tickets.json"
+          if [ "$held" -gt 0 ] || [ "${{ steps.collect.outputs.code }}" != "0" ]; then
+            gh label create needs-operator --color B60205 --description "A person must decide before this lands" --force
+            gh pr edit "$pr_url" --add-label needs-operator
+          fi
+          echo "held=$held" >> "$GITHUB_OUTPUT"
+      - name: Merge the batch when the policy allows it
+        if: steps.pr.outputs.changed == 'true' && steps.collect.outputs.code == '0'
+        run: |
+          set -eu
+          auto=$(jq -r '.auto_merge' "$RUNNER_TEMP/tickets.json")
+          outside=$(git diff --name-only "origin/dev...HEAD" | grep -v -E '^(records/|dist/|README[.]md$)' || true)
+          if [ "$auto" != "true" ] || [ -n "$outside" ]; then
+            echo "Not merged: the policy holds this batch for an operator."
+            exit 0
+          fi
+          gh pr merge "${{ steps.pr.outputs.url }}" --squash --delete-branch
+          echo "Merged as one squash commit. Revert it on GitHub to undo the batch."
+      - name: Ticket summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/tickets.json" ]; then
+            {
+              echo "## Collector tickets"
+              echo '```json'
+              cat "$RUNNER_TEMP/tickets.json"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Fail loud on a source failure
+        if: steps.collect.outputs.code == '3'
+        run: |
+          echo "::error::One or more sources did not answer. Records from the other sources were kept; the log names each failure."
+          exit 3
+
+  recheck:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '29 6 * * 1') ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'recheck')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Build the collector
+        run: cargo build --release --locked
+      - name: Recheck sources and model repositories
+        run: |
+          set -eu
+          target/release/mti recheck --root . > "$RUNNER_TEMP/recheck.txt" 2>&1
+          cat "$RUNNER_TEMP/recheck.txt"
+          target/release/mti validate
+          target/release/mti build --check
+          tools/infra-gate/check.sh --hashed --tree
+      - name: Open the pull request when something changed
+        run: |
+          set -eu
+          if git diff --quiet -- records dist README.md; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          branch="recheck/$(date -u +%F)"
+          git config user.name "model-threat-intel collector"
+          git config user.email "collector@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add records dist README.md
+          git commit -m "Recheck record sources and model repositories" -m "A weekly check that each cited source still resolves and that each Hugging Face repository still exists. A repository that answers 404 is marked removed; a repository that needs a read token to answer is left as it was."
+          git push origin "$branch"
+          body="$RUNNER_TEMP/recheck-body.md"
+          {
+            echo "Weekly recheck. Read the report before merging."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/recheck.txt"
+            echo '```'
+          } > "$body"
+          gh pr create --base dev --head "$branch" --title "Recheck records for $(date -u +%F)" --body-file "$body"
