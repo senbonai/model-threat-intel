@@ -350,7 +350,8 @@ fn check_subjects(rec: &Record, out: &mut Vec<String>) {
     }
 }
 
-fn valid_advisory_id(id: &str) -> bool {
+/// Whether an id is a CVE or GHSA identifier in the form the validator accepts.
+pub fn valid_advisory_id(id: &str) -> bool {
     match id.strip_prefix("CVE-") {
         Some(rest) => rest.len() >= 9 && rest.bytes().all(|b| b.is_ascii_digit() || b == b'-'),
         None => match id.strip_prefix("GHSA-") {

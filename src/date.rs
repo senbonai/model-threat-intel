@@ -52,6 +52,77 @@ impl Date {
     pub fn month_folder(&self) -> String {
         format!("{:04}-{:02}", self.year, self.month)
     }
+
+    /// Days since 1970-01-01 (proleptic Gregorian, negative before it).
+    pub fn days_since_epoch(&self) -> i64 {
+        let y = i64::from(self.year) - i64::from(self.month <= 2);
+        let era = y.div_euclid(400);
+        let yoe = y - era * 400;
+        let m = i64::from(self.month);
+        let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + i64::from(self.day) - 1;
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        era * 146_097 + doe - 719_468
+    }
+
+    /// The day `days` after 1970-01-01.
+    pub fn from_days_since_epoch(days: i64) -> Date {
+        let z = days + 719_468;
+        let era = z.div_euclid(146_097);
+        let doe = z - era * 146_097;
+        let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let day = doy - (153 * mp + 2) / 5 + 1;
+        let month = if mp < 10 { mp + 3 } else { mp - 9 };
+        let year = yoe + era * 400 + i64::from(month <= 2);
+        Date {
+            year: year as i32,
+            month: month as u8,
+            day: day as u8,
+        }
+    }
+
+    /// Reads the day from an RFC 2822 date, as RSS feeds write them
+    /// (for example "Wed, 16 Dec 2026 22:29:59 +0000"). `None` when it is not one.
+    pub fn parse_rfc2822(text: &str) -> Option<Date> {
+        let mut words = text.split_whitespace();
+        let mut first = words.next()?;
+        if first.ends_with(',') {
+            first = words.next()?;
+        }
+        let day: u8 = first.parse().ok()?;
+        let month = match words.next()?.to_ascii_lowercase().as_str() {
+            "jan" => 1,
+            "feb" => 2,
+            "mar" => 3,
+            "apr" => 4,
+            "may" => 5,
+            "jun" => 6,
+            "jul" => 7,
+            "aug" => 8,
+            "sep" => 9,
+            "oct" => 10,
+            "nov" => 11,
+            "dec" => 12,
+            _ => return None,
+        };
+        let year: i32 = words.next()?.parse().ok()?;
+        Date::new(year, month, day).ok()
+    }
+
+    /// The day `days` before this one.
+    pub fn minus_days(&self, days: i64) -> Date {
+        Date::from_days_since_epoch(self.days_since_epoch() - days)
+    }
+
+    /// Today in UTC, from the system clock.
+    pub fn today_utc() -> Result<Date, String> {
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(|e| format!("the system clock is before 1970: {e}"))?;
+        let days = (now.as_secs() / 86_400) as i64;
+        Ok(Date::from_days_since_epoch(days))
+    }
 }
 
 impl fmt::Display for Date {
@@ -105,6 +176,57 @@ mod tests {
         assert!(Date::parse("2028-02-29").is_ok());
         assert!(Date::parse("2000-02-29").is_ok());
         assert!(Date::parse("1900-02-29").is_err());
+    }
+
+    #[test]
+    fn epoch_days_round_trip_across_leap_days_and_before_1970() {
+        let epoch = Date::parse("1970-01-01").unwrap();
+        assert_eq!(epoch.days_since_epoch(), 0);
+        for text in ["2026-12-25", "2000-02-29", "1969-12-31", "1900-03-01"] {
+            let d = Date::parse(text).unwrap();
+            assert_eq!(
+                Date::from_days_since_epoch(d.days_since_epoch()),
+                d,
+                "{text}"
+            );
+        }
+        assert_eq!(Date::parse("1969-12-31").unwrap().days_since_epoch(), -1);
+    }
+
+    #[test]
+    fn minus_days_crosses_month_and_year() {
+        let d = Date::parse("2026-01-03").unwrap();
+        assert_eq!(d.minus_days(14).to_string(), "2025-12-20");
+        assert_eq!(d.minus_days(0), d);
+    }
+
+    #[test]
+    fn reads_rfc_2822_dates_from_feeds() {
+        assert_eq!(
+            Date::parse_rfc2822("Wed, 16 Dec 2026 22:29:59 +0000")
+                .unwrap()
+                .to_string(),
+            "2026-12-16"
+        );
+        assert_eq!(
+            Date::parse_rfc2822("5 Jan 2025 10:00:00 GMT")
+                .unwrap()
+                .to_string(),
+            "2025-01-05"
+        );
+        assert!(Date::parse_rfc2822("").is_none());
+        assert!(Date::parse_rfc2822("Wed,").is_none());
+        assert!(Date::parse_rfc2822("Wed, xx Dec 2026").is_none());
+        assert!(Date::parse_rfc2822("Wed, 16 Smarch 2026").is_none());
+        assert!(Date::parse_rfc2822("16 Dec").is_none());
+        assert!(Date::parse_rfc2822("16 Dec yyyy").is_none());
+        assert!(Date::parse_rfc2822("31 Feb 2026").is_none());
+    }
+
+    #[test]
+    fn today_is_a_real_day_after_2026() {
+        let today = Date::today_utc().unwrap();
+        assert!(today > Date::parse("2026-01-01").unwrap());
     }
 
     #[test]
