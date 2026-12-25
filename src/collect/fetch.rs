@@ -24,6 +24,8 @@ pub type Headers<'a> = &'a [(&'a str, String)];
 /// Where the collector reads from. The real one is `Http`.
 pub trait Fetch {
     fn get(&self, url: &str, headers: Headers) -> Result<Reply, String>;
+    /// A HEAD request: the status and headers only, with no body downloaded.
+    fn head(&self, url: &str, headers: Headers) -> Result<Reply, String>;
     fn post_json(&self, url: &str, body: &str, headers: Headers) -> Result<Reply, String>;
 }
 
@@ -88,6 +90,16 @@ impl Http {
 impl Fetch for Http {
     fn get(&self, url: &str, headers: Headers) -> Result<Reply, String> {
         let mut request = self.agent.get(url);
+        for (name, value) in headers {
+            request = request.header(*name, value.as_str());
+        }
+        self.finish(url, request.call())
+    }
+
+    // Redirects are followed, and the client never sends an Authorization header
+    // to the host a redirect points at, so a token stays with the Hub.
+    fn head(&self, url: &str, headers: Headers) -> Result<Reply, String> {
+        let mut request = self.agent.head(url);
         for (name, value) in headers {
             request = request.header(*name, value.as_str());
         }
@@ -165,6 +177,9 @@ pub(crate) mod canned {
 
     impl Fetch for Canned {
         fn get(&self, url: &str, headers: Headers) -> Result<Reply, String> {
+            self.answer(url, headers)
+        }
+        fn head(&self, url: &str, headers: Headers) -> Result<Reply, String> {
             self.answer(url, headers)
         }
         fn post_json(&self, url: &str, _body: &str, headers: Headers) -> Result<Reply, String> {
@@ -248,6 +263,15 @@ mod tests {
         let url = format!("http://127.0.0.1:{port}/gone");
         let err = quick(BODY_LIMIT).get(&url, &[]).unwrap_err();
         assert!(err.contains(&url), "{err}");
+    }
+
+    #[test]
+    fn a_head_request_reports_the_status_without_a_body() {
+        let url = serve_once(OK, Duration::ZERO);
+        let reply = quick(BODY_LIMIT)
+            .head(&url, &[("Authorization", "Bearer x".to_string())])
+            .unwrap();
+        assert_eq!(reply.status, 200);
     }
 
     #[test]

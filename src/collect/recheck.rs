@@ -37,20 +37,28 @@ impl Pacing {
     };
 }
 
-/// One paced request. A 429 is retried once after the retry wait.
+/// Runs one paced request made by `send`. A 429 is retried once after the retry wait.
+pub fn paced(
+    pacing: Pacing,
+    mut send: impl FnMut() -> Result<Reply, String>,
+) -> Result<Reply, String> {
+    std::thread::sleep(pacing.pause);
+    let reply = send()?;
+    if reply.status == 429 {
+        std::thread::sleep(pacing.retry_wait);
+        return send();
+    }
+    Ok(reply)
+}
+
+/// One paced GET request.
 fn fetch_paced(
     fetch: &dyn Fetch,
     url: &str,
     headers: &[(&str, String)],
     pacing: Pacing,
 ) -> Result<Reply, String> {
-    std::thread::sleep(pacing.pause);
-    let reply = fetch.get(url, headers)?;
-    if reply.status == 429 {
-        std::thread::sleep(pacing.retry_wait);
-        return fetch.get(url, headers);
-    }
-    Ok(reply)
+    paced(pacing, || fetch.get(url, headers))
 }
 
 /// Runs the recheck and rewrites the status lines that changed.
