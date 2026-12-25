@@ -1,0 +1,293 @@
+# Model threat categories (MT-). One table per category, read by the validator,
+# the builder and the conformance test in the closed repository (a vendored copy).
+# Vendor names are kept only as the names each vendor publishes. A vendor's own
+# severity scale is recorded in the category's severity, not beside the name.
+
+schema = "model-threat-categories/1"
+
+[[category]]
+id = "MT-EXEC-DESERIALISE"
+meaning = "Code runs on load through a serialised object (pickle, PyTorch, joblib, NumPy object arrays, dill)"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "critical"
+[category.vendors]
+jfrog = ["PICKLE-MALCODE", "PYTORCH-MALCODE"]
+modelscan = ["PickleUnsafeOpScan", "PyTorchUnsafeOpScan", "NumpyUnsafeOpScan"]
+protectai = ["PAIT-PKL-100", "PAIT-PKL-101"]
+others = ["picklescan: dangerous", "fickling: UnsafeImports, BadCalls, OvertlyBadEvals", "ReversingLabs: serialised code execution", "Cisco AI Defense: code execution during unpickling"]
+
+[[category]]
+id = "MT-EXEC-INDIRECT"
+meaning = "The same, reached through an indirect call (getattr, attrgetter, methodcaller) so a name list misses it"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "critical"
+[category.vendors]
+jfrog = ["PICKLE-GETATTR", "PYTORCH-GETATTR"]
+modelscan = ["builtins.getattr", "operator.attrgetter"]
+protectai = []
+others = ["fickling: DottedGlobals, CallbackArguments"]
+
+[[category]]
+id = "MT-EXEC-NETWORK"
+meaning = "A serialised object imports network modules (requests, socket, webbrowser)"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "high"
+[category.vendors]
+jfrog = []
+modelscan = ["webbrowser", "httplib", "requests", "aiohttp"]
+protectai = []
+others = ["ReversingLabs: networking in pickle"]
+
+[[category]]
+id = "MT-EVASION-MALFORMED"
+meaning = "A deliberately broken, oddly compressed or scanner disabling stream, built to stop scanners early"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "high"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["ReversingLabs: nullifAI", "fickling: InvalidOpcode, DuplicateProtoAnalysis, MisplacedProtoAnalysis, InterpretationErrorAnalysis, ScannerDeactivation"]
+
+[[category]]
+id = "MT-LAYER-CODE"
+meaning = "A framework layer that carries code (Keras, H5 and SavedModel Lambda)"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "high"
+[category.vendors]
+jfrog = ["KERAS-LAMBDA", "H5-LAMBDA", "TFLOW-LAMBDA"]
+modelscan = ["H5LambdaDetectScan", "KerasLambdaDetectScan", "SavedModelLambdaDetectScan"]
+protectai = ["PAIT-KERAS-100", "PAIT-KERAS-101", "PAIT-KERAS-102"]
+others = []
+
+[[category]]
+id = "MT-CUSTOM-OBJECT"
+meaning = "Custom layers, objects or operators that call functions outside the framework"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "high"
+[category.vendors]
+jfrog = ["KERAS-CUSTOM"]
+modelscan = []
+protectai = ["PAIT-KERAS-301", "PAIT-TF-300"]
+others = []
+
+[[category]]
+id = "MT-GRAPH-OP"
+meaning = "Graph ops with file system, process or Python access (ReadFile, WriteFile, PyFunc)"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "high"
+[category.vendors]
+jfrog = ["TFLOW-MALOPS"]
+modelscan = ["SavedModelTensorflowOpScan"]
+protectai = []
+others = []
+
+[[category]]
+id = "MT-ARCHIVE-TRAVERSAL"
+meaning = "An archive entry name that escapes the extraction folder"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "high"
+[category.vendors]
+jfrog = ["ZIPSLIP"]
+modelscan = []
+protectai = []
+others = []
+
+[[category]]
+id = "MT-EMBEDDED-PAYLOAD"
+meaning = "A program or data hidden beyond the format: trailing bytes, overlays, unused regions"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "critical"
+severity_note = "Critical when the hidden bytes are executable, medium otherwise"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["Malspark gguf-radar: EOF overlay rules", "HiddenLayer: embedded payloads", "Cisco AI Defense: embedded unsafe components", "Hugging Face: ClamAV infected"]
+
+[[category]]
+id = "MT-SUSPICIOUS-STRINGS"
+meaning = "Code or commands as text in a format that doesn't run code (safetensors metadata, GGUF strings, configs)"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "low"
+[category.vendors]
+jfrog = ["NOAUTOLOAD-SUSCODE"]
+modelscan = []
+protectai = []
+others = []
+
+[[category]]
+id = "MT-RESOURCE-EXHAUSTION"
+meaning = "A file built to exhaust memory or disk on load (expansion, decompression bombs, absurd declared sizes)"
+layer = "file"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "medium"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["fickling: ExpansionAttackAnalysis, ResourceExhaustionAnalysis"]
+
+[[category]]
+id = "MT-GRAPH-BACKDOOR"
+meaning = "A graph path that changes outputs on a trigger (architectural backdoor)"
+layer = "weights"
+kinds = ["malicious-model"]
+automation = "heuristic"
+severity = "high"
+[category.vendors]
+jfrog = ["ONNX-BACKDOOR"]
+modelscan = []
+protectai = []
+others = ["HiddenLayer: ShadowLogic, graph payload", "Cisco AI Defense: model backdoors"]
+
+[[category]]
+id = "MT-TEMPLATE-EXEC"
+meaning = "A chat template that escapes its sandbox to run code (SSTI)"
+layer = "template"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "critical"
+[category.vendors]
+jfrog = ["GGUF-SSTI"]
+modelscan = []
+protectai = []
+others = ["Malspark gguf-radar: SSTI gadgets", "Cisco AI Defense: malicious Jinja2 templates"]
+
+[[category]]
+id = "MT-TEMPLATE-INJECT"
+meaning = "A chat template that injects hidden instructions, triggers or commands without running code"
+layer = "template"
+kinds = ["malicious-model"]
+automation = "heuristic"
+severity = "high"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["Malspark gguf-radar: agentic logic bomb, covert directives", "Pillar Security: poisoned templates"]
+
+[[category]]
+id = "MT-LOADER-CODE"
+meaning = "Repository code the loader runs (remote code, dataset scripts)"
+layer = "other"
+kinds = ["malicious-model"]
+automation = "static"
+severity = "high"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = []
+
+[[category]]
+id = "MT-RUNNER-MEMORY"
+meaning = "A runner reads or leaks memory through a crafted file or request"
+layer = "runner"
+kinds = ["runtime-vulnerability"]
+automation = "intel"
+severity = "high"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["CVEs and GHSAs"]
+
+[[category]]
+id = "MT-RUNNER-EXEC"
+meaning = "A runner runs attacker code (template rendering, parsing, API)"
+layer = "runner"
+kinds = ["runtime-vulnerability"]
+automation = "intel"
+severity = "critical"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["CVEs and GHSAs"]
+
+[[category]]
+id = "MT-RUNNER-UPDATE"
+meaning = "A runner's updater or installer trusts what it shouldn't"
+layer = "runner"
+kinds = ["runtime-vulnerability"]
+automation = "intel"
+severity = "critical"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["CVEs and GHSAs"]
+
+[[category]]
+id = "MT-RUNNER-EXPOSURE"
+meaning = "A runner exposed to the network without a login by default or by a common setting"
+layer = "runner"
+kinds = ["runtime-vulnerability"]
+automation = "intel"
+severity = "high"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["CVEs, vendor advisories"]
+
+[[category]]
+id = "MT-SUPPLY-COMPROMISED"
+meaning = "A genuine package or repo released with malicious content (account or token compromise)"
+layer = "other"
+kinds = ["supply-chain-incident"]
+automation = "intel"
+severity = "critical"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["OSV malicious packages", "GHSA"]
+
+[[category]]
+id = "MT-SUPPLY-TYPOSQUAT"
+meaning = "A look alike name of a real model, org or package"
+layer = "other"
+kinds = ["supply-chain-incident"]
+automation = "heuristic"
+severity = "high"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["OSV malicious packages"]
+
+[[category]]
+id = "MT-SUPPLY-NAMESPACE"
+meaning = "A deleted account's name taken over and reused"
+layer = "other"
+kinds = ["supply-chain-incident"]
+automation = "intel"
+severity = "high"
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["vendor research"]
