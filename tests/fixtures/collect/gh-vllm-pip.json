@@ -1,0 +1,622 @@
+[
+ {
+  "ghsa_id": "GHSA-v267-gpq6-pvhv",
+  "cve_id": "CVE-2026-59719",
+  "url": "https://api.github.com/advisories/GHSA-v267-gpq6-pvhv",
+  "html_url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+  "summary": "vllm: Oversized images can exhaust server memory and disrupt service",
+  "type": "reviewed",
+  "severity": "high",
+  "repository_advisory_url": "https://api.github.com/repos/vllm-project/vllm/security-advisories/GHSA-v267-gpq6-pvhv",
+  "source_code_location": "https://github.com/vllm-project/vllm",
+  "identifiers": [
+   {
+    "value": "GHSA-v267-gpq6-pvhv",
+    "type": "GHSA"
+   },
+   {
+    "value": "CVE-2026-59719",
+    "type": "CVE"
+   }
+  ],
+  "references": [
+   "https://github.com/vllm-project/vllm/security/advisories/GHSA-v267-gpq6-pvhv",
+   "https://github.com/vllm-project/vllm/pull/47010",
+   "https://github.com/vllm-project/vllm/commit/364ee36af1ed72a7ae3700b14db8099bc1b94e6c",
+   "https://github.com/vllm-project/vllm/releases/tag/v0.25.0",
+   "https://github.com/advisories/GHSA-v267-gpq6-pvhv"
+  ],
+  "published_at": "2026-12-16T18:30:48Z",
+  "updated_at": "2026-12-16T18:30:51Z",
+  "github_reviewed_at": "2026-12-16T18:30:48Z",
+  "nvd_published_at": null,
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "pip",
+     "name": "vllm"
+    },
+    "vulnerable_version_range": "< 0.25.0",
+    "first_patched_version": "0.25.0",
+    "vulnerable_functions": []
+   }
+  ],
+  "cvss_severities": {
+   "cvss_v3": {
+    "vector_string": null,
+    "score": 0.0
+   },
+   "cvss_v4": {
+    "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+    "score": 8.2
+   }
+  },
+  "cwes": [
+   {
+    "cwe_id": "CWE-409",
+    "name": "Improper Handling of Highly Compressed Data (Data Amplification)"
+   }
+  ],
+  "credits": [
+   {
+    "user": {
+     "login": "tonghuaroot",
+     "id": 23011166,
+     "node_id": "MDQ6VXNlcjIzMDExMTY2",
+     "avatar_url": "https://avatars.githubusercontent.com/u/23011166?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/tonghuaroot",
+     "html_url": "https://github.com/tonghuaroot",
+     "followers_url": "https://api.github.com/users/tonghuaroot/followers",
+     "following_url": "https://api.github.com/users/tonghuaroot/following{/other_user}",
+     "gists_url": "https://api.github.com/users/tonghuaroot/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/tonghuaroot/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/tonghuaroot/subscriptions",
+     "organizations_url": "https://api.github.com/users/tonghuaroot/orgs",
+     "repos_url": "https://api.github.com/users/tonghuaroot/repos",
+     "events_url": "https://api.github.com/users/tonghuaroot/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/tonghuaroot/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "reporter"
+   },
+   {
+    "user": {
+     "login": "jperezdealgaba",
+     "id": 124347725,
+     "node_id": "U_kgDOB2llTQ",
+     "avatar_url": "https://avatars.githubusercontent.com/u/124347725?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/jperezdealgaba",
+     "html_url": "https://github.com/jperezdealgaba",
+     "followers_url": "https://api.github.com/users/jperezdealgaba/followers",
+     "following_url": "https://api.github.com/users/jperezdealgaba/following{/other_user}",
+     "gists_url": "https://api.github.com/users/jperezdealgaba/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/jperezdealgaba/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/jperezdealgaba/subscriptions",
+     "organizations_url": "https://api.github.com/users/jperezdealgaba/orgs",
+     "repos_url": "https://api.github.com/users/jperezdealgaba/repos",
+     "events_url": "https://api.github.com/users/jperezdealgaba/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/jperezdealgaba/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "coordinator"
+   }
+  ],
+  "comments": 5,
+  "cvss": {
+   "vector_string": null,
+   "score": null
+  }
+ },
+ {
+  "ghsa_id": "GHSA-984c-w4rc-mv87",
+  "cve_id": "CVE-2026-59718",
+  "url": "https://api.github.com/advisories/GHSA-984c-w4rc-mv87",
+  "html_url": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
+  "summary": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
+  "type": "reviewed",
+  "severity": "medium",
+  "repository_advisory_url": "https://api.github.com/repos/vllm-project/vllm/security-advisories/GHSA-984c-w4rc-mv87",
+  "source_code_location": "https://github.com/vllm-project/vllm",
+  "identifiers": [
+   {
+    "value": "GHSA-984c-w4rc-mv87",
+    "type": "GHSA"
+   },
+   {
+    "value": "CVE-2026-59718",
+    "type": "CVE"
+   }
+  ],
+  "references": [
+   "https://github.com/vllm-project/vllm/security/advisories/GHSA-984c-w4rc-mv87",
+   "https://github.com/vllm-project/vllm/pull/43260",
+   "https://github.com/vllm-project/vllm/pull/47007",
+   "https://github.com/vllm-project/vllm/commit/702f4814fe54fabff350d43cb753ae3e47c0c276",
+   "https://github.com/vllm-project/vllm/commit/c231d1f2906ed3f9a995d84a6c7ba67e6914fb16",
+   "https://github.com/vllm-project/vllm/releases/tag/v0.25.0",
+   "https://github.com/advisories/GHSA-984c-w4rc-mv87"
+  ],
+  "published_at": "2026-12-16T18:29:17Z",
+  "updated_at": "2026-12-16T18:29:20Z",
+  "github_reviewed_at": "2026-12-16T18:29:17Z",
+  "nvd_published_at": null,
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "pip",
+     "name": "vllm"
+    },
+    "vulnerable_version_range": ">= 0.22.0, < 0.25.0",
+    "first_patched_version": "0.25.0",
+    "vulnerable_functions": []
+   }
+  ],
+  "cvss_severities": {
+   "cvss_v3": {
+    "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+    "score": 6.5
+   },
+   "cvss_v4": {
+    "vector_string": null,
+    "score": 0.0
+   }
+  },
+  "cwes": [
+   {
+    "cwe_id": "CWE-400",
+    "name": "Uncontrolled Resource Consumption"
+   },
+   {
+    "cwe_id": "CWE-770",
+    "name": "Allocation of Resources Without Limits or Throttling"
+   }
+  ],
+  "credits": [
+   {
+    "user": {
+     "login": "rexpository",
+     "id": 30176934,
+     "node_id": "MDQ6VXNlcjMwMTc2OTM0",
+     "avatar_url": "https://avatars.githubusercontent.com/u/30176934?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/rexpository",
+     "html_url": "https://github.com/rexpository",
+     "followers_url": "https://api.github.com/users/rexpository/followers",
+     "following_url": "https://api.github.com/users/rexpository/following{/other_user}",
+     "gists_url": "https://api.github.com/users/rexpository/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/rexpository/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/rexpository/subscriptions",
+     "organizations_url": "https://api.github.com/users/rexpository/orgs",
+     "repos_url": "https://api.github.com/users/rexpository/repos",
+     "events_url": "https://api.github.com/users/rexpository/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/rexpository/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "reporter"
+   },
+   {
+    "user": {
+     "login": "jperezdealgaba",
+     "id": 124347725,
+     "node_id": "U_kgDOB2llTQ",
+     "avatar_url": "https://avatars.githubusercontent.com/u/124347725?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/jperezdealgaba",
+     "html_url": "https://github.com/jperezdealgaba",
+     "followers_url": "https://api.github.com/users/jperezdealgaba/followers",
+     "following_url": "https://api.github.com/users/jperezdealgaba/following{/other_user}",
+     "gists_url": "https://api.github.com/users/jperezdealgaba/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/jperezdealgaba/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/jperezdealgaba/subscriptions",
+     "organizations_url": "https://api.github.com/users/jperezdealgaba/orgs",
+     "repos_url": "https://api.github.com/users/jperezdealgaba/repos",
+     "events_url": "https://api.github.com/users/jperezdealgaba/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/jperezdealgaba/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "coordinator"
+   }
+  ],
+  "comments": 4,
+  "cvss": {
+   "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+   "score": 6.5
+  }
+ },
+ {
+  "ghsa_id": "GHSA-vvpg-rrww-wpmh",
+  "cve_id": "CVE-2026-115917",
+  "url": "https://api.github.com/advisories/GHSA-vvpg-rrww-wpmh",
+  "html_url": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
+  "summary": "vLLM: Permissive default CORS origins allow cross-origin requests to the vLLM HTTP server",
+  "type": "reviewed",
+  "severity": "low",
+  "repository_advisory_url": "https://api.github.com/repos/vllm-project/vllm/security-advisories/GHSA-vvpg-rrww-wpmh",
+  "source_code_location": "https://github.com/vllm-project/vllm",
+  "identifiers": [
+   {
+    "value": "GHSA-vvpg-rrww-wpmh",
+    "type": "GHSA"
+   },
+   {
+    "value": "CVE-2026-115917",
+    "type": "CVE"
+   }
+  ],
+  "references": [
+   "https://github.com/vllm-project/vllm/security/advisories/GHSA-vvpg-rrww-wpmh",
+   "https://nvd.nist.gov/vuln/detail/CVE-2026-115917",
+   "https://github.com/vllm-project/vllm/pull/61009",
+   "https://github.com/vllm-project/vllm/commit/fcae5c98870ff2c20659731dce7ba3a3ff0d48aa",
+   "https://github.com/vllm-project/vllm/releases/tag/v0.32.0",
+   "https://github.com/advisories/GHSA-vvpg-rrww-wpmh"
+  ],
+  "published_at": "2026-10-28T21:15:49Z",
+  "updated_at": "2026-10-28T21:15:50Z",
+  "github_reviewed_at": "2026-10-28T21:15:49Z",
+  "nvd_published_at": "2026-10-26T18:17:39Z",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "pip",
+     "name": "vllm"
+    },
+    "vulnerable_version_range": "< 0.32.0",
+    "first_patched_version": "0.32.0",
+    "vulnerable_functions": []
+   }
+  ],
+  "cvss_severities": {
+   "cvss_v3": {
+    "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:N/A:N",
+    "score": 3.4
+   },
+   "cvss_v4": {
+    "vector_string": null,
+    "score": 0.0
+   }
+  },
+  "cwes": [
+   {
+    "cwe_id": "CWE-942",
+    "name": "Permissive Cross-domain Security Policy with Untrusted Domains"
+   }
+  ],
+  "credits": [
+   {
+    "user": {
+     "login": "prnjlksingh",
+     "id": 174644555,
+     "node_id": "U_kgDOCmjdSw",
+     "avatar_url": "https://avatars.githubusercontent.com/u/174644555?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/prnjlksingh",
+     "html_url": "https://github.com/prnjlksingh",
+     "followers_url": "https://api.github.com/users/prnjlksingh/followers",
+     "following_url": "https://api.github.com/users/prnjlksingh/following{/other_user}",
+     "gists_url": "https://api.github.com/users/prnjlksingh/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/prnjlksingh/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/prnjlksingh/subscriptions",
+     "organizations_url": "https://api.github.com/users/prnjlksingh/orgs",
+     "repos_url": "https://api.github.com/users/prnjlksingh/repos",
+     "events_url": "https://api.github.com/users/prnjlksingh/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/prnjlksingh/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "reporter"
+   },
+   {
+    "user": {
+     "login": "jperezdealgaba",
+     "id": 124347725,
+     "node_id": "U_kgDOB2llTQ",
+     "avatar_url": "https://avatars.githubusercontent.com/u/124347725?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/jperezdealgaba",
+     "html_url": "https://github.com/jperezdealgaba",
+     "followers_url": "https://api.github.com/users/jperezdealgaba/followers",
+     "following_url": "https://api.github.com/users/jperezdealgaba/following{/other_user}",
+     "gists_url": "https://api.github.com/users/jperezdealgaba/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/jperezdealgaba/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/jperezdealgaba/subscriptions",
+     "organizations_url": "https://api.github.com/users/jperezdealgaba/orgs",
+     "repos_url": "https://api.github.com/users/jperezdealgaba/repos",
+     "events_url": "https://api.github.com/users/jperezdealgaba/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/jperezdealgaba/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "coordinator"
+   }
+  ],
+  "comments": 9,
+  "cvss": {
+   "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:N/A:N",
+   "score": 3.4
+  },
+  "epss": {
+   "percentage": 0.00319,
+   "percentile": 0.26469
+  }
+ },
+ {
+  "ghsa_id": "GHSA-8397-8qf6-f2gm",
+  "cve_id": "CVE-2026-115913",
+  "url": "https://api.github.com/advisories/GHSA-8397-8qf6-f2gm",
+  "html_url": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
+  "summary": "vLLM: Phi-4 multimodal audio encoder materializes and retains full attention matrices: a single max-length audio OOM-crashes the vLLM engine",
+  "type": "reviewed",
+  "severity": "medium",
+  "repository_advisory_url": "https://api.github.com/repos/vllm-project/vllm/security-advisories/GHSA-8397-8qf6-f2gm",
+  "source_code_location": "https://github.com/vllm-project/vllm",
+  "identifiers": [
+   {
+    "value": "GHSA-8397-8qf6-f2gm",
+    "type": "GHSA"
+   },
+   {
+    "value": "CVE-2026-115913",
+    "type": "CVE"
+   }
+  ],
+  "references": [
+   "https://github.com/vllm-project/vllm/security/advisories/GHSA-8397-8qf6-f2gm",
+   "https://nvd.nist.gov/vuln/detail/CVE-2026-115913",
+   "https://github.com/vllm-project/vllm/pull/60614",
+   "https://github.com/vllm-project/vllm/commit/3d52578e13454de0bb8352cac988347cdcc89928",
+   "https://github.com/vllm-project/vllm/releases/tag/v0.32.0",
+   "https://github.com/advisories/GHSA-8397-8qf6-f2gm"
+  ],
+  "published_at": "2026-10-28T21:15:41Z",
+  "updated_at": "2026-10-28T21:15:42Z",
+  "github_reviewed_at": "2026-10-28T21:15:41Z",
+  "nvd_published_at": "2026-10-26T17:17:19Z",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "pip",
+     "name": "vllm"
+    },
+    "vulnerable_version_range": "< 0.32.0",
+    "first_patched_version": "0.32.0",
+    "vulnerable_functions": []
+   }
+  ],
+  "cvss_severities": {
+   "cvss_v3": {
+    "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+    "score": 6.5
+   },
+   "cvss_v4": {
+    "vector_string": null,
+    "score": 0.0
+   }
+  },
+  "cwes": [
+   {
+    "cwe_id": "CWE-770",
+    "name": "Allocation of Resources Without Limits or Throttling"
+   }
+  ],
+  "credits": [
+   {
+    "user": {
+     "login": "C1ves",
+     "id": 183331986,
+     "node_id": "U_kgDOCu1skg",
+     "avatar_url": "https://avatars.githubusercontent.com/u/183331986?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/C1ves",
+     "html_url": "https://github.com/C1ves",
+     "followers_url": "https://api.github.com/users/C1ves/followers",
+     "following_url": "https://api.github.com/users/C1ves/following{/other_user}",
+     "gists_url": "https://api.github.com/users/C1ves/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/C1ves/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/C1ves/subscriptions",
+     "organizations_url": "https://api.github.com/users/C1ves/orgs",
+     "repos_url": "https://api.github.com/users/C1ves/repos",
+     "events_url": "https://api.github.com/users/C1ves/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/C1ves/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "reporter"
+   },
+   {
+    "user": {
+     "login": "jperezdealgaba",
+     "id": 124347725,
+     "node_id": "U_kgDOB2llTQ",
+     "avatar_url": "https://avatars.githubusercontent.com/u/124347725?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/jperezdealgaba",
+     "html_url": "https://github.com/jperezdealgaba",
+     "followers_url": "https://api.github.com/users/jperezdealgaba/followers",
+     "following_url": "https://api.github.com/users/jperezdealgaba/following{/other_user}",
+     "gists_url": "https://api.github.com/users/jperezdealgaba/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/jperezdealgaba/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/jperezdealgaba/subscriptions",
+     "organizations_url": "https://api.github.com/users/jperezdealgaba/orgs",
+     "repos_url": "https://api.github.com/users/jperezdealgaba/repos",
+     "events_url": "https://api.github.com/users/jperezdealgaba/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/jperezdealgaba/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "coordinator"
+   }
+  ],
+  "comments": 6,
+  "cvss": {
+   "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+   "score": 6.5
+  },
+  "epss": {
+   "percentage": 0.00468,
+   "percentile": 0.42175
+  }
+ },
+ {
+  "ghsa_id": "GHSA-gq5q-89c7-vhvx",
+  "cve_id": "CVE-2026-115914",
+  "url": "https://api.github.com/advisories/GHSA-gq5q-89c7-vhvx",
+  "html_url": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
+  "summary": "vLLM DeepSeek-OCR image processing vulnerable to denial of service",
+  "type": "reviewed",
+  "severity": "medium",
+  "repository_advisory_url": "https://api.github.com/repos/vllm-project/vllm/security-advisories/GHSA-gq5q-89c7-vhvx",
+  "source_code_location": "https://github.com/vllm-project/vllm",
+  "identifiers": [
+   {
+    "value": "GHSA-gq5q-89c7-vhvx",
+    "type": "GHSA"
+   },
+   {
+    "value": "CVE-2026-115914",
+    "type": "CVE"
+   }
+  ],
+  "references": [
+   "https://github.com/vllm-project/vllm/security/advisories/GHSA-gq5q-89c7-vhvx",
+   "https://nvd.nist.gov/vuln/detail/CVE-2026-115914",
+   "https://github.com/vllm-project/vllm/pull/59417",
+   "https://github.com/vllm-project/vllm/commit/c15672cfb49152ebf65cfd188e71b84593ec5686",
+   "https://github.com/vllm-project/vllm/releases/tag/v0.32.0",
+   "https://github.com/advisories/GHSA-gq5q-89c7-vhvx"
+  ],
+  "published_at": "2026-10-28T21:15:35Z",
+  "updated_at": "2026-10-28T21:15:36Z",
+  "github_reviewed_at": "2026-10-28T21:15:35Z",
+  "nvd_published_at": "2026-10-26T18:17:38Z",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "pip",
+     "name": "vllm"
+    },
+    "vulnerable_version_range": ">= 0.11.1, < 0.32.0",
+    "first_patched_version": "0.32.0",
+    "vulnerable_functions": []
+   }
+  ],
+  "cvss_severities": {
+   "cvss_v3": {
+    "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+    "score": 6.5
+   },
+   "cvss_v4": {
+    "vector_string": null,
+    "score": 0.0
+   }
+  },
+  "cwes": [
+   {
+    "cwe_id": "CWE-617",
+    "name": "Reachable Assertion"
+   }
+  ],
+  "credits": [
+   {
+    "user": {
+     "login": "C1ves",
+     "id": 183331986,
+     "node_id": "U_kgDOCu1skg",
+     "avatar_url": "https://avatars.githubusercontent.com/u/183331986?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/C1ves",
+     "html_url": "https://github.com/C1ves",
+     "followers_url": "https://api.github.com/users/C1ves/followers",
+     "following_url": "https://api.github.com/users/C1ves/following{/other_user}",
+     "gists_url": "https://api.github.com/users/C1ves/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/C1ves/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/C1ves/subscriptions",
+     "organizations_url": "https://api.github.com/users/C1ves/orgs",
+     "repos_url": "https://api.github.com/users/C1ves/repos",
+     "events_url": "https://api.github.com/users/C1ves/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/C1ves/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "reporter"
+   },
+   {
+    "user": {
+     "login": "jperezdealgaba",
+     "id": 124347725,
+     "node_id": "U_kgDOB2llTQ",
+     "avatar_url": "https://avatars.githubusercontent.com/u/124347725?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/jperezdealgaba",
+     "html_url": "https://github.com/jperezdealgaba",
+     "followers_url": "https://api.github.com/users/jperezdealgaba/followers",
+     "following_url": "https://api.github.com/users/jperezdealgaba/following{/other_user}",
+     "gists_url": "https://api.github.com/users/jperezdealgaba/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/jperezdealgaba/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/jperezdealgaba/subscriptions",
+     "organizations_url": "https://api.github.com/users/jperezdealgaba/orgs",
+     "repos_url": "https://api.github.com/users/jperezdealgaba/repos",
+     "events_url": "https://api.github.com/users/jperezdealgaba/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/jperezdealgaba/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "coordinator"
+   },
+   {
+    "user": {
+     "login": "JSGforever",
+     "id": 85541948,
+     "node_id": "MDQ6VXNlcjg1NTQxOTQ4",
+     "avatar_url": "https://avatars.githubusercontent.com/u/85541948?v=4",
+     "gravatar_id": "",
+     "url": "https://api.github.com/users/JSGforever",
+     "html_url": "https://github.com/JSGforever",
+     "followers_url": "https://api.github.com/users/JSGforever/followers",
+     "following_url": "https://api.github.com/users/JSGforever/following{/other_user}",
+     "gists_url": "https://api.github.com/users/JSGforever/gists{/gist_id}",
+     "starred_url": "https://api.github.com/users/JSGforever/starred{/owner}{/repo}",
+     "subscriptions_url": "https://api.github.com/users/JSGforever/subscriptions",
+     "organizations_url": "https://api.github.com/users/JSGforever/orgs",
+     "repos_url": "https://api.github.com/users/JSGforever/repos",
+     "events_url": "https://api.github.com/users/JSGforever/events{/privacy}",
+     "received_events_url": "https://api.github.com/users/JSGforever/received_events",
+     "type": "User",
+     "user_view_type": "public",
+     "site_admin": false
+    },
+    "type": "reporter"
+   }
+  ],
+  "comments": 5,
+  "cvss": {
+   "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+   "score": 6.5
+  },
+  "epss": {
+   "percentage": 0.00486,
+   "percentile": 0.43486
+  }
+ }
+]

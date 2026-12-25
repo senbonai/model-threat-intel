@@ -1,0 +1,447 @@
+//! The weekly recheck. Each record's sources are fetched to see that they still
+//! resolve, and each Hugging Face repository is asked about. A repository that
+//! answers 200 is `live`, and one that answers 404 is `removed`. An
+//! unauthenticated Hugging Face request gets 401 for a missing repository as
+//! well as a private one, so 401 and 403 leave the status `unknown` unless a
+//! read token is given. Records are rewritten only in their status lines, and
+//! a dead source is reported, not deleted.
+
+use std::fs;
+
+use super::fetch::Fetch;
+use super::{load_archive, Report};
+use crate::build;
+use crate::date::Date;
+use crate::record::Record;
+use crate::validate;
+use std::path::Path;
+
+/// Runs the recheck and rewrites the status lines that changed.
+pub fn run(
+    fetch: &dyn Fetch,
+    root: &Path,
+    today: Date,
+    hf_token: Option<&str>,
+) -> Result<Report, String> {
+    let (taxonomy, loaded) = load_archive(root)?;
+    let mut problems: Vec<String> = Vec::new();
+    let mut notes: Vec<String> = Vec::new();
+    let mut sources_checked = 0usize;
+    let mut changed = 0usize;
+    let mut refreshed = 0usize;
+
+    for record in &loaded.records {
+        for source in &record.sources {
+            sources_checked += 1;
+            match fetch.get(&source.url, &[]) {
+                Ok(reply) if (200..300).contains(&reply.status) => {}
+                Ok(reply) => problems.push(format!(
+                    "{}: source does not resolve (HTTP {}): {}",
+                    record.id, reply.status, source.url
+                )),
+                Err(reason) => problems.push(format!(
+                    "{}: source could not be reached ({reason})",
+                    record.id
+                )),
+            }
+        }
+        let Some(new_status) = hub_status(fetch, record, hf_token, &mut notes) else {
+            continue;
+        };
+        if new_status == record.status && record.status_checked == today {
+            continue;
+        }
+        let path = root
+            .join("records")
+            .join(record.date.month_folder())
+            .join(format!("{}.md", record.id));
+        let text = fs::read_to_string(&path)
+            .map_err(|e| format!("cannot read {}: {e}", path.display()))?;
+        let text = set_header_value(&text, "status", &format!("\"{new_status}\""))
+            .and_then(|t| set_header_value(&t, "status_checked", &today.to_string()))
+            .map_err(|e| format!("{}: {e}", path.display()))?;
+        fs::write(&path, text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+        refreshed += 1;
+        if new_status != record.status {
+            changed += 1;
+        }
+    }
+
+    if refreshed > 0 {
+        let reloaded = validate::load(root, &taxonomy)?;
+        if let Some(first) = reloaded.problems.first() {
+            return Err(format!("the rechecked records do not validate: {first}"));
+        }
+        let readme_path = root.join("README.md");
+        let readme = fs::read_to_string(&readme_path)
+            .map_err(|e| format!("cannot read {}: {e}", readme_path.display()))?;
+        let files = build::render(&reloaded.records, &taxonomy, &readme)?;
+        build::write(root, &files)?;
+    }
+
+    let mut lines = vec![
+        format!(
+            "recheck: {} records, {sources_checked} sources, checked {today}",
+            loaded.records.len()
+        ),
+        format!("status lines rewritten: {refreshed} ({changed} changed status)"),
+        format!("sources that do not resolve: {}", problems.len()),
+    ];
+    lines.extend(problems.iter().map(|p| format!("  {p}")));
+    lines.extend(notes.iter().map(|n| format!("  note: {n}")));
+    Ok(Report {
+        text: lines.join("\n"),
+        code: 0,
+    })
+}
+
+/// The status a Hugging Face repository gives, or `None` when it cannot be told.
+fn hub_status(
+    fetch: &dyn Fetch,
+    record: &Record,
+    hf_token: Option<&str>,
+    notes: &mut Vec<String>,
+) -> Option<&'static str> {
+    let subject = record.subjects.iter().find(|s| s.hub == "huggingface")?;
+    let url = format!("https://huggingface.co/api/models/{}", subject.repo);
+    let headers: Vec<(&str, String)> = match hf_token {
+        Some(token) => vec![("Authorization", format!("Bearer {token}"))],
+        None => vec![],
+    };
+    match fetch.get(&url, &headers) {
+        Ok(reply) => match reply.status {
+            200 => Some("live"),
+            404 => Some("removed"),
+            401 | 403 => {
+                notes.push(format!(
+                    "{}: Hugging Face said HTTP {} for {}; a read token is needed to tell removed from private",
+                    record.id, reply.status, subject.repo
+                ));
+                None
+            }
+            other => {
+                notes.push(format!(
+                    "{}: could not check {} (HTTP {other})",
+                    record.id, subject.repo
+                ));
+                None
+            }
+        },
+        Err(reason) => {
+            notes.push(format!(
+                "{}: could not check {} ({reason})",
+                record.id, subject.repo
+            ));
+            None
+        }
+    }
+}
+
+/// Replaces the value of one `key = ...` line in a record's header.
+pub fn set_header_value(text: &str, key: &str, literal: &str) -> Result<String, String> {
+    let prefix = format!("{key} = ");
+    let mut out = String::with_capacity(text.len());
+    let mut inside = false;
+    let mut opened = false;
+    let mut replaced = false;
+    for line in text.split_inclusive('\n') {
+        let bare = line.trim_end_matches('\n');
+        if !opened && bare == "+++" {
+            opened = true;
+            inside = true;
+            out.push_str(line);
+            continue;
+        }
+        if inside && bare == "+++" {
+            inside = false;
+        }
+        if inside && bare.starts_with(&prefix) {
+            out.push_str(&format!("{prefix}{literal}\n"));
+            replaced = true;
+            continue;
+        }
+        out.push_str(line);
+    }
+    if replaced {
+        Ok(out)
+    } else {
+        Err(format!("the header has no '{key}' line"))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::fetch::canned::Canned;
+    use super::*;
+    use std::path::PathBuf;
+
+    fn record_text(id: &str, repo: &str, status: &str, checked: &str, url: &str) -> String {
+        format!(
+            "+++\nid = \"{id}\"\nkind = \"malicious-model\"\ntitle = \"An example\"\ndate = 2026-11-27\ndate_precision = \"day\"\ndisclosed = 2026-11-27\ncategory = [\"MT-EXEC-DESERIALISE\"]\nlayer = \"file\"\nseverity = \"critical\"\nconfidence = \"B\"\nreal_harm = \"none-known\"\npoc = true\nstatus = \"{status}\"\nstatus_checked = {checked}\ndisputed = false\n\n[[subjects]]\nhub = \"huggingface\"\nrepo = \"{repo}\"\nrevision = \"\"\nfiles = []\n\n[[sources]]\nurl = \"{url}\"\npublisher = \"Example Labs\"\npublished = 2026-11-27\nprimary = true\n+++\n\n## Summary\nA proof of concept.\n\n## Sources\n\n## Corrections\n\nNone yet.\n"
+        )
+    }
+
+    fn archive(name: &str, records: &[(&str, String)]) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("mti-recheck-{}-{name}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("taxonomy")).unwrap();
+        fs::create_dir_all(dir.join("records/2026-11")).unwrap();
+        fs::copy(
+            concat!(env!("CARGO_MANIFEST_DIR"), "/taxonomy/categories.toml"),
+            dir.join("taxonomy/categories.toml"),
+        )
+        .unwrap();
+        fs::write(
+            dir.join("README.md"),
+            "# Archive\n\n<!-- BEGIN:generated -->\nold\n<!-- END:generated -->\n",
+        )
+        .unwrap();
+        for (id, text) in records {
+            fs::write(dir.join("records/2026-11").join(format!("{id}.md")), text).unwrap();
+        }
+        dir
+    }
+
+    fn today() -> Date {
+        Date::parse("2026-12-25").unwrap()
+    }
+
+    fn status_of(root: &Path, id: &str) -> String {
+        let text =
+            fs::read_to_string(root.join("records/2026-11").join(format!("{id}.md"))).unwrap();
+        text.lines()
+            .find(|l| l.starts_with("status = "))
+            .unwrap()
+            .to_string()
+    }
+
+    #[test]
+    fn a_live_repo_is_marked_live_and_a_missing_one_removed() {
+        let root = archive(
+            "live-removed",
+            &[
+                (
+                    "2026-11-27-live",
+                    record_text(
+                        "2026-11-27-live",
+                        "owner/name",
+                        "unknown",
+                        "2026-11-27",
+                        "https://example.org/a",
+                    ),
+                ),
+                (
+                    "2026-11-27-gone",
+                    record_text(
+                        "2026-11-27-gone",
+                        "gone/repo",
+                        "live",
+                        "2026-11-27",
+                        "https://example.org/b",
+                    ),
+                ),
+            ],
+        );
+        let fetch = Canned::new(vec![
+            ("https://example.org/", 200, "page"),
+            ("https://huggingface.co/api/models/owner/name", 200, "{}"),
+            (
+                "https://huggingface.co/api/models/gone/repo",
+                404,
+                "missing",
+            ),
+        ]);
+        let report = run(&fetch, &root, today(), Some("tok")).unwrap();
+        assert_eq!(report.code, 0);
+        assert!(
+            report
+                .text
+                .contains("status lines rewritten: 2 (2 changed status)"),
+            "{}",
+            report.text
+        );
+        assert_eq!(status_of(&root, "2026-11-27-live"), "status = \"live\"");
+        assert_eq!(status_of(&root, "2026-11-27-gone"), "status = \"removed\"");
+        let text = fs::read_to_string(root.join("records/2026-11/2026-11-27-live.md")).unwrap();
+        assert!(text.contains("status_checked = 2026-12-25"));
+        let requests = fetch.requests.borrow();
+        assert!(requests
+            .iter()
+            .any(|(_, h)| h.contains(&"Authorization".to_string())));
+        drop(requests);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn without_a_token_a_401_leaves_the_status_alone_and_says_why() {
+        let root = archive(
+            "unauth",
+            &[(
+                "2026-11-27-priv",
+                record_text(
+                    "2026-11-27-priv",
+                    "owner/name",
+                    "unknown",
+                    "2026-11-27",
+                    "https://example.org/a",
+                ),
+            )],
+        );
+        let fetch = Canned::new(vec![
+            ("https://example.org/", 200, "page"),
+            (
+                "https://huggingface.co/",
+                401,
+                "Invalid username or password.",
+            ),
+        ]);
+        let report = run(&fetch, &root, today(), None).unwrap();
+        assert!(
+            report.text.contains("read token is needed"),
+            "{}",
+            report.text
+        );
+        assert!(report.text.contains("status lines rewritten: 0"));
+        assert_eq!(status_of(&root, "2026-11-27-priv"), "status = \"unknown\"");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn other_hub_answers_and_transport_errors_are_noted() {
+        let root = archive(
+            "errors",
+            &[(
+                "2026-11-27-e",
+                record_text(
+                    "2026-11-27-e",
+                    "owner/name",
+                    "unknown",
+                    "2026-11-27",
+                    "https://example.org/a",
+                ),
+            )],
+        );
+        let fetch = Canned::new(vec![("https://example.org/", 200, "page")])
+            .with_error(Canned::failing("https://huggingface.co/", "timed out"));
+        let report = run(&fetch, &root, today(), None).unwrap();
+        assert!(
+            report
+                .text
+                .contains("could not check owner/name (timed out)"),
+            "{}",
+            report.text
+        );
+        let server = Canned::new(vec![
+            ("https://example.org/", 200, "page"),
+            ("https://huggingface.co/", 503, "down"),
+        ]);
+        let report = run(&server, &root, today(), None).unwrap();
+        assert!(report
+            .text
+            .contains("could not check owner/name (HTTP 503)"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_dead_source_is_reported_and_an_unreachable_one_too() {
+        let root = archive(
+            "dead",
+            &[(
+                "2026-11-27-d",
+                record_text(
+                    "2026-11-27-d",
+                    "owner/name",
+                    "live",
+                    "2026-12-25",
+                    "https://example.org/dead",
+                ),
+            )],
+        );
+        let fetch = Canned::new(vec![
+            ("https://example.org/dead", 404, "no"),
+            ("https://huggingface.co/", 200, "{}"),
+        ]);
+        let report = run(&fetch, &root, today(), None).unwrap();
+        assert!(
+            report.text.contains("sources that do not resolve: 1"),
+            "{}",
+            report.text
+        );
+        assert!(report.text.contains("HTTP 404"));
+        let unreachable = Canned::new(vec![("https://huggingface.co/", 200, "{}")])
+            .with_error(Canned::failing("https://example.org/", "reset by peer"));
+        let report = run(&unreachable, &root, today(), None).unwrap();
+        assert!(report.text.contains("could not be reached (reset by peer)"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn an_unchanged_record_is_not_rewritten() {
+        let root = archive(
+            "same",
+            &[(
+                "2026-11-27-s",
+                record_text(
+                    "2026-11-27-s",
+                    "owner/name",
+                    "live",
+                    "2026-12-25",
+                    "https://example.org/a",
+                ),
+            )],
+        );
+        let fetch = Canned::new(vec![
+            ("https://example.org/", 200, "page"),
+            ("https://huggingface.co/", 200, "{}"),
+        ]);
+        let report = run(&fetch, &root, today(), None).unwrap();
+        assert!(report.text.contains("status lines rewritten: 0"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_record_with_no_hugging_face_subject_is_only_source_checked() {
+        let text = record_text(
+            "2026-11-27-n",
+            "owner/name",
+            "unknown",
+            "2026-11-27",
+            "https://example.org/a",
+        )
+        .replace("hub = \"huggingface\"", "hub = \"other\"");
+        let root = archive("nohub", &[("2026-11-27-n", text)]);
+        let fetch = Canned::new(vec![("https://example.org/", 200, "page")]);
+        let report = run(&fetch, &root, today(), None).unwrap();
+        assert!(report.text.contains("status lines rewritten: 0"));
+        assert!(fetch
+            .requests
+            .borrow()
+            .iter()
+            .all(|(u, _)| !u.contains("huggingface")));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_missing_status_line_is_an_error_naming_the_file() {
+        let text = record_text(
+            "2026-11-27-m",
+            "owner/name",
+            "unknown",
+            "2026-11-27",
+            "https://example.org/a",
+        )
+        .replace("status = \"unknown\"\n", "");
+        assert!(set_header_value(&text, "status", "\"live\"")
+            .unwrap_err()
+            .contains("no 'status' line"));
+    }
+
+    #[test]
+    fn only_header_lines_are_rewritten() {
+        let text = "+++\nstatus = \"unknown\"\n+++\n\n## Summary\nstatus = \"body line\"\n";
+        let out = set_header_value(text, "status", "\"live\"").unwrap();
+        assert!(out.contains("+++\nstatus = \"live\"\n+++\n"));
+        assert!(out.contains("status = \"body line\""));
+        assert!(set_header_value("no header", "status", "\"x\"").is_err());
+    }
+}

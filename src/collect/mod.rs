@@ -1,0 +1,656 @@
+//! The collector: reads public sources, grades what it finds, drops what the
+//! archive already holds, writes the rest as record files, and says what a
+//! person still has to decide. It never merges anything itself; the workflow
+//! merges a day's batch only when the policy in `policy` allows it.
+
+pub mod candidate;
+pub mod feed;
+pub mod fetch;
+pub mod github;
+pub mod osv;
+pub mod policy;
+pub mod recheck;
+pub mod releases;
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use serde_json::{json, Value};
+
+use crate::build;
+use crate::date::Date;
+use crate::record::{self, Record};
+use crate::taxonomy::Taxonomy;
+use crate::validate;
+use candidate::{id_for, Candidate, MALICIOUS};
+use fetch::Fetch;
+use policy::Decision;
+
+/// Why a source item was not turned into a candidate, counted by reason.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct Skips {
+    pub counts: BTreeMap<String, usize>,
+}
+
+impl Skips {
+    pub const WITHDRAWN: &'static str = "withdrawn at the source";
+    pub const NO_DATE: &'static str = "the source gives no usable date";
+    pub const OLDER: &'static str = "older than the collection window";
+    pub const NO_SEVERITY: &'static str = "the source gives no usable severity";
+    pub const NO_PRODUCT: &'static str = "no affected product is named";
+    pub const NO_CATEGORY: &'static str = "no category fits the text";
+    pub const NO_IDENTIFIER: &'static str = "no CVE or GHSA identifier";
+    pub const MALICIOUS_PACKAGE: &'static str = "a malicious-package record (another source)";
+    pub const NOT_A_MODEL_THREAT: &'static str = "not about a malicious model";
+    pub const NO_MODEL_REPO: &'static str = "names no Hugging Face model repository";
+    pub const NO_ADVISORY: &'static str = "the release names no advisory";
+    pub const ALREADY_IN_ARCHIVE: &'static str = "already in the archive";
+    pub const INVALID: &'static str = "does not pass validation";
+
+    pub fn add(&mut self, reason: &str) {
+        *self.counts.entry(reason.to_string()).or_insert(0) += 1;
+    }
+
+    pub fn total(&self) -> usize {
+        self.counts.values().sum()
+    }
+}
+
+/// What one source gave back: its candidates, its refusals, and its failures.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SourceRun {
+    pub name: String,
+    pub fetched: usize,
+    pub found: Vec<Candidate>,
+    pub skips: Skips,
+    pub errors: Vec<String>,
+    pub leads: Vec<String>,
+}
+
+impl SourceRun {
+    pub fn new(name: &str) -> SourceRun {
+        SourceRun {
+            name: name.to_string(),
+            fetched: 0,
+            found: Vec::new(),
+            skips: Skips::default(),
+            errors: Vec::new(),
+            leads: Vec::new(),
+        }
+    }
+}
+
+/// What the archive already holds, so the collector does not write it twice.
+#[derive(Debug, Default)]
+pub struct Known {
+    ids: BTreeSet<String>,
+    urls: BTreeSet<String>,
+    advisories: BTreeSet<String>,
+    repos: BTreeSet<String>,
+}
+
+fn normal_url(url: &str) -> String {
+    url.trim_end_matches('/').to_ascii_lowercase()
+}
+
+impl Known {
+    pub fn from_records(records: &[Record]) -> Known {
+        let mut known = Known::default();
+        for record in records {
+            known.ids.insert(record.id.clone());
+            for source in &record.sources {
+                known.urls.insert(normal_url(&source.url));
+            }
+            for affected in &record.affected {
+                known.advisories.extend(affected.ids.iter().cloned());
+            }
+            for subject in &record.subjects {
+                known
+                    .repos
+                    .insert(format!("{}/{}", subject.hub, subject.repo));
+            }
+        }
+        known
+    }
+
+    /// Same record, same source, or the same advisory already present.
+    fn is_duplicate(&self, c: &Candidate) -> bool {
+        self.ids.contains(&id_for(c.date, &c.url))
+            || self.urls.contains(&normal_url(&c.url))
+            || c.advisory_ids.iter().any(|id| self.advisories.contains(id))
+    }
+
+    fn repo_key(c: &Candidate) -> Option<String> {
+        c.subjects.first().map(|s| format!("{}/{}", s.hub, s.repo))
+    }
+
+    /// Whether the candidate names a model repository the archive already has.
+    fn names_known_repo(&self, c: &Candidate) -> bool {
+        Known::repo_key(c).is_some_and(|key| self.repos.contains(&key))
+    }
+
+    fn remember(&mut self, c: &Candidate) {
+        self.ids.insert(id_for(c.date, &c.url));
+        self.urls.insert(normal_url(&c.url));
+        self.advisories.extend(c.advisory_ids.iter().cloned());
+        if let Some(key) = Known::repo_key(c) {
+            self.repos.insert(key);
+        }
+    }
+}
+
+/// The inputs of one run.
+pub struct Options {
+    pub root: PathBuf,
+    pub since: Date,
+    pub today: Date,
+    pub github_token: Option<String>,
+    pub tickets: Option<PathBuf>,
+}
+
+/// The printed result: text for the log, and the exit code.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Report {
+    pub text: String,
+    /// 0 when every source answered, 3 when some did not (the records written are still kept).
+    pub code: i32,
+}
+
+/// Loads the archive, which must be clean before anything is collected.
+pub fn load_archive(root: &Path) -> Result<(Taxonomy, validate::Loaded), String> {
+    let taxonomy = Taxonomy::load(&root.join("taxonomy/categories.toml"))?;
+    let loaded = validate::load(root, &taxonomy)?;
+    if let Some(first) = loaded.problems.first() {
+        return Err(format!(
+            "the archive has {} problems, so nothing is collected. First: {first}. Run mti validate.",
+            loaded.problems.len()
+        ));
+    }
+    Ok((taxonomy, loaded))
+}
+
+/// One collection run: every source, then the write, the rebuild and the tickets.
+pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
+    let (taxonomy, loaded) = load_archive(&options.root)?;
+    let mut known = Known::from_records(&loaded.records);
+    let token = options.github_token.as_deref();
+    let runs = vec![
+        github::collect(fetch, token, options.since),
+        osv::collect(fetch, options.since),
+        feed::collect(fetch, options.since, &taxonomy),
+        releases::collect(fetch, options.since),
+    ];
+
+    let mut duplicates = 0usize;
+    let mut accepted: Vec<(Candidate, bool)> = Vec::new();
+    for source in &runs {
+        for c in &source.found {
+            if known.is_duplicate(c) {
+                duplicates += 1;
+                continue;
+            }
+            let repo_conflict = known.names_known_repo(c);
+            known.remember(c);
+            accepted.push((c.clone(), repo_conflict));
+        }
+    }
+
+    let mut invalid: Vec<(String, String)> = Vec::new();
+    let mut written: Vec<(Candidate, bool)> = Vec::new();
+    for (c, conflict) in accepted {
+        let id = id_for(c.date, &c.url);
+        let folder = c.date.month_folder();
+        let text = c.render(options.today);
+        let reason = match record::parse(&text) {
+            Ok(rec) => validate::check(&rec, &id, &folder, &taxonomy, &text)
+                .into_iter()
+                .next(),
+            Err(reason) => Some(reason),
+        };
+        if let Some(reason) = reason {
+            invalid.push((id, reason));
+            continue;
+        }
+        let dir = options.root.join("records").join(&folder);
+        fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
+        let path = dir.join(format!("{id}.md"));
+        fs::write(&path, &text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+        written.push((c, conflict));
+    }
+
+    let reloaded = validate::load(&options.root, &taxonomy)?;
+    if let Some(first) = reloaded.problems.first() {
+        return Err(format!("the written records do not validate: {first}"));
+    }
+    let readme_path = options.root.join("README.md");
+    let readme = fs::read_to_string(&readme_path)
+        .map_err(|e| format!("cannot read {}: {e}", readme_path.display()))?;
+    let files = build::render(&reloaded.records, &taxonomy, &readme)?;
+    let generated = build::write(&options.root, &files)?;
+
+    let mut tickets: Vec<Value> = Vec::new();
+    let mut batch_merges = true;
+    for (c, conflict) in &written {
+        match policy::decide(c, &taxonomy, *conflict) {
+            Decision::Merge => {}
+            Decision::Hold(reasons) => {
+                batch_merges = false;
+                tickets.push(policy::ticket(c, &reasons, *conflict));
+            }
+        }
+    }
+    let auto_merge = batch_merges && !written.is_empty();
+    let document = json!({
+        "format": "mti-ticket/1",
+        "run_date": options.today.to_string(),
+        "since": options.since.to_string(),
+        "auto_merge": auto_merge,
+        "pull_request": Value::Null,
+        "records": written.iter().map(|(c, _)| id_for(c.date, &c.url)).collect::<Vec<_>>(),
+        "tickets": tickets,
+    });
+    if let Some(path) = &options.tickets {
+        let text = serde_json::to_string_pretty(&document)
+            .map_err(|e| format!("cannot write the tickets: {e}"))?;
+        fs::write(path, text + "\n")
+            .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+    }
+
+    let failed: usize = runs.iter().map(|r| r.errors.len()).sum();
+    let text = summary(
+        options, &runs, duplicates, &written, &invalid, generated, &document, failed,
+    );
+    Ok(Report {
+        text,
+        code: if failed > 0 { 3 } else { 0 },
+    })
+}
+
+#[allow(clippy::too_many_arguments)]
+fn summary(
+    options: &Options,
+    runs: &[SourceRun],
+    duplicates: usize,
+    written: &[(Candidate, bool)],
+    invalid: &[(String, String)],
+    generated: usize,
+    document: &Value,
+    failed: usize,
+) -> String {
+    let mut lines = vec![format!(
+        "collect: window from {}, checked {}",
+        options.since, options.today
+    )];
+    for run in runs {
+        lines.push(format!(
+            "{}: fetched {}, {} candidates, {} refused, {} leads",
+            run.name,
+            run.fetched,
+            run.found.len(),
+            run.skips.total(),
+            run.leads.len()
+        ));
+        for (reason, count) in &run.skips.counts {
+            lines.push(format!("  refused {count}: {reason}"));
+        }
+        for lead in &run.leads {
+            lines.push(format!("  lead: {lead}"));
+        }
+        for error in &run.errors {
+            lines.push(format!("  FAILED: {error}"));
+        }
+    }
+    lines.push(format!("already in the archive: {duplicates}"));
+    for (id, reason) in invalid {
+        lines.push(format!("refused {}: {id}: {reason}", Skips::INVALID));
+    }
+    lines.push(format!(
+        "written: {} records, {} generated files refreshed",
+        written.len(),
+        generated
+    ));
+    for (c, _) in written {
+        lines.push(format!(
+            "  {} ({}, grade {})",
+            id_for(c.date, &c.url),
+            c.kind,
+            c.confidence
+        ));
+    }
+    let held = document["tickets"].as_array().map(Vec::len).unwrap_or(0);
+    lines.push(format!(
+        "auto merge: {} ({} held for an operator)",
+        document["auto_merge"], held
+    ));
+    if failed > 0 {
+        lines.push(format!("{failed} source failure(s); the exit code is 3"));
+    }
+    lines.push("ticket summary:".into());
+    lines.push(serde_json::to_string_pretty(document).unwrap_or_default());
+    lines.join("\n")
+}
+
+/// Counts of candidates by kind, for tests and logs.
+pub fn by_kind(candidates: &[Candidate]) -> BTreeMap<&'static str, usize> {
+    let mut counts = BTreeMap::new();
+    for c in candidates {
+        *counts.entry(c.kind).or_insert(0) += 1;
+    }
+    counts
+}
+
+/// Whether a candidate is a malicious-model record.
+pub fn is_malicious(c: &Candidate) -> bool {
+    c.kind == MALICIOUS
+}
+
+#[cfg(test)]
+mod tests {
+    use super::fetch::canned::Canned;
+    use super::*;
+
+    fn archive(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("mti-collect-{}-{name}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("taxonomy")).unwrap();
+        fs::create_dir_all(dir.join("records")).unwrap();
+        fs::copy(
+            concat!(env!("CARGO_MANIFEST_DIR"), "/taxonomy/categories.toml"),
+            dir.join("taxonomy/categories.toml"),
+        )
+        .unwrap();
+        fs::write(
+            dir.join("README.md"),
+            "# Archive\n\n<!-- BEGIN:generated -->\nold\n<!-- END:generated -->\n",
+        )
+        .unwrap();
+        dir
+    }
+
+    fn options(root: &Path, tickets: Option<PathBuf>) -> Options {
+        Options {
+            root: root.to_path_buf(),
+            since: Date::parse("2000-01-01").unwrap(),
+            today: Date::parse("2026-12-25").unwrap(),
+            github_token: None,
+            tickets,
+        }
+    }
+
+    fn full_fixtures() -> Canned {
+        let llama = include_str!("../../tests/fixtures/collect/gh-llama-repo.json");
+        let transformers = include_str!("../../tests/fixtures/collect/gh-transformers-pip.json");
+        let ollama = include_str!("../../tests/fixtures/collect/gh-ollama-go.json");
+        let vllm = include_str!("../../tests/fixtures/collect/gh-vllm-pip.json");
+        let osv_t = include_str!("../../tests/fixtures/collect/osv-transformers.json");
+        let feed = include_str!("../../tests/fixtures/collect/jfrog-feed.xml");
+        let pick = include_str!("../../tests/fixtures/collect/picklescan-releases.json");
+        let fick = include_str!("../../tests/fixtures/collect/fickling-releases.json");
+        Canned::new(vec![
+            (
+                "https://api.github.com/repos/ggml-org/llama.cpp/",
+                200,
+                llama,
+            ),
+            ("https://api.github.com/repos/vllm-project/vllm/", 200, "[]"),
+            ("https://api.github.com/repos/huggingface/", 200, "[]"),
+            (
+                "https://api.github.com/advisories?ecosystem=pip&affects=transformers",
+                200,
+                transformers,
+            ),
+            (
+                "https://api.github.com/advisories?ecosystem=pip&affects=vllm",
+                200,
+                vllm,
+            ),
+            (
+                "https://api.github.com/advisories?ecosystem=pip&affects=gguf",
+                200,
+                "[]",
+            ),
+            (
+                "https://api.github.com/advisories?ecosystem=pip&affects=safetensors",
+                200,
+                "[]",
+            ),
+            (
+                "https://api.github.com/advisories?ecosystem=go",
+                200,
+                ollama,
+            ),
+            ("https://api.github.com/repos/mmaitre314/", 200, pick),
+            ("https://api.github.com/repos/trailofbits/", 200, fick),
+            ("https://api.osv.dev/", 200, osv_t),
+            ("https://jfrog.com/blog/feed/", 200, feed),
+        ])
+    }
+
+    #[test]
+    fn skips_count_and_total() {
+        let mut s = Skips::default();
+        s.add(Skips::OLDER);
+        s.add(Skips::OLDER);
+        s.add(Skips::NO_DATE);
+        assert_eq!(s.total(), 3);
+        assert_eq!(s.counts[Skips::OLDER], 2);
+    }
+
+    #[test]
+    fn a_full_run_writes_records_rebuilds_and_writes_tickets() {
+        let root = archive("full");
+        let tickets = root.join("tickets.json");
+        let report = run(&full_fixtures(), &options(&root, Some(tickets.clone()))).unwrap();
+        assert!(
+            report.text.contains("github advisories")
+                || report.text.contains("GitHub security advisories")
+        );
+        assert!(report.text.contains("ticket summary"));
+        assert_eq!(report.code, 0, "{}", report.text);
+        let written: Vec<_> = fs::read_dir(root.join("records")).unwrap().collect();
+        assert!(!written.is_empty());
+        let loaded = validate::load(
+            &root,
+            &Taxonomy::load(&root.join("taxonomy/categories.toml")).unwrap(),
+        )
+        .unwrap();
+        assert!(loaded.problems.is_empty(), "{:?}", loaded.problems);
+        assert!(!loaded.records.is_empty());
+        let json: Value = serde_json::from_str(&fs::read_to_string(&tickets).unwrap()).unwrap();
+        assert_eq!(json["format"], "mti-ticket/1");
+        assert_eq!(json["auto_merge"], true, "{}", report.text);
+        assert!(json["tickets"].as_array().unwrap().is_empty());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_second_run_writes_nothing_new() {
+        let root = archive("second");
+        run(&full_fixtures(), &options(&root, None)).unwrap();
+        let again = run(&full_fixtures(), &options(&root, None)).unwrap();
+        assert!(again.text.contains("written: 0 records"), "{}", again.text);
+        assert!(again.text.contains("already in the archive:"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_failing_source_is_named_and_the_exit_code_is_three() {
+        let root = archive("partial");
+        let fetch =
+            full_fixtures().with_error(Canned::failing("https://api.osv.dev/", "timed out"));
+        let report = run(&fetch, &options(&root, None)).unwrap();
+        assert_eq!(report.code, 3);
+        assert!(report.text.contains("FAILED"));
+        assert!(report.text.contains("timed out"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn an_archive_with_problems_stops_the_run() {
+        let root = archive("broken");
+        fs::create_dir_all(root.join("records/2026-11")).unwrap();
+        fs::write(root.join("records/2026-11/bad.md"), "no header").unwrap();
+        let err = run(&full_fixtures(), &options(&root, None)).unwrap_err();
+        assert!(err.contains("nothing is collected"), "{err}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_missing_taxonomy_is_an_error() {
+        let root = std::env::temp_dir().join(format!("mti-collect-{}-none", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).unwrap();
+        let err = run(&Canned::new(vec![]), &options(&root, None)).unwrap_err();
+        assert!(err.contains("cannot read the category file"), "{err}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    /// Answers for one OSV advisory that no other source repeats, grade C.
+    fn one_second_hand_advisory() -> Canned {
+        let osv = r#"{"vulns":[{"id":"GHSA-zzzz-zzzz-zzzz","summary":"Remote code execution in the server","aliases":[],"published":"2026-03-01T00:00:00Z","database_specific":{"severity":"HIGH"}}]}"#;
+        Canned::new(vec![
+            ("https://api.osv.dev/", 200, osv),
+            ("https://api.github.com/", 200, "[]"),
+            ("https://jfrog.com/", 200, "<rss></rss>"),
+        ])
+    }
+
+    #[test]
+    fn a_held_candidate_is_written_and_ticketed_and_the_batch_does_not_merge() {
+        let root = archive("held");
+        let tickets = root.join("tickets.json");
+        let report = run(
+            &one_second_hand_advisory(),
+            &options(&root, Some(tickets.clone())),
+        )
+        .unwrap();
+        assert!(
+            report.text.contains("auto merge: false (1 held"),
+            "{}",
+            report.text
+        );
+        let json: Value = serde_json::from_str(&fs::read_to_string(&tickets).unwrap()).unwrap();
+        assert_eq!(json["auto_merge"], false);
+        let ticket = &json["tickets"][0];
+        assert_eq!(ticket["status"], "needs-operator");
+        assert_eq!(ticket["grade"], "C");
+        assert!(ticket["reason"]
+            .as_str()
+            .unwrap()
+            .contains("grade C is below B"));
+        let written = json["records"][0].as_str().unwrap();
+        assert!(root
+            .join("records/2026-03")
+            .join(format!("{written}.md"))
+            .exists());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_missing_readme_stops_the_run_after_the_write_with_its_path() {
+        let root = archive("no-readme");
+        fs::remove_file(root.join("README.md")).unwrap();
+        let err = run(&one_second_hand_advisory(), &options(&root, None)).unwrap_err();
+        assert!(
+            err.contains("cannot read") && err.contains("README.md"),
+            "{err}"
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_month_folder_that_cannot_be_created_is_named() {
+        use std::os::unix::fs::PermissionsExt;
+        let root = archive("no-folder");
+        let records = root.join("records");
+        fs::set_permissions(&records, fs::Permissions::from_mode(0o555)).unwrap();
+        let err = run(&one_second_hand_advisory(), &options(&root, None)).unwrap_err();
+        fs::set_permissions(&records, fs::Permissions::from_mode(0o755)).unwrap();
+        assert!(err.contains("cannot create"), "{err}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_record_file_that_cannot_be_written_is_named() {
+        use std::os::unix::fs::PermissionsExt;
+        let root = archive("no-file");
+        let folder = root.join("records/2026-03");
+        fs::create_dir_all(&folder).unwrap();
+        fs::set_permissions(&folder, fs::Permissions::from_mode(0o555)).unwrap();
+        let err = run(&one_second_hand_advisory(), &options(&root, None)).unwrap_err();
+        fs::set_permissions(&folder, fs::Permissions::from_mode(0o755)).unwrap();
+        assert!(err.contains("cannot write"), "{err}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_ticket_file_that_cannot_be_written_is_an_error() {
+        let root = archive("ticket-path");
+        let bad = root.join("no-such-folder").join("tickets.json");
+        let err = run(&full_fixtures(), &options(&root, Some(bad))).unwrap_err();
+        assert!(err.contains("cannot write"), "{err}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn known_records_block_duplicates_by_url_id_and_advisory() {
+        let c = Candidate {
+            kind: candidate::RUNTIME,
+            url: "https://example.org/a/".into(),
+            title: "t".into(),
+            date: Date::parse("2026-01-02").unwrap(),
+            categories: vec![],
+            layer: "other".into(),
+            severity: "low".into(),
+            confidence: 'B',
+            poc: false,
+            disputed: false,
+            subjects: vec![],
+            affected: vec![],
+            sources: vec![],
+            summary: String::new(),
+            advisory_ids: vec!["GHSA-aaaa-bbbb-cccc".into()],
+            defaulted: vec![],
+        };
+        let mut known = Known::default();
+        assert!(!known.is_duplicate(&c));
+        known.remember(&c);
+        assert!(known.is_duplicate(&c));
+        let same_url = Candidate {
+            url: "https://EXAMPLE.org/a".into(),
+            advisory_ids: vec![],
+            ..c.clone()
+        };
+        assert!(known.is_duplicate(&same_url));
+        let same_advisory = Candidate {
+            url: "https://other.example/x".into(),
+            ..c.clone()
+        };
+        assert!(known.is_duplicate(&same_advisory));
+    }
+
+    #[test]
+    fn helpers_report_kinds_and_malicious_candidates() {
+        let base = Candidate {
+            kind: MALICIOUS,
+            url: "https://e.x/1".into(),
+            title: String::new(),
+            date: Date::parse("2026-01-02").unwrap(),
+            categories: vec![],
+            layer: "file".into(),
+            severity: "high".into(),
+            confidence: 'B',
+            poc: false,
+            disputed: false,
+            subjects: vec![],
+            affected: vec![],
+            sources: vec![],
+            summary: String::new(),
+            advisory_ids: vec![],
+            defaulted: vec![],
+        };
+        assert!(is_malicious(&base));
+        assert_eq!(by_kind(&[base.clone(), base]).get(MALICIOUS), Some(&2));
+    }
+}

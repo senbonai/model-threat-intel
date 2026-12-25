@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>From the Frog&#039;s mouth - JFrog Blog</title>
+	<atom:link href="https://jfrog.com/blog/feed/" rel="self" type="application/rss+xml" />
+	<link>https://jfrog.com/blog/feed/</link>
+	<description>Deliver Trusted Software Releases at Speed and Scale</description>
+	<lastBuildDate>Wed, 23 Dec 2026 08:43:26 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+	<item>
+		<title>From Build Promotion to Application Governance with JFrog AppTrust</title>
+		<link>https://jfrog.com/blog/from-build-promotion-to-application-governance-with-jfrog-apptrust/</link>
+		
+		<dc:creator><![CDATA[JFrog author]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 22:29:59 +0000</pubDate>
+				<category><![CDATA[GRC]]></category>
+		<category><![CDATA[DevOps]]></category>
+		<category><![CDATA[Security]]></category>
+		<category><![CDATA[DORA metrics]]></category>
+		<category><![CDATA[nist ssdf]]></category>
+		<category><![CDATA[jfrog apptrust]]></category>
+		<category><![CDATA[devgovops]]></category>
+		<category><![CDATA[build promotion]]></category>
+		<category><![CDATA[JFrog Artifactory]]></category>
+		<category><![CDATA[JFrog Xray]]></category>
+		<category><![CDATA[compliance]]></category>
+		<category><![CDATA[software supply chain]]></category>
+		<category><![CDATA[release management]]></category>
+		<guid isPermaLink="false">https://jfrog.com/?p=179750</guid>
+
+					<description><![CDATA[For more than a decade, JFrog has given release teams the same advice: promote release candidates, never rebuild them. That advice still holds. What has changed is how software is built, how fast it ships, and how much is at stake when a release goes wrong. Two capabilities in JFrog Artifactory made that advice practical. &#8230;]]></description>
+										
+					
+		
+		
+			</item><item>
+		<title>Control at Speed and Scale Is the New Security Imperative</title>
+		<link>https://jfrog.com/blog/the-new-security-imperative/</link>
+		
+		<dc:creator><![CDATA[JFrog author]]></dc:creator>
+		<pubDate>Thu, 17 Dec 2026 15:28:07 +0000</pubDate>
+				<category><![CDATA[AI/ML]]></category>
+		<category><![CDATA[Security]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<category><![CDATA[Agentic Supply Chain Security]]></category>
+		<category><![CDATA[agentic software supply chain]]></category>
+		<category><![CDATA[AI]]></category>
+		<category><![CDATA[DevSecOps]]></category>
+		<guid isPermaLink="false">https://jfrog.com/?p=179696</guid>
+
+					<description><![CDATA[In an era when AI models can scan and fix vulnerabilities even in binaries (it’s firmware today but more will come tomorrow), what happens to supply chain security and governance? It needs to evolve to adapt as well. Our customers have been clear on what they need: immediate and continuous trust and security in their &#8230;]]></description>
+										
+					
+		
+		
+			</item><item>
+		<title>Governing Cryptographic Risk with CBOMs in the Software System of Record</title>
+		<link>https://jfrog.com/blog/governing-cryptographic-risk-with-cboms-in-the-software-system-of-record/</link>
+		
+		<dc:creator><![CDATA[JFrog author]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 19:50:58 +0000</pubDate>
+				<category><![CDATA[Security]]></category>
+		<category><![CDATA[cbom]]></category>
+		<category><![CDATA[cryptographic bill of materials]]></category>
+		<category><![CDATA[post-quantum cryptography]]></category>
+		<category><![CDATA[pqc]]></category>
+		<category><![CDATA[cyclonedx]]></category>
+		<category><![CDATA[system of record]]></category>
+		<category><![CDATA[software supply chain security]]></category>
+		<category><![CDATA[SBOM]]></category>
+		<guid isPermaLink="false">https://jfrog.com/?p=179556</guid>
+
+					<description><![CDATA[With the rise of  &#8220;harvest-now-decrypt-later&#8221; threats and quantum computing advances, cryptographic exposure is now more than ever a current software supply chain priority rather than a distant research topic. The urgency grew harder to ignore on Dec 2, 2026, when the NSA released an advisory for owners, operators, and vendors of national security systems to &#8230;]]></description>
+										
+					
+		
+		
+			</item><item>
+		<title>Use-After-Forget: From Cluster Bus Bug to RCE in Redis</title>
+		<link>https://jfrog.com/blog/from-cluster-bus-bug-to-rce-in-redis/</link>
+		
+		<dc:creator><![CDATA[JFrog author]]></dc:creator>
+		<pubDate>Tue, 01 Dec 2026 16:45:49 +0000</pubDate>
+				<category><![CDATA[Security]]></category>
+		<category><![CDATA[redis]]></category>
+		<category><![CDATA[cluster bus]]></category>
+		<category><![CDATA[use after free]]></category>
+		<category><![CDATA[heap spray]]></category>
+		<category><![CDATA[lua sandbox]]></category>
+		<category><![CDATA[remote code execution]]></category>
+		<category><![CDATA[vulnerability research]]></category>
+		<category><![CDATA[security-research]]></category>
+		<guid isPermaLink="false">https://jfrog.com/?p=178182</guid>
+
+					<description><![CDATA[JFrog Security Research teams are constantly looking for new and previously unknown vulnerabilities in popular open-source projects to help improve the projects’ security postures. As part of this effort, we conducted vulnerability research on Redis, an open-source, in-memory data structure store used as a database, cache, message broker, and streaming engine. During the research, we &#8230;]]></description>
+										
+					
+		
+		
+			</item></channel></rss>

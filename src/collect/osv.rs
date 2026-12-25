@@ -1,0 +1,286 @@
+//! The OSV database, queried for the same packages as the GitHub adapter.
+//! OSV is an aggregator, so its candidates are second-hand (grade C) and
+//! carry the warning line. Malicious-package records (MAL-) belong to another
+//! source and are not read here.
+
+use serde::Deserialize;
+use serde_json::{json, Value};
+
+use super::candidate::{
+    grade, one_line, runtime_categories, runtime_layer, severity_word, Candidate, RUNTIME,
+};
+use super::fetch::{expect_ok, Fetch};
+use super::{Skips, SourceRun};
+use crate::date::Date;
+use crate::record::{Affected, Source};
+use crate::validate::valid_advisory_id;
+
+const QUERY_URL: &str = "https://api.osv.dev/v1/query";
+
+/// The packages to ask OSV about: (ecosystem as OSV names it, package name).
+pub const PACKAGES: &[(&str, &str)] = &[
+    ("PyPI", "transformers"),
+    ("PyPI", "vllm"),
+    ("PyPI", "gguf"),
+    ("PyPI", "safetensors"),
+    ("Go", "github.com/ollama/ollama"),
+];
+
+#[derive(Debug, Deserialize)]
+struct Response {
+    vulns: Option<Vec<Vuln>>,
+}
+
+#[derive(Debug, Deserialize)]
+struct Vuln {
+    id: String,
+    summary: Option<String>,
+    aliases: Option<Vec<String>>,
+    published: Option<String>,
+    withdrawn: Option<String>,
+    database_specific: Option<Value>,
+}
+
+/// Asks OSV about each package. A failing package is recorded and the rest still run.
+pub fn collect(fetch: &dyn Fetch, since: Date) -> SourceRun {
+    let mut run = SourceRun::new("OSV");
+    for (ecosystem, name) in PACKAGES {
+        let label = format!("{ecosystem} package {name}");
+        let body = json!({ "package": { "name": name, "ecosystem": ecosystem } }).to_string();
+        let reply = match fetch.post_json(QUERY_URL, &body, &[]) {
+            Ok(reply) => reply,
+            Err(reason) => {
+                run.errors.push(format!("{label}: {reason}"));
+                continue;
+            }
+        };
+        let text = match expect_ok(QUERY_URL, reply) {
+            Ok(text) => text,
+            Err(reason) => {
+                run.errors.push(format!("{label}: {reason}"));
+                continue;
+            }
+        };
+        let parsed: Response = match serde_json::from_str(&text) {
+            Ok(parsed) => parsed,
+            Err(e) => {
+                run.errors.push(format!(
+                    "{label}: the answer is not in the expected form ({e})"
+                ));
+                continue;
+            }
+        };
+        let vulns = parsed.vulns.unwrap_or_default();
+        run.fetched += vulns.len();
+        for vuln in &vulns {
+            match candidate(vuln, name, since) {
+                Ok(found) => run.found.push(found),
+                Err(reason) => run.skips.add(reason),
+            }
+        }
+    }
+    run
+}
+
+fn candidate(vuln: &Vuln, product: &str, since: Date) -> Result<Candidate, &'static str> {
+    if vuln.id.starts_with("MAL-") {
+        return Err(Skips::MALICIOUS_PACKAGE);
+    }
+    if vuln.withdrawn.is_some() {
+        return Err(Skips::WITHDRAWN);
+    }
+    let published = vuln
+        .published
+        .as_deref()
+        .and_then(|t| Date::parse(t.get(..10)?).ok())
+        .ok_or(Skips::NO_DATE)?;
+    if published < since {
+        return Err(Skips::OLDER);
+    }
+    let severity = vuln
+        .database_specific
+        .as_ref()
+        .and_then(|d| d.get("severity"))
+        .and_then(Value::as_str)
+        .and_then(severity_word)
+        .ok_or(Skips::NO_SEVERITY)?;
+    let summary = vuln.summary.clone().unwrap_or_default();
+    let categories = runtime_categories(&summary);
+    if categories.is_empty() {
+        return Err(Skips::NO_CATEGORY);
+    }
+    let mut ids: Vec<String> = Vec::new();
+    for id in
+        std::iter::once(vuln.id.as_str()).chain(vuln.aliases.iter().flatten().map(String::as_str))
+    {
+        if valid_advisory_id(id) && !ids.iter().any(|known| known == id) {
+            ids.push(id.to_string());
+        }
+    }
+    if ids.is_empty() {
+        return Err(Skips::NO_IDENTIFIER);
+    }
+    let url = format!("https://osv.dev/vulnerability/{}", vuln.id);
+    let summary_text = one_line(&summary, 2000);
+    Ok(Candidate {
+        kind: RUNTIME,
+        url: url.clone(),
+        title: one_line(&summary, 200),
+        date: published,
+        categories: categories.iter().map(|c| c.to_string()).collect(),
+        layer: runtime_layer(product).to_string(),
+        severity: severity.to_string(),
+        confidence: grade(false, false),
+        poc: false,
+        disputed: summary.to_ascii_lowercase().contains("disputed"),
+        subjects: vec![],
+        affected: vec![Affected {
+            product: product.to_string(),
+            versions: String::new(),
+            fixed: String::new(),
+            ids: ids.clone(),
+        }],
+        sources: vec![Source {
+            url,
+            publisher: "OSV".into(),
+            published,
+            primary: false,
+        }],
+        summary: summary_text,
+        advisory_ids: ids,
+        defaulted: vec!["poc".into(), "real_harm".into()],
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::fetch::canned::Canned;
+    use super::*;
+
+    const TRANSFORMERS: &str = include_str!("../../tests/fixtures/collect/osv-transformers.json");
+    const OLLAMA: &str = include_str!("../../tests/fixtures/collect/osv-ollama.json");
+
+    fn since() -> Date {
+        Date::parse("2000-01-01").unwrap()
+    }
+
+    fn fixtures() -> Canned {
+        Canned::new(vec![
+            ("https://api.osv.dev/", 200, TRANSFORMERS),
+            ("https://api.osv.dev/", 200, TRANSFORMERS),
+            ("https://api.osv.dev/", 200, TRANSFORMERS),
+            ("https://api.osv.dev/", 200, TRANSFORMERS),
+            ("https://api.osv.dev/", 200, OLLAMA),
+        ])
+    }
+
+    fn vuln(json: &str) -> Vuln {
+        serde_json::from_str(json).unwrap()
+    }
+
+    #[test]
+    fn reads_every_package_and_marks_each_candidate_second_hand() {
+        let run = collect(&fixtures(), since());
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert_eq!(run.fetched, 3 * PACKAGES.len());
+        assert!(!run.found.is_empty());
+        for c in &run.found {
+            assert_eq!(c.confidence, 'C');
+            assert!(!c.sources[0].primary);
+            assert!(
+                c.advisory_ids[0].starts_with("GHSA-") || c.advisory_ids[0].starts_with("CVE-")
+            );
+        }
+    }
+
+    #[test]
+    fn a_package_error_is_named_and_the_rest_run() {
+        let fetch = Canned::new(vec![("https://api.osv.dev/", 200, OLLAMA)])
+            .with_error(Canned::failing("https://api.osv.dev/", "connection reset"));
+        let run = collect(&fetch, since());
+        assert_eq!(run.errors.len(), PACKAGES.len());
+        assert!(run.errors[0].contains("connection reset"));
+        assert!(run.errors[0].contains("PyPI package transformers"));
+    }
+
+    #[test]
+    fn a_bad_status_or_shape_is_named() {
+        let http = Canned::new(vec![("https://api.osv.dev/", 500, "oops")]);
+        assert!(collect(&http, since()).errors[0].contains("HTTP 500"));
+        let shape = Canned::new(vec![("https://api.osv.dev/", 200, "{\"vulns\": 3}")]);
+        let run = collect(&shape, since());
+        assert!(run.errors[0].contains("not in the expected form"));
+        let empty = Canned::new(vec![("https://api.osv.dev/", 200, "{}")]);
+        assert_eq!(collect(&empty, since()).fetched, 0);
+    }
+
+    #[test]
+    fn a_malicious_package_record_is_left_to_its_own_source() {
+        let v = vuln(r#"{"id":"MAL-2026-1","published":"2026-03-01T00:00:00Z"}"#);
+        assert_eq!(
+            candidate(&v, "x", since()).unwrap_err(),
+            Skips::MALICIOUS_PACKAGE
+        );
+    }
+
+    #[test]
+    fn each_refusal_has_its_reason() {
+        let good = r#"{"id":"GHSA-aaaa-bbbb-cccc","summary":"Remote code execution","aliases":[],"published":"2026-03-01T00:00:00Z","database_specific":{"severity":"HIGH"}}"#;
+        assert!(candidate(&vuln(good), "x", since()).is_ok());
+        let withdrawn = good.replace(
+            "\"aliases\"",
+            "\"withdrawn\":\"2026-03-02T00:00:00Z\",\"aliases\"",
+        );
+        assert_eq!(
+            candidate(&vuln(&withdrawn), "x", since()).unwrap_err(),
+            Skips::WITHDRAWN
+        );
+        let no_date = good.replace("2026-03-01T00:00:00Z", "soon");
+        assert_eq!(
+            candidate(&vuln(&no_date), "x", since()).unwrap_err(),
+            Skips::NO_DATE
+        );
+        let old = candidate(&vuln(good), "x", Date::parse("2027-01-01").unwrap());
+        assert_eq!(old.unwrap_err(), Skips::OLDER);
+        let no_sev = good.replace("\"HIGH\"", "\"ABSENT\"");
+        assert_eq!(
+            candidate(&vuln(&no_sev), "x", since()).unwrap_err(),
+            Skips::NO_SEVERITY
+        );
+        let no_cat = good.replace("Remote code execution", "Tidy refactor");
+        assert_eq!(
+            candidate(&vuln(&no_cat), "x", since()).unwrap_err(),
+            Skips::NO_CATEGORY
+        );
+        let no_id = good.replace("GHSA-aaaa-bbbb-cccc", "PYSEC-1");
+        assert_eq!(
+            candidate(&vuln(&no_id), "x", since()).unwrap_err(),
+            Skips::NO_IDENTIFIER
+        );
+    }
+
+    #[test]
+    fn a_missing_severity_block_is_a_refusal_not_a_guess() {
+        let v = vuln(
+            r#"{"id":"GHSA-aaaa-bbbb-cccc","summary":"Remote code execution","published":"2026-03-01T00:00:00Z"}"#,
+        );
+        assert_eq!(candidate(&v, "x", since()).unwrap_err(), Skips::NO_SEVERITY);
+    }
+
+    #[test]
+    fn aliases_add_ids_once_and_keep_only_valid_ones() {
+        let v = vuln(
+            r#"{"id":"GHSA-aaaa-bbbb-cccc","summary":"Remote code execution","aliases":["CVE-2026-0001","PYSEC-9","CVE-2026-0001"],"published":"2026-03-01T00:00:00Z","database_specific":{"severity":"moderate"}}"#,
+        );
+        let c = candidate(&v, "pkg", since()).unwrap();
+        assert_eq!(
+            c.advisory_ids,
+            vec![
+                "GHSA-aaaa-bbbb-cccc".to_string(),
+                "CVE-2026-0001".to_string()
+            ]
+        );
+        assert_eq!(c.severity, "medium");
+        assert_eq!(c.affected[0].product, "pkg");
+    }
+}

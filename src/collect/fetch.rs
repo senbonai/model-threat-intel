@@ -1,0 +1,297 @@
+//! The network edge of the collector. Adapters ask for pages through `Fetch`,
+//! so tests replay recorded responses and never open a connection to the
+//! internet. Every request has a timeout and every body a size limit.
+
+use std::time::Duration;
+
+/// Sent with every request so the sources can tell who is asking.
+pub const USER_AGENT: &str =
+    "model-threat-intel-collector/0.1 (+https://github.com/senbonai/model-threat-intel)";
+
+/// The default bound on one response body: 16 MiB.
+pub const BODY_LIMIT: u64 = 16 * 1024 * 1024;
+
+/// A response: its HTTP status and its body as text.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Reply {
+    pub status: u16,
+    pub body: String,
+}
+
+/// Headers to send, as (name, value) pairs.
+pub type Headers<'a> = &'a [(&'a str, String)];
+
+/// Where the collector reads from. The real one is `Http`.
+pub trait Fetch {
+    fn get(&self, url: &str, headers: Headers) -> Result<Reply, String>;
+    fn post_json(&self, url: &str, body: &str, headers: Headers) -> Result<Reply, String>;
+}
+
+/// Turns a reply into its body, or a plain reason when the status is not 2xx.
+pub fn expect_ok(url: &str, reply: Reply) -> Result<String, String> {
+    if (200..300).contains(&reply.status) {
+        Ok(reply.body)
+    } else {
+        Err(format!("HTTP {} from {url}", reply.status))
+    }
+}
+
+/// The real client, with a connect timeout, an overall timeout and a body limit.
+pub struct Http {
+    agent: ureq::Agent,
+    limit: u64,
+}
+
+impl Default for Http {
+    fn default() -> Self {
+        Http::new()
+    }
+}
+
+impl Http {
+    /// The client the collector uses in production.
+    pub fn new() -> Http {
+        Http::with_limits(Duration::from_secs(10), Duration::from_secs(30), BODY_LIMIT)
+    }
+
+    /// A client with explicit limits (tests use short ones).
+    pub fn with_limits(connect: Duration, overall: Duration, limit: u64) -> Http {
+        let config = ureq::Agent::config_builder()
+            .timeout_connect(Some(connect))
+            .timeout_global(Some(overall))
+            .http_status_as_error(false)
+            .user_agent(USER_AGENT)
+            .build();
+        Http {
+            agent: ureq::Agent::new_with_config(config),
+            limit,
+        }
+    }
+
+    fn finish(
+        &self,
+        url: &str,
+        result: Result<ureq::http::Response<ureq::Body>, ureq::Error>,
+    ) -> Result<Reply, String> {
+        let mut response = result.map_err(|e| format!("could not reach {url}: {e}"))?;
+        let status = response.status().as_u16();
+        let body = response
+            .body_mut()
+            .with_config()
+            .limit(self.limit)
+            .read_to_string()
+            .map_err(|e| format!("could not read the body from {url}: {e}"))?;
+        Ok(Reply { status, body })
+    }
+}
+
+impl Fetch for Http {
+    fn get(&self, url: &str, headers: Headers) -> Result<Reply, String> {
+        let mut request = self.agent.get(url);
+        for (name, value) in headers {
+            request = request.header(*name, value.as_str());
+        }
+        self.finish(url, request.call())
+    }
+
+    fn post_json(&self, url: &str, body: &str, headers: Headers) -> Result<Reply, String> {
+        let mut request = self
+            .agent
+            .post(url)
+            .header("Content-Type", "application/json");
+        for (name, value) in headers {
+            request = request.header(*name, value.as_str());
+        }
+        self.finish(url, request.send(body))
+    }
+}
+
+/// A fetcher that answers from recorded routes, for tests.
+#[cfg(test)]
+pub(crate) mod canned {
+    use super::*;
+    use std::cell::RefCell;
+
+    /// Routes are matched by prefix, first match wins. A URL with no route is an error.
+    pub struct Canned {
+        routes: Vec<(String, Result<Reply, String>)>,
+        pub requests: RefCell<Vec<(String, Vec<String>)>>,
+    }
+
+    impl Canned {
+        pub fn new(routes: Vec<(&str, u16, &str)>) -> Canned {
+            Canned {
+                routes: routes
+                    .into_iter()
+                    .map(|(prefix, status, body)| {
+                        (
+                            prefix.to_string(),
+                            Ok(Reply {
+                                status,
+                                body: body.to_string(),
+                            }),
+                        )
+                    })
+                    .collect(),
+                requests: RefCell::new(Vec::new()),
+            }
+        }
+
+        /// A route that fails at the transport level.
+        pub fn failing(prefix: &str, reason: &str) -> (String, Result<Reply, String>) {
+            (prefix.to_string(), Err(reason.to_string()))
+        }
+
+        pub fn with_error(mut self, route: (String, Result<Reply, String>)) -> Canned {
+            self.routes.insert(0, route);
+            self
+        }
+
+        fn answer(&self, url: &str, headers: Headers) -> Result<Reply, String> {
+            self.requests.borrow_mut().push((
+                url.to_string(),
+                headers.iter().map(|(n, _)| n.to_string()).collect(),
+            ));
+            match self
+                .routes
+                .iter()
+                .find(|(prefix, _)| url.starts_with(prefix))
+            {
+                Some((_, answer)) => answer.clone(),
+                None => Err(format!("no recorded response for {url}")),
+            }
+        }
+    }
+
+    impl Fetch for Canned {
+        fn get(&self, url: &str, headers: Headers) -> Result<Reply, String> {
+            self.answer(url, headers)
+        }
+        fn post_json(&self, url: &str, _body: &str, headers: Headers) -> Result<Reply, String> {
+            self.answer(url, headers)
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+    use std::thread;
+
+    /// Serves one request on a loopback port, then answers with `response`.
+    fn serve_once(response: &'static str, delay: Duration) -> String {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        thread::spawn(move || {
+            if let Ok((mut stream, _)) = listener.accept() {
+                let mut buf = [0u8; 4096];
+                let _ = stream.read(&mut buf);
+                thread::sleep(delay);
+                let _ = stream.write_all(response.as_bytes());
+            }
+        });
+        format!("http://{addr}/page")
+    }
+
+    fn quick(limit: u64) -> Http {
+        Http::with_limits(Duration::from_secs(2), Duration::from_secs(3), limit)
+    }
+
+    const OK: &str = "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello";
+
+    #[test]
+    fn reads_a_loopback_page() {
+        let url = serve_once(OK, Duration::ZERO);
+        let reply = quick(BODY_LIMIT).get(&url, &[]).unwrap();
+        assert_eq!(reply.status, 200);
+        assert_eq!(reply.body, "hello");
+        assert_eq!(expect_ok(&url, reply).unwrap(), "hello");
+    }
+
+    #[test]
+    fn a_non_2xx_status_is_reported_with_its_url() {
+        let not_found = "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+        let url = serve_once(not_found, Duration::ZERO);
+        let reply = quick(BODY_LIMIT).get(&url, &[]).unwrap();
+        assert_eq!(reply.status, 404);
+        let err = expect_ok(&url, reply).unwrap_err();
+        assert!(err.contains("HTTP 404") && err.contains(&url));
+    }
+
+    #[test]
+    fn a_body_over_the_limit_is_an_error() {
+        let url = serve_once(OK, Duration::ZERO);
+        let err = quick(2).get(&url, &[]).unwrap_err();
+        assert!(err.contains("could not read the body"), "{err}");
+    }
+
+    #[test]
+    fn a_silent_server_hits_the_timeout() {
+        let url = serve_once(OK, Duration::from_secs(6));
+        let client = Http::with_limits(
+            Duration::from_secs(2),
+            Duration::from_millis(400),
+            BODY_LIMIT,
+        );
+        let err = client.get(&url, &[]).unwrap_err();
+        assert!(err.contains("could not reach"), "{err}");
+    }
+
+    #[test]
+    fn a_refused_connection_names_the_url() {
+        let port = {
+            let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+            listener.local_addr().unwrap().port()
+        };
+        let url = format!("http://127.0.0.1:{port}/gone");
+        let err = quick(BODY_LIMIT).get(&url, &[]).unwrap_err();
+        assert!(err.contains(&url), "{err}");
+    }
+
+    #[test]
+    fn posts_a_json_body() {
+        let url = serve_once(OK, Duration::ZERO);
+        let reply = quick(BODY_LIMIT)
+            .post_json(&url, "{\"a\":1}", &[("X-Test", "1".to_string())])
+            .unwrap();
+        assert_eq!(reply.body, "hello");
+    }
+
+    #[test]
+    fn the_production_client_builds() {
+        let _ = Http::new();
+    }
+
+    #[test]
+    fn canned_routes_match_by_prefix_and_record_headers() {
+        let canned = canned::Canned::new(vec![("https://a.example/", 200, "one")]);
+        let headers = [("Authorization", "Bearer x".to_string())];
+        assert_eq!(
+            canned.get("https://a.example/x", &headers).unwrap().body,
+            "one"
+        );
+        assert!(canned
+            .get("https://b.example/", &[])
+            .unwrap_err()
+            .contains("no recorded"));
+        assert_eq!(
+            canned.requests.borrow()[0].1,
+            vec!["Authorization".to_string()]
+        );
+        let failing = canned::Canned::new(vec![])
+            .with_error(canned::Canned::failing("https://c.example/", "timed out"));
+        assert_eq!(
+            failing.get("https://c.example/", &[]).unwrap_err(),
+            "timed out"
+        );
+        let body = canned::Canned::new(vec![("https://d.example/", 200, "posted")]);
+        assert_eq!(
+            body.post_json("https://d.example/q", "{}", &[])
+                .unwrap()
+                .body,
+            "posted"
+        );
+    }
+}

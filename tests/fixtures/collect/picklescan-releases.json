@@ -1,0 +1,29 @@
+[
+ {
+  "tag_name": "v1.0.5",
+  "name": "v1.0.5",
+  "html_url": "https://github.com/mmaitre314/picklescan/releases/tag/v1.0.5",
+  "published_at": "2026-07-01T13:11:44Z",
+  "body": "## What's Changed\r\n* feat: `--strict` mode by @McPatate in https://github.com/mmaitre314/picklescan/pull/73\r\n* feat: surface `suspicious` findings in summary by @McPatate in https://github.com/mmaitre314/picklescan/pull/72\r\n* chore(deps): bump vulnerable dependencies flagged by Dependabot by @mmaitre314 in https://github.com/mmaitre314/picklescan/pull/75\r\n* ci: sanity-check picklescan CLI before installing test deps by @mmaitre314 in https://github.com/mmaitre314/picklescan/pull/76\r\n\r\n\r\n**Full Changelog**: https://github.com/mmaitre314/picklescan/compare/v1.0.4...v1.0.5",
+  "draft": false,
+  "prerelease": false
+ },
+ {
+  "tag_name": "v1.0.4",
+  "name": "v1.0.4",
+  "html_url": "https://github.com/mmaitre314/picklescan/releases/tag/v1.0.4",
+  "published_at": "2026-03-02T18:35:11Z",
+  "body": "## What's Changed\r\n* profile.run blocklist mismatch allows exec() bypass in https://github.com/mmaitre314/picklescan/pull/65 reported by @yash2998chhabria https://github.com/mmaitre314/picklescan/security/advisories/GHSA-7wx9-6375-f5wh\r\n* pkgutil.resolve_name universal blocklist bypass in https://github.com/mmaitre314/picklescan/pull/65 reported by @yash2998chhabria https://github.com/mmaitre314/picklescan/security/advisories/GHSA-vvpj-8cmc-gx39\r\n* Multiple stdlib modules with direct RCE not in blocklist in https://github.com/mmaitre314/picklescan/pull/65 reported by @yash2998chhabria https://github.com/mmaitre314/picklescan/security/advisories/GHSA-g38g-8gr9-h9xp\r\n\r\n\r\n**Full Changelog**: https://github.com/mmaitre314/picklescan/compare/v1.0.3...v1.0.4",
+  "draft": false,
+  "prerelease": false
+ },
+ {
+  "tag_name": "v1.0.3",
+  "name": "v1.0.3",
+  "html_url": "https://github.com/mmaitre314/picklescan/releases/tag/v1.0.3",
+  "published_at": "2026-02-16T04:50:46Z",
+  "body": "## What's Changed\r\n* Picklescan (scan_pytorch) Bypass via dynamic eval MAGIC_NUMBER in https://github.com/mmaitre314/picklescan/pull/64 reported by @zpbrent https://github.com/mmaitre314/picklescan/security/advisories/GHSA-97f8-7cmv-76j2\r\n\r\n\r\n\r\n**Full Changelog**: https://github.com/mmaitre314/picklescan/compare/v1.0.2...v1.0.3",
+  "draft": false,
+  "prerelease": false
+ }
+]
