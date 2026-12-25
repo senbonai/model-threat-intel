@@ -1,33 +1,45 @@
 {
   "by_category": {
+    "MT-EMBEDDED-PAYLOAD": 2,
     "MT-EXEC-DESERIALISE": 491,
-    "MT-LAYER-CODE": 10
+    "MT-LAYER-CODE": 10,
+    "MT-RUNNER-EXEC": 2,
+    "MT-TEMPLATE-INJECT": 6
   },
   "by_confidence": {
-    "B": 501
+    "A": 3,
+    "B": 506
   },
   "by_kind": {
-    "malicious-model": 501
+    "malicious-model": 507,
+    "runtime-vulnerability": 2
   },
   "by_layer": {
-    "file": 501
+    "file": 503,
+    "runner": 2,
+    "template": 4
   },
   "by_month": {
     "2024-02": 6,
     "2025-02": 2,
-    "2026-10": 493
+    "2026-03": 2,
+    "2026-10": 493,
+    "2026-11": 5,
+    "2026-12": 1
   },
   "by_real_harm": {
     "none-known": 496,
-    "unknown": 5
+    "unknown": 13
   },
   "by_severity": {
-    "critical": 491,
-    "high": 10
+    "critical": 494,
+    "high": 15
   },
   "by_status": {
-    "unknown": 501
+    "disabled": 1,
+    "live": 4,
+    "unknown": 504
   },
-  "count": 501,
+  "count": 509,
   "proofs_of_concept": 496
 }

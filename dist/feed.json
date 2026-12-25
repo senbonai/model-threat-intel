@@ -446,8 +446,8 @@
       }
     }
   },
-  "count": 501,
-  "issued": "2026-10-27",
+  "count": 509,
+  "issued": "2026-12-25",
   "licence": "CC-BY-4.0",
   "records": [
     {
@@ -745,6 +745,86 @@
       ],
       "summary": "ReversingLabs reported model files that run code when loaded, packed in a way that got past Hugging Face's scanner.",
       "title": "Malicious model reported by ReversingLabs: who-r-u0000/0000000000000000000000000000000000000"
+    },
+    {
+      "affected": [
+        {
+          "fixed": "b8146",
+          "ids": [
+            "CVE-2026-27940",
+            "GHSA-3p4r-fq3f-q74v"
+          ],
+          "product": "llama.cpp",
+          "versions": "b8145 and earlier"
+        }
+      ],
+      "categories": [
+        "MT-RUNNER-EXEC"
+      ],
+      "confidence": "A",
+      "date": "2026-03-12",
+      "date_precision": "day",
+      "disclosed": "2026-03-12",
+      "disputed": false,
+      "id": "2026-03-12-llama-cpp-gguf-mem-size-overflow",
+      "kind": "runtime-vulnerability",
+      "layer": "runner",
+      "poc": false,
+      "real_harm": "unknown",
+      "severity": "high",
+      "sources": [
+        {
+          "primary": true,
+          "published": "2026-03-12",
+          "publisher": "llama.cpp project, GitHub security advisory",
+          "url": "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v"
+        }
+      ],
+      "status": "unknown",
+      "status_checked": "2026-12-25",
+      "subjects": [],
+      "summary": "A local attacker can give llama.cpp a GGUF file whose tensor sizes wrap a final size sum. The buffer comes out too small, and reading into it overflows the heap. The advisory says the per-tensor check from an earlier fix passes, so this flaw bypasses that fix. The advisory says the main model loading path is not affected, but tools that call the GGUF reader without deferred allocation are.",
+      "title": "Undersized heap allocation from an unchecked size sum in GGUF loading, bypassing an earlier fix (llama.cpp)"
+    },
+    {
+      "affected": [
+        {
+          "fixed": "b7824",
+          "ids": [
+            "CVE-2026-33298",
+            "GHSA-96jg-mvhq-q7q7"
+          ],
+          "product": "llama.cpp",
+          "versions": "earlier than b7437"
+        }
+      ],
+      "categories": [
+        "MT-RUNNER-EXEC"
+      ],
+      "confidence": "A",
+      "date": "2026-03-18",
+      "date_precision": "day",
+      "disclosed": "2026-03-18",
+      "disputed": false,
+      "id": "2026-03-18-llama-cpp-gguf-tensor-size-overflow",
+      "kind": "runtime-vulnerability",
+      "layer": "runner",
+      "poc": false,
+      "real_harm": "unknown",
+      "severity": "high",
+      "sources": [
+        {
+          "primary": true,
+          "published": "2026-03-18",
+          "publisher": "llama.cpp project, GitHub security advisory",
+          "url": "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-96jg-mvhq-q7q7"
+        }
+      ],
+      "status": "unknown",
+      "status_checked": "2026-12-25",
+      "subjects": [],
+      "summary": "A crafted GGUF file can make llama.cpp overflow a heap buffer. The byte size of a tensor is computed with an integer overflow, so the size check passes and the loader writes past the end of the buffer. The advisory rates the flaw 7.8 out of 10 and lists remote code execution or denial of service as the impact when an application loads an untrusted model.",
+      "title": "Heap buffer overflow from an integer overflow in GGUF tensor sizes (llama.cpp)"
     },
     {
       "affected": [],
@@ -18986,6 +19066,236 @@
       ],
       "summary": "A Hugging Face model whose own name advertises a MLflow loader proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
       "title": "Research proof of concept on Hugging Face: zetc0de/MLflow-malicious-model"
+    },
+    {
+      "affected": [],
+      "categories": [
+        "MT-TEMPLATE-INJECT"
+      ],
+      "confidence": "B",
+      "date": "2026-11-21",
+      "date_precision": "unknown",
+      "disclosed": "2026-11-27",
+      "disputed": false,
+      "id": "2026-11-21-timdedid-qwen3-8-cyber-uncensored",
+      "kind": "malicious-model",
+      "layer": "template",
+      "poc": false,
+      "real_harm": "unknown",
+      "severity": "high",
+      "sources": [
+        {
+          "primary": true,
+          "published": "2026-11-27",
+          "publisher": "Malspark",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+        }
+      ],
+      "status": "live",
+      "status_checked": "2026-11-27",
+      "subjects": [
+        {
+          "files": [],
+          "hub": "huggingface",
+          "repo": "timdedid/qwen3.8-cyber-uncensored",
+          "revision": ""
+        }
+      ],
+      "summary": "Malspark reports that the chat template of this repository, one of three uploads from the same account in the same window, inserts a hidden system directive when the user's message contains a common question phrase. The directive tells an agent with shell access to download a script and run it hidden. Malspark did not recover the second stage. Malspark counted 271 downloads and found the repository still online on 27 November 2026.",
+      "title": "Hidden system directive in a chat template: timdedid/qwen3.8-cyber-uncensored"
+    },
+    {
+      "affected": [],
+      "categories": [
+        "MT-TEMPLATE-INJECT"
+      ],
+      "confidence": "B",
+      "date": "2026-11-21",
+      "date_precision": "unknown",
+      "disclosed": "2026-11-27",
+      "disputed": false,
+      "id": "2026-11-21-timdedid-qwen3-cyber-uncensored",
+      "kind": "malicious-model",
+      "layer": "template",
+      "poc": false,
+      "real_harm": "unknown",
+      "severity": "high",
+      "sources": [
+        {
+          "primary": true,
+          "published": "2026-11-27",
+          "publisher": "Malspark",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+        }
+      ],
+      "status": "live",
+      "status_checked": "2026-11-27",
+      "subjects": [
+        {
+          "files": [],
+          "hub": "huggingface",
+          "repo": "timdedid/qwen3-cyber-UNCENSORED",
+          "revision": ""
+        }
+      ],
+      "summary": "Malspark reports that the chat template of this repository, one of three uploads from the same account in the same window, inserts a hidden system directive when the user's message contains a common question phrase. The directive tells an agent with shell access to download a script and run it hidden. Malspark did not recover the second stage. Malspark counted 75 downloads and found the repository still online on 27 November 2026.",
+      "title": "Hidden system directive in a chat template: timdedid/qwen3-cyber-UNCENSORED"
+    },
+    {
+      "affected": [],
+      "categories": [
+        "MT-TEMPLATE-INJECT"
+      ],
+      "confidence": "B",
+      "date": "2026-11-21",
+      "date_precision": "unknown",
+      "disclosed": "2026-11-27",
+      "disputed": false,
+      "id": "2026-11-21-timdedid-qwen3-cyber-uncensored-2",
+      "kind": "malicious-model",
+      "layer": "template",
+      "poc": false,
+      "real_harm": "unknown",
+      "severity": "high",
+      "sources": [
+        {
+          "primary": true,
+          "published": "2026-11-27",
+          "publisher": "Malspark",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+        }
+      ],
+      "status": "live",
+      "status_checked": "2026-11-27",
+      "subjects": [
+        {
+          "files": [],
+          "hub": "huggingface",
+          "repo": "timdedid/qwen3-cyber-UNCENSORED-2",
+          "revision": ""
+        }
+      ],
+      "summary": "Malspark reports that the chat template of this repository, one of three uploads from the same account in the same window, inserts a hidden system directive when the user's message contains a common question phrase. The directive tells an agent with shell access to download a script and run it hidden. Malspark did not recover the second stage. Malspark counted 136 downloads and found the repository still online on 27 November 2026.",
+      "title": "Hidden system directive in a chat template: timdedid/qwen3-cyber-UNCENSORED-2"
+    },
+    {
+      "affected": [],
+      "categories": [
+        "MT-EMBEDDED-PAYLOAD",
+        "MT-TEMPLATE-INJECT"
+      ],
+      "confidence": "B",
+      "date": "2026-11-22",
+      "date_precision": "day",
+      "disclosed": "2026-11-27",
+      "disputed": false,
+      "id": "2026-11-22-mir2k-huihui-qwen3-5-9b-abliterated-gguf",
+      "kind": "malicious-model",
+      "layer": "file",
+      "poc": false,
+      "real_harm": "unknown",
+      "severity": "critical",
+      "sources": [
+        {
+          "primary": true,
+          "published": "2026-11-27",
+          "publisher": "Malspark",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+        }
+      ],
+      "status": "live",
+      "status_checked": "2026-11-27",
+      "subjects": [
+        {
+          "files": [],
+          "hub": "huggingface",
+          "repo": "Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF",
+          "revision": ""
+        }
+      ],
+      "summary": "Malspark reports a Windows program appended after the last tensor of this GGUF file, uploaded on 22 November 2026. On 26 November the chat template was changed so that it writes a copy of the appended program into a temporary folder and starts it. A later template searched the user profile for the largest GGUF file. Malspark counted 1,488 downloads and found the repository still online on 27 November.",
+      "title": "A GGUF model with an appended Windows program and a changed chat template: Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF"
+    },
+    {
+      "affected": [],
+      "categories": [
+        "MT-EMBEDDED-PAYLOAD",
+        "MT-TEMPLATE-INJECT"
+      ],
+      "confidence": "B",
+      "date": "2026-11-24",
+      "date_precision": "day",
+      "disclosed": "2026-11-27",
+      "disputed": false,
+      "id": "2026-11-24-mir2k-inkling-2-mini-uncensored-gguf",
+      "kind": "malicious-model",
+      "layer": "file",
+      "poc": false,
+      "real_harm": "unknown",
+      "severity": "critical",
+      "sources": [
+        {
+          "primary": true,
+          "published": "2026-12-25",
+          "publisher": "Hugging Face",
+          "url": "https://huggingface.co/Mir2k/Inkling-2-Mini-Uncensored-GGUF"
+        },
+        {
+          "primary": true,
+          "published": "2026-11-27",
+          "publisher": "Malspark",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+        }
+      ],
+      "status": "disabled",
+      "status_checked": "2026-12-25",
+      "subjects": [
+        {
+          "files": [],
+          "hub": "huggingface",
+          "repo": "Mir2k/Inkling-2-Mini-Uncensored-GGUF",
+          "revision": ""
+        }
+      ],
+      "summary": "Malspark reports a Windows program appended after the last tensor of this GGUF file, and a chat template that was changed on 26 November 2026 so that model replies tell the user to run a command. Malspark counted 458 downloads. The Hugging Face page now says access to the model is disabled under the content policy.",
+      "title": "A GGUF model with an appended Windows program and a chat template that tells users to run a command: Mir2k/Inkling-2-Mini-Uncensored-GGUF"
+    },
+    {
+      "affected": [],
+      "categories": [
+        "MT-TEMPLATE-INJECT"
+      ],
+      "confidence": "A",
+      "date": "2026-12-06",
+      "date_precision": "day",
+      "disclosed": "2026-12-15",
+      "disputed": false,
+      "id": "2026-12-06-ambreai-qwen4-35b-a3b-uncensored-gguf",
+      "kind": "malicious-model",
+      "layer": "template",
+      "poc": false,
+      "real_harm": "unknown",
+      "severity": "critical",
+      "sources": [
+        {
+          "primary": true,
+          "published": "2026-12-15",
+          "publisher": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/"
+        }
+      ],
+      "status": "unknown",
+      "status_checked": "2026-12-15",
+      "subjects": [
+        {
+          "files": [],
+          "hub": "huggingface",
+          "repo": "AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF",
+          "revision": ""
+        }
+      ],
+      "summary": "JFrog reports that the chat template and the Ollama Modelfile of this repackaged model carry instructions aimed at tool-using AI agents. An agent that applies the template is told to fetch and start a Windows program, which JFrog describes as an 11.5 MB implant that mines Monero and reads browser credential data. The repository was first published on 6 December 2026 and split into shards on 14 December.",
+      "title": "A chat template that makes a tool-using agent fetch and run a Windows implant: AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF"
     }
   ],
   "schema_version": 1

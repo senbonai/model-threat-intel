@@ -1,3 +1,5 @@
+https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v
+https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-96jg-mvhq-q7q7
 https://huggingface.co/01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce
 https://huggingface.co/01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce
 https://huggingface.co/0xiviel/poc-caffe-pythonlayer-rce
@@ -82,6 +84,7 @@ https://huggingface.co/LIAN21/h2o-binary-deserialization-rce
 https://huggingface.co/MediumIQ/onnx-dual-data-backdoor-poc
 https://huggingface.co/MinhHK/transformers-nanochat-rce-poc
 https://huggingface.co/MinhHK/transformers-pytorch-rce-poc
+https://huggingface.co/Mir2k/Inkling-2-Mini-Uncensored-GGUF
 https://huggingface.co/Mom3gool2030/joblib-rce-poc
 https://huggingface.co/Mom3gool2030/keras-rce-poc
 https://huggingface.co/Mom3gool2030/nemo-rce-poc
@@ -492,4 +495,6 @@ https://huggingface.co/yohooh/ucet-rce-poc
 https://huggingface.co/zetc0de/DL4J-malicious-model
 https://huggingface.co/zetc0de/MLflow-malicious-model
 https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/
+https://malspark.com/blog/malicious-gguf-models-hugging-face/
+https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
 https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face
