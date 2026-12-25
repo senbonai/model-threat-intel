@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo run --locked -- validate
+      - run: cargo run --locked -- build --check
+      - name: Infrastructure gate, tree and history
+        run: |
+          tools/infra-gate/check.sh --hashed --tree
+          tools/infra-gate/check.sh --hashed --history
+      - name: Gate self-test
+        run: tools/infra-gate/check_test.sh

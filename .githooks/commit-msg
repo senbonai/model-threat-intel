@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Refuses a commit message that names infrastructure or a private path.
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+exec "$ROOT/tools/infra-gate/check.sh" --message "$1"

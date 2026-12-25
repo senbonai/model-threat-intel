@@ -82,8 +82,24 @@ Three to five plain sentences. No payload text.
 
 ## Content guard
 
-The validator refuses a file that contains a code fence, a line that starts like a shell prompt, a dunder name such as `__import__`, a shell phrase such as `curl ` or `base64 -d`, or a base64 run of 80 characters or more that is not plain hex. Hashes pass. The guard keeps records to ids, hashes, counts and citations.
+The validator refuses a file that contains a code fence, a line that starts like a shell prompt, a dunder name such as `__import__`, a shell phrase such as `curl ` or `base64 -d` outside the title and the summary, or a base64 run of 80 characters or more that is not plain hex. Hashes pass. The guard keeps records to ids, hashes, counts and citations.
 
 ## Limits
 
 A record file may be at most 256 KiB. A file name must be ASCII. Symbolic links are refused inside `records/`.
+
+The title and the `## Summary` section may name a command in words, because a record describes a threat and the threat is often a command. Every other part of the file is checked for command phrases, including the sources and corrections.
+
+## Infrastructure gate
+
+`tools/infra-gate/check.sh` refuses content that names the operator's machines, services, private paths, personal addresses or tokens. It runs in three places: the pre-commit hook (staged content), the commit-msg hook (the message), and the CI workflow (the tree and the full history).
+
+Enable the hooks once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Locally the gate reads the term list named by `INFRA_TERMS_FILE`, or `~/.config/infra-gate/terms.txt`. That file never leaves the machine, and it is never copied into the repository. The repository carries `tools/infra-gate/terms.sha256`, a salted hash of each term, so CI can run the same check without the plaintext. The hashes deter casual reading but are not a secret: a short term could be guessed and tested against the salt. The gate's self-test is `tools/infra-gate/check_test.sh`, which uses a fake term list.
+
+Reports give the file or commit and a line number. They never print a term.
