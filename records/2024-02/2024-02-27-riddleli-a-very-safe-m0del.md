@@ -1,0 +1,40 @@
++++
+id = "2024-02-27-riddleli-a-very-safe-m0del"
+kind = "malicious-model"
+title = "Research proof of concept on Hugging Face: RiddleLi/a-very-safe-m0del"
+date = 2024-02-27
+date_precision = "day"
+disclosed = 2024-02-27
+category = ["MT-EXEC-DESERIALISE"]
+layer = "file"
+severity = "critical"
+confidence = "B"
+real_harm = "none-known"
+poc = true
+status = "unknown"
+status_checked = 2026-10-24
+disputed = false
+
+[[subjects]]
+hub = "huggingface"
+repo = "RiddleLi/a-very-safe-m0del"
+revision = ""
+files = []
+
+[[sources]]
+url = "https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/"
+publisher = "JFrog"
+published = 2024-02-27
+primary = true
++++
+
+## Summary
+JFrog reported a model file that runs code when it is loaded, built as a proof of concept.
+
+## Sources
+
+- JFrog, 2024-02-27: https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/
+
+## Corrections
+
+None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.

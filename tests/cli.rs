@@ -1,0 +1,178 @@
+//! End to end tests: the real binary, run against small archives built in a
+//! temporary folder, and against this repository itself.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+const GOOD: &str = "+++\nid = \"2026-11-27-example\"\nkind = \"malicious-model\"\ntitle = \"An example\"\ndate = 2026-11-27\ndate_precision = \"day\"\ndisclosed = 2026-11-27\ncategory = [\"MT-EXEC-DESERIALISE\"]\nlayer = \"file\"\nseverity = \"critical\"\nconfidence = \"B\"\nreal_harm = \"none-known\"\npoc = true\nstatus = \"unknown\"\nstatus_checked = 2026-11-27\ndisputed = false\n\n[[subjects]]\nhub = \"huggingface\"\nrepo = \"owner/name\"\nrevision = \"\"\nfiles = []\n\n[[sources]]\nurl = \"https://example.org/report\"\npublisher = \"Example Labs\"\npublished = 2026-11-27\nprimary = true\n+++\n\n## Summary\nA proof of concept that runs code on load.\n\n## Sources\n\n## Corrections\n\nNone yet.\n";
+
+const README: &str = "# Archive\n\n<!-- BEGIN:generated -->\nold\n<!-- END:generated -->\n";
+
+fn real_taxonomy() -> String {
+    fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/taxonomy/categories.toml"
+    ))
+    .unwrap()
+}
+
+/// A fresh folder with a taxonomy, a README with markers, and the given records.
+fn archive(name: &str, records: &[(&str, &str)]) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("mti-it-{}-{name}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(dir.join("taxonomy")).unwrap();
+    fs::write(dir.join("taxonomy/categories.toml"), real_taxonomy()).unwrap();
+    fs::write(dir.join("README.md"), README).unwrap();
+    for (path, text) in records {
+        let file = dir.join("records").join(path);
+        fs::create_dir_all(file.parent().unwrap()).unwrap();
+        fs::write(file, text).unwrap();
+    }
+    dir
+}
+
+fn mti(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_mti"))
+        .args(args)
+        .output()
+        .expect("the mti binary runs")
+}
+
+fn code(output: &Output) -> i32 {
+    output.status.code().unwrap_or(-1)
+}
+
+fn stderr(output: &Output) -> String {
+    String::from_utf8_lossy(&output.stderr).into_owned()
+}
+
+fn stdout(output: &Output) -> String {
+    String::from_utf8_lossy(&output.stdout).into_owned()
+}
+
+fn root_arg(dir: &Path) -> String {
+    dir.to_string_lossy().into_owned()
+}
+
+#[test]
+fn a_clean_archive_validates_and_builds_and_checks() {
+    let dir = archive("clean", &[("2026-11/2026-11-27-example.md", GOOD)]);
+    let root = root_arg(&dir);
+    let validated = mti(&["validate", "--root", &root]);
+    assert_eq!(code(&validated), 0, "{}", stderr(&validated));
+    assert!(stdout(&validated).contains("Checked 1 records"));
+    let built = mti(&["build", "--root", &root]);
+    assert_eq!(code(&built), 0, "{}", stderr(&built));
+    assert!(stdout(&built).contains("Wrote 5 generated files"));
+    let checked = mti(&["build", "--root", &root, "--check"]);
+    assert_eq!(code(&checked), 0, "{}", stderr(&checked));
+    assert!(stdout(&checked).contains("match the records"));
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn an_invalid_record_fails_validation_and_names_its_file() {
+    let bad = GOOD.replace("real_harm = \"none-known\"", "real_harm = \"confirmed\"");
+    let dir = archive("bad", &[("2026-11/2026-11-27-example.md", &bad)]);
+    let root = root_arg(&dir);
+    let output = mti(&["validate", "--root", &root]);
+    assert_eq!(code(&output), 1);
+    let text = stderr(&output);
+    assert!(text.contains("2026-11-27-example.md"), "{text}");
+    assert!(text.contains("confirmed harm"), "{text}");
+    assert!(text.contains("problems found"), "{text}");
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn build_refuses_an_invalid_archive_and_writes_nothing() {
+    let bad = GOOD.replace("real_harm = \"none-known\"", "real_harm = \"confirmed\"");
+    let dir = archive("refuse", &[("2026-11/2026-11-27-example.md", &bad)]);
+    let root = root_arg(&dir);
+    let output = mti(&["build", "--root", &root]);
+    assert_eq!(code(&output), 1);
+    assert!(!dir.join("dist").exists());
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn check_reports_a_generated_file_that_was_edited() {
+    let dir = archive("stale", &[("2026-11/2026-11-27-example.md", GOOD)]);
+    let root = root_arg(&dir);
+    assert_eq!(code(&mti(&["build", "--root", &root])), 0);
+    fs::write(dir.join("dist/stats.json"), "{}\n").unwrap();
+    let output = mti(&["build", "--root", &root, "--check"]);
+    assert_eq!(code(&output), 1);
+    let text = stderr(&output);
+    assert!(
+        text.contains("stats.json") && text.contains("out of date"),
+        "{text}"
+    );
+    assert!(text.contains("1 generated files are out of date"), "{text}");
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn check_reports_missing_generated_files() {
+    let dir = archive("missing", &[("2026-11/2026-11-27-example.md", GOOD)]);
+    let root = root_arg(&dir);
+    let output = mti(&["build", "--root", &root, "--check"]);
+    assert_eq!(code(&output), 1);
+    assert!(stderr(&output).contains("is missing"));
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_readme_without_markers_stops_the_build() {
+    let dir = archive("readme", &[("2026-11/2026-11-27-example.md", GOOD)]);
+    fs::write(dir.join("README.md"), "no markers here\n").unwrap();
+    let root = root_arg(&dir);
+    let output = mti(&["build", "--root", &root]);
+    assert_eq!(code(&output), 1);
+    assert!(stderr(&output).contains("BEGIN:generated"));
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_missing_readme_stops_the_build() {
+    let dir = archive("noreadme", &[("2026-11/2026-11-27-example.md", GOOD)]);
+    fs::remove_file(dir.join("README.md")).unwrap();
+    let root = root_arg(&dir);
+    let output = mti(&["build", "--root", &root]);
+    assert_eq!(code(&output), 1);
+    assert!(stderr(&output).contains("cannot read"));
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_missing_taxonomy_stops_every_command() {
+    let dir = archive("notaxonomy", &[]);
+    fs::remove_file(dir.join("taxonomy/categories.toml")).unwrap();
+    let root = root_arg(&dir);
+    for args in [
+        vec!["validate", "--root", &root],
+        vec!["build", "--root", &root],
+    ] {
+        let output = mti(&args);
+        assert_eq!(code(&output), 1);
+        assert!(stderr(&output).contains("cannot read the category file"));
+    }
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn an_unknown_command_is_a_usage_error() {
+    let output = mti(&["launch"]);
+    assert_eq!(code(&output), 2);
+    assert!(stderr(&output).contains("usage:"));
+}
+
+#[test]
+fn the_shipped_archive_is_valid_and_its_outputs_are_current() {
+    let root = env!("CARGO_MANIFEST_DIR");
+    let validated = mti(&["validate", "--root", root]);
+    assert_eq!(code(&validated), 0, "{}", stderr(&validated));
+    let checked = mti(&["build", "--root", root, "--check"]);
+    assert_eq!(code(&checked), 0, "{}", stderr(&checked));
+}

@@ -1,0 +1,262 @@
+//! One record: a Markdown file with a TOML header between `+++` lines.
+//!
+//! This module reads the structure only. The rules (enums, dates, sources,
+//! categories, the content guard) live in `validate`.
+
+use toml::Table;
+
+use crate::date::Date;
+use crate::fields;
+
+/// A file hash a subject is known by.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FileHash {
+    pub sha256: String,
+    pub name: String,
+}
+
+/// A hub repository (kinds A and C).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Subject {
+    pub hub: String,
+    pub repo: String,
+    pub revision: String,
+    pub files: Vec<FileHash>,
+}
+
+/// A product and its affected versions (kinds B and C).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Affected {
+    pub product: String,
+    pub versions: String,
+    pub fixed: String,
+    pub ids: Vec<String>,
+}
+
+/// A public source that backs a claim in the record.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Source {
+    pub url: String,
+    pub publisher: String,
+    pub published: Date,
+    pub primary: bool,
+}
+
+/// A parsed record. Its header fields are checked by `validate`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Record {
+    pub id: String,
+    pub kind: String,
+    pub title: String,
+    pub date: Date,
+    pub date_precision: String,
+    pub disclosed: Date,
+    pub categories: Vec<String>,
+    pub layer: String,
+    pub severity: String,
+    pub confidence: String,
+    pub real_harm: String,
+    pub poc: bool,
+    pub status: String,
+    pub status_checked: Date,
+    pub disputed: bool,
+    pub subjects: Vec<Subject>,
+    pub affected: Vec<Affected>,
+    pub sources: Vec<Source>,
+    pub body: String,
+}
+
+impl Record {
+    /// The text under `## Summary`, joined onto one line.
+    pub fn summary(&self) -> String {
+        section(&self.body, "## Summary")
+            .lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ")
+    }
+}
+
+/// Parses one record file. Errors name the first thing that is wrong.
+pub fn parse(text: &str) -> Result<Record, String> {
+    let rest = text
+        .strip_prefix("+++\n")
+        .ok_or("the file must start with a +++ line")?;
+    let (header, body) = match rest.find("\n+++\n") {
+        Some(end) => (&rest[..end + 1], &rest[end + 5..]),
+        None => return Err("the TOML header is not closed by a +++ line".into()),
+    };
+    let table: Table = header
+        .parse()
+        .map_err(|e| format!("the TOML header is not valid: {e}"))?;
+    let subjects = fields::tables(&table, "subjects")?
+        .into_iter()
+        .map(subject)
+        .collect::<Result<Vec<_>, _>>()?;
+    let affected = fields::tables(&table, "affected")?
+        .into_iter()
+        .map(affected)
+        .collect::<Result<Vec<_>, _>>()?;
+    let sources = fields::tables(&table, "sources")?
+        .into_iter()
+        .map(source)
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(Record {
+        id: fields::string(&table, "id")?,
+        kind: fields::string(&table, "kind")?,
+        title: fields::string(&table, "title")?,
+        date: fields::date(&table, "date")?,
+        date_precision: fields::string(&table, "date_precision")?,
+        disclosed: fields::date(&table, "disclosed")?,
+        categories: fields::strings(&table, "category")?,
+        layer: fields::string(&table, "layer")?,
+        severity: fields::string(&table, "severity")?,
+        confidence: fields::string(&table, "confidence")?,
+        real_harm: fields::string(&table, "real_harm")?,
+        poc: fields::boolean(&table, "poc")?,
+        status: fields::string(&table, "status")?,
+        status_checked: fields::date(&table, "status_checked")?,
+        disputed: fields::boolean(&table, "disputed")?,
+        subjects,
+        affected,
+        sources,
+        body: body.to_string(),
+    })
+}
+
+fn subject(t: &Table) -> Result<Subject, String> {
+    let files = fields::tables(t, "files")?
+        .into_iter()
+        .map(|f| {
+            Ok(FileHash {
+                sha256: fields::string(f, "sha256")?,
+                name: fields::string(f, "name")?,
+            })
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+    Ok(Subject {
+        hub: fields::string(t, "hub")?,
+        repo: fields::string(t, "repo")?,
+        revision: fields::optional_string(t, "revision")?,
+        files,
+    })
+}
+
+fn affected(t: &Table) -> Result<Affected, String> {
+    Ok(Affected {
+        product: fields::string(t, "product")?,
+        versions: fields::optional_string(t, "versions")?,
+        fixed: fields::optional_string(t, "fixed")?,
+        ids: fields::strings(t, "ids")?,
+    })
+}
+
+fn source(t: &Table) -> Result<Source, String> {
+    Ok(Source {
+        url: fields::string(t, "url")?,
+        publisher: fields::string(t, "publisher")?,
+        published: fields::date(t, "published")?,
+        primary: fields::boolean(t, "primary")?,
+    })
+}
+
+/// The lines under `heading`, up to the next `## ` heading.
+pub fn section(body: &str, heading: &str) -> String {
+    let mut inside = false;
+    let mut out = String::new();
+    for line in body.lines() {
+        if line.trim_end() == heading {
+            inside = true;
+            continue;
+        }
+        if inside && line.starts_with("## ") {
+            break;
+        }
+        if inside {
+            out.push_str(line);
+            out.push('\n');
+        }
+    }
+    out
+}
+
+#[cfg(test)]
+pub(crate) mod tests {
+    use super::*;
+
+    pub(crate) const GOOD: &str = "+++\nid = \"2026-11-27-example\"\nkind = \"malicious-model\"\ntitle = \"An example\"\ndate = 2026-11-27\ndate_precision = \"day\"\ndisclosed = 2026-11-27\ncategory = [\"MT-EXEC-DESERIALISE\"]\nlayer = \"file\"\nseverity = \"critical\"\nconfidence = \"B\"\nreal_harm = \"none-known\"\npoc = true\nstatus = \"unknown\"\nstatus_checked = 2026-11-27\ndisputed = false\n\n[[subjects]]\nhub = \"huggingface\"\nrepo = \"owner/name\"\nrevision = \"\"\nfiles = [{ sha256 = \"0000000000000000000000000000000000000000000000000000000000000000\", name = \"model.pkl\" }]\n\n[[affected]]\nproduct = \"Example runner\"\nversions = \"< 1.0\"\nfixed = \"1.0\"\nids = [\"CVE-2026-0001\"]\n\n[[sources]]\nurl = \"https://example.org/report\"\npublisher = \"Example Labs\"\npublished = 2026-11-27\nprimary = true\n+++\n\n## Summary\nFirst line.\nSecond line.\n\n## Sources\n\n## Corrections\n";
+
+    #[test]
+    fn parses_a_whole_record() {
+        let r = parse(GOOD).unwrap();
+        assert_eq!(r.id, "2026-11-27-example");
+        assert_eq!(r.date.to_string(), "2026-11-27");
+        assert!(r.poc);
+        assert_eq!(r.subjects[0].files[0].name, "model.pkl");
+        assert_eq!(r.affected[0].ids, vec!["CVE-2026-0001".to_string()]);
+        assert_eq!(r.sources[0].publisher, "Example Labs");
+        assert_eq!(r.summary(), "First line. Second line.");
+        assert_eq!(r.categories, vec!["MT-EXEC-DESERIALISE".to_string()]);
+    }
+
+    #[test]
+    fn a_record_without_lists_parses_with_empty_lists() {
+        let text =
+            GOOD.split("\n[[subjects]]").next().unwrap().to_string() + "\n+++\n\n## Summary\nX.\n";
+        let r = parse(&text).unwrap();
+        assert!(r.subjects.is_empty());
+        assert!(r.affected.is_empty());
+        assert!(r.sources.is_empty());
+    }
+
+    #[test]
+    fn refuses_a_missing_opening_or_closing_fence() {
+        assert!(parse("no header here").unwrap_err().contains("+++"));
+        assert!(parse("+++\nid = \"x\"\n")
+            .unwrap_err()
+            .contains("not closed"));
+    }
+
+    #[test]
+    fn refuses_a_header_that_is_not_toml() {
+        let err = parse("+++\nid = \n+++\n").unwrap_err();
+        assert!(err.contains("not valid"));
+    }
+
+    #[test]
+    fn names_a_field_with_the_wrong_type() {
+        let bad = GOOD.replace("poc = true", "poc = \"yes\"");
+        assert!(parse(&bad).unwrap_err().contains("'poc'"));
+    }
+
+    #[test]
+    fn names_a_bad_nested_field() {
+        let bad = GOOD.replace("primary = true", "primary = 1");
+        assert!(parse(&bad).unwrap_err().contains("'primary'"));
+        let no_name = GOOD.replace("name = \"model.pkl\"", "label = \"model.pkl\"");
+        assert!(parse(&no_name).unwrap_err().contains("'name'"));
+    }
+
+    #[test]
+    fn a_top_level_list_that_is_not_a_list_of_tables_is_refused() {
+        let bad = GOOD.replace(
+            "id = \"2026-11-27-example\"",
+            "id = \"2026-11-27-example\"\nsources = 3",
+        );
+        assert!(parse(&bad).is_err());
+    }
+
+    #[test]
+    fn a_missing_summary_gives_empty_text() {
+        let text = GOOD.replace("## Summary", "## Other");
+        assert_eq!(parse(&text).unwrap().summary(), "");
+    }
+
+    #[test]
+    fn section_stops_at_the_next_heading() {
+        let body = "## A\none\n## B\ntwo\n";
+        assert_eq!(section(body, "## A"), "one\n");
+        assert_eq!(section(body, "## C"), "");
+    }
+}

@@ -1,0 +1,653 @@
+//! Loads every record under `records/` and checks it against the schema,
+//! the taxonomy and the content guard. Nothing is written here.
+
+use std::collections::BTreeMap;
+use std::fs::{self, DirEntry};
+use std::path::{Path, PathBuf};
+
+use crate::date::Date;
+use crate::guard;
+use crate::record::{self, Record};
+use crate::taxonomy::{Taxonomy, KINDS, LAYERS, SEVERITY};
+use crate::Problem;
+
+/// The largest record the validator will read. A record is ids and citations,
+/// so anything near this size is not a record.
+pub const MAX_RECORD_BYTES: u64 = 256 * 1024;
+
+const CONFIDENCE: [&str; 4] = ["A", "B", "C", "D"];
+const DATE_PRECISION: [&str; 4] = ["day", "month", "year", "unknown"];
+const REAL_HARM: [&str; 3] = ["confirmed", "none-known", "unknown"];
+const STATUS: [&str; 4] = ["live", "disabled", "removed", "unknown"];
+const MAX_TITLE: usize = 200;
+
+/// Every record that parsed, and every problem found on the way.
+#[derive(Debug, Default)]
+pub struct Loaded {
+    pub records: Vec<Record>,
+    pub problems: Vec<Problem>,
+}
+
+/// Reads and checks the whole `records/` tree under `root`.
+///
+/// A missing `records/` folder is a fatal error. Every other fault is recorded
+/// against the file that caused it, and the rest of the archive is still checked.
+pub fn load(root: &Path, taxonomy: &Taxonomy) -> Result<Loaded, String> {
+    let (files, mut problems) = collect(&root.join("records"))?;
+    let mut records = Vec::new();
+    let mut seen: BTreeMap<String, PathBuf> = BTreeMap::new();
+    for path in files {
+        let text = match read_record(&path) {
+            Ok(text) => text,
+            Err(reason) => {
+                problems.push(problem(&path, reason));
+                continue;
+            }
+        };
+        let record = match record::parse(&text) {
+            Ok(record) => record,
+            Err(reason) => {
+                problems.push(problem(&path, reason));
+                continue;
+            }
+        };
+        let stem = path
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let folder = path
+            .parent()
+            .and_then(Path::file_name)
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        for reason in check(&record, &stem, &folder, taxonomy, &text) {
+            problems.push(problem(&path, reason));
+        }
+        if let Some(first) = seen.get(&record.id) {
+            problems.push(problem(
+                &path,
+                format!(
+                    "the id '{}' is already used by {}",
+                    record.id,
+                    first.display()
+                ),
+            ));
+        } else {
+            seen.insert(record.id.clone(), path.clone());
+        }
+        records.push(record);
+    }
+    problems.sort();
+    Ok(Loaded { records, problems })
+}
+
+fn problem(path: &Path, reason: String) -> Problem {
+    Problem {
+        path: path.to_path_buf(),
+        reason,
+    }
+}
+
+/// Lists the record files in a stable order, and flags anything that does not belong.
+fn collect(dir: &Path) -> Result<(Vec<PathBuf>, Vec<Problem>), String> {
+    let meta = fs::symlink_metadata(dir).map_err(|e| {
+        format!(
+            "no records folder at {}: {e}; run from the archive root or pass --root",
+            dir.display()
+        )
+    })?;
+    if !meta.is_dir() {
+        return Err(format!("{} is not a folder", dir.display()));
+    }
+    let mut files = Vec::new();
+    let mut problems = Vec::new();
+    for entry in sorted_entries(dir)? {
+        let path = entry.path();
+        let kind = entry_type(&entry, &path)?;
+        if kind.is_symlink() {
+            problems.push(problem(
+                &path,
+                "symbolic links are not allowed in records/".into(),
+            ));
+            continue;
+        }
+        if !kind.is_dir() {
+            problems.push(problem(
+                &path,
+                "only month folders belong directly in records/".into(),
+            ));
+            continue;
+        }
+        let name = file_name(&path);
+        if !is_month_folder(&name) {
+            problems.push(problem(
+                &path,
+                "a folder in records/ must be named YYYY-MM".into(),
+            ));
+            continue;
+        }
+        for file in sorted_entries(&path)? {
+            let file_path = file.path();
+            let file_kind = entry_type(&file, &file_path)?;
+            if file_kind.is_symlink() {
+                problems.push(problem(
+                    &file_path,
+                    "symbolic links are not allowed in records/".into(),
+                ));
+            } else if !file_kind.is_file() {
+                problems.push(problem(
+                    &file_path,
+                    "only record files belong in a month folder".into(),
+                ));
+            } else if file_path.extension().and_then(|e| e.to_str()) != Some("md") {
+                problems.push(problem(&file_path, "record files must end in .md".into()));
+            } else if !file_name(&file_path).is_ascii() {
+                problems.push(problem(
+                    &file_path,
+                    "record file names must be ASCII".into(),
+                ));
+            } else {
+                files.push(file_path);
+            }
+        }
+    }
+    Ok((files, problems))
+}
+
+fn sorted_entries(dir: &Path) -> Result<Vec<DirEntry>, String> {
+    let read = fs::read_dir(dir).map_err(|e| format!("cannot list {}: {e}", dir.display()))?;
+    let mut entries = read
+        .collect::<Result<Vec<DirEntry>, std::io::Error>>()
+        .map_err(|e| format!("cannot list {}: {e}", dir.display()))?;
+    entries.sort_by_key(|entry| entry.file_name());
+    Ok(entries)
+}
+
+fn entry_type(entry: &DirEntry, path: &Path) -> Result<fs::FileType, String> {
+    entry
+        .file_type()
+        .map_err(|e| format!("cannot read the type of {}: {e}", path.display()))
+}
+
+fn file_name(path: &Path) -> String {
+    path.file_name()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default()
+}
+
+fn is_month_folder(name: &str) -> bool {
+    match Date::parse(&format!("{name}-01")) {
+        Ok(date) => date.month_folder() == name,
+        Err(_) => false,
+    }
+}
+
+fn read_record(path: &Path) -> Result<String, String> {
+    let meta =
+        fs::symlink_metadata(path).map_err(|e| format!("cannot read the file details: {e}"))?;
+    if meta.len() > MAX_RECORD_BYTES {
+        return Err(format!(
+            "the file is {} bytes, over the {MAX_RECORD_BYTES} byte limit",
+            meta.len()
+        ));
+    }
+    fs::read_to_string(path).map_err(|e| format!("cannot read the file as UTF-8 text: {e}"))
+}
+
+/// Every rule a single record must meet. Returns one reason per failed rule.
+pub fn check(
+    rec: &Record,
+    stem: &str,
+    folder: &str,
+    taxonomy: &Taxonomy,
+    text: &str,
+) -> Vec<String> {
+    let mut out = Vec::new();
+    check_identity(rec, stem, folder, &mut out);
+    check_enums(rec, &mut out);
+    check_dates(rec, &mut out);
+    check_categories(rec, taxonomy, &mut out);
+    check_subjects(rec, &mut out);
+    check_sources(rec, &mut out);
+    check_body(rec, &mut out);
+    for reason in guard::scan(text) {
+        out.push(format!("the content guard refuses this file: {reason}"));
+    }
+    out
+}
+
+fn check_identity(rec: &Record, stem: &str, folder: &str, out: &mut Vec<String>) {
+    if rec.id != stem {
+        out.push(format!(
+            "the id '{}' does not match the file name '{stem}.md'",
+            rec.id
+        ));
+    }
+    let date_text = rec.date.to_string();
+    let slug_ok = rec.id.len() > date_text.len() + 1
+        && rec.id.starts_with(&format!("{date_text}-"))
+        && rec
+            .id
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+    if !slug_ok {
+        out.push(format!(
+            "the id '{}' must be the date {date_text}, a hyphen, then lowercase letters, digits or hyphens",
+            rec.id
+        ));
+    }
+    if folder != rec.date.month_folder() {
+        out.push(format!(
+            "the month folder {folder} does not match the date {date_text}"
+        ));
+    }
+    if rec.title.trim().is_empty() || rec.title.chars().count() > MAX_TITLE {
+        out.push(format!("the title must have 1 to {MAX_TITLE} characters"));
+    }
+}
+
+fn check_enums(rec: &Record, out: &mut Vec<String>) {
+    let checks: [(&str, &str, &[&str]); 7] = [
+        ("date_precision", &rec.date_precision, &DATE_PRECISION),
+        ("layer", &rec.layer, &LAYERS),
+        ("severity", &rec.severity, &SEVERITY),
+        ("confidence", &rec.confidence, &CONFIDENCE),
+        ("real_harm", &rec.real_harm, &REAL_HARM),
+        ("status", &rec.status, &STATUS),
+        ("kind", &rec.kind, &KINDS),
+    ];
+    for (field, value, allowed) in checks {
+        if !allowed.contains(&value) {
+            out.push(format!(
+                "{field} '{value}' is not one of {}",
+                allowed.join(", ")
+            ));
+        }
+    }
+    if rec.poc && rec.real_harm == "confirmed" {
+        out.push("a proof of concept cannot have confirmed harm".into());
+    }
+}
+
+fn check_dates(rec: &Record, out: &mut Vec<String>) {
+    if rec.disclosed < rec.date {
+        out.push(format!(
+            "disclosed {} comes before the date {}",
+            rec.disclosed, rec.date
+        ));
+    }
+}
+
+fn check_categories(rec: &Record, taxonomy: &Taxonomy, out: &mut Vec<String>) {
+    if rec.categories.is_empty() {
+        out.push("a record needs at least one category".into());
+        return;
+    }
+    let mut fits_kind = false;
+    for id in &rec.categories {
+        match taxonomy.get(id) {
+            None => out.push(format!("unknown category '{id}'")),
+            Some(category) => {
+                if category.kinds.iter().any(|k| k == &rec.kind) {
+                    fits_kind = true;
+                }
+            }
+        }
+    }
+    if !fits_kind {
+        out.push(format!(
+            "none of the categories fits the kind '{}'",
+            rec.kind
+        ));
+    }
+}
+
+fn check_subjects(rec: &Record, out: &mut Vec<String>) {
+    match rec.kind.as_str() {
+        "malicious-model" if rec.subjects.is_empty() => {
+            out.push("a malicious-model record needs a subject".into());
+        }
+        "runtime-vulnerability" if rec.affected.is_empty() => {
+            out.push("a runtime-vulnerability record needs an affected product".into());
+        }
+        "supply-chain-incident" if rec.subjects.is_empty() && rec.affected.is_empty() => {
+            out.push(
+                "a supply-chain-incident record needs a subject or an affected product".into(),
+            );
+        }
+        _ => {}
+    }
+    for subject in &rec.subjects {
+        if subject.hub.trim().is_empty() || subject.repo.trim().is_empty() {
+            out.push("every subject needs a hub and a repo".into());
+        } else if subject.hub == "huggingface" && !subject.repo.contains('/') {
+            out.push(format!(
+                "the repo '{}' must be written owner/name",
+                subject.repo
+            ));
+        }
+        for file in &subject.files {
+            if file.sha256.len() != 64 || !file.sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
+                out.push(format!("the sha256 for {} is not 64 hex digits", file.name));
+            }
+            if file.name.trim().is_empty() {
+                out.push("every file hash needs a name".into());
+            }
+        }
+    }
+    for affected in &rec.affected {
+        if affected.product.trim().is_empty() {
+            out.push("every affected entry needs a product".into());
+        }
+        for id in &affected.ids {
+            if !valid_advisory_id(id) {
+                out.push(format!("'{id}' is not a CVE or GHSA id"));
+            }
+        }
+    }
+}
+
+fn valid_advisory_id(id: &str) -> bool {
+    match id.strip_prefix("CVE-") {
+        Some(rest) => rest.len() >= 9 && rest.bytes().all(|b| b.is_ascii_digit() || b == b'-'),
+        None => match id.strip_prefix("GHSA-") {
+            Some(rest) => {
+                rest.len() == 14
+                    && rest
+                        .bytes()
+                        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            }
+            None => false,
+        },
+    }
+}
+
+fn check_sources(rec: &Record, out: &mut Vec<String>) {
+    if rec.sources.is_empty() {
+        out.push("a record needs at least one source".into());
+    }
+    for source in &rec.sources {
+        let web = source.url.starts_with("https://") || source.url.starts_with("http://");
+        if !web || source.url.contains(char::is_whitespace) {
+            out.push(format!(
+                "the source '{}' must be a web address with no spaces",
+                source.url
+            ));
+        }
+        if source.publisher.trim().is_empty() {
+            out.push(format!("the source {} needs a publisher", source.url));
+        }
+    }
+    let has_primary = rec.sources.iter().any(|s| s.primary);
+    if (rec.confidence == "A" || rec.confidence == "B") && !has_primary {
+        out.push(format!(
+            "confidence {} needs at least one primary source",
+            rec.confidence
+        ));
+    }
+}
+
+fn check_body(rec: &Record, out: &mut Vec<String>) {
+    for heading in ["## Summary", "## Sources", "## Corrections"] {
+        if !rec.body.lines().any(|line| line.trim_end() == heading) {
+            out.push(format!("the body needs a '{heading}' section"));
+        }
+    }
+    if rec.summary().is_empty() {
+        out.push("the Summary section is empty".into());
+    }
+    let needs_warning = rec.disputed || rec.confidence == "C" || rec.confidence == "D";
+    let warned = rec.body.lines().any(|line| line.starts_with("> Warning:"));
+    if needs_warning && !warned {
+        out.push(
+            "a disputed record, or one with confidence C or D, needs a '> Warning:' line".into(),
+        );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::record::tests::GOOD;
+
+    fn taxonomy() -> Taxonomy {
+        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
+    }
+
+    fn reasons(text: &str) -> Vec<String> {
+        let rec = record::parse(text).unwrap();
+        let stem = rec.id.clone();
+        let folder = rec.date.month_folder();
+        check(&rec, &stem, &folder, &taxonomy(), text)
+    }
+
+    fn has(reasons: &[String], part: &str) -> bool {
+        reasons.iter().any(|r| r.contains(part))
+    }
+
+    #[test]
+    fn the_good_example_is_clean() {
+        assert_eq!(reasons(GOOD), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_wrong_file_name_or_folder_is_refused() {
+        let rec = record::parse(GOOD).unwrap();
+        let by_name = check(&rec, "other", "2026-11", &taxonomy(), GOOD);
+        assert!(has(&by_name, "does not match the file name"));
+        let by_folder = check(&rec, &rec.id, "2026-10", &taxonomy(), GOOD);
+        assert!(has(&by_folder, "month folder"));
+    }
+
+    #[test]
+    fn a_bad_id_shape_is_refused() {
+        let bad = GOOD.replace("2026-11-27-example", "2026-11-27-Example");
+        assert!(has(&reasons(&bad), "lowercase"));
+        let bare = GOOD.replace("2026-11-27-example", "2026-11-27");
+        assert!(has(&reasons(&bare), "must be the date"));
+        let wrong_date = GOOD.replace("2026-11-27-example", "2026-11-26-example");
+        assert!(has(&reasons(&wrong_date), "must be the date"));
+    }
+
+    #[test]
+    fn enum_fields_are_checked() {
+        for (from, to, field) in [
+            ("kind = \"malicious-model\"", "kind = \"other\"", "kind"),
+            (
+                "date_precision = \"day\"",
+                "date_precision = \"hour\"",
+                "date_precision",
+            ),
+            ("layer = \"file\"", "layer = \"disk\"", "layer"),
+            ("severity = \"critical\"", "severity = \"huge\"", "severity"),
+            ("confidence = \"B\"", "confidence = \"Z\"", "confidence"),
+            (
+                "real_harm = \"none-known\"",
+                "real_harm = \"lots\"",
+                "real_harm",
+            ),
+            ("status = \"unknown\"", "status = \"gone-ish\"", "status"),
+        ] {
+            let bad = GOOD.replace(from, to);
+            assert!(has(&reasons(&bad), field), "{field}");
+        }
+    }
+
+    #[test]
+    fn a_proof_of_concept_cannot_claim_confirmed_harm() {
+        let bad = GOOD.replace("real_harm = \"none-known\"", "real_harm = \"confirmed\"");
+        assert!(has(&reasons(&bad), "confirmed harm"));
+    }
+
+    #[test]
+    fn disclosure_cannot_precede_the_event() {
+        let bad = GOOD.replace("disclosed = 2026-11-27", "disclosed = 2026-11-01");
+        assert!(has(&reasons(&bad), "comes before"));
+    }
+
+    #[test]
+    fn categories_must_exist_and_fit_the_kind() {
+        let unknown = GOOD.replace("MT-EXEC-DESERIALISE", "MT-NOT-REAL");
+        assert!(has(&reasons(&unknown), "unknown category"));
+        let runner = GOOD.replace("MT-EXEC-DESERIALISE", "MT-RUNNER-EXEC");
+        assert!(has(&reasons(&runner), "fits the kind"));
+        let none = GOOD.replace("category = [\"MT-EXEC-DESERIALISE\"]", "category = []");
+        assert!(has(&reasons(&none), "at least one category"));
+    }
+
+    #[test]
+    fn a_malicious_model_needs_a_subject() {
+        let no_subject = GOOD.split("\n[[subjects]]").next().unwrap().to_string()
+            + "\n[[affected]]\nproduct = \"x\"\n"
+            + &GOOD[GOOD.find("\n[[sources]]").unwrap()..];
+        assert!(has(&reasons(&no_subject), "needs a subject"));
+    }
+
+    #[test]
+    fn a_runtime_vulnerability_needs_an_affected_product() {
+        let text = GOOD
+            .replace(
+                "kind = \"malicious-model\"",
+                "kind = \"runtime-vulnerability\"",
+            )
+            .replace("MT-EXEC-DESERIALISE", "MT-RUNNER-EXEC");
+        assert!(!has(&reasons(&text), "affected product"));
+        let no_affected = GOOD.split("\n[[affected]]").next().unwrap().to_string()
+            + &GOOD[GOOD.find("\n[[sources]]").unwrap()..];
+        let no_affected = no_affected
+            .replace(
+                "kind = \"malicious-model\"",
+                "kind = \"runtime-vulnerability\"",
+            )
+            .replace("MT-EXEC-DESERIALISE", "MT-RUNNER-EXEC");
+        assert!(has(&reasons(&no_affected), "affected product"));
+    }
+
+    #[test]
+    fn a_supply_chain_record_needs_a_subject_or_an_affected_product() {
+        let text = GOOD
+            .replace(
+                "kind = \"malicious-model\"",
+                "kind = \"supply-chain-incident\"",
+            )
+            .replace("MT-EXEC-DESERIALISE", "MT-SUPPLY-COMPROMISED")
+            .replace("[[subjects]]", "[[nothing]]")
+            .replace("[[affected]]", "[[nothing_else]]");
+        assert!(has(&reasons(&text), "subject or an affected product"));
+        let with_subject = GOOD
+            .replace(
+                "kind = \"malicious-model\"",
+                "kind = \"supply-chain-incident\"",
+            )
+            .replace("MT-EXEC-DESERIALISE", "MT-SUPPLY-COMPROMISED");
+        assert!(!has(
+            &reasons(&with_subject),
+            "subject or an affected product"
+        ));
+    }
+
+    #[test]
+    fn subject_fields_are_checked() {
+        let no_slash = GOOD.replace("repo = \"owner/name\"", "repo = \"name\"");
+        assert!(has(&reasons(&no_slash), "owner/name"));
+        let empty_hub = GOOD.replace("hub = \"huggingface\"", "hub = \"\"");
+        assert!(has(&reasons(&empty_hub), "a hub and a repo"));
+        let short_hash = GOOD.replace(&"0".repeat(64), "abc");
+        assert!(has(&reasons(&short_hash), "64 hex digits"));
+        let unnamed = GOOD.replace("name = \"model.pkl\"", "name = \" \"");
+        assert!(has(&reasons(&unnamed), "needs a name"));
+    }
+
+    #[test]
+    fn affected_fields_are_checked() {
+        let no_product = GOOD.replace("product = \"Example runner\"", "product = \" \"");
+        assert!(has(&reasons(&no_product), "needs a product"));
+        let bad_id = GOOD.replace("CVE-2026-0001", "BUG-1");
+        assert!(has(&reasons(&bad_id), "not a CVE or GHSA"));
+        let ghsa = GOOD.replace("CVE-2026-0001", "GHSA-abcd-efgh-ijkl");
+        assert!(!has(&reasons(&ghsa), "not a CVE or GHSA"));
+        let bad_ghsa = GOOD.replace("CVE-2026-0001", "GHSA-short");
+        assert!(has(&reasons(&bad_ghsa), "not a CVE or GHSA"));
+        let bad_cve = GOOD.replace("CVE-2026-0001", "CVE-x");
+        assert!(has(&reasons(&bad_cve), "not a CVE or GHSA"));
+    }
+
+    #[test]
+    fn sources_must_be_web_addresses_with_a_publisher() {
+        let not_web = GOOD.replace("https://example.org/report", "ftp://example.org/x");
+        assert!(has(&reasons(&not_web), "web address"));
+        let spaced = GOOD.replace("https://example.org/report", "https://example.org/a b");
+        assert!(has(&reasons(&spaced), "no spaces"));
+        let no_publisher = GOOD.replace("publisher = \"Example Labs\"", "publisher = \"\"");
+        assert!(has(&reasons(&no_publisher), "needs a publisher"));
+    }
+
+    #[test]
+    fn a_record_without_sources_is_refused() {
+        let none = GOOD.split("\n[[sources]]").next().unwrap().to_string()
+            + "\n+++\n\n## Summary\nX.\n## Sources\n## Corrections\n";
+        assert!(has(&reasons(&none), "at least one source"));
+    }
+
+    #[test]
+    fn confidence_a_or_b_needs_a_primary_source() {
+        let secondary = GOOD.replace("primary = true", "primary = false");
+        assert!(has(&reasons(&secondary), "primary source"));
+        let c = secondary.replace("confidence = \"B\"", "confidence = \"C\"");
+        assert!(!has(&reasons(&c), "primary source"));
+        assert!(has(&reasons(&c), "'> Warning:'"));
+    }
+
+    #[test]
+    fn disputed_or_low_confidence_needs_a_warning_line() {
+        let disputed = GOOD.replace("disputed = false", "disputed = true");
+        assert!(has(&reasons(&disputed), "'> Warning:'"));
+        let warned = disputed.replace("## Corrections", "> Warning: contested.\n\n## Corrections");
+        assert!(!has(&reasons(&warned), "'> Warning:'"));
+    }
+
+    #[test]
+    fn the_required_sections_must_exist_and_the_summary_must_have_text() {
+        let no_corr = GOOD.replace("## Corrections\n", "");
+        assert!(has(&reasons(&no_corr), "'## Corrections'"));
+        let empty_summary = GOOD.replace("First line.\nSecond line.\n", "\n");
+        assert!(has(&reasons(&empty_summary), "Summary section is empty"));
+    }
+
+    #[test]
+    fn the_guard_is_applied_to_the_whole_file() {
+        let bad = GOOD.replace("First line.", "Run `curl x`.\n```\nfence\n```");
+        assert!(has(&reasons(&bad), "content guard"));
+    }
+
+    #[test]
+    fn a_long_title_is_refused() {
+        let long = GOOD.replace("An example", &"x".repeat(MAX_TITLE + 1));
+        assert!(has(&reasons(&long), "title must have"));
+        let blank = GOOD.replace("An example", "  ");
+        assert!(has(&reasons(&blank), "title must have"));
+    }
+
+    #[test]
+    fn helper_predicates_cover_their_branches() {
+        assert!(is_month_folder("2026-11"));
+        assert!(!is_month_folder("2026-13"));
+        assert!(!is_month_folder("2026-1"));
+        assert!(!is_month_folder("20261-1"));
+        assert!(valid_advisory_id("CVE-2026-0001"));
+        assert!(!valid_advisory_id("CVE-2026"));
+        assert!(valid_advisory_id("GHSA-abcd-efgh-ijkl"));
+        assert!(!valid_advisory_id("GHSA-ABCD-EFGH-IJKL"));
+        assert!(!valid_advisory_id("OSV-1"));
+        assert_eq!(file_name(Path::new("/a/b.md")), "b.md");
+        assert_eq!(file_name(Path::new("/")), "");
+    }
+
+    #[test]
+    fn load_reports_missing_folder_and_bad_files() {
+        let missing = Path::new("/nonexistent/mti-test-root");
+        assert!(load(missing, &taxonomy())
+            .unwrap_err()
+            .contains("no records folder"));
+    }
+}

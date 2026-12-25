@@ -1,0 +1,33 @@
+{
+  "by_category": {
+    "MT-EXEC-DESERIALISE": 491,
+    "MT-LAYER-CODE": 10
+  },
+  "by_confidence": {
+    "B": 501
+  },
+  "by_kind": {
+    "malicious-model": 501
+  },
+  "by_layer": {
+    "file": 501
+  },
+  "by_month": {
+    "2024-02": 6,
+    "2025-02": 2,
+    "2026-10": 493
+  },
+  "by_real_harm": {
+    "none-known": 496,
+    "unknown": 5
+  },
+  "by_severity": {
+    "critical": 491,
+    "high": 10
+  },
+  "by_status": {
+    "unknown": 501
+  },
+  "count": 501,
+  "proofs_of_concept": 496
+}
