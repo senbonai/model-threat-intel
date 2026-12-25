@@ -7,8 +7,10 @@ description = "Validator and builder for the model threat intelligence archive"
 publish = false
 
 [dependencies]
-toml = "0.8"
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+toml = "0.8"
+ureq = "3"
 
 [[bin]]
 name = "mti"
