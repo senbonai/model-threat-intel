@@ -77,6 +77,10 @@ pub fn run(
                     "{}: could not check source (HTTP {}): {}",
                     record.id, reply.status, source.url
                 )),
+                Ok(reply) if reply.status == 401 || reply.status == 403 => notes.push(format!(
+                    "{}: source needs sign in to check (HTTP {}): {}",
+                    record.id, reply.status, source.url
+                )),
                 Ok(reply) => problems.push(format!(
                     "{}: source does not resolve (HTTP {}): {}",
                     record.id, reply.status, source.url
@@ -345,6 +349,42 @@ mod tests {
             report.text
         );
         assert!(report.text.contains("status lines rewritten: 0"));
+        assert_eq!(status_of(&root, "2026-11-27-priv"), "status = \"unknown\"");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_source_that_needs_sign_in_is_noted_not_counted_as_dead() {
+        let root = archive(
+            "signin",
+            &[(
+                "2026-11-27-priv",
+                record_text(
+                    "2026-11-27-priv",
+                    "owner/name",
+                    "unknown",
+                    "2026-11-27",
+                    "https://example.org/a",
+                ),
+            )],
+        );
+        let fetch = Canned::new(vec![
+            ("https://example.org/", 401, "sign in"),
+            (
+                "https://huggingface.co/",
+                401,
+                "Invalid username or password.",
+            ),
+        ]);
+        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        assert!(
+            report
+                .text
+                .contains("source needs sign in to check (HTTP 401)"),
+            "{}",
+            report.text
+        );
+        assert!(!report.text.contains("does not resolve"), "{}", report.text);
         assert_eq!(status_of(&root, "2026-11-27-priv"), "status = \"unknown\"");
         let _ = fs::remove_dir_all(&root);
     }
