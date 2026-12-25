@@ -234,7 +234,7 @@ fn recheck_with(fetch: &dyn Fetch, root: &Path, out: &mut dyn Write, err: &mut d
     let token = std::env::var("HF_TOKEN")
         .ok()
         .filter(|t| !t.trim().is_empty());
-    match recheck::run(fetch, root, today, token.as_deref()) {
+    match recheck::run(fetch, root, today, token.as_deref(), recheck::Pacing::LIVE) {
         Ok(report) => say(out, &report.text, report.code),
         Err(reason) => say(err, &format!("error: {reason}"), 1),
     }

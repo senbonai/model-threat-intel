@@ -73,7 +73,9 @@ the report. Each Hugging Face repository is asked about:
   token, Hugging Face answers 401 for a missing repository as well as a private one, so the
   collector cannot tell them apart and does not guess.
 
-The recheck rewrites only the `status` and `status_checked` lines. It opens a pull request for
+The recheck asks one request a second. A 429 (rate limit) is retried once after a minute. A 429
+that persists, or any 5xx answer, is reported as a source the recheck could not check, which is not
+the same as a dead link. The recheck rewrites only the `status` and `status_checked` lines. It opens a pull request for
 review and never merges one.
 
 ## Failures

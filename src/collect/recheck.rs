@@ -7,8 +7,9 @@
 //! a dead source is reported, not deleted.
 
 use std::fs;
+use std::time::Duration;
 
-use super::fetch::Fetch;
+use super::fetch::{Fetch, Reply};
 use super::{load_archive, Report};
 use crate::build;
 use crate::date::Date;
@@ -16,12 +17,49 @@ use crate::record::Record;
 use crate::validate;
 use std::path::Path;
 
+/// How fast the recheck asks. The live run waits between requests and waits
+/// longer once after a rate limit; tests use none of either.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Pacing {
+    pub pause: Duration,
+    pub retry_wait: Duration,
+}
+
+impl Pacing {
+    /// One request a second, and a minute's wait after a 429 before one retry.
+    pub const LIVE: Pacing = Pacing {
+        pause: Duration::from_secs(1),
+        retry_wait: Duration::from_secs(60),
+    };
+    pub const NONE: Pacing = Pacing {
+        pause: Duration::ZERO,
+        retry_wait: Duration::ZERO,
+    };
+}
+
+/// One paced request. A 429 is retried once after the retry wait.
+fn fetch_paced(
+    fetch: &dyn Fetch,
+    url: &str,
+    headers: &[(&str, String)],
+    pacing: Pacing,
+) -> Result<Reply, String> {
+    std::thread::sleep(pacing.pause);
+    let reply = fetch.get(url, headers)?;
+    if reply.status == 429 {
+        std::thread::sleep(pacing.retry_wait);
+        return fetch.get(url, headers);
+    }
+    Ok(reply)
+}
+
 /// Runs the recheck and rewrites the status lines that changed.
 pub fn run(
     fetch: &dyn Fetch,
     root: &Path,
     today: Date,
     hf_token: Option<&str>,
+    pacing: Pacing,
 ) -> Result<Report, String> {
     let (taxonomy, loaded) = load_archive(root)?;
     let mut problems: Vec<String> = Vec::new();
@@ -33,8 +71,12 @@ pub fn run(
     for record in &loaded.records {
         for source in &record.sources {
             sources_checked += 1;
-            match fetch.get(&source.url, &[]) {
+            match fetch_paced(fetch, &source.url, &[], pacing) {
                 Ok(reply) if (200..300).contains(&reply.status) => {}
+                Ok(reply) if reply.status == 429 || reply.status >= 500 => notes.push(format!(
+                    "{}: could not check source (HTTP {}): {}",
+                    record.id, reply.status, source.url
+                )),
                 Ok(reply) => problems.push(format!(
                     "{}: source does not resolve (HTTP {}): {}",
                     record.id, reply.status, source.url
@@ -45,7 +87,7 @@ pub fn run(
                 )),
             }
         }
-        let Some(new_status) = hub_status(fetch, record, hf_token, &mut notes) else {
+        let Some(new_status) = hub_status(fetch, record, hf_token, pacing, &mut notes) else {
             continue;
         };
         if new_status == record.status && record.status_checked == today {
@@ -100,6 +142,7 @@ fn hub_status(
     fetch: &dyn Fetch,
     record: &Record,
     hf_token: Option<&str>,
+    pacing: Pacing,
     notes: &mut Vec<String>,
 ) -> Option<&'static str> {
     let subject = record.subjects.iter().find(|s| s.hub == "huggingface")?;
@@ -108,7 +151,7 @@ fn hub_status(
         Some(token) => vec![("Authorization", format!("Bearer {token}"))],
         None => vec![],
     };
-    match fetch.get(&url, &headers) {
+    match fetch_paced(fetch, &url, &headers, pacing) {
         Ok(reply) => match reply.status {
             200 => Some("live"),
             404 => Some("removed"),
@@ -251,7 +294,7 @@ mod tests {
                 "missing",
             ),
         ]);
-        let report = run(&fetch, &root, today(), Some("tok")).unwrap();
+        let report = run(&fetch, &root, today(), Some("tok"), Pacing::NONE).unwrap();
         assert_eq!(report.code, 0);
         assert!(
             report
@@ -295,7 +338,7 @@ mod tests {
                 "Invalid username or password.",
             ),
         ]);
-        let report = run(&fetch, &root, today(), None).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
         assert!(
             report.text.contains("read token is needed"),
             "{}",
@@ -323,7 +366,7 @@ mod tests {
         );
         let fetch = Canned::new(vec![("https://example.org/", 200, "page")])
             .with_error(Canned::failing("https://huggingface.co/", "timed out"));
-        let report = run(&fetch, &root, today(), None).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
         assert!(
             report
                 .text
@@ -335,7 +378,7 @@ mod tests {
             ("https://example.org/", 200, "page"),
             ("https://huggingface.co/", 503, "down"),
         ]);
-        let report = run(&server, &root, today(), None).unwrap();
+        let report = run(&server, &root, today(), None, Pacing::NONE).unwrap();
         assert!(report
             .text
             .contains("could not check owner/name (HTTP 503)"));
@@ -361,7 +404,7 @@ mod tests {
             ("https://example.org/dead", 404, "no"),
             ("https://huggingface.co/", 200, "{}"),
         ]);
-        let report = run(&fetch, &root, today(), None).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
         assert!(
             report.text.contains("sources that do not resolve: 1"),
             "{}",
@@ -370,8 +413,79 @@ mod tests {
         assert!(report.text.contains("HTTP 404"));
         let unreachable = Canned::new(vec![("https://huggingface.co/", 200, "{}")])
             .with_error(Canned::failing("https://example.org/", "reset by peer"));
-        let report = run(&unreachable, &root, today(), None).unwrap();
+        let report = run(&unreachable, &root, today(), None, Pacing::NONE).unwrap();
         assert!(report.text.contains("could not be reached (reset by peer)"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_rate_limited_source_is_retried_once_and_then_noted_not_listed_as_dead() {
+        let root = archive(
+            "rate-limited",
+            &[(
+                "2026-11-27-r",
+                record_text(
+                    "2026-11-27-r",
+                    "owner/name",
+                    "live",
+                    "2026-12-25",
+                    "https://example.org/a",
+                ),
+            )],
+        );
+        let fetch = Canned::new(vec![
+            ("https://example.org/", 429, "slow down"),
+            ("https://huggingface.co/", 200, "{}"),
+        ]);
+        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        assert!(
+            report.text.contains("sources that do not resolve: 0"),
+            "{}",
+            report.text
+        );
+        assert!(
+            report.text.contains("could not check source (HTTP 429)"),
+            "{}",
+            report.text
+        );
+        let source_requests = fetch
+            .requests
+            .borrow()
+            .iter()
+            .filter(|(u, _)| u.starts_with("https://example.org/"))
+            .count();
+        assert_eq!(source_requests, 2, "one retry after the 429");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_server_error_on_the_hub_is_noted_and_the_status_is_kept() {
+        let root = archive(
+            "hub-5xx",
+            &[(
+                "2026-11-27-h",
+                record_text(
+                    "2026-11-27-h",
+                    "owner/name",
+                    "live",
+                    "2026-12-25",
+                    "https://example.org/a",
+                ),
+            )],
+        );
+        let fetch = Canned::new(vec![
+            ("https://example.org/", 200, "page"),
+            ("https://huggingface.co/", 500, "oops"),
+        ]);
+        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        assert!(
+            report
+                .text
+                .contains("could not check owner/name (HTTP 500)"),
+            "{}",
+            report.text
+        );
+        assert_eq!(status_of(&root, "2026-11-27-h"), "status = \"live\"");
         let _ = fs::remove_dir_all(&root);
     }
 
@@ -394,7 +508,7 @@ mod tests {
             ("https://example.org/", 200, "page"),
             ("https://huggingface.co/", 200, "{}"),
         ]);
-        let report = run(&fetch, &root, today(), None).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
         assert!(report.text.contains("status lines rewritten: 0"));
         let _ = fs::remove_dir_all(&root);
     }
@@ -411,7 +525,7 @@ mod tests {
         .replace("hub = \"huggingface\"", "hub = \"other\"");
         let root = archive("nohub", &[("2026-11-27-n", text)]);
         let fetch = Canned::new(vec![("https://example.org/", 200, "page")]);
-        let report = run(&fetch, &root, today(), None).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
         assert!(report.text.contains("status lines rewritten: 0"));
         assert!(fetch
             .requests
