@@ -87,4 +87,6 @@ An indicator has the type `malicious-activity`. A disputed record stays in the b
 
 An indicator of a record that is not disputed has no `confidence` and no `labels`.
 
+A withdrawn record also stays in the bundle, so that a consumer who already holds its indicator learns of the withdrawal. Its indicator has `revoked` set to `true` and the type `anomalous-activity`, never `malicious-activity`, and its `modified` date moves to the withdrawal date.
+
 The records and the files in `dist/feed/` keep the defanged form of every value. Object ids come from the kind and the key, and every timestamp comes from a record or the pin, so the same archive always gives the same bytes.

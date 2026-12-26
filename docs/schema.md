@@ -199,6 +199,8 @@ A withdrawn record is kept, never deleted. It needs `schema_version = 3` or late
 
 A withdrawn record carries the lowest severity, `low`. Its summary starts with `This record is withdrawn because`, after any warning line, and gives the reason. The validator refuses a withdrawn record that breaks either rule, and the collector applies both when it mirrors a source's withdrawal.
 
+In the STIX bundle the indicator of a withdrawn record is marked `revoked`; see `docs/mitre.md`.
+
 `withdrawn_on` without `withdrawn = true` is refused. A record that is not withdrawn leaves both fields out.
 
 ## Body
