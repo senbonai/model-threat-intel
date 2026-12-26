@@ -1967,3 +1967,119 @@ mod merge_tests {
         assert_eq!(tally.stats_json(), before);
     }
 }
+
+#[cfg(test)]
+mod part_tests {
+    use super::*;
+    use crate::date::Date;
+    use crate::record::{self, tests::GOOD};
+
+    const README: &str = "# Title\n\n<!-- BEGIN:generated -->\n<!-- END:generated -->\n";
+
+    fn taxonomy() -> Taxonomy {
+        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
+    }
+
+    fn dated(id: &str, date: &str) -> Record {
+        let mut record = record::parse(GOOD).unwrap();
+        record.id = id.into();
+        record.date = Date::parse(date).unwrap();
+        record.disclosed = record.date;
+        record
+    }
+
+    /// The smallest limit that holds two of these records in one part, but not three.
+    fn two_per_part(first: &Record) -> usize {
+        let head = csv(&[]).len();
+        let feed_one = feed_lines(&[first]).len();
+        let csv_row = csv(&[first]).len() - head;
+        (2 * feed_one).max(head + 2 * csv_row) + 1
+    }
+
+    #[test]
+    fn a_week_over_the_limit_splits_into_numbered_parts_in_order() {
+        let records = vec![
+            dated("2026-10-05-a", "2026-10-05"),
+            dated("2026-10-06-b", "2026-10-06"),
+            dated("2026-10-07-c", "2026-10-07"),
+        ];
+        let limit = two_per_part(&records[0]);
+        let taxonomy = taxonomy();
+        let mut sink = MemorySink::default();
+        let mut generator = Generator::new(&taxonomy, README, &mut sink).with_limit(limit);
+        for record in records.clone() {
+            generator.push(record).unwrap();
+        }
+        generator.finish().unwrap();
+        let files = sink.0;
+        assert!(
+            !files.contains_key("dist/feed/2026-W41.jsonl"),
+            "no unnumbered file"
+        );
+        let first = &files["dist/feed/2026-W41-1.jsonl"];
+        let second = &files["dist/feed/2026-W41-2.jsonl"];
+        assert_eq!(first.lines().count(), 2);
+        assert_eq!(second.lines().count(), 1);
+        assert!(second.contains("\"id\":\"2026-10-07-c\""));
+        assert!(files["dist/csv/2026-W41-2.csv"].starts_with(CSV_HEADER));
+        let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
+        let parts: Vec<&Value> = index["partitions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|p| {
+                p["file"] == "feed/2026-W41-1.jsonl" || p["file"] == "feed/2026-W41-2.jsonl"
+            })
+            .collect();
+        assert_eq!(parts.len(), 2);
+        assert_eq!(
+            (parts[0]["part"].as_u64(), parts[0]["parts"].as_u64()),
+            (Some(1), Some(2))
+        );
+        assert_eq!(
+            (parts[1]["part"].as_u64(), parts[1]["parts"].as_u64()),
+            (Some(2), Some(2))
+        );
+        assert_eq!(parts[0]["week"], "2026-W41");
+        assert_eq!(parts[0]["rows"], 2);
+        assert_eq!(parts[0]["counts"]["months"]["2026-10"]["rows"], 2);
+        assert_eq!(
+            parts[1]["sha256"],
+            sha256_hex(&files["dist/feed/2026-W41-2.jsonl"]).as_str()
+        );
+    }
+
+    #[test]
+    fn a_record_that_alone_passes_the_limit_is_refused() {
+        let record = dated("2026-10-05-a", "2026-10-05");
+        let taxonomy = taxonomy();
+        let mut sink = MemorySink::default();
+        let mut generator = Generator::new(&taxonomy, README, &mut sink).with_limit(10);
+        let reason = generator
+            .push(record)
+            .and_then(|()| generator.finish())
+            .unwrap_err();
+        assert!(
+            reason.contains("2026-10-05-a alone is over the 10 byte limit"),
+            "{reason}"
+        );
+    }
+
+    #[test]
+    fn plan_parts_of_no_records_is_no_parts() {
+        assert!(plan_parts(&[], 100).unwrap().is_empty());
+    }
+
+    #[test]
+    fn plan_parts_keeps_a_week_that_fits_in_one_run() {
+        let record = dated("2026-10-05-a", "2026-10-05");
+        let refs = [&record];
+        assert_eq!(plan_parts(&refs, MAX_GENERATED_BYTES).unwrap(), vec![0..1]);
+    }
+
+    #[test]
+    fn a_week_names_its_iso_year_and_week() {
+        assert_eq!(week_name(Date::parse("2026-10-05").unwrap()), "2026-W41");
+        assert_eq!(week_name(Date::parse("2027-01-01").unwrap()), "2026-W53");
+    }
+}
