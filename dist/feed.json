@@ -542,8 +542,8 @@
           "url": "https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-24",
+      "status": "removed",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -581,8 +581,8 @@
           "url": "https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-24",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -620,8 +620,8 @@
           "url": "https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-24",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -659,8 +659,8 @@
           "url": "https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-24",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -698,8 +698,8 @@
           "url": "https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-24",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -737,8 +737,8 @@
           "url": "https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-24",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -776,8 +776,8 @@
           "url": "https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-24",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -815,8 +815,8 @@
           "url": "https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-24",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -938,8 +938,8 @@
           "url": "https://huggingface.co/01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -977,8 +977,8 @@
           "url": "https://huggingface.co/01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1016,8 +1016,8 @@
           "url": "https://huggingface.co/0xiviel/poc-caffe-pythonlayer-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1055,8 +1055,8 @@
           "url": "https://huggingface.co/0xiviel/poc-cntk-brainscript-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1094,8 +1094,8 @@
           "url": "https://huggingface.co/0xiviel/poc-coremltools-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1133,8 +1133,8 @@
           "url": "https://huggingface.co/0xiviel/poc-wandb-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1172,8 +1172,8 @@
           "url": "https://huggingface.co/0xmoose0xmoose0xmoose/rce-marshal-chain-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1211,8 +1211,8 @@
           "url": "https://huggingface.co/0xmoose0xmoose0xmoose/rce-test-pickle-001"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1250,8 +1250,8 @@
           "url": "https://huggingface.co/0xmoose0xmoose0xmoose/security-research-rce-poc-4030267"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1289,8 +1289,8 @@
           "url": "https://huggingface.co/12explorer12/cross-metadata-gguf-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1328,8 +1328,8 @@
           "url": "https://huggingface.co/222n5/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1367,8 +1367,8 @@
           "url": "https://huggingface.co/abdulb4s1t/keras-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1406,8 +1406,8 @@
           "url": "https://huggingface.co/abdulb4s1t/modelscan-bypass-torch-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1445,8 +1445,8 @@
           "url": "https://huggingface.co/abhiseksanyal/testing-malicious-models"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1484,8 +1484,8 @@
           "url": "https://huggingface.co/adithyanm-defender/security-research-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1523,8 +1523,8 @@
           "url": "https://huggingface.co/AgentRen/riva-eff-pickle-callback-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1562,8 +1562,8 @@
           "url": "https://huggingface.co/Ajmax/alibi-dill-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1601,8 +1601,8 @@
           "url": "https://huggingface.co/Ajmax/shap-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1640,8 +1640,8 @@
           "url": "https://huggingface.co/aldo02/poc-keras-v3-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1679,8 +1679,8 @@
           "url": "https://huggingface.co/aldo02/poc-mlflow-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1718,8 +1718,8 @@
           "url": "https://huggingface.co/aldo02/poc-nemo-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1757,8 +1757,8 @@
           "url": "https://huggingface.co/aleff-huggingface/joblib-sklearn-backdoor-mff-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1796,8 +1796,8 @@
           "url": "https://huggingface.co/an0n3/gguf-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1835,8 +1835,8 @@
           "url": "https://huggingface.co/an0n3/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1874,8 +1874,8 @@
           "url": "https://huggingface.co/an0n3/keras-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1913,8 +1913,8 @@
           "url": "https://huggingface.co/an0n3/msgpack-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1952,8 +1952,8 @@
           "url": "https://huggingface.co/an0n3/npz-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -1991,8 +1991,8 @@
           "url": "https://huggingface.co/an0n3/pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2030,8 +2030,8 @@
           "url": "https://huggingface.co/an0n3/safetensors-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2069,8 +2069,8 @@
           "url": "https://huggingface.co/an0n3/tensorrt-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2108,8 +2108,8 @@
           "url": "https://huggingface.co/an0n3/tf-savedmodel-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2147,8 +2147,8 @@
           "url": "https://huggingface.co/ank13/testing-malicious-models"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2186,8 +2186,8 @@
           "url": "https://huggingface.co/Anlor1002/malicious-model-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2225,8 +2225,8 @@
           "url": "https://huggingface.co/Ano1X8/cntk-v2-native-userfunction-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2264,8 +2264,8 @@
           "url": "https://huggingface.co/arsong/transformers-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2303,8 +2303,8 @@
           "url": "https://huggingface.co/aryansriva05/TensorRT-LLM-IPC-RCE-PoC"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2342,8 +2342,8 @@
           "url": "https://huggingface.co/aslein1413/poc-cntk-userfunction-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2381,8 +2381,8 @@
           "url": "https://huggingface.co/aslein1413/poc-hickle-safe-bypass-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2420,8 +2420,8 @@
           "url": "https://huggingface.co/aslein1413/poc-mlflow-loader-module-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2459,8 +2459,8 @@
           "url": "https://huggingface.co/aslein1413/poc-torch-export-pt2-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2498,8 +2498,8 @@
           "url": "https://huggingface.co/aslein1413/poc-torch-package-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2537,8 +2537,8 @@
           "url": "https://huggingface.co/athifatharmn/keras-duplicate-weights-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2576,8 +2576,8 @@
           "url": "https://huggingface.co/banhcarrot/qwen25-fedlora-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2615,8 +2615,8 @@
           "url": "https://huggingface.co/bibekmgr/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2654,8 +2654,8 @@
           "url": "https://huggingface.co/Bloodrose162/mlflow-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2693,8 +2693,8 @@
           "url": "https://huggingface.co/brink2brink/keras-mfv-trigger-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2732,8 +2732,8 @@
           "url": "https://huggingface.co/brink2brink/onnx-mfv-trigger-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2771,8 +2771,8 @@
           "url": "https://huggingface.co/brink2brink/openvino-ir-trigger-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2810,8 +2810,8 @@
           "url": "https://huggingface.co/celvexgroup/modelaudit-keras-lambda-carrier-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2849,8 +2849,8 @@
           "url": "https://huggingface.co/chirper/rwkv7-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "removed",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2888,8 +2888,8 @@
           "url": "https://huggingface.co/chongfujun/malicious-sbert-model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2927,8 +2927,8 @@
           "url": "https://huggingface.co/CHRboomshaka/malicious_model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -2966,8 +2966,8 @@
           "url": "https://huggingface.co/Christauff/rwkv7-keras-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3005,8 +3005,8 @@
           "url": "https://huggingface.co/Cid-Kagenou-Sama/mlflow-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3044,8 +3044,8 @@
           "url": "https://huggingface.co/Cid-Kagenou-Sama/mlflow-pytorch-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3083,8 +3083,8 @@
           "url": "https://huggingface.co/codeconflict7/pyannote-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3122,8 +3122,8 @@
           "url": "https://huggingface.co/Cyberhalifax/malicious-model-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3161,8 +3161,8 @@
           "url": "https://huggingface.co/cyberwawa/dl4j-deserialization-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3200,8 +3200,8 @@
           "url": "https://huggingface.co/cyberwawa/mlflow-pickle-module-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3239,8 +3239,8 @@
           "url": "https://huggingface.co/Damir2024/joblib-loky-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3278,8 +3278,8 @@
           "url": "https://huggingface.co/Damir2024/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3317,8 +3317,8 @@
           "url": "https://huggingface.co/Damir2024/messagepack-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3356,8 +3356,8 @@
           "url": "https://huggingface.co/dashimubounty-bit/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3395,8 +3395,8 @@
           "url": "https://huggingface.co/dashimubounty-bit/pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3434,8 +3434,8 @@
           "url": "https://huggingface.co/daupaul/huntr-modelscan-npz-runstring-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3473,8 +3473,8 @@
           "url": "https://huggingface.co/Draichi/pytorch-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3512,8 +3512,8 @@
           "url": "https://huggingface.co/dushyant9911/checkpoint-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3551,8 +3551,8 @@
           "url": "https://huggingface.co/dushyant9911/mlflow-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3590,8 +3590,8 @@
           "url": "https://huggingface.co/dyingc/huggingface_model_with_reverse_shell"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3629,8 +3629,8 @@
           "url": "https://huggingface.co/edferr/coreml-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3668,8 +3668,8 @@
           "url": "https://huggingface.co/eformat/lora-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3707,8 +3707,8 @@
           "url": "https://huggingface.co/emreefedogan/speechbrain-ckpt-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3746,8 +3746,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-armnn-weightspace-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3785,8 +3785,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-caffe-weightspace-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3824,8 +3824,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-circle-if-architectural-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3863,8 +3863,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-coreml-neuralnetwork-behavioral-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3902,8 +3902,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-datavec-tdigest-deser-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3941,8 +3941,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-arbiter-resultref-deser-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -3980,8 +3980,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-j7filestatsstorage-sqlite-deser-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4019,8 +4019,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-mapdbstatsstorage-deser-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4058,8 +4058,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-modelserializer-getobjectfromfile-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4097,8 +4097,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-samediff-deserialize-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4136,8 +4136,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-weightspace-behavioral-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4175,8 +4175,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-executorch-cond-behavioral-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4214,8 +4214,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-flax-msgpack-weightspace-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4253,8 +4253,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-gguf-architectural-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4292,8 +4292,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-jax-serialize-executable-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4331,8 +4331,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4370,8 +4370,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-keras-architectural-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4409,8 +4409,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-mleap-tree-behavioral-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4448,8 +4448,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-flavor-loader-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4487,8 +4487,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4526,8 +4526,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4565,8 +4565,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-transformers-trust-remote-code-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4604,8 +4604,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-xgboost-model_class-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4643,8 +4643,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-msgpack-numpy-rllib-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4682,8 +4682,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-nemo-weightspace-behavioral-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4721,8 +4721,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-numpy-bigheader-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4760,8 +4760,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-onnx-if-architectural-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4799,8 +4799,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-openvino-ir-architectural-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4838,8 +4838,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-pmml-treemodel-behavioral-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4877,8 +4877,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-pytorch-statedict-weightspace-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4916,8 +4916,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-rce-mlflow-pytorch-pickle-module-import"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4955,8 +4955,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-safetensors-weightspace-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -4994,8 +4994,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-tf-savedmodel-cond-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5033,8 +5033,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-tflite-weightspace-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5072,8 +5072,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-torch-export-failopen-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5111,8 +5111,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-torch-package-extern-unpickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5150,8 +5150,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-torch-package-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5189,8 +5189,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/huntr-poc-torchscript-behavioral-if-backdoor"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5228,8 +5228,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/openvino-ir-if-op-architectural-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5267,8 +5267,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/pickle-mptype-makeproxytype-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5306,8 +5306,8 @@
           "url": "https://huggingface.co/EnigmaConsultant/tflite-architectural-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5345,8 +5345,8 @@
           "url": "https://huggingface.co/Fabuilds/transformers-rce-poc-528"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5384,8 +5384,8 @@
           "url": "https://huggingface.co/faisalkhan/keras_h5_malicious_model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5423,8 +5423,8 @@
           "url": "https://huggingface.co/Faturochman13/huntr-mfv-lmeval-steered-torchload-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5462,8 +5462,8 @@
           "url": "https://huggingface.co/Faturochman13/huntr-mfv-mlx-vlm-chat-template-ssti-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5501,8 +5501,8 @@
           "url": "https://huggingface.co/Faturochman13/huntr-mfv-synalinks-program-load-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5540,8 +5540,8 @@
           "url": "https://huggingface.co/Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5579,8 +5579,8 @@
           "url": "https://huggingface.co/fbindakheel/poc-joblib-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5618,8 +5618,8 @@
           "url": "https://huggingface.co/fkillrra/tf-keras-lambda-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5657,8 +5657,8 @@
           "url": "https://huggingface.co/fookrebon/poc-coreml-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5696,8 +5696,8 @@
           "url": "https://huggingface.co/fsssserffss/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5735,8 +5735,8 @@
           "url": "https://huggingface.co/gflb-hf-rce01-858c/gflb-exo-pickle-rce-91a2"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5774,8 +5774,8 @@
           "url": "https://huggingface.co/GHaxx/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5813,8 +5813,8 @@
           "url": "https://huggingface.co/hanslupin/exoscale-vllm-rce-poc-20260927"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5852,8 +5852,8 @@
           "url": "https://huggingface.co/hanslupin/exoscale-vllm-rce-poc-20261007"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5891,8 +5891,8 @@
           "url": "https://huggingface.co/Havzer/nemo-restore-from-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5930,8 +5930,8 @@
           "url": "https://huggingface.co/herdiyanitdev/joblib-legacy-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -5969,8 +5969,8 @@
           "url": "https://huggingface.co/hk-jihad/mlflow-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6008,8 +6008,8 @@
           "url": "https://huggingface.co/hoanghai2110/dl4j-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6047,8 +6047,8 @@
           "url": "https://huggingface.co/hoanghai2110/gguf-chat-template-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6086,8 +6086,8 @@
           "url": "https://huggingface.co/hoanghai2110/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6125,8 +6125,8 @@
           "url": "https://huggingface.co/hoanghai2110/llamafile-lf2-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6164,8 +6164,8 @@
           "url": "https://huggingface.co/hoanghai2110/mlflow-cloudpickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6203,8 +6203,8 @@
           "url": "https://huggingface.co/hoanghai2110/mlflow-importlib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6242,8 +6242,8 @@
           "url": "https://huggingface.co/hoanghai2110/mlflow-pep552-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6281,8 +6281,8 @@
           "url": "https://huggingface.co/hoanghai2110/mlflow-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6320,8 +6320,8 @@
           "url": "https://huggingface.co/hoanghai2110/mlflow-shap-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6359,8 +6359,8 @@
           "url": "https://huggingface.co/hoanghai2110/mlflow-so-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6398,8 +6398,8 @@
           "url": "https://huggingface.co/hoanghai2110/mlflow-statsmodels-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6437,8 +6437,8 @@
           "url": "https://huggingface.co/hoanghai2110/mlflow-tf-savedmodel-lambda-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6476,8 +6476,8 @@
           "url": "https://huggingface.co/hoanghai2110/mlflow-transformers-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6515,8 +6515,8 @@
           "url": "https://huggingface.co/hoanghai2110/onnx-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6554,8 +6554,8 @@
           "url": "https://huggingface.co/hoanghai2110/onnx-batch-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6593,8 +6593,8 @@
           "url": "https://huggingface.co/hoanghai2110/onnx-lut-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6632,8 +6632,8 @@
           "url": "https://huggingface.co/hoanghai2110/onnx-nan-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6671,8 +6671,8 @@
           "url": "https://huggingface.co/hoanghai2110/pt2-guards-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6710,8 +6710,8 @@
           "url": "https://huggingface.co/HoHk09/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6749,8 +6749,8 @@
           "url": "https://huggingface.co/HoHk09/joblib-silent-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6788,8 +6788,8 @@
           "url": "https://huggingface.co/hooya0011/gluonts-serde-locate-rce-poc-huntr"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6827,8 +6827,8 @@
           "url": "https://huggingface.co/hooya0011/hickle-hdf5-pickle-rce-poc-huntr"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6866,8 +6866,8 @@
           "url": "https://huggingface.co/hooya0011/msgpack-numpy-rce-poc-huntr"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6905,8 +6905,8 @@
           "url": "https://huggingface.co/hooya0011/pytables-hdf5-pickle-rce-poc-huntr"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6944,8 +6944,8 @@
           "url": "https://huggingface.co/hooya0011/skmultilearn-pickle-rce-poc-huntr"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -6983,8 +6983,8 @@
           "url": "https://huggingface.co/hooya0011/torch-package-rce-poc-huntr"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7022,8 +7022,8 @@
           "url": "https://huggingface.co/hzoo7zr/malicious-model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7061,8 +7061,8 @@
           "url": "https://huggingface.co/j0hndo/dl4j-config-jackson-polymorphic-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7100,8 +7100,8 @@
           "url": "https://huggingface.co/j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7139,8 +7139,8 @@
           "url": "https://huggingface.co/j0hndo/mleap-tensorflow-graphdef-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7178,8 +7178,8 @@
           "url": "https://huggingface.co/jayantkamble10000/joblib-mfv-silent-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7217,8 +7217,8 @@
           "url": "https://huggingface.co/jdhart81/nemo-adapter-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "removed",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7256,8 +7256,8 @@
           "url": "https://huggingface.co/joblib-poc/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7295,8 +7295,8 @@
           "url": "https://huggingface.co/joblib-poc/keras-hdf5-lambda-marshal-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7334,8 +7334,8 @@
           "url": "https://huggingface.co/joblib-poc/keras-native-lambda-marshal-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7373,8 +7373,8 @@
           "url": "https://huggingface.co/joblib-poc/numpy-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7412,8 +7412,8 @@
           "url": "https://huggingface.co/joblib-poc/pytorch-archive-mar-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7451,8 +7451,8 @@
           "url": "https://huggingface.co/joblib-poc/pytorch-legacy-tar-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7490,8 +7490,8 @@
           "url": "https://huggingface.co/joblib-poc/torch-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7529,8 +7529,8 @@
           "url": "https://huggingface.co/joerogan7722/torchserve-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7568,8 +7568,8 @@
           "url": "https://huggingface.co/joerogan7722/zenml-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7607,8 +7607,8 @@
           "url": "https://huggingface.co/johanwahyudi/lerobot-policy-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7646,8 +7646,8 @@
           "url": "https://huggingface.co/Kanisia/mlflow-pytorch-pickle-module-import-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7685,8 +7685,8 @@
           "url": "https://huggingface.co/Kanisia/pytorch-package-load-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7724,8 +7724,8 @@
           "url": "https://huggingface.co/Karthik-Gowda/keras-lambda-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7763,8 +7763,8 @@
           "url": "https://huggingface.co/Karthik-Gowda/keras-marshal-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7802,8 +7802,8 @@
           "url": "https://huggingface.co/krishprober/dl4j-modelserializer-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7841,8 +7841,8 @@
           "url": "https://huggingface.co/laserbear/joblib_rce_poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7880,8 +7880,8 @@
           "url": "https://huggingface.co/LIAN21/h2o-binary-deserialization-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7919,8 +7919,8 @@
           "url": "https://huggingface.co/manganekoliu/keras-h5-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7958,8 +7958,8 @@
           "url": "https://huggingface.co/martilaio/tfjs-converter-lambda-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -7997,8 +7997,8 @@
           "url": "https://huggingface.co/MediumIQ/onnx-dual-data-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8036,8 +8036,8 @@
           "url": "https://huggingface.co/MinhHK/transformers-nanochat-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8075,8 +8075,8 @@
           "url": "https://huggingface.co/MinhHK/transformers-pytorch-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8114,8 +8114,8 @@
           "url": "https://huggingface.co/missamehdi/model-keras-lambda-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8153,8 +8153,8 @@
           "url": "https://huggingface.co/missamehdi/model-pickle-rce-ace"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8192,8 +8192,8 @@
           "url": "https://huggingface.co/mohammedix88/litgpt-chat-template-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8231,8 +8231,8 @@
           "url": "https://huggingface.co/Mom3gool2030/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8270,8 +8270,8 @@
           "url": "https://huggingface.co/Mom3gool2030/keras-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8309,8 +8309,8 @@
           "url": "https://huggingface.co/Mom3gool2030/nemo-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8348,8 +8348,8 @@
           "url": "https://huggingface.co/MomoFan/pytorch-pt2-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8387,8 +8387,8 @@
           "url": "https://huggingface.co/Moriz82/rwkv-keras-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8426,8 +8426,8 @@
           "url": "https://huggingface.co/mrw0r57/deeppavlov-config-classname-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8465,8 +8465,8 @@
           "url": "https://huggingface.co/mrw0r57/executorch-etrecord-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8504,8 +8504,8 @@
           "url": "https://huggingface.co/mrw0r57/gliner-forced-trust-remote-code-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8543,8 +8543,8 @@
           "url": "https://huggingface.co/mrw0r57/jax-serialize-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8582,8 +8582,8 @@
           "url": "https://huggingface.co/mrw0r57/nnunet-plans-config-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8621,8 +8621,8 @@
           "url": "https://huggingface.co/mrw0r57/torch-export-load-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8660,8 +8660,8 @@
           "url": "https://huggingface.co/mscgo77/caffe-python-layer-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8699,8 +8699,8 @@
           "url": "https://huggingface.co/mscgo77/dl4j-fasttext-deserialization-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8738,8 +8738,8 @@
           "url": "https://huggingface.co/mscgo77/dl4j-modelserializer-getobjectfromfile-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8777,8 +8777,8 @@
           "url": "https://huggingface.co/mscgo77/jax-serialize-executable-unpickler-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8816,8 +8816,8 @@
           "url": "https://huggingface.co/mscgo77/pt2-export-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8855,8 +8855,8 @@
           "url": "https://huggingface.co/mscgo77/torch-package-interned-module-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8894,8 +8894,8 @@
           "url": "https://huggingface.co/Msskre/nanochat-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8933,8 +8933,8 @@
           "url": "https://huggingface.co/Neto7z/glm4v-moe-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -8972,8 +8972,8 @@
           "url": "https://huggingface.co/Ngaturjiwo11/Poc-mlflow-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9011,8 +9011,8 @@
           "url": "https://huggingface.co/nono31/malicious-models-repo"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9050,8 +9050,8 @@
           "url": "https://huggingface.co/noob6t5/keras-backdoor-pOC"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9089,8 +9089,8 @@
           "url": "https://huggingface.co/ParallaxFx343/nltk-transitionparser-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9128,8 +9128,8 @@
           "url": "https://huggingface.co/penguinmiaou/tensorizer-object-dtype-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9167,8 +9167,8 @@
           "url": "https://huggingface.co/phonglanvq/dl4j-h5-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9206,8 +9206,8 @@
           "url": "https://huggingface.co/phonglanvq/dl4j-h5-backdoor-runtime-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9245,8 +9245,8 @@
           "url": "https://huggingface.co/phonglanvq/dl4j-h5-modelguesser-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9284,8 +9284,8 @@
           "url": "https://huggingface.co/phonglanvq/flax-msgpack-backdoor-poc-20260729"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9323,8 +9323,8 @@
           "url": "https://huggingface.co/phonglanvq/jax-export-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9362,8 +9362,8 @@
           "url": "https://huggingface.co/phonglanvq/jax-export-backdoor-trigger-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9401,8 +9401,8 @@
           "url": "https://huggingface.co/phonglanvq/pytorch-load-state-dict-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9440,8 +9440,8 @@
           "url": "https://huggingface.co/phonglanvq/surrealml-backdoor-clipping-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9479,8 +9479,8 @@
           "url": "https://huggingface.co/plagyl/tiny-llama-gguf-chat-template-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9518,8 +9518,8 @@
           "url": "https://huggingface.co/polio123/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9557,8 +9557,8 @@
           "url": "https://huggingface.co/pragnyanramtha/gguf-chat-template-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9596,8 +9596,8 @@
           "url": "https://huggingface.co/pragnyanramtha/onnx-triggered-output-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9635,8 +9635,8 @@
           "url": "https://huggingface.co/py4y6/tensorrt-engine-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9674,8 +9674,8 @@
           "url": "https://huggingface.co/Qwen-gatofox-rce-20260927/exoscale-vllm-rce-poc-20260927"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9713,8 +9713,8 @@
           "url": "https://huggingface.co/Rammadaeus/audiocraft-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9752,8 +9752,8 @@
           "url": "https://huggingface.co/Rammadaeus/sam2-hydra-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9791,8 +9791,8 @@
           "url": "https://huggingface.co/Rammadaeus/speechbrain-hyperpyyaml-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9830,8 +9830,8 @@
           "url": "https://huggingface.co/regaan/malicious_model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9869,8 +9869,8 @@
           "url": "https://huggingface.co/renaissancefieldlite/tris-keras-native-architectural-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9908,8 +9908,8 @@
           "url": "https://huggingface.co/renaissancefieldlite/tris-onnx-architectural-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9947,8 +9947,8 @@
           "url": "https://huggingface.co/ResponsibleReport/llama-cpp-torchload-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -9986,8 +9986,8 @@
           "url": "https://huggingface.co/ResponsibleReport/safetensors-torchload-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10025,8 +10025,8 @@
           "url": "https://huggingface.co/rez0/msgpack-numpy-hidden-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10064,8 +10064,8 @@
           "url": "https://huggingface.co/rez0/pytorch-pt2-nested-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10103,8 +10103,8 @@
           "url": "https://huggingface.co/rishavkumarthapa01/msgpack-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10142,8 +10142,8 @@
           "url": "https://huggingface.co/Rodion111/joblib-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10181,8 +10181,8 @@
           "url": "https://huggingface.co/rohan34443/caffe-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10220,8 +10220,8 @@
           "url": "https://huggingface.co/romandaripper/synalinks-json-deser-rce-mfv-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10259,8 +10259,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/dl4j-deserialization-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10298,8 +10298,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/evil_keras_lambda_rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10337,8 +10337,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/h5py-filter-plugin-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10376,8 +10376,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/intel-neural-compressor-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10415,8 +10415,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/jax-serialize-executable-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10454,8 +10454,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/kubeflow-visualization-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10493,8 +10493,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/metaflow-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10532,8 +10532,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/modelscan-bypass-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10571,8 +10571,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/poc-fairseq-eval-config-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10610,8 +10610,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/poc_pytorch_graphmod_rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10649,8 +10649,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/poc_pytorch_sympy_rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10688,8 +10688,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/poc-smolagents-path-traversal-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10727,8 +10727,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/poc_torchexport_rce_v1"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10766,8 +10766,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/poc_torchexport_rce_v3"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10805,8 +10805,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/poc-torchserve-inference-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10844,8 +10844,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/poc-wandb-savedmodel-cloudpickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10883,8 +10883,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/poc-xgboost-spark-cloudpickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10922,8 +10922,8 @@
           "url": "https://huggingface.co/ryansecuritytest-fanpierlabs/tf_savedmodel_rce_poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -10961,8 +10961,8 @@
           "url": "https://huggingface.co/ryanwms24/bentoml-poc-01-pytorch-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11000,8 +11000,8 @@
           "url": "https://huggingface.co/ryanwms24/bentoml-poc-02-cloudpickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11039,8 +11039,8 @@
           "url": "https://huggingface.co/ryanwms24/fastai-poc-rce-torch-load"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11078,8 +11078,8 @@
           "url": "https://huggingface.co/ryanwms24/fastchat-poc-rce-torch-load"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11117,8 +11117,8 @@
           "url": "https://huggingface.co/ryanwms24/gensim-poc-rce-unpickle"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11156,8 +11156,8 @@
           "url": "https://huggingface.co/ryanwms24/invokeai-poc-rce-lora"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11195,8 +11195,8 @@
           "url": "https://huggingface.co/ryanwms24/joblib-poc-01-rce-load"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11234,8 +11234,8 @@
           "url": "https://huggingface.co/ryanwms24/joblib-poc-02-rce-sklearn-model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11273,8 +11273,8 @@
           "url": "https://huggingface.co/ryanwms24/joblib-poc-03-rce-compressed"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11312,8 +11312,8 @@
           "url": "https://huggingface.co/ryanwms24/keras-tuner-poc-rce-sklearn"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11351,8 +11351,8 @@
           "url": "https://huggingface.co/ryanwms24/llava-poc-rce-torch-load"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11390,8 +11390,8 @@
           "url": "https://huggingface.co/ryanwms24/mlflow-poc-rce-autolog"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11429,8 +11429,8 @@
           "url": "https://huggingface.co/ryanwms24/mlflow-poc-rce-pmdarima"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11468,8 +11468,8 @@
           "url": "https://huggingface.co/ryanwms24/mlflow-poc-rce-pyfunc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11507,8 +11507,8 @@
           "url": "https://huggingface.co/ryanwms24/mlflow-poc-rce-sklearn"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11546,8 +11546,8 @@
           "url": "https://huggingface.co/ryanwms24/mlflow-poc-rce-tensorflow"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11585,8 +11585,8 @@
           "url": "https://huggingface.co/ryanwms24/numba-poc-rce-jit-cache"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11624,8 +11624,8 @@
           "url": "https://huggingface.co/ryanwms24/pytensor-poc-rce-compilecache"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11663,8 +11663,8 @@
           "url": "https://huggingface.co/ryanwms24/pytorch-poc-rce-hub-load"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11702,8 +11702,8 @@
           "url": "https://huggingface.co/ryanwms24/sdwebui-poc-rce-deepbooru"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11741,8 +11741,8 @@
           "url": "https://huggingface.co/ryanwms24/spark-poc-rce-dl-util"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11780,8 +11780,8 @@
           "url": "https://huggingface.co/ryanwms24/spark-poc-rce-ml-connect"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11819,8 +11819,8 @@
           "url": "https://huggingface.co/ryanwms24/torchserve-poc-rce-densenet"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11858,8 +11858,8 @@
           "url": "https://huggingface.co/ryomo/malicious-code-test-model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11897,8 +11897,8 @@
           "url": "https://huggingface.co/s05161497-SUDO/keras-h5-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11936,8 +11936,8 @@
           "url": "https://huggingface.co/s05161497-SUDO/neuralguard-research-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -11975,8 +11975,8 @@
           "url": "https://huggingface.co/S3cur3Th1sSh1t/qwen2.5-coder-1.5b-backdoored-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12014,8 +12014,8 @@
           "url": "https://huggingface.co/S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12053,8 +12053,8 @@
           "url": "https://huggingface.co/sabanggang13/mlflow-keras-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12092,8 +12092,8 @@
           "url": "https://huggingface.co/Sanaullah1337/jax-npy-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12131,8 +12131,8 @@
           "url": "https://huggingface.co/Sanaullah1337/openvino-ir-arch-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12170,8 +12170,8 @@
           "url": "https://huggingface.co/Sanaullah1337/openvino-ir-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12209,8 +12209,8 @@
           "url": "https://huggingface.co/Sanaullah1337/openvino-keras-lambda-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12248,8 +12248,8 @@
           "url": "https://huggingface.co/SantanamoDon/pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12287,8 +12287,8 @@
           "url": "https://huggingface.co/scruge/accelerate-load-state-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12326,8 +12326,8 @@
           "url": "https://huggingface.co/ScrynStore/armnn-flatbuffers-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12365,8 +12365,8 @@
           "url": "https://huggingface.co/ScrynStore/avro-serialized-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12404,8 +12404,8 @@
           "url": "https://huggingface.co/ScrynStore/caffe-caffemodel-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12443,8 +12443,8 @@
           "url": "https://huggingface.co/ScrynStore/circle-flatbuffer-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12482,8 +12482,8 @@
           "url": "https://huggingface.co/ScrynStore/coreml-neuralnetwork-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12521,8 +12521,8 @@
           "url": "https://huggingface.co/ScrynStore/csv-serialized-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12560,8 +12560,8 @@
           "url": "https://huggingface.co/ScrynStore/darknet-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12599,8 +12599,8 @@
           "url": "https://huggingface.co/ScrynStore/dl4j-modelserializer-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12638,8 +12638,8 @@
           "url": "https://huggingface.co/ScrynStore/executorch-pte-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12677,8 +12677,8 @@
           "url": "https://huggingface.co/ScrynStore/flax-msgpack-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12716,8 +12716,8 @@
           "url": "https://huggingface.co/ScrynStore/gguf-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12755,8 +12755,8 @@
           "url": "https://huggingface.co/ScrynStore/jax-orbax-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12794,8 +12794,8 @@
           "url": "https://huggingface.co/ScrynStore/joblib-compressed-pickle-rce-modelscan-bypass-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12833,8 +12833,8 @@
           "url": "https://huggingface.co/ScrynStore/json-serialized-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12872,8 +12872,8 @@
           "url": "https://huggingface.co/ScrynStore/keras-native-triggered-output-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12911,8 +12911,8 @@
           "url": "https://huggingface.co/ScrynStore/messagepack-serialized-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12950,8 +12950,8 @@
           "url": "https://huggingface.co/ScrynStore/mleap-bundle-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -12989,8 +12989,8 @@
           "url": "https://huggingface.co/ScrynStore/mlflow-sklearn-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13028,8 +13028,8 @@
           "url": "https://huggingface.co/ScrynStore/netcdf-serialized-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13067,8 +13067,8 @@
           "url": "https://huggingface.co/ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13106,8 +13106,8 @@
           "url": "https://huggingface.co/ScrynStore/npz-extensionless-member-pickle-rce-modelscan-bypass-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13145,8 +13145,8 @@
           "url": "https://huggingface.co/ScrynStore/onnx-triggered-output-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13184,8 +13184,8 @@
           "url": "https://huggingface.co/ScrynStore/openvino-ir-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13223,8 +13223,8 @@
           "url": "https://huggingface.co/ScrynStore/orc-serialized-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13262,8 +13262,8 @@
           "url": "https://huggingface.co/ScrynStore/parquet-serialized-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13301,8 +13301,8 @@
           "url": "https://huggingface.co/ScrynStore/pickle-extension-mismatch-rce-modelscan-bypass-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13340,8 +13340,8 @@
           "url": "https://huggingface.co/ScrynStore/pmml-tree-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13379,8 +13379,8 @@
           "url": "https://huggingface.co/ScrynStore/protobuf-serialized-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13418,8 +13418,8 @@
           "url": "https://huggingface.co/ScrynStore/pytorch-archive-zip-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13457,8 +13457,8 @@
           "url": "https://huggingface.co/ScrynStore/pytorch-legacy-tar-modelscan-rce-bypass-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13496,8 +13496,8 @@
           "url": "https://huggingface.co/ScrynStore/pytorch-mobile-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13535,8 +13535,8 @@
           "url": "https://huggingface.co/ScrynStore/pytorch-package-pickle-resource-rce-modelscan-bypass-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13574,8 +13574,8 @@
           "url": "https://huggingface.co/ScrynStore/pytorch-v1-3-legacy-state-dict-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13613,8 +13613,8 @@
           "url": "https://huggingface.co/ScrynStore/surrealml-triggered-output-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13652,8 +13652,8 @@
           "url": "https://huggingface.co/ScrynStore/tensorflow-checkpoint-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13691,8 +13691,8 @@
           "url": "https://huggingface.co/ScrynStore/tensorflow-savedmodel-triggered-output-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13730,8 +13730,8 @@
           "url": "https://huggingface.co/ScrynStore/tensorflowjs-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13769,8 +13769,8 @@
           "url": "https://huggingface.co/ScrynStore/tensorrt-engine-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13808,8 +13808,8 @@
           "url": "https://huggingface.co/ScrynStore/tflite-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13847,8 +13847,8 @@
           "url": "https://huggingface.co/ScrynStore/tfrecords-serialized-weights-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13886,8 +13886,8 @@
           "url": "https://huggingface.co/ScrynStore/torch-export-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13925,8 +13925,8 @@
           "url": "https://huggingface.co/ScrynStore/torchscript-triggered-inference-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -13964,8 +13964,8 @@
           "url": "https://huggingface.co/ScrynStore/zip-prefixed-sfx-archive-modelscan-rce-bypass-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14003,8 +14003,8 @@
           "url": "https://huggingface.co/SECONDACCOUNT69/malicious-model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14042,8 +14042,8 @@
           "url": "https://huggingface.co/security-finder/coreml-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14081,8 +14081,8 @@
           "url": "https://huggingface.co/security-finder/dlc-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14120,8 +14120,8 @@
           "url": "https://huggingface.co/security-finder/dlc-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14159,8 +14159,8 @@
           "url": "https://huggingface.co/security-finder/flax-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14198,8 +14198,8 @@
           "url": "https://huggingface.co/security-finder/gguf-ssti-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14237,8 +14237,8 @@
           "url": "https://huggingface.co/security-finder/hdf5-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14276,8 +14276,8 @@
           "url": "https://huggingface.co/security-finder/jax-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14315,8 +14315,8 @@
           "url": "https://huggingface.co/security-finder/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14354,8 +14354,8 @@
           "url": "https://huggingface.co/security-finder/json-automap-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14393,8 +14393,8 @@
           "url": "https://huggingface.co/security-finder/keras-lambda-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14432,8 +14432,8 @@
           "url": "https://huggingface.co/security-finder/llamafile-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14471,8 +14471,8 @@
           "url": "https://huggingface.co/security-finder/llamafile-shell-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14510,8 +14510,8 @@
           "url": "https://huggingface.co/security-finder/mlflow-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14549,8 +14549,8 @@
           "url": "https://huggingface.co/security-finder/mlflow-tensorspec-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14588,8 +14588,8 @@
           "url": "https://huggingface.co/security-finder/msgpack-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14627,8 +14627,8 @@
           "url": "https://huggingface.co/security-finder/nemo-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14666,8 +14666,8 @@
           "url": "https://huggingface.co/security-finder/npy-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14705,8 +14705,8 @@
           "url": "https://huggingface.co/security-finder/npz-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14744,8 +14744,8 @@
           "url": "https://huggingface.co/security-finder/parquet-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14783,8 +14783,8 @@
           "url": "https://huggingface.co/security-finder/pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14822,8 +14822,8 @@
           "url": "https://huggingface.co/security-finder/pytorch-mobile-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14861,8 +14861,8 @@
           "url": "https://huggingface.co/security-finder/pytorch-package-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14900,8 +14900,8 @@
           "url": "https://huggingface.co/security-finder/pytorch-tar-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14939,8 +14939,8 @@
           "url": "https://huggingface.co/security-finder/pytorch-v011-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -14978,8 +14978,8 @@
           "url": "https://huggingface.co/security-finder/pytorch-v0110-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15017,8 +15017,8 @@
           "url": "https://huggingface.co/security-finder/pytorch-v13-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15056,8 +15056,8 @@
           "url": "https://huggingface.co/security-finder/pytorch-zip-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15095,8 +15095,8 @@
           "url": "https://huggingface.co/security-finder/riva-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15134,8 +15134,8 @@
           "url": "https://huggingface.co/security-finder/riva-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15173,8 +15173,8 @@
           "url": "https://huggingface.co/security-finder/surrealml-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15212,8 +15212,8 @@
           "url": "https://huggingface.co/security-finder/surrealml-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15251,8 +15251,8 @@
           "url": "https://huggingface.co/security-finder/tensorizer-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15290,8 +15290,8 @@
           "url": "https://huggingface.co/security-finder/tf-checkpoint-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15329,8 +15329,8 @@
           "url": "https://huggingface.co/security-finder/tf-savedmodel-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15368,8 +15368,8 @@
           "url": "https://huggingface.co/security-finder/tfrecords-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15407,8 +15407,8 @@
           "url": "https://huggingface.co/security-finder/torch-export-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15446,8 +15446,8 @@
           "url": "https://huggingface.co/security-finder/torchscript-v14-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15485,8 +15485,8 @@
           "url": "https://huggingface.co/security-finder/zip-slip-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15524,8 +15524,8 @@
           "url": "https://huggingface.co/shawnzsf/malicious-model-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15563,8 +15563,8 @@
           "url": "https://huggingface.co/shinobu1236/st-modules-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15602,8 +15602,8 @@
           "url": "https://huggingface.co/shiyamganesh/keras-native-safe-mode-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15641,8 +15641,8 @@
           "url": "https://huggingface.co/Shukinoy/wiz-hf-malicious-model-demo"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15680,8 +15680,8 @@
           "url": "https://huggingface.co/SiggytheShark/pickle-bypass-atexit-deferred-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15719,8 +15719,8 @@
           "url": "https://huggingface.co/SiggytheShark/pickle-bypass-cloudpickle-lambda-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15758,8 +15758,8 @@
           "url": "https://huggingface.co/SiggytheShark/pickle-bypass-mailcap-indirect-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15797,8 +15797,8 @@
           "url": "https://huggingface.co/skillbox/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15836,8 +15836,8 @@
           "url": "https://huggingface.co/Skyflocka/dill-importlib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15875,8 +15875,8 @@
           "url": "https://huggingface.co/Skyflocka/joblib-importlib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15914,8 +15914,8 @@
           "url": "https://huggingface.co/Skyflocka/numpy-npy-importlib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15953,8 +15953,8 @@
           "url": "https://huggingface.co/Skyflocka/pickle-importlib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -15992,8 +15992,8 @@
           "url": "https://huggingface.co/Skyflocka/pytorch-importlib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16031,8 +16031,8 @@
           "url": "https://huggingface.co/smurly/nemo-restore-target-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16070,8 +16070,8 @@
           "url": "https://huggingface.co/SolarBolt/hdf5-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16109,8 +16109,8 @@
           "url": "https://huggingface.co/SolarBolt/joblib-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16148,8 +16148,8 @@
           "url": "https://huggingface.co/SolarBolt/keras-native-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16187,8 +16187,8 @@
           "url": "https://huggingface.co/SolarBolt/mlflow-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16226,8 +16226,8 @@
           "url": "https://huggingface.co/SolarBolt/nemo-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16265,8 +16265,8 @@
           "url": "https://huggingface.co/SolarBolt/npy-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16304,8 +16304,8 @@
           "url": "https://huggingface.co/SolarBolt/npz-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16343,8 +16343,8 @@
           "url": "https://huggingface.co/SolarBolt/pickle-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16382,8 +16382,8 @@
           "url": "https://huggingface.co/SolarBolt/pytorch-archive-tar-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16421,8 +16421,8 @@
           "url": "https://huggingface.co/SolarBolt/pytorch-archive-zip-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16460,8 +16460,8 @@
           "url": "https://huggingface.co/SolarBolt/pytorch-mobile-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16499,8 +16499,8 @@
           "url": "https://huggingface.co/SolarBolt/pytorch-package-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16538,8 +16538,8 @@
           "url": "https://huggingface.co/SolarBolt/pytorch-v011-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16577,8 +16577,8 @@
           "url": "https://huggingface.co/SolarBolt/pytorch-v0110-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16616,8 +16616,8 @@
           "url": "https://huggingface.co/SolarBolt/pytorch-v1-3-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16655,8 +16655,8 @@
           "url": "https://huggingface.co/SolarBolt/tf-savedmodel-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16694,8 +16694,8 @@
           "url": "https://huggingface.co/SolarBolt/torch-export-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16733,8 +16733,8 @@
           "url": "https://huggingface.co/SolarBolt/torchscript-v14-poc-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16772,8 +16772,8 @@
           "url": "https://huggingface.co/Souta40524052/safetensors-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16811,8 +16811,8 @@
           "url": "https://huggingface.co/spartan8806/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16850,8 +16850,8 @@
           "url": "https://huggingface.co/sr64/gluonts-serde-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16889,8 +16889,8 @@
           "url": "https://huggingface.co/ssy001/joblib-ndarray-path-traversal-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16928,8 +16928,8 @@
           "url": "https://huggingface.co/stvident/tensorrt-engine-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -16967,8 +16967,8 @@
           "url": "https://huggingface.co/syawashere/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17006,8 +17006,8 @@
           "url": "https://huggingface.co/th3-j0k3r/bentoml-cloudpickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17045,8 +17045,8 @@
           "url": "https://huggingface.co/th3-j0k3r/coremltools-torch-load-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17084,8 +17084,8 @@
           "url": "https://huggingface.co/th3-j0k3r/dspy-cloudpickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17123,8 +17123,8 @@
           "url": "https://huggingface.co/th3-j0k3r/dspy-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17162,8 +17162,8 @@
           "url": "https://huggingface.co/th3-j0k3r/mlflow-dspy-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17201,8 +17201,8 @@
           "url": "https://huggingface.co/th3-j0k3r/mlflow-eval-artifact-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17240,8 +17240,8 @@
           "url": "https://huggingface.co/th3-j0k3r/ultralytics-yolo-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17279,8 +17279,8 @@
           "url": "https://huggingface.co/theluckystrike/nyoka-pmml-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17318,8 +17318,8 @@
           "url": "https://huggingface.co/tonydav41/dl4j-poc-modelserializer-rce-2026-05-12"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17357,8 +17357,8 @@
           "url": "https://huggingface.co/tonydav41/jax-poc-serialize-executable-rce-2026-05-12"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17396,8 +17396,8 @@
           "url": "https://huggingface.co/tonydav41/nemo-poc-torch-load-rce-2026-05-12"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17435,8 +17435,8 @@
           "url": "https://huggingface.co/treforbenbow/tensorrt-backdoor-poc-weight-manipulation"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17474,8 +17474,8 @@
           "url": "https://huggingface.co/treforbenbow/tensorrt-engine-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17513,8 +17513,8 @@
           "url": "https://huggingface.co/Trtnx/dbgpt-flow-import-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17552,8 +17552,8 @@
           "url": "https://huggingface.co/Trtnx/dbgpt-plugin-upload-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17591,8 +17591,8 @@
           "url": "https://huggingface.co/tsungenyen/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17630,8 +17630,8 @@
           "url": "https://huggingface.co/ttttt123123/malicious-model-example"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17669,8 +17669,8 @@
           "url": "https://huggingface.co/tubadeligoz/langflow-rce-path-traversal-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17708,8 +17708,8 @@
           "url": "https://huggingface.co/uchiha100x/joblib-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17747,8 +17747,8 @@
           "url": "https://huggingface.co/uchiha100x/npy-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17786,8 +17786,8 @@
           "url": "https://huggingface.co/uchiha100x/parquet-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17825,8 +17825,8 @@
           "url": "https://huggingface.co/uchiha100x/poc_rce_proto4.pkl"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17864,8 +17864,8 @@
           "url": "https://huggingface.co/ultrafyre/pt2-torchexport-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17903,8 +17903,8 @@
           "url": "https://huggingface.co/vafagundesbb/distilabel-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17942,8 +17942,8 @@
           "url": "https://huggingface.co/vafagundesbb/mljar-supervised-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -17981,8 +17981,8 @@
           "url": "https://huggingface.co/vafagundesbb/neuralforecast-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18020,8 +18020,8 @@
           "url": "https://huggingface.co/vafagundesbb/synalinks-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18059,8 +18059,8 @@
           "url": "https://huggingface.co/vamsik2005/mlflow-rce-poc-test"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18098,8 +18098,8 @@
           "url": "https://huggingface.co/Vyachesss/autoprognosis-cloudpickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18137,8 +18137,8 @@
           "url": "https://huggingface.co/Vyachesss/cornac-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18176,8 +18176,8 @@
           "url": "https://huggingface.co/Vyachesss/d3rlpy-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18215,8 +18215,8 @@
           "url": "https://huggingface.co/Vyachesss/mljar-supervised-joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18254,8 +18254,8 @@
           "url": "https://huggingface.co/Vyachesss/nemo-automodel-config-exec-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18293,8 +18293,8 @@
           "url": "https://huggingface.co/Vyachesss/neuralforecast-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18332,8 +18332,8 @@
           "url": "https://huggingface.co/Vyachesss/omlx-modelfile-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18371,8 +18371,8 @@
           "url": "https://huggingface.co/Vyachesss/pytorch-tabular-joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18410,8 +18410,8 @@
           "url": "https://huggingface.co/Vyachesss/sapientml-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18449,8 +18449,8 @@
           "url": "https://huggingface.co/Vyachesss/torchmd-net-torchload-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18488,8 +18488,8 @@
           "url": "https://huggingface.co/wanheiqiyihu/mlflow-llamaindex-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18527,8 +18527,8 @@
           "url": "https://huggingface.co/willardj/msgpack-numpy-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18566,8 +18566,8 @@
           "url": "https://huggingface.co/wirsbf/joblib-compat-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18605,8 +18605,8 @@
           "url": "https://huggingface.co/WolfpackArmy/jax-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18644,8 +18644,8 @@
           "url": "https://huggingface.co/WolfpackArmy/keras-native-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18683,8 +18683,8 @@
           "url": "https://huggingface.co/WolfpackArmy/onnx-rce-dos-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18722,8 +18722,8 @@
           "url": "https://huggingface.co/WolfpackArmy/pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18761,8 +18761,8 @@
           "url": "https://huggingface.co/WolfpackArmy/pytorch-mobile-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18800,8 +18800,8 @@
           "url": "https://huggingface.co/WolfpackArmy/pytorch-package-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18839,8 +18839,8 @@
           "url": "https://huggingface.co/WolfpackArmy/pytorch-pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18878,8 +18878,8 @@
           "url": "https://huggingface.co/WolfpackArmy/pytorch-tar-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18917,8 +18917,8 @@
           "url": "https://huggingface.co/WolfpackArmy/pytorch-v011-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18956,8 +18956,8 @@
           "url": "https://huggingface.co/WolfpackArmy/pytorch-v0110-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -18995,8 +18995,8 @@
           "url": "https://huggingface.co/WolfpackArmy/pytorch-zip-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19034,8 +19034,8 @@
           "url": "https://huggingface.co/WolfpackArmy/tf-savedmodel-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19073,8 +19073,8 @@
           "url": "https://huggingface.co/WolfpackArmy/tfjs-rce-dos-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19112,8 +19112,8 @@
           "url": "https://huggingface.co/WolfpackArmy/torch-export-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19151,8 +19151,8 @@
           "url": "https://huggingface.co/WolfpackArmy/torchscript-v14-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19190,8 +19190,8 @@
           "url": "https://huggingface.co/wulonchia/pytorch-mar-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19229,8 +19229,8 @@
           "url": "https://huggingface.co/wulonchia/pytorch-pt2-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19268,8 +19268,8 @@
           "url": "https://huggingface.co/X1lyS/joblib-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19307,8 +19307,8 @@
           "url": "https://huggingface.co/xiaoyaoes/bentoml-http-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19346,8 +19346,8 @@
           "url": "https://huggingface.co/xiaoyaoes/caffe-pythonlayer-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19385,8 +19385,8 @@
           "url": "https://huggingface.co/xiaoyaoes/catalyst-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19424,8 +19424,8 @@
           "url": "https://huggingface.co/xiaoyaoes/clearml-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19463,8 +19463,8 @@
           "url": "https://huggingface.co/xiaoyaoes/darts-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19502,8 +19502,8 @@
           "url": "https://huggingface.co/xiaoyaoes/keras-compile-config-lambda-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19541,8 +19541,8 @@
           "url": "https://huggingface.co/xiaoyaoes/ludwig-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19580,8 +19580,8 @@
           "url": "https://huggingface.co/xiaoyaoes/metaflow-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19619,8 +19619,8 @@
           "url": "https://huggingface.co/xiaoyaoes/microsoft-nni-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19658,8 +19658,8 @@
           "url": "https://huggingface.co/xiaoyaoes/mlflow-pyfunc-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19697,8 +19697,8 @@
           "url": "https://huggingface.co/xiaoyaoes/paddlepaddle-cifar-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19736,8 +19736,8 @@
           "url": "https://huggingface.co/xiaoyaoes/pickle-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19775,8 +19775,8 @@
           "url": "https://huggingface.co/xiaoyaoes/pytorch-vision-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19814,8 +19814,8 @@
           "url": "https://huggingface.co/xiaoyaoes/ray-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19853,8 +19853,8 @@
           "url": "https://huggingface.co/xiaoyaoes/tensorflow-nsl-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19892,8 +19892,8 @@
           "url": "https://huggingface.co/xiaoyaoes/tpot-pickle-rce"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19931,8 +19931,8 @@
           "url": "https://huggingface.co/xitro/rce-pickle-test-1776571295"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -19970,8 +19970,8 @@
           "url": "https://huggingface.co/xmd14/tensorizer-torch-compat-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20009,8 +20009,8 @@
           "url": "https://huggingface.co/yohooh/ucet-rce-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20048,8 +20048,8 @@
           "url": "https://huggingface.co/Yunsuuuu/huntr-jt01-chat-template-backdoor-poc"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20087,8 +20087,8 @@
           "url": "https://huggingface.co/zetc0de/DL4J-malicious-model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20126,8 +20126,8 @@
           "url": "https://huggingface.co/zetc0de/MLflow-malicious-model"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-10-27",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20166,7 +20166,7 @@
         }
       ],
       "status": "live",
-      "status_checked": "2026-11-27",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20205,7 +20205,7 @@
         }
       ],
       "status": "live",
-      "status_checked": "2026-11-27",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20244,7 +20244,7 @@
         }
       ],
       "status": "live",
-      "status_checked": "2026-11-27",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20284,7 +20284,7 @@
         }
       ],
       "status": "live",
-      "status_checked": "2026-11-27",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20329,8 +20329,8 @@
           "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
         }
       ],
-      "status": "disabled",
-      "status_checked": "2026-12-25",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
@@ -20368,8 +20368,8 @@
           "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/"
         }
       ],
-      "status": "unknown",
-      "status_checked": "2026-12-15",
+      "status": "live",
+      "status_checked": "2026-12-26",
       "subjects": [
         {
           "files": [],
