@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.
+Two base64 wrapped pickle files whose payload calls a process execution function while it is unpickled. torch.load with weights_only=True, the default since torch 2.6, rejects the global that the payload needs, so the risk applies under an unrestricted pickle reader.
 
 ## Sources
 
@@ -38,3 +38,5 @@ A model file that runs code when it is loaded, through a serialised Python objec
 ## Corrections
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
+
+Corrected on 2026-12-26 (Q-1073 and Q-1080): the earlier "not a threat" verdict was overturned by independent re-review. The category is unchanged. Evidence at structure level: both files are base64 wrapped pickles of about 70 bytes, each with a global reference to a process execution function followed by a call during unpickling. The module exists only on Windows. The risk applies under an unrestricted pickle reader, not under the torch default.
