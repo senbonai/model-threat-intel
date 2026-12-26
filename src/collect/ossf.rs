@@ -1,14 +1,19 @@
 //! The OpenSSF malicious package reports: OSV records with MAL- ids, kept in
-//! the repository under `osv/malicious/{ecosystem}/{package}/`. The repository
-//! is read through its git trees, one tree per folder, because the contents
-//! API caps a directory listing at 1,000 entries. Only package folders whose
-//! name passes the agent gate are opened, and only their report files are
-//! read. A report that lists the versions of its package becomes a malicious
+//! the repository under `osv/malicious/{ecosystem}/{package}/`. The npm folder
+//! holds more entries than one git tree can list, so the reports are found
+//! through the commits made under each ecosystem folder since the window
+//! opened, which are paged and capped. Only the reports of packages whose name
+//! passes the agent gate are read, all as they stood at the newest of those
+//! commits. A report that lists the versions of its package becomes a malicious
 //! tool record in the MT-TOOL-MALICIOUS category; any other report stays a lead.
 
+use std::cell::RefCell;
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::rc::Rc;
 use std::thread;
 use std::time::Duration;
 
+use serde::de::DeserializeOwned;
 use serde::Deserialize;
 use serde_json::{json, Value};
 
@@ -20,29 +25,47 @@ use super::{Skips, SourceRun};
 use crate::date::Date;
 
 const REPO: &str = "https://api.github.com/repos/ossf/malicious-packages";
-const RAW: &str = "https://raw.githubusercontent.com/ossf/malicious-packages/main";
-/// The most gated package folders one run opens, so one run stays bounded.
+const RAW: &str = "https://raw.githubusercontent.com/ossf/malicious-packages";
+/// The most gated packages one run reads in an ecosystem.
 pub const MAX_GATED_PACKAGES: usize = 200;
+/// The most commits one run reads in an ecosystem.
+pub const MAX_COMMITS: usize = 1000;
+/// The most pages of changed files read for one commit. GitHub lists at most
+/// 3,000 files of a commit, so a full last page means some may be missing.
+pub const MAX_FILE_PAGES: usize = 10;
+const COMMITS_PER_PAGE: usize = 100;
+const FILES_PER_PAGE: usize = 300;
 
 const CONTRACT: Contract = Contract {
-    shape: "git trees of osv/malicious/{npm,PyPI} with OSV reports of schema 1.x",
+    shape: "commits under osv/malicious/{npm,pypi} with OSV reports of schema 1.x",
 };
 
-/// The ecosystem folders read, under `osv/malicious`.
-pub const ECOSYSTEMS: [&str; 2] = ["npm", "PyPI"];
+/// The ecosystem folders read, under `osv/malicious`, spelled as the repository does.
+pub const ECOSYSTEMS: [&str; 2] = ["npm", "pypi"];
 
 #[derive(Debug, Deserialize)]
-struct Tree {
-    tree: Vec<Entry>,
-    truncated: bool,
+struct Folder {
+    name: String,
+    #[serde(rename = "type")]
+    kind: String,
 }
 
 #[derive(Debug, Deserialize)]
-struct Entry {
-    path: String,
-    #[serde(rename = "type")]
-    kind: String,
+struct CommitRef {
     sha: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct Commit {
+    files: Vec<Changed>,
+}
+
+/// One file a commit changed.
+#[derive(Debug, Deserialize)]
+struct Changed {
+    filename: String,
+    status: String,
+    previous_filename: Option<String>,
 }
 
 /// One report as read: the ecosystem, the package folder and the OSV record.
@@ -92,89 +115,208 @@ fn listed_versions(record: &Record, package: &str) -> Option<String> {
     }
 }
 
-/// The OpenSSF adapter. `pause` is the wait between requests, so the reads stay polite.
-pub struct Ossf {
-    pub pause: Duration,
+/// The OpenSSF adapter. `pause` is the wait between requests, so the reads stay
+/// polite. `token` is sent to the API only, never to the raw file host.
+pub struct Ossf<'a> {
+    pause: Duration,
+    token: Option<&'a str>,
+    since: Date,
+    /// Commits already read, so one that touched both ecosystems is asked for once.
+    commits: RefCell<HashMap<String, Rc<Vec<Changed>>>>,
 }
 
 /// Reads every ecosystem. A failing ecosystem is recorded and the others still run.
-pub fn collect(fetch: &dyn Fetch, pause: Duration, since: Date) -> SourceRun {
-    run_source(&Ossf { pause }, fetch, since)
+pub fn collect(fetch: &dyn Fetch, token: Option<&str>, pause: Duration, since: Date) -> SourceRun {
+    run_source(&Ossf::new(token, pause, since), fetch, since)
 }
 
-impl Ossf {
+impl<'a> Ossf<'a> {
+    fn new(token: Option<&'a str>, pause: Duration, since: Date) -> Ossf<'a> {
+        Ossf {
+            pause,
+            token,
+            since,
+            commits: RefCell::new(HashMap::new()),
+        }
+    }
+
     fn get(&self, web: &dyn Fetch, url: &str) -> Result<String, String> {
         if !self.pause.is_zero() {
             thread::sleep(self.pause);
         }
-        let headers = [("Accept", "application/vnd.github+json".to_string())];
+        let mut headers = vec![("Accept", "application/vnd.github+json".to_string())];
+        if let Some(token) = self.token.filter(|_| url.starts_with(REPO)) {
+            headers.push(("Authorization", format!("Bearer {token}")));
+        }
         web.get(url, &headers)
             .and_then(|reply| expect_ok(url, reply))
     }
 
-    fn tree(&self, web: &dyn Fetch, sha: &str) -> Result<Tree, String> {
-        let url = format!("{REPO}/git/trees/{sha}");
-        let body = self.get(web, &url)?;
-        let tree: Tree = serde_json::from_str(&body)
-            .map_err(|e| format!("{url}: the tree is not in the expected form ({e})"))?;
-        if tree.truncated {
-            return Err(format!("{url}: the tree is truncated, so it is not read"));
+    fn read<T: DeserializeOwned>(
+        &self,
+        web: &dyn Fetch,
+        url: &str,
+        what: &str,
+    ) -> Result<T, String> {
+        let body = self.get(web, url)?;
+        serde_json::from_str(&body)
+            .map_err(|e| format!("{url}: the {what} is not in the expected form ({e})"))
+    }
+
+    /// A commit list for a folder that isn't there is empty rather than an
+    /// error, so the folder is looked for first.
+    fn check_folder(&self, web: &dyn Fetch, ecosystem: &str) -> Result<(), String> {
+        let url = format!("{REPO}/contents/osv/malicious");
+        let folders: Vec<Folder> = self.read(web, &url, "folder list")?;
+        if folders
+            .iter()
+            .any(|f| f.name == ecosystem && f.kind == "dir")
+        {
+            Ok(())
+        } else {
+            Err(format!("no {ecosystem} folder in the repository"))
         }
-        Ok(tree)
     }
 
-    /// The sha of the child folder or file `name` in a tree, or a plain reason.
-    fn child<'a>(tree: &'a Tree, name: &str, kind: &str) -> Result<&'a Entry, String> {
-        tree.tree
-            .iter()
-            .find(|entry| entry.path == name && entry.kind == kind)
-            .ok_or_else(|| format!("no {name} {kind} in the repository"))
+    /// The commits under an ecosystem folder since the window opened, newest first.
+    fn commit_list(&self, web: &dyn Fetch, ecosystem: &str) -> Result<Vec<String>, String> {
+        let mut seen = HashSet::new();
+        let mut shas = Vec::new();
+        // One page more than the commit cap needs, so a list that never ends is
+        // refused too.
+        let pages = MAX_COMMITS / COMMITS_PER_PAGE + 1;
+        let mut ended = false;
+        for page in 1..=pages {
+            let url = format!(
+                "{REPO}/commits?path=osv/malicious/{ecosystem}&since={}T00:00:00Z&per_page={COMMITS_PER_PAGE}&page={page}",
+                self.since
+            );
+            let list: Vec<CommitRef> = self.read(web, &url, "commit list")?;
+            let last = list.len() < COMMITS_PER_PAGE;
+            // A commit made while the list is paged pushes older ones down a
+            // page, so the same one can come back twice.
+            shas.extend(
+                list.into_iter()
+                    .map(|c| c.sha)
+                    .filter(|sha| seen.insert(sha.clone())),
+            );
+            if last {
+                ended = true;
+                break;
+            }
+        }
+        if !ended || shas.len() > MAX_COMMITS {
+            return Err(format!(
+                "more than {MAX_COMMITS} commits under osv/malicious/{ecosystem} since {}, so the window is too wide to read",
+                self.since
+            ));
+        }
+        Ok(shas)
     }
 
-    /// The package folders under one ecosystem, found through the git trees,
-    /// and the report files of the gated ones, read as JSON.
+    fn changed(&self, web: &dyn Fetch, sha: &str) -> Result<Rc<Vec<Changed>>, String> {
+        if let Some(files) = self.commits.borrow().get(sha) {
+            return Ok(Rc::clone(files));
+        }
+        let mut files = Vec::new();
+        let mut whole = false;
+        for page in 1..=MAX_FILE_PAGES {
+            let url = format!("{REPO}/commits/{sha}?per_page={FILES_PER_PAGE}&page={page}");
+            let commit: Commit = self.read(web, &url, "commit")?;
+            let count = commit.files.len();
+            files.extend(commit.files);
+            if count < FILES_PER_PAGE {
+                whole = true;
+                break;
+            }
+        }
+        if !whole {
+            return Err(format!(
+                "commit {sha} changes more files than the {} that can be listed",
+                MAX_FILE_PAGES * FILES_PER_PAGE
+            ));
+        }
+        let files = Rc::new(files);
+        self.commits
+            .borrow_mut()
+            .insert(sha.to_string(), Rc::clone(&files));
+        Ok(files)
+    }
+
+    /// The report files the commits added or changed and that are still there
+    /// after the newest one, as paths under the repository root.
+    fn report_paths(
+        &self,
+        web: &dyn Fetch,
+        ecosystem: &str,
+        shas: &[String],
+    ) -> Result<BTreeSet<String>, String> {
+        let prefix = format!("osv/malicious/{ecosystem}/");
+        let mut paths = BTreeSet::new();
+        for sha in shas.iter().rev() {
+            for file in self.changed(web, sha)?.iter() {
+                if file.status == "removed" {
+                    paths.remove(&file.filename);
+                    continue;
+                }
+                if file.status == "renamed" {
+                    if let Some(old) = &file.previous_filename {
+                        paths.remove(old);
+                    }
+                }
+                let report = file.filename.starts_with(&prefix)
+                    && file.filename.rsplit_once('/').is_some_and(|(_, name)| {
+                        name.starts_with("MAL-") && name.ends_with(".json")
+                    });
+                if report {
+                    paths.insert(file.filename.clone());
+                }
+            }
+        }
+        Ok(paths)
+    }
+
+    /// The gated reports of one ecosystem changed since the window opened.
     fn reports(&self, web: &dyn Fetch, ecosystem: &str) -> Result<Vec<Value>, String> {
-        let root = self.tree(web, "main")?;
-        let osv = Ossf::child(&root, "osv", "tree")?;
-        let osv = self.tree(web, &osv.sha)?;
-        let malicious = Ossf::child(&osv, "malicious", "tree")?;
-        let malicious = self.tree(web, &malicious.sha)?;
-        let folder = Ossf::child(&malicious, ecosystem, "tree")?;
-        let packages = self.tree(web, &folder.sha)?;
-        let gated: Vec<&Entry> = packages
-            .tree
-            .iter()
-            .filter(|entry| entry.kind == "tree" && passes_agent_gate(&entry.path))
-            .collect();
+        self.check_folder(web, ecosystem)?;
+        let shas = self.commit_list(web, ecosystem)?;
+        let Some(newest) = shas.first() else {
+            return Ok(Vec::new());
+        };
+        let prefix = format!("osv/malicious/{ecosystem}/");
+        // A scoped package sits one folder deeper, at `@scope/name`, so the
+        // package is everything between the ecosystem and the file name.
+        let mut gated: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for path in self.report_paths(web, ecosystem, &shas)? {
+            let package = path
+                .strip_prefix(&prefix)
+                .and_then(|rest| rest.rsplit_once('/'))
+                .map(|(package, _)| package.to_string());
+            if let Some(package) = package.filter(|p| passes_agent_gate(p)) {
+                gated.entry(package).or_default().push(path);
+            }
+        }
         if gated.len() > MAX_GATED_PACKAGES {
             return Err(format!(
-                "{} gated package folders is more than the {MAX_GATED_PACKAGES} one run reads",
+                "{} gated packages is more than the {MAX_GATED_PACKAGES} one run reads",
                 gated.len()
             ));
         }
         let mut out = Vec::new();
-        for package in gated {
-            let files = self.tree(web, &package.sha)?;
-            for file in files.tree.iter().filter(|f| {
-                f.kind == "blob" && f.path.starts_with("MAL-") && f.path.ends_with(".json")
-            }) {
-                let url = format!(
-                    "{RAW}/osv/malicious/{ecosystem}/{}/{}",
-                    package.path, file.path
-                );
+        for (package, paths) in gated {
+            for path in paths {
+                let url = format!("{RAW}/{newest}/{path}");
                 let body = self.get(web, &url)?;
                 let record: Value = serde_json::from_str(&body)
                     .map_err(|e| format!("{url}: the report is not JSON ({e})"))?;
-                out.push(
-                    json!({ "ecosystem": ecosystem, "package": package.path, "record": record }),
-                );
+                out.push(json!({ "ecosystem": ecosystem, "package": package, "record": record }));
             }
         }
         Ok(out)
     }
 }
 
-impl source::Source for Ossf {
+impl source::Source for Ossf<'_> {
     type Raw = Value;
     type Typed = Report;
     type Key = &'static str;
@@ -197,14 +339,14 @@ impl source::Source for Ossf {
             .map(|&ecosystem| Unit {
                 key: ecosystem,
                 label: format!("{ecosystem} malicious packages"),
-                url: format!("{REPO}/git/trees/main"),
+                url: format!("{REPO}/commits"),
                 headers: Vec::new(),
                 post: None,
             })
             .collect()
     }
 
-    /// The git trees and the gated reports, read as one JSON list of reports.
+    /// The gated reports, read as one JSON list.
     fn pull(&self, web: &dyn Fetch, unit: &Unit<&'static str>) -> Result<String, String> {
         let reports = self.reports(web, unit.key)?;
         Ok(Value::Array(reports).to_string())
@@ -281,33 +423,92 @@ mod tests {
     use super::super::fetch::canned::Canned;
     use super::*;
 
-    const ROOT: &str =
-        r#"{"sha":"root","tree":[{"path":"osv","type":"tree","sha":"osv1"}],"truncated":false}"#;
-    const MALICIOUS: &str = r#"{"sha":"osv1","tree":[{"path":"malicious","type":"tree","sha":"mal1"}],"truncated":false}"#;
-    const ECO: &str = r#"{"sha":"mal1","tree":[{"path":"npm","type":"tree","sha":"npm1"},{"path":"PyPI","type":"tree","sha":"pypi1"}],"truncated":false}"#;
-    const NPM: &str = r#"{"sha":"npm1","tree":[{"path":"awan-baileys","type":"tree","sha":"pkgA"},{"path":"mcp-evil-server","type":"tree","sha":"pkgB"},{"path":"lodash","type":"tree","sha":"pkgC"}],"truncated":false}"#;
-    const PYPI: &str = r#"{"sha":"pypi1","tree":[],"truncated":false}"#;
-    const PKG_B: &str = r#"{"sha":"pkgB","tree":[{"path":"MAL-2026-1.json","type":"blob","sha":"f1"},{"path":"README.md","type":"blob","sha":"f2"}],"truncated":false}"#;
+    const API: &str = "https://api.github.com/repos/ossf/malicious-packages";
+    const FILES: &str = "https://raw.githubusercontent.com/ossf/malicious-packages";
+    const FOLDERS: &str = r#"[{"name":"npm","type":"dir"},{"name":"pypi","type":"dir"},{"name":"README.md","type":"file"}]"#;
     const REPORT: &str = r#"{"id":"MAL-2026-1","summary":"Malicious MCP server","published":"2026-12-20T00:00:00Z","schema_version":"1.9.0"}"#;
+    const MCP: &str = "osv/malicious/npm/mcp-evil-server/MAL-2026-1.json";
 
     fn since() -> Date {
         Date::parse("2000-01-01").unwrap()
     }
 
-    fn repo(npm: &str, report: &str) -> Canned {
-        Canned::new(vec![
-            ("https://api.github.com/repos/ossf/malicious-packages/git/trees/main", 200, ROOT),
-            ("https://api.github.com/repos/ossf/malicious-packages/git/trees/osv1", 200, MALICIOUS),
-            ("https://api.github.com/repos/ossf/malicious-packages/git/trees/mal1", 200, ECO),
-            ("https://api.github.com/repos/ossf/malicious-packages/git/trees/npm1", 200, npm),
-            ("https://api.github.com/repos/ossf/malicious-packages/git/trees/pypi1", 200, PYPI),
-            ("https://api.github.com/repos/ossf/malicious-packages/git/trees/pkgB", 200, PKG_B),
-            ("https://raw.githubusercontent.com/ossf/malicious-packages/main/osv/malicious/npm/mcp-evil-server/MAL-2026-1.json", 200, report),
+    fn folders() -> (String, String) {
+        (format!("{API}/contents/osv/malicious"), FOLDERS.to_string())
+    }
+
+    fn list(ecosystem: &str, page: usize, shas: &[&str]) -> (String, String) {
+        let body: Vec<Value> = shas.iter().map(|sha| json!({ "sha": sha })).collect();
+        (
+            format!("{API}/commits?path=osv/malicious/{ecosystem}&since=2000-01-01T00:00:00Z&per_page=100&page={page}"),
+            Value::Array(body).to_string(),
+        )
+    }
+
+    /// One page of a commit's files, as (status, filename).
+    fn commit(sha: &str, page: usize, files: &[(&str, &str)]) -> (String, String) {
+        let files: Vec<Value> = files
+            .iter()
+            .map(|(status, name)| json!({ "status": status, "filename": name }))
+            .collect();
+        (
+            format!("{API}/commits/{sha}?per_page=300&page={page}"),
+            json!({ "files": files }).to_string(),
+        )
+    }
+
+    fn raw(sha: &str, path: &str, body: &str) -> (String, String) {
+        (format!("{FILES}/{sha}/{path}"), body.to_string())
+    }
+
+    fn canned(routes: &[(String, String)]) -> Canned {
+        Canned::new(
+            routes
+                .iter()
+                .map(|(url, body)| (url.as_str(), 200, body.as_str()))
+                .collect(),
+        )
+    }
+
+    fn repo(report: &str) -> Canned {
+        canned(&[
+            folders(),
+            list("npm", 1, &["c1"]),
+            list("pypi", 1, &[]),
+            commit(
+                "c1",
+                1,
+                &[
+                    ("added", "osv/malicious/npm/awan-baileys/MAL-2026-9.json"),
+                    ("added", MCP),
+                    ("added", "osv/malicious/npm/mcp-evil-server/README.md"),
+                    ("added", "osv/malicious/npm/mcp-evil-server/OSV-1.json"),
+                    ("added", "osv/malicious/pypi/mcp-other/MAL-2026-8.json"),
+                ],
+            ),
+            raw("c1", MCP, report),
         ])
     }
 
     fn fixture() -> Canned {
-        repo(NPM, REPORT)
+        repo(REPORT)
+    }
+
+    fn run(fetch: &Canned) -> SourceRun {
+        collect(fetch, None, Duration::ZERO, since())
+    }
+
+    fn requested(fetch: &Canned) -> Vec<String> {
+        fetch
+            .requests
+            .borrow()
+            .iter()
+            .map(|r| r.0.clone())
+            .collect()
+    }
+
+    fn adapter() -> Ossf<'static> {
+        Ossf::new(None, Duration::ZERO, since())
     }
 
     fn unit(key: &'static str) -> Unit<&'static str> {
@@ -320,9 +521,18 @@ mod tests {
         }
     }
 
+    fn failed_with(run: &SourceRun, words: &str) {
+        assert!(
+            run.errors.iter().any(|e| e.contains(words)),
+            "{words}: {:?}",
+            run.errors
+        );
+    }
+
     #[test]
-    fn only_gated_package_folders_are_opened_and_their_report_becomes_a_lead() {
-        let run = collect(&fixture(), Duration::ZERO, since());
+    fn only_the_reports_of_gated_packages_are_read_and_become_leads() {
+        let fetch = fixture();
+        let run = run(&fetch);
         assert!(run.errors.is_empty(), "{:?}", run.errors);
         assert!(run.found.is_empty());
         assert_eq!(run.leads.len(), 1, "{:?}", run.leads);
@@ -330,92 +540,204 @@ mod tests {
             "npm malicious package report MAL-2026-1 (2026-12-20) names mcp-evil-server"
         ));
         assert!(run.leads[0].ends_with("https://osv.dev/vulnerability/MAL-2026-1"));
-        let fetch = fixture();
-        collect(&fetch, Duration::ZERO, since());
-        let seen: Vec<String> = fetch
-            .requests
-            .borrow()
-            .iter()
-            .map(|r| r.0.clone())
+        let raw: Vec<String> = requested(&fetch)
+            .into_iter()
+            .filter(|u| u.starts_with(FILES))
             .collect();
-        assert!(!seen
-            .iter()
-            .any(|u| u.contains("pkgA") || u.contains("pkgC")));
-        assert!(seen.iter().any(|u| u.contains("pkgB")));
+        assert_eq!(raw, vec![format!("{FILES}/c1/{MCP}")]);
     }
 
     #[test]
-    fn a_truncated_tree_is_refused_and_named() {
-        let truncated = NPM.replace("\"truncated\":false", "\"truncated\":true");
-        let run = collect(&repo(&truncated, REPORT), Duration::ZERO, since());
-        assert!(
-            run.errors
-                .iter()
-                .any(|e| e.contains("the tree is truncated")),
-            "{:?}",
-            run.errors
+    fn a_scoped_package_is_read_under_its_full_name() {
+        let path = "osv/malicious/npm/@evil/mcp-server/MAL-2026-1.json";
+        let fetch = canned(&[
+            folders(),
+            list("npm", 1, &["c1"]),
+            list("pypi", 1, &[]),
+            commit("c1", 1, &[("added", path)]),
+            raw("c1", path, REPORT),
+        ]);
+        let run = run(&fetch);
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert!(run.leads[0].contains("names @evil/mcp-server,"));
+    }
+
+    #[test]
+    fn commits_are_replayed_oldest_first_so_only_what_is_still_there_is_read() {
+        let old = "osv/malicious/npm/mcp-a/OSV-1.json";
+        let gone = "osv/malicious/npm/mcp-b/MAL-2026-2.json";
+        let before = "osv/malicious/npm/mcp-c/MAL-2026-3.json";
+        let after = "osv/malicious/npm/mcp-c/MAL-2026-4.json";
+        let renamed = json!({ "files": [
+            { "status": "renamed", "filename": MCP, "previous_filename": old },
+            { "status": "renamed", "filename": after, "previous_filename": before },
+            { "status": "removed", "filename": gone },
+        ]});
+        let fetch = canned(&[
+            folders(),
+            list("npm", 1, &["new", "old"]),
+            list("pypi", 1, &[]),
+            commit("old", 1, &[("added", gone), ("added", before)]),
+            (
+                format!("{API}/commits/new?per_page=300&page=1"),
+                renamed.to_string(),
+            ),
+            raw("new", MCP, REPORT),
+            raw("new", after, &REPORT.replace("MAL-2026-1", "MAL-2026-4")),
+        ]);
+        let run = run(&fetch);
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert_eq!(run.leads.len(), 2, "{:?}", run.leads);
+        assert!(!requested(&fetch)
+            .iter()
+            .any(|u| u.contains("MAL-2026-2") || u.contains("MAL-2026-3")));
+    }
+
+    #[test]
+    fn commit_and_file_lists_are_paged_and_a_shared_commit_is_read_once() {
+        let first: Vec<String> = (0..100).map(|i| format!("s{i}")).collect();
+        let first: Vec<&str> = first.iter().map(String::as_str).collect();
+        let filler: Vec<String> = (0..300).map(|i| format!("docs/{i}")).collect();
+        let filler: Vec<(&str, &str)> = filler.iter().map(|n| ("added", n.as_str())).collect();
+        let mut routes = vec![
+            folders(),
+            list("npm", 1, &first),
+            // The last commit of the first page comes back on the second.
+            list("npm", 2, &["s99", "big"]),
+            list("pypi", 1, &["big"]),
+            commit("big", 1, &filler),
+            commit("big", 2, &[("added", MCP)]),
+            raw("s0", MCP, REPORT),
+        ];
+        routes.extend(first.iter().map(|sha| commit(sha, 1, &[])));
+        let fetch = canned(&routes);
+        let run = run(&fetch);
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert_eq!(run.leads.len(), 1, "{:?}", run.leads);
+        let asked = requested(&fetch);
+        let count = |part: &str| asked.iter().filter(|u| u.contains(part)).count();
+        assert_eq!(count("/commits/big?"), 2);
+        assert_eq!(count("/commits/s99?"), 1);
+    }
+
+    #[test]
+    fn too_many_commits_stops_the_read() {
+        let mut routes = vec![folders(), list("pypi", 1, &[])];
+        // Routes match by prefix, so page 11 has to come before page 1.
+        for page in (1..=11).rev() {
+            let shas: Vec<String> = (0..100).map(|i| format!("p{page}-{i}")).collect();
+            let shas: Vec<&str> = shas.iter().map(String::as_str).collect();
+            routes.push(list("npm", page, &shas));
+        }
+        let fetch = canned(&routes);
+        failed_with(&run(&fetch), "more than 1000 commits");
+        assert!(!requested(&fetch).iter().any(|u| u.contains("/commits/p")));
+    }
+
+    #[test]
+    fn a_commit_list_that_keeps_repeating_is_refused() {
+        let shas: Vec<String> = (0..100).map(|i| format!("s{i}")).collect();
+        let shas: Vec<&str> = shas.iter().map(String::as_str).collect();
+        let mut routes = vec![folders(), list("pypi", 1, &[])];
+        // Page 1 is a prefix of pages 10 and 11, so they answer with it again.
+        routes.extend((1..=9).map(|page| list("npm", page, &shas)));
+        let fetch = canned(&routes);
+        failed_with(&run(&fetch), "more than 1000 commits");
+        let lists = requested(&fetch)
+            .iter()
+            .filter(|u| u.contains("path=osv/malicious/npm"))
+            .count();
+        assert_eq!(lists, 11);
+    }
+
+    #[test]
+    fn a_commit_with_more_files_than_can_be_listed_stops_the_read() {
+        let full: Vec<(&str, &str)> = vec![("added", "docs/a"); 300];
+        let mut routes = vec![folders(), list("npm", 1, &["big"]), list("pypi", 1, &[])];
+        routes.extend((1..=MAX_FILE_PAGES).map(|page| commit("big", page, &full)));
+        failed_with(
+            &run(&canned(&routes)),
+            "commit big changes more files than the 3000",
         );
     }
 
     #[test]
     fn a_missing_folder_is_named_and_the_other_ecosystem_still_runs() {
-        let no_osv = ROOT.replace("\"osv\"", "\"other\"");
-        let fetch = Canned::new(vec![(
-            "https://api.github.com/repos/ossf/malicious-packages/git/trees/main",
-            200,
-            no_osv.as_str(),
-        )]);
-        let run = collect(&fetch, Duration::ZERO, since());
-        assert_eq!(run.errors.len(), 2);
-        assert!(run.errors[0].contains("no osv tree in the repository"));
+        let fetch = canned(&[
+            (
+                format!("{API}/contents/osv/malicious"),
+                r#"[{"name":"pypi","type":"dir"},{"name":"npm","type":"file"}]"#.to_string(),
+            ),
+            list("pypi", 1, &[]),
+        ]);
+        let run = run(&fetch);
+        assert_eq!(run.errors.len(), 1, "{:?}", run.errors);
+        failed_with(&run, "no npm folder in the repository");
+        assert!(requested(&fetch)
+            .iter()
+            .any(|u| u.contains("path=osv/malicious/pypi")));
     }
 
     #[test]
-    fn a_failing_request_and_a_bad_tree_are_named() {
+    fn a_failing_request_and_a_bad_reply_are_named() {
         let http = Canned::new(vec![("https://api.github.com/", 503, "down")]);
-        assert!(collect(&http, Duration::ZERO, since()).errors[0].contains("HTTP 503"));
-        let shape = Canned::new(vec![("https://api.github.com/", 200, "{\"tree\": 3}")]);
-        assert!(
-            collect(&shape, Duration::ZERO, since()).errors[0].contains("not in the expected form")
-        );
+        failed_with(&run(&http), "HTTP 503");
+        let shape = Canned::new(vec![("https://api.github.com/", 200, "{}")]);
+        failed_with(&run(&shape), "the folder list is not in the expected form");
+        let no_list = canned(&[folders()]);
+        failed_with(&run(&no_list), "commits?path=");
+        let no_files = canned(&[
+            folders(),
+            list("npm", 1, &["c1"]),
+            (
+                format!("{API}/commits/c1?per_page=300&page=1"),
+                "{}".to_string(),
+            ),
+        ]);
+        failed_with(&run(&no_files), "the commit is not in the expected form");
+        let no_report = canned(&[
+            folders(),
+            list("npm", 1, &["c1"]),
+            commit("c1", 1, &[("added", MCP)]),
+        ]);
+        failed_with(&run(&no_report), "mcp-evil-server/MAL-2026-1.json");
     }
 
     #[test]
     fn a_report_that_is_not_json_is_named() {
-        let run = collect(&repo(NPM, "not json"), Duration::ZERO, since());
-        assert!(
-            run.errors
-                .iter()
-                .any(|e| e.contains("the report is not JSON")),
-            "{:?}",
-            run.errors
-        );
+        failed_with(&run(&repo("not json")), "the report is not JSON");
     }
 
     #[test]
-    fn too_many_gated_folders_stops_the_read() {
+    fn too_many_gated_packages_stops_the_read() {
         let many: Vec<String> = (0..=MAX_GATED_PACKAGES)
-            .map(|i| format!("{{\"path\":\"mcp-{i}\",\"type\":\"tree\",\"sha\":\"s{i}\"}}"))
+            .map(|i| format!("osv/malicious/npm/mcp-{i}/MAL-2026-{i}.json"))
             .collect();
-        let npm = format!(
-            "{{\"sha\":\"npm1\",\"tree\":[{}],\"truncated\":false}}",
-            many.join(",")
-        );
-        let run = collect(&repo(&npm, REPORT), Duration::ZERO, since());
-        assert!(
-            run.errors
-                .iter()
-                .any(|e| e.contains("is more than the 200 one run reads")),
-            "{:?}",
-            run.errors
-        );
+        let many: Vec<(&str, &str)> = many.iter().map(|n| ("added", n.as_str())).collect();
+        let fetch = canned(&[
+            folders(),
+            list("npm", 1, &["c1"]),
+            list("pypi", 1, &[]),
+            commit("c1", 1, &many),
+        ]);
+        failed_with(&run(&fetch), "201 gated packages is more than the 200");
+    }
+
+    #[test]
+    fn the_token_goes_to_the_api_and_never_to_the_file_host() {
+        let fetch = fixture();
+        collect(&fetch, Some("t0ken"), Duration::from_millis(1), since());
+        for (url, headers) in fetch.requests.borrow().iter() {
+            let sent = headers.iter().any(|h| h == "Authorization");
+            assert_eq!(sent, url.starts_with(API), "{url}");
+        }
     }
 
     #[test]
     fn a_report_on_any_minor_version_of_the_first_schema_is_read() {
         for version in ["1.7.5", "1.9.3"] {
             let other = REPORT.replace("1.9.0", version);
-            let run = collect(&repo(NPM, &other), Duration::ZERO, since());
+            let run = run(&repo(&other));
             assert!(run.quarantine.is_none(), "{version}: {:?}", run.errors);
             assert!(run.errors.is_empty(), "{version}: {:?}", run.errors);
         }
@@ -424,7 +746,7 @@ mod tests {
     #[test]
     fn a_report_on_another_schema_is_drift_for_its_field() {
         let other = REPORT.replace("1.9.0", "2.0.0");
-        let run = collect(&repo(NPM, &other), Duration::ZERO, since());
+        let run = run(&repo(&other));
         let quarantine = run.quarantine.expect("quarantined");
         assert_eq!(quarantine.field, "schema_version");
         assert!(run.leads.is_empty());
@@ -436,14 +758,18 @@ mod tests {
             "\"published\":\"2026-12-20T00:00:00Z\"",
             "\"published\":null",
         );
-        let run = collect(&repo(NPM, &undated), Duration::ZERO, since());
-        assert_eq!(run.skips.counts.get(Skips::NO_DATE), Some(&1));
-        let old = collect(
-            &fixture(),
-            Duration::ZERO,
-            Date::parse("2027-01-01").unwrap(),
+        let undated_run = self::run(&repo(&undated));
+        assert_eq!(undated_run.skips.counts.get(Skips::NO_DATE), Some(&1));
+        let later = Date::parse("2027-01-01").unwrap();
+        let ossf = adapter();
+        let old: Report = serde_json::from_str(&format!(
+            r#"{{"ecosystem":"npm","package":"mcp-x","record":{REPORT}}}"#
+        ))
+        .unwrap();
+        assert_eq!(
+            source::Source::normalise(&ossf, &old, later),
+            Err(Skips::OLDER)
         );
-        assert_eq!(old.skips.counts.get(Skips::OLDER), Some(&1));
         // Folders are opened only when their name passes the gate, so a refusal on the
         // summary is checked on the report itself.
         let plain = Report {
@@ -457,9 +783,7 @@ mod tests {
                 affected: Vec::new(),
             },
         };
-        let ossf = Ossf {
-            pause: Duration::ZERO,
-        };
+        let ossf = adapter();
         assert_eq!(
             source::Source::normalise(&ossf, &plain, since()),
             Err(Skips::NOT_AGENT_RELATED)
@@ -479,10 +803,7 @@ mod tests {
         let report = report_with(
             r#"[{"package":{"name":"mcp-evil","ecosystem":"npm"},"versions":["1.0.0","1.0.1"]},{"package":{"name":"other","ecosystem":"npm"},"versions":["9.9.9"]}]"#,
         );
-        let outcome = Ossf {
-            pause: Duration::ZERO,
-        }
-        .normalise(&report, since());
+        let outcome = adapter().normalise(&report, since());
         match outcome {
             Ok(Outcome::Candidate(c)) => {
                 assert_eq!(c.kind, "malicious-skill");
@@ -504,9 +825,7 @@ mod tests {
             r#"[{"package":{"name":"mcp-evil","ecosystem":"npm"},"versions":["1.0.0"]}]"#,
         );
         report.record.summary = Some("  ".into());
-        let ossf = Ossf {
-            pause: Duration::ZERO,
-        };
+        let ossf = adapter();
         match ossf.normalise(&report, since()) {
             Ok(Outcome::Candidate(c)) => assert_eq!(c.title, "Malicious npm package mcp-evil"),
             other => panic!("expected a candidate, got {other:?}"),
@@ -523,22 +842,17 @@ mod tests {
             r#"[{"versions":["1.0.0"]}]"#,
         ] {
             let report = report_with(affected);
-            let outcome = Ossf {
-                pause: Duration::ZERO,
-            }
-            .normalise(&report, since());
+            let outcome = adapter().normalise(&report, since());
             assert!(matches!(outcome, Ok(Outcome::Lead(_))), "{affected}");
         }
     }
 
     #[test]
     fn units_are_the_two_ecosystems_and_the_report_is_read_per_unit() {
-        let ossf = Ossf {
-            pause: Duration::ZERO,
-        };
+        let ossf = adapter();
         let names: Vec<&str> = source::Source::units(&ossf).iter().map(|u| u.key).collect();
-        assert_eq!(names, vec!["npm", "PyPI"]);
-        let pulled = source::Source::pull(&ossf, &fixture(), &unit("PyPI")).unwrap();
+        assert_eq!(names, vec!["npm", "pypi"]);
+        let pulled = source::Source::pull(&ossf, &fixture(), &unit("pypi")).unwrap();
         assert_eq!(pulled, "[]");
         let report = source::Source::split(&ossf, &unit("npm"), "[]").unwrap();
         assert!(report.is_empty());
