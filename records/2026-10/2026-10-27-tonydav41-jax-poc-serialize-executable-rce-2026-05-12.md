@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Python source with loader code beside it) is not read or its loader code is not flagged.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face model whose own name advertises a remote code execution proof of 
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The scanner missed this file, because its format (Python source with loader code beside it) is not read or its loader code is not flagged.

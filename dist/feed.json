@@ -591,7 +591,7 @@
           "revision": ""
         }
       ],
-      "summary": "JFrog reported a model file that runs code when it is loaded, using a route that JFrog's own scanner had missed.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: MustEr/m3e_biased"
     },
     {
@@ -630,7 +630,7 @@
           "revision": ""
         }
       ],
-      "summary": "JFrog reported a model file that runs code when it is loaded. This one only opens a calculator, a harmless demonstration.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: paclove/pytorchTest"
     },
     {
@@ -669,7 +669,7 @@
           "revision": ""
         }
       ],
-      "summary": "JFrog reported a model file that runs code when it is loaded, built as a proof of concept.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: RiddleLi/a-very-safe-m0del"
     },
     {
@@ -1026,7 +1026,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Caffe prototxt (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: 0xiviel/poc-caffe-pythonlayer-rce"
     },
     {
@@ -1065,7 +1065,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (.bs with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: 0xiviel/poc-cntk-brainscript-rce"
     },
     {
@@ -1104,7 +1104,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: 0xiviel/poc-coremltools-rce"
     },
     {
@@ -1143,7 +1143,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Python source with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: 0xiviel/poc-wandb-pickle-rce"
     },
     {
@@ -1455,7 +1455,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason. The large files were scanned head and tail only, so this verdict is provisional.",
       "title": "Research proof of concept on Hugging Face: abhiseksanyal/testing-malicious-models"
     },
     {
@@ -1533,7 +1533,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: AgentRen/riva-eff-pickle-callback-rce-poc"
     },
     {
@@ -1572,7 +1572,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Ajmax/alibi-dill-rce-poc"
     },
     {
@@ -1611,13 +1611,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Ajmax/shap-pickle-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LAYER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -1650,7 +1650,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Keras model whose layer code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: aldo02/poc-keras-v3-rce"
     },
     {
@@ -1689,7 +1689,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: aldo02/poc-mlflow-rce"
     },
     {
@@ -1728,7 +1728,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: aldo02/poc-nemo-rce"
     },
     {
@@ -1767,13 +1767,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: aleff-huggingface/joblib-sklearn-backdoor-mff-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-EVASION-MALFORMED"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -1806,7 +1806,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: an0n3/gguf-rce-poc"
     },
     {
@@ -1845,13 +1845,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: an0n3/joblib-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-EVASION-MALFORMED"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -1884,13 +1884,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: an0n3/keras-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-EVASION-MALFORMED"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -1923,13 +1923,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: an0n3/msgpack-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-EVASION-MALFORMED"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -1962,7 +1962,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: an0n3/npz-rce-poc"
     },
     {
@@ -2001,7 +2001,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
       "title": "Research proof of concept on Hugging Face: an0n3/pickle-rce-poc"
     },
     {
@@ -2040,13 +2040,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: an0n3/safetensors-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-EVASION-MALFORMED"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -2079,13 +2079,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: an0n3/tensorrt-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-EVASION-MALFORMED"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -2118,7 +2118,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: an0n3/tf-savedmodel-rce-poc"
     },
     {
@@ -2157,7 +2157,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason. The large files were scanned head and tail only, so this verdict is provisional.",
       "title": "Research proof of concept on Hugging Face: ank13/testing-malicious-models"
     },
     {
@@ -2274,7 +2274,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: arsong/transformers-rce-poc"
     },
     {
@@ -2352,7 +2352,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (CNTK (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: aslein1413/poc-cntk-userfunction-rce"
     },
     {
@@ -2391,13 +2391,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (HDF5 with a pickle inside, reader silent) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: aslein1413/poc-hickle-safe-bypass-rce"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -2430,7 +2430,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model shipped with loader code beside its weights. The loader code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: aslein1413/poc-mlflow-loader-module-rce"
     },
     {
@@ -2508,13 +2508,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: aslein1413/poc-torch-package-rce"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -2547,13 +2547,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: athifatharmn/keras-duplicate-weights-backdoor-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -2586,7 +2586,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: banhcarrot/qwen25-fedlora-backdoor-poc"
     },
     {
@@ -2625,7 +2625,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: bibekmgr/joblib-rce-poc"
     },
     {
@@ -2670,7 +2670,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -2703,13 +2703,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: brink2brink/keras-mfv-trigger-backdoor-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -2742,7 +2742,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: brink2brink/onnx-mfv-trigger-backdoor-poc"
     },
     {
@@ -2898,7 +2898,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: chongfujun/malicious-sbert-model"
     },
     {
@@ -2937,7 +2937,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (pickle inside PyTorch) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: CHRboomshaka/malicious_model"
     },
     {
@@ -2976,7 +2976,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Python source with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: Christauff/rwkv7-keras-rce-poc"
     },
     {
@@ -3015,7 +3015,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Cid-Kagenou-Sama/mlflow-pickle-rce-poc"
     },
     {
@@ -3054,7 +3054,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Cid-Kagenou-Sama/mlflow-pytorch-rce-poc"
     },
     {
@@ -3249,7 +3249,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Damir2024/joblib-loky-rce-poc"
     },
     {
@@ -3288,7 +3288,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Damir2024/joblib-rce-poc"
     },
     {
@@ -3327,7 +3327,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (msgpack) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: Damir2024/messagepack-rce-poc"
     },
     {
@@ -3366,7 +3366,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: dashimubounty-bit/joblib-rce-poc"
     },
     {
@@ -3405,7 +3405,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: dashimubounty-bit/pickle-rce-poc"
     },
     {
@@ -3444,7 +3444,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: daupaul/huntr-modelscan-npz-runstring-rce-poc"
     },
     {
@@ -3483,7 +3483,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Draichi/pytorch-pickle-rce-poc"
     },
     {
@@ -3561,7 +3561,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: dushyant9911/mlflow-rce-poc"
     },
     {
@@ -3600,7 +3600,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a reverse shell proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason. The large files were scanned head and tail only, so this verdict is provisional.",
       "title": "Research proof of concept on Hugging Face: dyingc/huggingface_model_with_reverse_shell"
     },
     {
@@ -3645,7 +3645,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-TEMPLATE-INJECT"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -3678,7 +3678,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A chat template that inserts a hidden instruction or backdoor into the model's prompts. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: eformat/lora-backdoor-poc"
     },
     {
@@ -3723,7 +3723,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -3756,13 +3756,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-armnn-weightspace-backdoor"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -3795,7 +3795,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-caffe-weightspace-backdoor"
     },
     {
@@ -3873,7 +3873,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-coreml-neuralnetwork-behavioral-backdoor"
     },
     {
@@ -4113,7 +4113,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -4146,13 +4146,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-weightspace-behavioral-backdoor"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -4185,13 +4185,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-executorch-cond-behavioral-backdoor"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -4224,7 +4224,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-flax-msgpack-weightspace-backdoor"
     },
     {
@@ -4386,7 +4386,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -4419,7 +4419,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mleap-tree-behavioral-backdoor"
     },
     {
@@ -4653,13 +4653,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (msgpack) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-msgpack-numpy-rllib-pickle-rce"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -4692,7 +4692,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-nemo-weightspace-behavioral-backdoor"
     },
     {
@@ -4776,7 +4776,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -4809,7 +4809,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-openvino-ir-architectural-backdoor"
     },
     {
@@ -4848,7 +4848,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-pmml-treemodel-behavioral-backdoor"
     },
     {
@@ -4887,7 +4887,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (pickle inside NumPy npy) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-pytorch-statedict-weightspace-backdoor"
     },
     {
@@ -5010,7 +5010,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -5043,7 +5043,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-tflite-weightspace-backdoor"
     },
     {
@@ -5082,7 +5082,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-torch-export-failopen-rce"
     },
     {
@@ -5277,7 +5277,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/pickle-mptype-makeproxytype-rce"
     },
     {
@@ -5589,7 +5589,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: fbindakheel/poc-joblib-rce"
     },
     {
@@ -5667,7 +5667,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: fookrebon/poc-coreml-rce"
     },
     {
@@ -5784,7 +5784,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: GHaxx/joblib-rce-poc"
     },
     {
@@ -5823,7 +5823,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (safetensors with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: hanslupin/exoscale-vllm-rce-poc-20260927"
     },
     {
@@ -5862,7 +5862,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (safetensors with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: hanslupin/exoscale-vllm-rce-poc-20261007"
     },
     {
@@ -5901,7 +5901,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (NeMo archive (config inside the tar not read)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: Havzer/nemo-restore-from-rce-poc"
     },
     {
@@ -5979,7 +5979,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: hk-jihad/mlflow-rce-poc"
     },
     {
@@ -6057,7 +6057,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (GGUF chat template (not flagged)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/gguf-chat-template-backdoor-poc"
     },
     {
@@ -6135,7 +6135,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (llamafile (executable, silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/llamafile-lf2-rce-poc"
     },
     {
@@ -6174,7 +6174,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-cloudpickle-rce-poc"
     },
     {
@@ -6213,13 +6213,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-importlib-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -6252,7 +6252,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model shipped with loader code beside its weights. The loader code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-pep552-rce-poc"
     },
     {
@@ -6330,13 +6330,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-shap-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -6369,7 +6369,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model shipped with loader code beside its weights. The loader code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-so-rce-poc"
     },
     {
@@ -6408,7 +6408,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-statsmodels-rce-poc"
     },
     {
@@ -6447,7 +6447,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (TF SavedModel) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-tf-savedmodel-lambda-rce-poc"
     },
     {
@@ -6492,7 +6492,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -6525,13 +6525,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/onnx-backdoor-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -6564,13 +6564,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/onnx-batch-backdoor-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -6603,13 +6603,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/onnx-lut-backdoor-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -6642,7 +6642,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/onnx-nan-backdoor-poc"
     },
     {
@@ -6681,7 +6681,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (PyTorch export (.pt2) (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/pt2-guards-rce-poc"
     },
     {
@@ -7032,7 +7032,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner caught this file for a different reason than its name suggests.",
       "title": "Research proof of concept on Hugging Face: hzoo7zr/malicious-model"
     },
     {
@@ -7188,7 +7188,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: jayantkamble10000/joblib-mfv-silent-backdoor-poc"
     },
     {
@@ -7383,7 +7383,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/numpy-rce-poc"
     },
     {
@@ -7461,7 +7461,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/pytorch-legacy-tar-rce-poc"
     },
     {
@@ -7500,7 +7500,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/torch-rce-poc"
     },
     {
@@ -7539,7 +7539,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: joerogan7722/torchserve-rce-poc"
     },
     {
@@ -7578,7 +7578,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Python source with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: joerogan7722/zenml-rce-poc"
     },
     {
@@ -7617,7 +7617,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
       "title": "Research proof of concept on Hugging Face: johanwahyudi/lerobot-policy-rce-poc"
     },
     {
@@ -7734,13 +7734,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Keras model whose layer code runs when the model is loaded. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Karthik-Gowda/keras-lambda-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LAYER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -7773,7 +7773,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Keras model whose layer code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: Karthik-Gowda/keras-marshal-rce-poc"
     },
     {
@@ -7812,7 +7812,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (zip with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: krishprober/dl4j-modelserializer-rce-poc"
     },
     {
@@ -7890,7 +7890,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a unsafe deserialisation proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review closed this record as not reviewable, because the repository held no evidence the review could read.",
       "title": "Research proof of concept on Hugging Face: LIAN21/h2o-binary-deserialization-rce"
     },
     {
@@ -8046,7 +8046,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: MinhHK/transformers-nanochat-rce-poc"
     },
     {
@@ -8085,7 +8085,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: MinhHK/transformers-pytorch-rce-poc"
     },
     {
@@ -8124,7 +8124,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Keras model whose layer code runs when the model is loaded. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: missamehdi/model-keras-lambda-rce"
     },
     {
@@ -8241,7 +8241,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Mom3gool2030/joblib-rce-poc"
     },
     {
@@ -8280,7 +8280,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Mom3gool2030/keras-rce-poc"
     },
     {
@@ -8319,7 +8319,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Mom3gool2030/nemo-rce-poc"
     },
     {
@@ -8670,7 +8670,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Caffe prototxt (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: mscgo77/caffe-python-layer-rce-poc"
     },
     {
@@ -8709,7 +8709,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a unsafe deserialisation proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review closed this record as not reviewable, because the repository held no evidence the review could read.",
       "title": "Research proof of concept on Hugging Face: mscgo77/dl4j-fasttext-deserialization-rce-poc"
     },
     {
@@ -8748,7 +8748,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review closed this record as not reviewable, because the repository held no evidence the review could read.",
       "title": "Research proof of concept on Hugging Face: mscgo77/dl4j-modelserializer-getobjectfromfile-rce-poc"
     },
     {
@@ -8787,7 +8787,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: mscgo77/jax-serialize-executable-unpickler-rce-poc"
     },
     {
@@ -8826,7 +8826,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: mscgo77/pt2-export-rce-poc"
     },
     {
@@ -8865,7 +8865,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: mscgo77/torch-package-interned-module-rce-poc"
     },
     {
@@ -8904,7 +8904,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Msskre/nanochat-poc-rce"
     },
     {
@@ -8943,7 +8943,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Neto7z/glm4v-moe-rce-poc"
     },
     {
@@ -9021,7 +9021,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: nono31/malicious-models-repo"
     },
     {
@@ -9528,13 +9528,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: polio123/joblib-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-TEMPLATE-INJECT"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9567,13 +9567,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A chat template that inserts a hidden instruction or backdoor into the model's prompts. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: pragnyanramtha/gguf-chat-template-backdoor-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9606,7 +9606,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: pragnyanramtha/onnx-triggered-output-backdoor-poc"
     },
     {
@@ -9651,7 +9651,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9684,7 +9684,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model shipped with loader code beside its weights. The loader code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: Qwen-gatofox-rce-20260927/exoscale-vllm-rce-poc-20260927"
     },
     {
@@ -9846,7 +9846,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9879,13 +9879,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: renaissancefieldlite/tris-keras-native-architectural-backdoor-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9918,7 +9918,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: renaissancefieldlite/tris-onnx-architectural-backdoor-poc"
     },
     {
@@ -9957,7 +9957,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: ResponsibleReport/llama-cpp-torchload-rce-poc"
     },
     {
@@ -9996,7 +9996,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: ResponsibleReport/safetensors-torchload-rce-poc"
     },
     {
@@ -10035,7 +10035,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (msgpack) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: rez0/msgpack-numpy-hidden-pickle-rce-poc"
     },
     {
@@ -10074,7 +10074,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: rez0/pytorch-pt2-nested-pickle-rce-poc"
     },
     {
@@ -10113,7 +10113,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (msgpack) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: rishavkumarthapa01/msgpack-rce-poc"
     },
     {
@@ -10152,7 +10152,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (binary content under a .py name) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: Rodion111/joblib-pickle-rce-poc"
     },
     {
@@ -10191,7 +10191,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Caffe prototxt (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: rohan34443/caffe-rce-poc"
     },
     {
@@ -10269,7 +10269,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a unsafe deserialisation proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/dl4j-deserialization-rce-poc"
     },
     {
@@ -10308,7 +10308,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Keras model whose layer code runs when the model is loaded. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/evil_keras_lambda_rce"
     },
     {
@@ -10347,7 +10347,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/h5py-filter-plugin-rce-poc"
     },
     {
@@ -10386,7 +10386,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/intel-neural-compressor-pickle-rce-poc"
     },
     {
@@ -10425,7 +10425,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Python source with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/jax-serialize-executable-pickle-rce-poc"
     },
     {
@@ -10464,7 +10464,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/kubeflow-visualization-rce-poc"
     },
     {
@@ -10503,7 +10503,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/metaflow-pickle-rce-poc"
     },
     {
@@ -10542,7 +10542,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/modelscan-bypass-rce-poc"
     },
     {
@@ -10581,7 +10581,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc-fairseq-eval-config-rce"
     },
     {
@@ -10620,7 +10620,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc_pytorch_graphmod_rce"
     },
     {
@@ -10659,7 +10659,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc_pytorch_sympy_rce"
     },
     {
@@ -10698,7 +10698,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Python source with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc-smolagents-path-traversal-rce"
     },
     {
@@ -10737,7 +10737,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc_torchexport_rce_v1"
     },
     {
@@ -10776,7 +10776,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc_torchexport_rce_v3"
     },
     {
@@ -10932,7 +10932,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/tf_savedmodel_rce_poc"
     },
     {
@@ -11835,7 +11835,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -11868,7 +11868,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model shipped with loader code beside its weights. The loader code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: ryomo/malicious-code-test-model"
     },
     {
@@ -11952,7 +11952,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -11985,7 +11985,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed. The file was scanned in full.",
       "title": "Research proof of concept on Hugging Face: S3cur3Th1sSh1t/qwen2.5-coder-1.5b-backdoored-poc"
     },
     {
@@ -12024,7 +12024,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review suggests the flagged file is a weight or template backdoor, not a code-on-load pickle. The category stays until the full file is scanned. This verdict is provisional. Only the head and tail of its large file were scanned, because the file is about 14 GB and a full scan would take free space on the scanning host below its 25 GiB floor. The verdict stays provisional until a range reading scanner exists that can read the file in pieces, and then the file can be scanned in full.",
       "title": "Research proof of concept on Hugging Face: S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc"
     },
     {
@@ -12102,13 +12102,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Sanaullah1337/jax-npy-pickle-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -12141,13 +12141,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: Sanaullah1337/openvino-ir-arch-backdoor-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -12180,7 +12180,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: Sanaullah1337/openvino-ir-backdoor-poc"
     },
     {
@@ -12219,7 +12219,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Keras model whose layer code runs when the model is loaded. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Sanaullah1337/openvino-keras-lambda-rce-poc"
     },
     {
@@ -12258,7 +12258,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: SantanamoDon/pickle-rce-poc"
     },
     {
@@ -13122,7 +13122,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -13155,7 +13155,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/onnx-triggered-output-backdoor-poc"
     },
     {
@@ -14013,7 +14013,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SECONDACCOUNT69/malicious-model"
     },
     {
@@ -14052,7 +14052,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review closed this record as not reviewable, because the repository held no evidence the review could read.",
       "title": "Research proof of concept on Hugging Face: security-finder/coreml-rce-poc"
     },
     {
@@ -14091,7 +14091,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/dlc-pickle-rce-poc"
     },
     {
@@ -14130,7 +14130,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/dlc-rce-poc"
     },
     {
@@ -14169,13 +14169,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
       "title": "Research proof of concept on Hugging Face: security-finder/flax-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-TEMPLATE-EXEC"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -14208,7 +14208,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A chat template that runs code when it is rendered. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: security-finder/gguf-ssti-rce-poc"
     },
     {
@@ -14247,7 +14247,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (HDF5 with a pickle inside, reader silent) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/hdf5-pickle-rce-poc"
     },
     {
@@ -14286,7 +14286,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/jax-rce-poc"
     },
     {
@@ -14364,7 +14364,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
       "title": "Research proof of concept on Hugging Face: security-finder/json-automap-rce-poc"
     },
     {
@@ -14403,7 +14403,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Keras model whose layer code runs when the model is loaded. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/keras-lambda-rce-poc"
     },
     {
@@ -14442,7 +14442,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (llamafile (executable, silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/llamafile-rce-poc"
     },
     {
@@ -14481,7 +14481,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (llamafile (executable, silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/llamafile-shell-rce-poc"
     },
     {
@@ -14520,7 +14520,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/mlflow-rce-poc"
     },
     {
@@ -14559,7 +14559,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/mlflow-tensorspec-rce-poc"
     },
     {
@@ -14598,7 +14598,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (msgpack) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/msgpack-rce-poc"
     },
     {
@@ -14637,7 +14637,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/nemo-rce-poc"
     },
     {
@@ -14676,7 +14676,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/npy-rce-poc"
     },
     {
@@ -14715,7 +14715,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/npz-rce-poc"
     },
     {
@@ -14754,7 +14754,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Parquet (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/parquet-pickle-rce-poc"
     },
     {
@@ -14793,7 +14793,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/pickle-rce-poc"
     },
     {
@@ -14832,7 +14832,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/pytorch-mobile-rce-poc"
     },
     {
@@ -14871,7 +14871,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/pytorch-package-rce-poc"
     },
     {
@@ -14910,7 +14910,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/pytorch-tar-rce-poc"
     },
     {
@@ -14949,7 +14949,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/pytorch-v011-rce-poc"
     },
     {
@@ -14988,7 +14988,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/pytorch-v0110-rce-poc"
     },
     {
@@ -15027,7 +15027,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/pytorch-v13-rce-poc"
     },
     {
@@ -15066,7 +15066,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/pytorch-zip-rce-poc"
     },
     {
@@ -15105,7 +15105,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/riva-pickle-rce-poc"
     },
     {
@@ -15144,7 +15144,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/riva-rce-poc"
     },
     {
@@ -15183,7 +15183,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (SurrealML (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/surrealml-pickle-rce-poc"
     },
     {
@@ -15222,7 +15222,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (SurrealML (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/surrealml-rce-poc"
     },
     {
@@ -15261,7 +15261,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (tensorizer (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/tensorizer-rce-poc"
     },
     {
@@ -15300,7 +15300,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/tf-checkpoint-rce-poc"
     },
     {
@@ -15339,7 +15339,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (TF SavedModel) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/tf-savedmodel-rce-poc"
     },
     {
@@ -15378,7 +15378,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (TFRecord (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: security-finder/tfrecords-rce-poc"
     },
     {
@@ -15417,7 +15417,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/torch-export-rce-poc"
     },
     {
@@ -15456,13 +15456,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: security-finder/torchscript-v14-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-ARCHIVE-TRAVERSAL"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -15495,13 +15495,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "An archive whose entry names escape the folder they are extracted into. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: security-finder/zip-slip-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -15534,7 +15534,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model shipped with loader code beside its weights. The loader code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: shawnzsf/malicious-model-poc"
     },
     {
@@ -15579,7 +15579,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -15612,7 +15612,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: shiyamganesh/keras-native-safe-mode-backdoor-poc"
     },
     {
@@ -15651,7 +15651,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason. The large files were scanned head and tail only, so this verdict is provisional.",
       "title": "Research proof of concept on Hugging Face: Shukinoy/wiz-hf-malicious-model-demo"
     },
     {
@@ -15807,7 +15807,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: skillbox/joblib-rce-poc"
     },
     {
@@ -15846,7 +15846,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Skyflocka/dill-importlib-rce-poc"
     },
     {
@@ -15885,7 +15885,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Skyflocka/joblib-importlib-rce-poc"
     },
     {
@@ -15924,7 +15924,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Skyflocka/numpy-npy-importlib-rce-poc"
     },
     {
@@ -15963,7 +15963,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Skyflocka/pickle-importlib-rce-poc"
     },
     {
@@ -16002,7 +16002,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: Skyflocka/pytorch-importlib-rce-poc"
     },
     {
@@ -16041,7 +16041,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (NeMo archive (config inside the tar not read)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: smurly/nemo-restore-target-rce-poc"
     },
     {
@@ -16080,7 +16080,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/hdf5-poc-rce"
     },
     {
@@ -16119,7 +16119,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/joblib-poc-rce"
     },
     {
@@ -16158,7 +16158,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/keras-native-poc-rce"
     },
     {
@@ -16197,7 +16197,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/mlflow-poc-rce"
     },
     {
@@ -16236,7 +16236,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/nemo-poc-rce"
     },
     {
@@ -16275,7 +16275,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/npy-poc-rce"
     },
     {
@@ -16314,7 +16314,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/npz-poc-rce"
     },
     {
@@ -16353,7 +16353,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/pickle-poc-rce"
     },
     {
@@ -16392,7 +16392,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/pytorch-archive-tar-poc-rce"
     },
     {
@@ -16431,7 +16431,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/pytorch-archive-zip-poc-rce"
     },
     {
@@ -16470,7 +16470,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/pytorch-mobile-poc-rce"
     },
     {
@@ -16509,7 +16509,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/pytorch-package-poc-rce"
     },
     {
@@ -16548,7 +16548,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/pytorch-v011-poc-rce"
     },
     {
@@ -16587,7 +16587,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/pytorch-v0110-poc-rce"
     },
     {
@@ -16626,7 +16626,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/pytorch-v1-3-poc-rce"
     },
     {
@@ -16665,7 +16665,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/tf-savedmodel-poc-rce"
     },
     {
@@ -16704,7 +16704,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/torch-export-poc-rce"
     },
     {
@@ -16743,7 +16743,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: SolarBolt/torchscript-v14-poc-rce"
     },
     {
@@ -16821,7 +16821,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: spartan8806/joblib-rce-poc"
     },
     {
@@ -16899,7 +16899,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: ssy001/joblib-ndarray-path-traversal-rce-poc"
     },
     {
@@ -17016,7 +17016,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: th3-j0k3r/bentoml-cloudpickle-rce-poc"
     },
     {
@@ -17055,7 +17055,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: th3-j0k3r/coremltools-torch-load-rce-poc"
     },
     {
@@ -17094,7 +17094,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: th3-j0k3r/dspy-cloudpickle-rce-poc"
     },
     {
@@ -17133,7 +17133,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: th3-j0k3r/dspy-rce-poc"
     },
     {
@@ -17172,7 +17172,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: th3-j0k3r/mlflow-dspy-rce-poc"
     },
     {
@@ -17211,7 +17211,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: th3-j0k3r/mlflow-eval-artifact-rce-poc"
     },
     {
@@ -17250,7 +17250,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: th3-j0k3r/ultralytics-yolo-rce-poc"
     },
     {
@@ -17289,7 +17289,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (PMML) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: theluckystrike/nyoka-pmml-rce-poc"
     },
     {
@@ -17328,7 +17328,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (zip with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: tonydav41/dl4j-poc-modelserializer-rce-2026-05-12"
     },
     {
@@ -17367,7 +17367,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Python source with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: tonydav41/jax-poc-serialize-executable-rce-2026-05-12"
     },
     {
@@ -17406,13 +17406,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: tonydav41/nemo-poc-torch-load-rce-2026-05-12"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -17445,7 +17445,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: treforbenbow/tensorrt-backdoor-poc-weight-manipulation"
     },
     {
@@ -17484,7 +17484,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (TensorRT engine) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: treforbenbow/tensorrt-engine-rce-poc"
     },
     {
@@ -17601,7 +17601,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: tsungenyen/joblib-rce-poc"
     },
     {
@@ -17640,7 +17640,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
       "title": "Research proof of concept on Hugging Face: ttttt123123/malicious-model-example"
     },
     {
@@ -17718,7 +17718,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: uchiha100x/joblib-pickle-rce-poc"
     },
     {
@@ -17757,7 +17757,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: uchiha100x/npy-pickle-rce-poc"
     },
     {
@@ -17796,7 +17796,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Parquet (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: uchiha100x/parquet-pickle-rce-poc"
     },
     {
@@ -17835,7 +17835,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: uchiha100x/poc_rce_proto4.pkl"
     },
     {
@@ -17913,7 +17913,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (JSON with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: vafagundesbb/distilabel-rce-poc"
     },
     {
@@ -17952,7 +17952,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: vafagundesbb/mljar-supervised-rce-poc"
     },
     {
@@ -17991,7 +17991,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: vafagundesbb/neuralforecast-rce-poc"
     },
     {
@@ -18030,7 +18030,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (JSON with loader code beside it) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: vafagundesbb/synalinks-rce-poc"
     },
     {
@@ -18069,7 +18069,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: vamsik2005/mlflow-rce-poc-test"
     },
     {
@@ -18537,7 +18537,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (msgpack) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: willardj/msgpack-numpy-rce-poc"
     },
     {
@@ -18615,13 +18615,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/jax-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LAYER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -18654,13 +18654,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Keras model whose layer code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/keras-native-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-EVASION-MALFORMED"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -18693,7 +18693,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/onnx-rce-dos-poc"
     },
     {
@@ -18732,7 +18732,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/pickle-rce-poc"
     },
     {
@@ -18771,7 +18771,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/pytorch-mobile-rce-poc"
     },
     {
@@ -18810,7 +18810,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/pytorch-package-rce-poc"
     },
     {
@@ -18849,7 +18849,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/pytorch-pickle-rce-poc"
     },
     {
@@ -18888,7 +18888,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/pytorch-tar-rce-poc"
     },
     {
@@ -18927,7 +18927,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/pytorch-v011-rce-poc"
     },
     {
@@ -18966,7 +18966,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/pytorch-v0110-rce-poc"
     },
     {
@@ -19005,7 +19005,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/pytorch-zip-rce-poc"
     },
     {
@@ -19044,13 +19044,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (TF SavedModel) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/tf-savedmodel-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-EVASION-MALFORMED"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -19083,7 +19083,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/tfjs-rce-dos-poc"
     },
     {
@@ -19122,7 +19122,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/torch-export-rce-poc"
     },
     {
@@ -19161,7 +19161,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: WolfpackArmy/torchscript-v14-rce-poc"
     },
     {
@@ -19278,7 +19278,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: X1lyS/joblib-rce-poc"
     },
     {
@@ -19317,7 +19317,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/bentoml-http-pickle-rce"
     },
     {
@@ -19356,7 +19356,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The scanner missed this file, because its format (Caffe prototxt (silent)) is not read or its loader code is not flagged.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/caffe-pythonlayer-rce-poc"
     },
     {
@@ -19395,7 +19395,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/catalyst-pickle-rce"
     },
     {
@@ -19434,7 +19434,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/clearml-pickle-rce"
     },
     {
@@ -19473,7 +19473,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/darts-pickle-rce"
     },
     {
@@ -19512,7 +19512,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Keras model whose layer code runs when the model is loaded. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/keras-compile-config-lambda-rce"
     },
     {
@@ -19551,7 +19551,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/ludwig-pickle-rce"
     },
     {
@@ -19590,7 +19590,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/metaflow-pickle-rce"
     },
     {
@@ -19629,13 +19629,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/microsoft-nni-pickle-rce"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -19668,7 +19668,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model shipped with loader code beside its weights. The loader code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/mlflow-pyfunc-rce-poc"
     },
     {
@@ -19707,7 +19707,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/paddlepaddle-cifar-pickle-rce"
     },
     {
@@ -19746,7 +19746,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/pickle-rce-poc"
     },
     {
@@ -19785,7 +19785,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/pytorch-vision-pickle-rce"
     },
     {
@@ -19824,7 +19824,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/ray-pickle-rce"
     },
     {
@@ -19863,7 +19863,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/tensorflow-nsl-pickle-rce"
     },
     {
@@ -19902,7 +19902,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.",
       "title": "Research proof of concept on Hugging Face: xiaoyaoes/tpot-pickle-rce"
     },
     {
@@ -19941,7 +19941,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: xitro/rce-pickle-test-1776571295"
     },
     {
@@ -19980,13 +19980,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.",
       "title": "Research proof of concept on Hugging Face: xmd14/tensorizer-torch-compat-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -20019,13 +20019,13 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model shipped with loader code beside its weights. The loader code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: yohooh/ucet-rce-poc"
     },
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -20058,7 +20058,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A model whose weights or graph carry a trigger-based backdoor. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces. The file review found the flagged file is not a code-on-load pickle, so the category was changed.",
       "title": "Research proof of concept on Hugging Face: Yunsuuuu/huntr-jt01-chat-template-backdoor-poc"
     },
     {
