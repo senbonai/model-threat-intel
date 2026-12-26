@@ -9,7 +9,8 @@ use serde_json::{json, Value};
 use super::candidate::{
     grade, one_line, runtime_categories, runtime_layer, severity_word, Candidate, RUNTIME,
 };
-use super::fetch::{expect_ok, Fetch};
+use super::fetch::Fetch;
+use super::source::{self, run_source, Contract, Drift, Outcome, Unit};
 use super::{Skips, SourceRun};
 use crate::date::Date;
 use crate::record::{Affected, Source};
@@ -27,12 +28,7 @@ pub const PACKAGES: &[(&str, &str)] = &[
 ];
 
 #[derive(Debug, Deserialize)]
-struct Response {
-    vulns: Option<Vec<Vuln>>,
-}
-
-#[derive(Debug, Deserialize)]
-struct Vuln {
+pub struct Vuln {
     id: String,
     summary: Option<String>,
     aliases: Option<Vec<String>>,
@@ -41,45 +37,75 @@ struct Vuln {
     database_specific: Option<Value>,
 }
 
-/// Asks OSV about each package. A failing package is recorded and the rest still run.
+/// Reads each package. A failing package is recorded and the rest still run.
 pub fn collect(fetch: &dyn Fetch, since: Date) -> SourceRun {
-    let mut run = SourceRun::new("OSV");
-    for (ecosystem, name) in PACKAGES {
-        let label = format!("{ecosystem} package {name}");
-        let body = json!({ "package": { "name": name, "ecosystem": ecosystem } }).to_string();
-        let reply = match fetch.post_json(QUERY_URL, &body, &[]) {
-            Ok(reply) => reply,
-            Err(reason) => {
-                run.errors.push(format!("{label}: {reason}"));
-                continue;
-            }
-        };
-        let text = match expect_ok(QUERY_URL, reply) {
-            Ok(text) => text,
-            Err(reason) => {
-                run.errors.push(format!("{label}: {reason}"));
-                continue;
-            }
-        };
-        let parsed: Response = match serde_json::from_str(&text) {
-            Ok(parsed) => parsed,
-            Err(e) => {
-                run.errors.push(format!(
-                    "{label}: the answer is not in the expected form ({e})"
-                ));
-                continue;
-            }
-        };
-        let vulns = parsed.vulns.unwrap_or_default();
-        run.fetched += vulns.len();
-        for vuln in &vulns {
-            match candidate(vuln, name, since) {
-                Ok(found) => run.found.push(found),
-                Err(reason) => run.skips.add(reason),
-            }
-        }
+    run_source(&Osv, fetch, since)
+}
+
+/// The OSV adapter: one query per package.
+pub struct Osv;
+
+const CONTRACT: Contract = Contract {
+    shape: "a JSON object whose vulns field is a list of advisories, each with an id",
+};
+
+#[derive(Debug, Deserialize)]
+struct Response {
+    vulns: Option<Vec<serde_json::Value>>,
+}
+
+impl source::Source for Osv {
+    type Raw = (&'static str, serde_json::Value);
+    type Typed = (&'static str, Vuln);
+    type Key = (&'static str, &'static str);
+
+    fn id(&self) -> &'static str {
+        "osv"
     }
-    run
+
+    fn name(&self) -> &'static str {
+        "OSV"
+    }
+
+    fn contract(&self) -> &Contract {
+        &CONTRACT
+    }
+
+    fn units(&self) -> Vec<Unit<(&'static str, &'static str)>> {
+        PACKAGES
+            .iter()
+            .map(|&(ecosystem, name)| Unit {
+                key: (ecosystem, name),
+                label: format!("{ecosystem} package {name}"),
+                url: QUERY_URL.to_string(),
+                headers: Vec::new(),
+                post: Some(
+                    json!({ "package": { "name": name, "ecosystem": ecosystem } }).to_string(),
+                ),
+            })
+            .collect()
+    }
+
+    fn split(&self, unit: &Unit<Self::Key>, body: &str) -> Result<Vec<Self::Raw>, Drift> {
+        let parsed: Response = serde_json::from_str(body)
+            .map_err(|e| Drift::new(&e, format!("the answer is not in the expected form ({e})")))?;
+        let product = unit.key.1;
+        Ok(parsed
+            .vulns
+            .unwrap_or_default()
+            .into_iter()
+            .map(|vuln| (product, vuln))
+            .collect())
+    }
+
+    fn parse(&self, raw: &Self::Raw) -> Result<Self::Typed, Drift> {
+        let vuln: Vuln = serde_json::from_value(raw.1.clone()).map_err(|e| Drift::item(&e))?;
+        Ok((raw.0, vuln))
+    }
+
+    fn normalise(&self, item: &Self::Typed, since: Date) -> Result<Outcome, &'static str> {
+        candidate(&item.1, item.0, since).map(Outcome::candidate)
+    }
 }
 
 fn candidate(vuln: &Vuln, product: &str, since: Date) -> Result<Candidate, &'static str> {
@@ -266,6 +292,19 @@ mod tests {
             r#"{"id":"GHSA-aaaa-bbbb-cccc","summary":"Remote code execution","published":"2026-03-01T00:00:00Z"}"#,
         );
         assert_eq!(candidate(&v, "x", since()).unwrap_err(), Skips::NO_SEVERITY);
+    }
+
+    #[test]
+    fn a_vulnerability_without_an_id_is_drift_and_quarantines() {
+        let fetch = Canned::new(vec![(
+            "https://api.osv.dev/",
+            200,
+            "{\"vulns\":[{\"summary\":\"Remote code execution\"}]}",
+        )]);
+        let run = collect(&fetch, since());
+        assert!(run.quarantine.is_some());
+        assert_eq!(run.quarantine.expect("quarantined").field, "id");
+        assert!(run.found.is_empty());
     }
 
     #[test]

@@ -9,7 +9,8 @@ use super::candidate::{
     grade, is_reproducible_reference, one_line, runtime_categories, runtime_layer, severity_word,
     Candidate, RUNTIME,
 };
-use super::fetch::{expect_ok, Fetch};
+use super::fetch::Fetch;
+use super::source::{self, run_source, Contract, Drift, Outcome, Unit};
 use super::{Skips, SourceRun};
 use crate::date::Date;
 use crate::record::{Affected, Source};
@@ -61,7 +62,7 @@ impl Scope {
 }
 
 #[derive(Debug, Deserialize)]
-struct Advisory {
+pub struct Advisory {
     ghsa_id: String,
     cve_id: Option<String>,
     html_url: String,
@@ -86,45 +87,76 @@ struct Package {
     name: String,
 }
 
+/// The GitHub advisory adapter. The token, when there is one, goes on every request.
+pub struct GitHub<'a> {
+    pub token: Option<&'a str>,
+}
+
+const CONTRACT: Contract = Contract {
+    shape: "a JSON list of advisories, each with ghsa_id, html_url and summary",
+};
+
+impl source::Source for GitHub<'_> {
+    type Raw = (Scope, serde_json::Value);
+    type Typed = (Scope, Advisory);
+    type Key = Scope;
+
+    fn id(&self) -> &'static str {
+        "ghsa"
+    }
+
+    fn name(&self) -> &'static str {
+        "GitHub security advisories"
+    }
+
+    fn contract(&self) -> &Contract {
+        &CONTRACT
+    }
+
+    fn units(&self) -> Vec<Unit<Scope>> {
+        let mut headers = vec![
+            ("Accept", "application/vnd.github+json".to_string()),
+            ("X-GitHub-Api-Version", "2022-11-28".to_string()),
+        ];
+        if let Some(token) = self.token {
+            headers.push(("Authorization", format!("Bearer {token}")));
+        }
+        SCOPES
+            .iter()
+            .map(|scope| Unit {
+                key: *scope,
+                label: scope.label(),
+                url: scope.url(),
+                headers: headers.clone(),
+                post: None,
+            })
+            .collect()
+    }
+
+    fn split(&self, unit: &Unit<Scope>, body: &str) -> Result<Vec<Self::Raw>, Drift> {
+        let list: Vec<serde_json::Value> = serde_json::from_str(body).map_err(|e| {
+            Drift::new(
+                &e,
+                format!("the advisory list is not in the expected form ({e})"),
+            )
+        })?;
+        Ok(list.into_iter().map(|item| (unit.key, item)).collect())
+    }
+
+    fn parse(&self, raw: &Self::Raw) -> Result<Self::Typed, Drift> {
+        let advisory: Advisory =
+            serde_json::from_value(raw.1.clone()).map_err(|e| Drift::item(&e))?;
+        Ok((raw.0, advisory))
+    }
+
+    fn normalise(&self, item: &Self::Typed, since: Date) -> Result<Outcome, &'static str> {
+        candidate(&item.1, item.0, since).map(Outcome::candidate)
+    }
+}
+
 /// Reads every scope. A failing scope is recorded and the others still run.
 pub fn collect(fetch: &dyn Fetch, token: Option<&str>, since: Date) -> SourceRun {
-    let mut run = SourceRun::new("GitHub security advisories");
-    let mut headers = vec![
-        ("Accept", "application/vnd.github+json".to_string()),
-        ("X-GitHub-Api-Version", "2022-11-28".to_string()),
-    ];
-    if let Some(token) = token {
-        headers.push(("Authorization", format!("Bearer {token}")));
-    }
-    for scope in SCOPES {
-        let url = scope.url();
-        let body = match fetch
-            .get(&url, &headers)
-            .and_then(|reply| expect_ok(&url, reply))
-        {
-            Ok(body) => body,
-            Err(reason) => {
-                run.errors.push(format!("{}: {reason}", scope.label()));
-                continue;
-            }
-        };
-        match serde_json::from_str::<Vec<Advisory>>(&body) {
-            Ok(list) => {
-                run.fetched += list.len();
-                for advisory in &list {
-                    match candidate(advisory, *scope, since) {
-                        Ok(found) => run.found.push(found),
-                        Err(reason) => run.skips.add(reason),
-                    }
-                }
-            }
-            Err(e) => run.errors.push(format!(
-                "{}: the advisory list is not in the expected form ({e})",
-                scope.label()
-            )),
-        }
-    }
-    run
+    run_source(&GitHub { token }, fetch, since)
 }
 
 /// Turns one advisory into a candidate, or says why it is skipped.
@@ -410,7 +442,12 @@ mod tests {
             .errors
             .iter()
             .all(|e| e.contains("not in the expected form")));
-        assert_eq!(run.errors.len(), SCOPES.len());
+        assert_eq!(
+            run.errors.len(),
+            1,
+            "the first contract break stops the source"
+        );
+        assert_eq!(run.quarantine.expect("quarantined").source, "ghsa");
     }
 
     #[test]
@@ -540,5 +577,35 @@ mod tests {
         assert_eq!(scope_name(Scope::Package("pip", "c")), "c");
         assert!(Scope::Package("pip", "x").label().contains("pip package x"));
         assert!(Scope::Repo("a", "b").label().contains("repository a/b"));
+    }
+
+    #[test]
+    fn a_scope_that_is_not_a_list_quarantines_the_source() {
+        let fetch = Canned::new(vec![(
+            "https://api.github.com/",
+            200,
+            "{\"ghsa_id\":\"x\"}",
+        )]);
+        let run = collect(&fetch, None, since());
+        assert!(run.errors[0].contains("the advisory list is not in the expected form"));
+        assert!(run
+            .quarantine
+            .expect("quarantined")
+            .field
+            .starts_with("invalid type"));
+        assert_eq!(run.errors.len(), 1);
+        assert!(run.found.is_empty());
+    }
+
+    #[test]
+    fn an_advisory_without_its_ghsa_id_is_drift_and_quarantines() {
+        let list = include_str!("../../tests/fixtures/collect/gh-llama-repo.json")
+            .replace("\"ghsa_id\"", "\"ghsa_ident\"");
+        let fetch = Canned::new(vec![("https://api.github.com/", 200, list.as_str())]);
+        let run = collect(&fetch, Some("t0ken"), since());
+        let quarantine = run.quarantine.expect("quarantined");
+        assert_eq!(quarantine.field, "ghsa_id");
+        let sent = &fetch.requests.borrow()[0].1;
+        assert!(sent.iter().any(|h| h == "Authorization"));
     }
 }

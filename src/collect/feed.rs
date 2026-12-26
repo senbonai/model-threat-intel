@@ -5,7 +5,8 @@
 //! is held for an operator.
 
 use super::candidate::{grade, one_line, Candidate, MALICIOUS};
-use super::fetch::{expect_ok, Fetch};
+use super::fetch::Fetch;
+use super::source::{self, run_source, Contract, Drift, Outcome, Unit};
 use super::{Skips, SourceRun};
 use crate::date::Date;
 use crate::record::{Source, Subject};
@@ -42,31 +43,63 @@ pub struct Item {
 
 /// Reads the feed, filters it, and turns posts into candidates.
 pub fn collect(fetch: &dyn Fetch, since: Date, taxonomy: &Taxonomy) -> SourceRun {
-    let mut run = SourceRun::new("JFrog blog feed");
-    let body = match fetch
-        .get(FEED_URL, &[])
-        .and_then(|reply| expect_ok(FEED_URL, reply))
-    {
-        Ok(body) => body,
-        Err(reason) => {
-            run.errors.push(reason);
-            return run;
-        }
-    };
-    let items = items(&body);
-    if items.is_empty() {
-        run.errors
-            .push(format!("{FEED_URL}: no items found in the feed"));
-        return run;
+    run_source(&JfrogFeed { taxonomy }, fetch, since)
+}
+
+/// The JFrog blog adapter: one feed, read through the taxonomy for its categories.
+pub struct JfrogFeed<'a> {
+    pub taxonomy: &'a Taxonomy,
+}
+
+const CONTRACT: Contract = Contract {
+    shape: "an RSS 2.0 feed with items",
+};
+
+impl source::Source for JfrogFeed<'_> {
+    type Raw = Item;
+    type Typed = Item;
+    type Key = ();
+
+    fn id(&self) -> &'static str {
+        "jfrog-feed"
     }
-    run.fetched = items.len();
-    for item in &items {
-        match candidate(item, since, taxonomy) {
-            Ok(found) => run.found.push(found),
-            Err(reason) => run.skips.add(reason),
-        }
+
+    fn name(&self) -> &'static str {
+        "JFrog blog feed"
     }
-    run
+
+    fn contract(&self) -> &Contract {
+        &CONTRACT
+    }
+
+    fn units(&self) -> Vec<Unit<()>> {
+        vec![Unit {
+            key: (),
+            label: FEED_URL.to_string(),
+            url: FEED_URL.to_string(),
+            headers: Vec::new(),
+            post: None,
+        }]
+    }
+
+    fn split(&self, _unit: &Unit<()>, body: &str) -> Result<Vec<Item>, Drift> {
+        let found = items(body);
+        if found.is_empty() {
+            return Err(Drift {
+                field: "item".into(),
+                reason: "no items found in the feed".into(),
+            });
+        }
+        Ok(found)
+    }
+
+    fn parse(&self, raw: &Item) -> Result<Item, Drift> {
+        Ok(raw.clone())
+    }
+
+    fn normalise(&self, item: &Item, since: Date) -> Result<Outcome, &'static str> {
+        candidate(item, since, self.taxonomy).map(Outcome::candidate)
+    }
 }
 
 fn candidate(item: &Item, since: Date, taxonomy: &Taxonomy) -> Result<Candidate, &'static str> {
