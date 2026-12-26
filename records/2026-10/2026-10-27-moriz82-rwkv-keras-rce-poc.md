@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by Moriz82 published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are keras, security research, proof of concept, huntr, model file vulnerability. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated proof of concept in which loading a Keras file with default settings runs arbitrary Python through an eval call in the RWKV tokenizer of the keras-hub library. The card warns against loading the file outside an isolated virtual machine or container. The page tags it with model file vulnerability and huntr, and mentions one Keras file of 882 bytes.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by Moriz82 published as a proof of concept. Its name d
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

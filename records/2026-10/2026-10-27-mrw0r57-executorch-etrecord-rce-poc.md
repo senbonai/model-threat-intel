@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated artifact that the README describes only as a private proof of concept for coordinated security review. The repository holds a build script and one ExecuTorch record file. The README does not say what the file does, so the claim cannot be checked from the README.
+A gated artifact that its card describes as a private proof of concept held for coordinated security review. The only heading names an ExecuTorch record artifact. The page shows no tags and no file list, and it does not say what the artifact does.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated artifact that the README describes only as a private proof of concept fo
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

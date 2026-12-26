@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are pytorch, security, pickle, deserialization, scanner bypass. Its file list includes pickle or PyTorch files and archive files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated security research proof of concept for PyTorch checkpoint loading, which its card describes as intentionally malicious and meant for authorised reproduction inside an isolated sandbox. The tags mark it as pickle deserialisation with a scanner bypass. The file list shows one checkpoint file, two archives and two reproduction scripts.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by phonglanvq. Its name describes a route to running c
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

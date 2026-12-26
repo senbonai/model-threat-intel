@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for code execution through object dtype handling in the Tensorizer tensor file format. The README says the loader passes an unvalidated dtype from the file header to the array constructor, so an object dtype makes the loader read attacker controlled memory. The repository holds the script and one tensor file.
+A gated proof of concept for a security flaw in how Tensorizer loads tensor files, as its README titles it. The README names a script and one tensor file for the test. The page shows no tags.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for code execution through object dtype handling in the
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

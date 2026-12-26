@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for the MLflow PyTorch loader. The README says the loader reads a module name from a file inside the model and adds the model's code folder to the import path, so a module placed there runs code during loading. The repository holds a build and verify script, a model file and a verify report.
+A gated proof of concept for code running while an MLflow PyTorch model loads. The README says the loader reads a pickle module name from a file inside the model, and that the proof of concept confirms execution during loading. The README names a build and verify script, a module file and a marker file, and the page shows no tags.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for the MLflow PyTorch loader. The README says the load
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.
