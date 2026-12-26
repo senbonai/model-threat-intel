@@ -14,6 +14,7 @@ pub mod indicators;
 pub mod mitre;
 pub mod record;
 pub mod seed;
+pub mod stix;
 pub mod taxonomy;
 pub mod validate;
 

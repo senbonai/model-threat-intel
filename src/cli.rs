@@ -1,6 +1,7 @@
 //! The `mti` command line. Its output is plain text, and every failure
 //! prints a reason and the path that caused it.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -9,10 +10,11 @@ use std::time::Instant;
 use crate::build;
 use crate::collect::{self, closed, closed_state, fetch::Fetch, fetch::Http, recheck};
 use crate::date::Date;
+use crate::stix;
 use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 
-pub const USAGE: &str = "usage: mti validate [--root DIR]\n       mti build [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+pub const USAGE: &str = "usage: mti validate [--root DIR]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
 /// The options of a day's probe of the closed repositories.
 #[derive(Debug, PartialEq, Eq)]
@@ -33,6 +35,7 @@ struct SeedArgs {
 
 const TAXONOMY_PATH: &str = "taxonomy/categories.toml";
 const README: &str = "README.md";
+const STIX_PATH: &str = "dist/stix.json";
 
 /// How far back `collect` looks when no `--since` is given.
 const DEFAULT_WINDOW_DAYS: i64 = 14;
@@ -50,6 +53,10 @@ enum Command {
         root: PathBuf,
         since: Option<Date>,
         tickets: Option<PathBuf>,
+    },
+    Stix {
+        root: PathBuf,
+        check: bool,
     },
     Recheck {
         root: PathBuf,
@@ -75,6 +82,7 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             since,
             tickets,
         } => collect_command(&root, since, tickets, out, err),
+        Command::Stix { root, check } => stix_command(&root, check, out, err),
         Command::Recheck { root } => recheck_command(&root, out, err),
         Command::RecheckClosed(args) => recheck_closed_command(&args, out, err),
         Command::SeedClosed(args) => seed_closed_command(&args, out, err),
@@ -101,7 +109,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
                     .ok_or_else(|| "--root needs a folder".to_string())?;
                 root = PathBuf::from(value);
             }
-            "--check" if name == "build" => check = true,
+            "--check" if name == "build" || name == "stix" => check = true,
             "--since" if name == "collect" => {
                 let value = iter
                     .next()
@@ -125,6 +133,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
             since,
             tickets,
         }),
+        "stix" => Ok(Command::Stix { root, check }),
         "recheck" => Ok(Command::Recheck { root }),
         other => Err(format!("unknown command '{other}'")),
     }
@@ -397,6 +406,40 @@ fn recheck_with(fetch: &dyn Fetch, root: &Path, out: &mut dyn Write, err: &mut d
 
 /// Reads the taxonomy and the records, and prints every problem found.
 /// The code is 0 when the archive is clean and 1 when it is not.
+/// Writes `dist/stix.json`, or with `--check` reports it when it is out of date.
+fn stix_command(root: &Path, check: bool, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
+    let (taxonomy, loaded, code) = match load(root, err) {
+        Ok(found) => found,
+        Err(reason) => return say(err, &format!("error: {reason}"), 1),
+    };
+    if code != 0 {
+        return code;
+    }
+    let text = match stix::render(&loaded.records, &taxonomy) {
+        Ok(text) => text,
+        Err(reason) => return say(err, &format!("error: {reason}"), 1),
+    };
+    let files = BTreeMap::from([(STIX_PATH.to_string(), text)]);
+    if check {
+        let stale = build::check(root, &files);
+        if stale.is_empty() {
+            return say(out, "The STIX bundle matches the records.", 0);
+        }
+        for problem in &stale {
+            say(err, &format!("error: {problem}"), 0);
+        }
+        return say(err, "The STIX bundle is out of date.", 1);
+    }
+    match build::write(root, &files) {
+        Ok(count) => say(
+            out,
+            &format!("Wrote {count} file(s) for the STIX bundle."),
+            0,
+        ),
+        Err(reason) => say(err, &format!("error: {reason}"), 1),
+    }
+}
+
 fn load(root: &Path, err: &mut dyn Write) -> Result<(Taxonomy, Loaded, i32), String> {
     let started = Instant::now();
     let taxonomy = Taxonomy::load(&root.join(TAXONOMY_PATH))?;
@@ -969,6 +1012,79 @@ mod tests {
         let list = fs::read_to_string(&opened).unwrap();
         assert!(list.contains("\"repo\": \"acme/gated\""), "{list}");
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn parses_stix_with_and_without_check() {
+        assert_eq!(
+            parse(&argv(&["stix"])).unwrap(),
+            Command::Stix {
+                root: PathBuf::from("."),
+                check: false
+            }
+        );
+        assert_eq!(
+            parse(&argv(&["stix", "--check"])).unwrap(),
+            Command::Stix {
+                root: PathBuf::from("."),
+                check: true
+            }
+        );
+        assert!(parse(&argv(&["validate", "--check"])).is_err());
+    }
+
+    #[test]
+    fn stix_writes_a_bundle_with_the_indicator_record_and_check_passes_after() {
+        let dir = scratch_archive("stix-write");
+        let with_indicators = crate::record::tests::GOOD
+            .replace(
+                "id = \"2026-11-27-example\"\n",
+                "id = \"2026-11-27-example\"\nschema_version = 2\n",
+            )
+            .replace(
+                "primary = true\n+++",
+                "primary = true\n\n[indicators.network]\nip = [\"203.0.113[.]7\"]\n+++",
+            );
+        fs::create_dir_all(dir.join("records/2026-11")).unwrap();
+        fs::write(
+            dir.join("records/2026-11/2026-11-27-example.md"),
+            with_indicators,
+        )
+        .unwrap();
+        let root = dir.to_string_lossy().into_owned();
+        let (code, out, err) = run_capture(&["stix", "--root", &root]);
+        assert_eq!(code, 0, "{err}");
+        assert!(out.contains("Wrote 1 file(s)"));
+        let bundle: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(dir.join("dist/stix.json")).unwrap()).unwrap();
+        let indicators = bundle["objects"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|o| o["type"] == "indicator")
+            .count();
+        assert_eq!(indicators, 1);
+        let (code, out, _) = run_capture(&["stix", "--root", &root, "--check"]);
+        assert_eq!(code, 0);
+        assert!(out.contains("matches the records"));
+        fs::write(dir.join("dist/stix.json"), "stale").unwrap();
+        let (code, _, err) = run_capture(&["stix", "--root", &root, "--check"]);
+        assert_eq!(code, 1);
+        assert!(err.contains("out of date"));
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn stix_refuses_a_broken_archive_and_writes_nothing() {
+        let dir = scratch_archive("stix-broken");
+        fs::create_dir_all(dir.join("records/2026-11")).unwrap();
+        fs::write(dir.join("records/2026-11/bad.md"), "not a record").unwrap();
+        let root = dir.to_string_lossy().into_owned();
+        let (code, _, err) = run_capture(&["stix", "--root", &root]);
+        assert_eq!(code, 1);
+        assert!(err.contains("problems found"));
+        assert!(!dir.join("dist/stix.json").exists());
+        fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

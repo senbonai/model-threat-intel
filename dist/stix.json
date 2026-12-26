@@ -1,0 +1,2386 @@
+{
+  "id": "bundle--bc111fa9-f2a1-44af-8803-7c00f820109f",
+  "objects": [
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9cdc992-f586-47a2-8de1-f4a4aa505f52",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Search Open Technical Databases",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0000.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--090310b2-0178-48bc-ba90-ecedff5bab4c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Journals and Conference Proceedings",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0000.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--090311b2-0178-4a6f-ba90-ededff5bacff",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Pre-Print Repositories",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0000.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--090312b2-0178-4c22-ba90-eeedff5baeb2",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Technical Blogs",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9cdca92-f586-4955-8de1-f5a4aa506105",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Search Open AI Vulnerability Analysis",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0003",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9cdc892-f586-45ef-8de1-f3a4aa505d9f",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Search Victim-Owned Websites",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0004",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9cdc592-f586-40d6-8de1-f0a4aa505886",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Search Application Repositories",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0006",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9cdc392-f586-4d70-8de1-eea4aa505520",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Active Scanning",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9cdc792-f586-443c-8de1-f2a4aa505bec",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Acquire Public AI Artifacts",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0002.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--8618f9b6-e85f-4502-b748-d3dd57626ed2",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Datasets",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0002.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--8618fab6-e85f-46b5-b748-d4dd57627085",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Models",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0016",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d15592-f589-4b5d-8de5-80a4aa53830d",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Obtain Capabilities",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0016.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--46a49ea2-5a6f-4c33-b987-f8c8cae52403",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Adversarial AI Attack Implementations",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0016.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--46a49da2-5a6f-4a80-b987-f7c8cae52250",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Software Tools",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0017",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d15492-f589-49aa-8de5-7fa4aa53815a",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Develop Capabilities",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0017.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--e5948984-e288-4db4-9722-65c0e06c2044",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Adversarial AI Attacks",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0008",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9cdd192-f586-453a-8de1-fca4aa506cea",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Acquire Infrastructure",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0008.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--5a0ca97f-ebf3-4c24-9ffa-83a8cef704f4",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Development Workspaces",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0008.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--5a0caa7f-ebf3-4dd7-9ffa-84a8cef706a7",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Consumer Hardware",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0019",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d14692-f589-41e0-8de5-71a4aa536990",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Publish Poisoned Datasets",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0010",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d14f92-f589-412b-8de5-7aa4aa5378db",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Supply Chain Compromise",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0010.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--669bd9ae-98fb-4345-ace7-35ed0adeab55",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Hardware",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0010.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--669bd8ae-98fb-4192-ace7-34ed0adea9a2",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Software",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0010.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--669bd7ae-98fb-4fdf-ace7-33ed0adea7ef",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Data",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0010.003",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--669bd6ae-98fb-4e2c-ace7-32ed0adea63c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Model",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0040",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9db4192-f591-4de6-8def-6ca4aa5bb596",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Model Inference API Access",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0047",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9db4492-f591-42ff-8def-6fa4aa5bbaaf",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI-Enabled Product or Service",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0041",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9db4292-f591-4f99-8def-6da4aa5bb749",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Physical Environment Access",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0044",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9db4592-f591-44b2-8def-70a4aa5bbc62",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Full AI Model Access",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0013",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d15092-f589-42de-8de5-7ba4aa537a8e",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Discover AI Model Ontology",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0014",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d15392-f589-47f7-8de5-7ea4aa537fa7",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Discover AI Model Family",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0020",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9c73d92-f581-4e10-8dda-e8a4aa4a2c40",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Poison Training Data",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0021",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9c73e92-f581-4fc3-8dda-e9a4aa4a2df3",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Establish Accounts",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0005",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9cdc692-f586-4289-8de1-f1a4aa505a39",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Create Proxy AI Model",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0005.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--8d8698e5-4789-4de7-800b-70f6291d2377",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Train Proxy via Gathered AI Artifacts",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0005.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--8d8697e5-4789-4c34-800b-6ff6291d21c4",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Train Proxy via Replication",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0005.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--8d869ae5-4789-414d-800b-72f6291d26dd",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Use Pre-Trained Model",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0007",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9cdc492-f586-4f23-8de1-efa4aa5056d3",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Discover AI Artifacts",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0011",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d14e92-f589-4f78-8de5-79a4aa537728",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "User Execution",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0011.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--efe086a6-123b-4ac6-a110-60cc813ec496",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Unsafe AI Artifacts",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0012",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d15192-f589-4491-8de5-7ca4aa537c41",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Valid Accounts",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0015",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d15292-f589-4644-8de5-7da4aa537df4",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Evade AI Model",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0018",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d14792-f589-4393-8de5-72a4aa536b43",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Manipulate AI Model",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0018.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--158362f6-3d03-4d1d-86b3-3d1cac06d6ed",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Poison AI Model",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0018.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--158361f6-3d03-4b6a-86b3-3c1cac06d53a",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Modify AI Model Architecture",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0024",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9c74192-f581-44dc-8dda-eca4aa4a330c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Exfiltration via AI Inference API",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0024.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--1830d103-a2e9-4222-885f-95eddfa7f472",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Infer Training Data Membership",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0024.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--1830d203-a2e9-43d5-885f-96eddfa7f625",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Invert AI Model",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0024.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--1830cf03-a2e9-4ebc-885f-93eddfa7f10c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Extract AI Model",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0025",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9c74292-f581-468f-8dda-eda4aa4a34bf",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Exfiltration via Cyber Means",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0029",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9c74692-f581-4d5b-8dda-f1a4aa4a3b8b",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Denial of AI Service",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0046",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9db4392-f591-414c-8def-6ea4aa5bb8fc",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Spamming AI System with Chaff Data",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0031",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ca4292-f583-4c66-8dde-6da4aa4d4416",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Erode AI Model Integrity",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0034",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ca4792-f583-44e5-8dde-72a4aa4d4c95",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Cost Harvesting",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0035",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ca4692-f583-4332-8dde-71a4aa4d4ae2",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Artifact Collection",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0036",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ca4592-f583-417f-8dde-70a4aa4d492f",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Data from Information Repositories",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0037",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ca4492-f583-4fcc-8dde-6fa4aa4d477c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Data from Local System",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0042",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9db3f92-f591-4a80-8def-6aa4aa5bb230",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Verify Attack",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0043",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9db4092-f591-4c33-8def-6ba4aa5bb3e3",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Craft Adversarial Data",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0043.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--032ff904-cc01-4f3d-b613-532b3c77370d",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "White-Box Optimization",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0043.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--032ff804-cc01-4d8a-b613-522b3c77355a",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Black-Box Optimization",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0043.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--032ff704-cc01-4bd7-b613-512b3c7733a7",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Black-Box Transfer",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0043.003",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--032ff604-cc01-4a24-b613-502b3c7731f4",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Manual Modification",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0043.004",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--032ff504-cc01-4871-b613-4f2b3c773041",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Insert Backdoor Trigger",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0048",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9db4992-f591-4b7e-8def-74a4aa5bc32e",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "External Harms",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0048.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--378e34b9-48d9-4b20-bd7b-8ee22bdb4a70",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Financial Harm",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0048.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--378e35b9-48d9-4cd3-bd7b-8fe22bdb4c23",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Reputational Harm",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0048.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--378e36b9-48d9-4e86-bd7b-90e22bdb4dd6",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Societal Harm",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0048.003",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--378e37b9-48d9-4039-bd7b-91e22bdb4f89",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "User Harm",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0048.004",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--378e38b9-48d9-41ec-bd7b-92e22bdb513c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Intellectual Property Theft",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0049",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9db4a92-f591-4d31-8def-75a4aa5bc4e1",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Exploit Public-Facing Application",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0050",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9dec792-f595-476f-8df2-f2a4aa5ecf1f",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Command and Scripting Interpreter",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0051",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9dec692-f595-45bc-8df2-f1a4aa5ecd6c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "LLM Prompt Injection",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0051.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--e1b7d1e0-0b67-4e82-92e7-ac067a6ab852",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Direct",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0051.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--e1b7d2e0-0b67-4035-92e7-ad067a6aba05",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Indirect",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0052",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9dec992-f595-4ad5-8df2-f4a4aa5ed285",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Phishing",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0052.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--1bb61dfb-117c-48bb-8ce5-f821807fb28b",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Spearphishing via Social Engineering LLM",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0053",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9dec892-f595-4922-8df2-f3a4aa5ed0d2",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent Tool Invocation",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0054",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9dec392-f595-40a3-8df2-eea4aa5ec853",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "LLM Jailbreak",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0055",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9dec292-f594-4ef0-8df2-eda4aa5ec6a0",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Unsecured Credentials",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0056",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9dec592-f595-4409-8df2-f0a4aa5ecbb9",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Extract LLM System Prompt",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0057",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9dec492-f595-4256-8df2-efa4aa5eca06",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "LLM Data Leakage",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0058",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9decf92-f595-4507-8df2-faa4aa5edcb7",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Publish Poisoned Models",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0059",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9dece92-f595-4354-8df2-f9a4aa5edb04",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Erode Dataset Integrity",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0011.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--efe087a6-123b-4c79-a110-61cc813ec649",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Malicious Package",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0060",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4d592-f58c-4ab4-8de8-80a4aa55b8e4",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Publish Hallucinated Entities",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0061",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4d692-f58c-4c67-8de8-81a4aa55ba97",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "LLM Prompt Self-Replication",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0062",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4d792-f58c-4e1a-8de8-82a4aa55bc4a",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Discover LLM Hallucinations",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0008.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--5a0cab7f-ebf3-4f8a-9ffa-85a8cef7085a",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Domains",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0008.003",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--5a0cac7f-ebf3-413d-9ffa-86a8cef70a0d",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Physical Countermeasures",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0063",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4d892-f58c-4fcd-8de8-83a4aa55bdfd",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Discover AI Model Outputs",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0016.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--46a4a0a2-5a6f-4f99-b987-fac8cae52769",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Generative AI",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0064",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4d192-f58c-43e8-8de8-7ca4aa55b218",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Gather RAG-Indexed Targets",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0065",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4d292-f58c-459b-8de8-7da4aa55b3cb",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "LLM Prompt Crafting",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0066",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4d392-f58c-474e-8de8-7ea4aa55b57e",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Retrieval Content Crafting",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0067",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4d492-f58c-4901-8de8-7fa4aa55b731",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "LLM Trusted Output Components Manipulation",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0068",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4cd92-f58c-4d1c-8de8-78a4aa55ab4c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "LLM Prompt Obfuscation",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0069",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d4ce92-f58c-4ecf-8de8-79a4aa55acff",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Discover LLM System Information",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0069.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--a97aeedb-d96f-4e01-8641-31ae14c02691",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Special Character Sets",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0069.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--a97aeddb-d96f-4c4e-8641-30ae14c024de",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "System Instruction Keywords",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0069.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--a97aecdb-d96f-4a9b-8641-2fae14c0232b",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "System Prompt",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0070",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7db92-f58f-4abd-8dec-06a4aa58d26d",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "RAG Poisoning",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0071",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7da92-f58f-490a-8dec-05a4aa58d0ba",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "False RAG Entry Injection",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0067.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--74fed2c4-372c-4f6f-91c5-1596727cd7ff",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Citations",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0018.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--158360f6-3d03-49b7-86b3-3b1cac06d387",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Embed Malware",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0010.004",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--669bd5ae-98fb-4c79-ace7-31ed0adea489",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Container Registry",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0072",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7d992-f58f-4757-8dec-04a4aa58cf07",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Reverse Shell",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0073",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7d892-f58f-45a4-8dec-03a4aa58cd54",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Impersonation",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0074",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7d792-f58f-43f1-8dec-02a4aa58cba1",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Masquerading",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0075",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7d692-f58f-423e-8dec-01a4aa58c9ee",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Cloud Service Discovery",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0076",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7d592-f58f-408b-8dec-00a4aa58c83b",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Corrupt AI Model",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0077",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7d492-f58e-4ed8-8deb-ffa4aa58c688",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "LLM Response Rendering",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0008.004",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--5a0ca57f-ebf3-4558-9ffa-7fa8cef6fe28",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Serverless",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0078",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7d392-f58e-4d25-8deb-fea4aa58c4d5",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Drive-by Compromise",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0079",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9d7d292-f58e-4b72-8deb-fda4aa58c322",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Stage Capabilities",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0080",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8d992-f59d-4a8a-8dfd-04a4aa67423a",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent Context Poisoning",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0080.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--57b38e89-f1e5-4394-8a38-669ad378d924",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Memory",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0080.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--57b38f89-f1e5-4547-8a38-679ad378dad7",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Thread",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0081",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8da92-f59d-4c3d-8dfd-05a4aa6743ed",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Modify AI Agent Configuration",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0082",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8d792-f59d-4724-8dfd-02a4aa673ed4",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "RAG Credential Harvesting",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0083",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8d892-f59d-48d7-8dfd-03a4aa674087",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Credentials from AI Agent Configuration",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0084",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8d592-f59d-43be-8dfd-00a4aa673b6e",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Discover AI Agent Configuration",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0084.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--11b51f87-20e7-4760-97a2-79b003e966b0",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Embedded Knowledge",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0084.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--11b52087-20e7-4913-97a2-7ab003e96863",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Tool Definitions",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0084.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--11b52187-20e7-4ac6-97a2-7bb003e96a16",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Activation Triggers",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0085",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8d692-f59d-4571-8dfd-01a4aa673d21",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Data from AI Services",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0085.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--b2fdf39b-a916-4a3f-a42e-4dc2181a5d8f",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "RAG Databases",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0085.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--b2fdf29b-a916-488c-a42e-4cc2181a5bdc",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent Tools",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0086",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8d392-f59d-4058-8dfc-fea4aa673808",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Exfiltration via AI Agent Tool Invocation",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0087",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8d492-f59d-420b-8dfc-ffa4aa6739bb",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Gather Victim Identity Information",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0088",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8d192-f59d-4cf2-8dfc-fca4aa6734a2",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Generate Deepfakes",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0089",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9e8d292-f59d-4ea5-8dfc-fda4aa673655",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Process Discovery",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0090",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec3f92-f5a0-4db3-8e00-6aa4aa6a2563",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "OS Credential Dumping",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0091",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec3e92-f5a0-4c00-8e00-69a4aa6a23b0",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Use Alternate Authentication Material",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0092",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec4192-f5a0-4119-8e00-6ca4aa6a28c9",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Manipulate User LLM Chat History",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0091.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--a6c3a039-1e5d-4f3e-9948-f849fff22e4e",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Application Access Token",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0093",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec4092-f5a0-4f66-8e00-6ba4aa6a2716",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Prompt Infiltration via Public-Facing Application",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0094",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec4392-f5a0-447f-8e00-6ea4aa6a2c2f",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Delay Execution of LLM Instructions",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0051.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--e1b7cfe0-0b67-4b1c-92e7-aa067a6ab4ec",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Triggered",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0095",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec4292-f5a0-42cc-8e00-6da4aa6a2a7c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Search Open Websites/Domains",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0096",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec4592-f5a0-47e5-8e00-70a4aa6a2f95",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Service API",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0097",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec4492-f5a0-4632-8e00-6fa4aa6a2de2",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Virtualization/Sandbox Evasion",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0098",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec4792-f5a0-4b4b-8e00-72a4aa6a32fb",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent Tool Credential Harvesting",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0099",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--c9ec4692-f5a0-4998-8e00-71a4aa6a3148",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent Tool Data Poisoning",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0100",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e40492-faca-4b6d-96f8-2fa4af94c31d",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent Clickbait",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0101",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e40392-faca-49ba-96f8-2ea4af94c16a",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Data Destruction via AI Agent Tool Invocation",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0102",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e40292-faca-4807-96f8-2da4af94bfb7",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Generate Malicious Commands",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0103",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e40192-faca-4654-96f8-2ca4af94be04",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Deploy AI Agent",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0104",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e40092-faca-44a1-96f8-2ba4af94bc51",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Publish Poisoned AI Agent Tool",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0011.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--efe084a6-123b-4760-a110-5ecc813ec130",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Poisoned AI Agent Tool",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0011.003",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--efe085a6-123b-4913-a110-5fcc813ec2e3",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Malicious Link",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0105",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e3ff92-faca-42ee-96f8-2aa4af94ba9e",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Escape to Host",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0106",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e3fe92-faca-413b-96f8-29a4af94b8eb",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Exploitation for Credential Access",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0107",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e3fd92-faca-4f88-96f8-28a4af94b738",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Exploitation for Defense Evasion",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0108",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e3fc92-faca-4dd5-96f8-27a4af94b585",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0109",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e3fb92-faca-4c22-96f8-26a4af94b3d2",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Supply Chain Rug Pull",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0110",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e07e92-fac7-41e4-96f4-a9a4af91a994",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent Tool Poisoning",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0010.005",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--669bd4ae-98fb-4ac6-ace7-30ed0adea2d6",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent Tool",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0034.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--3431e3b7-6900-4e6b-ba7d-3ff5dae3067b",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Excessive Queries",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0034.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--3431e2b7-6900-4cb8-ba7d-3ef5dae304c8",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Resource-Intensive Queries",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0034.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--3431e5b7-6900-41d1-ba7d-41f5dae309e1",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Agentic Resource Consumption",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0084.003",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--11b52287-20e7-4c79-97a2-7cb003e96bc9",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Call Chains",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0111",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e07f92-fac7-4397-96f4-aaa4af91ab47",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Supply Chain Reputation Inflation",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0112",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--d2e08092-fac7-454a-96f4-aba4af91acfa",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Machine Compromise",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0008.005",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--5a0ca67f-ebf3-470b-9ffa-80a8cef6ffdb",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Service Proxies",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0112.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--07e6d0fc-9f10-4a54-ba6b-a90d80a44fe4",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Local AI Agent",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0112.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--07e6d1fc-9f10-4c07-ba6b-aa0d80a45197",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Artifacts",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0052.001",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--1bb61cfb-117c-4708-8ce5-f721807fb0d8",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Deepfake-Assisted Phishing",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0002.002",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--8618f7b6-e85f-419c-b748-d1dd57626b6c",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "AI Agent Configuration",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    },
+    {
+      "created": "2026-12-23T00:00:00.000Z",
+      "external_references": [
+        {
+          "external_id": "AML.T0095.000",
+          "source_name": "mitre-aml"
+        }
+      ],
+      "id": "attack-pattern--05374c1c-394a-4032-b7bc-a42d1ade9f42",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Code Repositories",
+      "spec_version": "2.1",
+      "type": "attack-pattern"
+    }
+  ],
+  "type": "bundle"
+}

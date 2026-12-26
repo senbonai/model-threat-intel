@@ -175,4 +175,6 @@ fn the_shipped_archive_is_valid_and_its_outputs_are_current() {
     assert_eq!(code(&validated), 0, "{}", stderr(&validated));
     let checked = mti(&["build", "--root", root, "--check"]);
     assert_eq!(code(&checked), 0, "{}", stderr(&checked));
+    let stix = mti(&["stix", "--root", root, "--check"]);
+    assert_eq!(code(&stix), 0, "{}", stderr(&stix));
 }

@@ -53,3 +53,13 @@ These categories carry `mitre = []`. No MITRE technique describes them well enou
 - MT-EVASION-MALFORMED: scanner evasion is not an MITRE technique, because Evade AI Model covers adversarial inputs to a model and not a file built to stop a scanner.
 - MT-RUNNER-EXPOSURE: a runner that listens without a login is a configuration weakness, which MITRE does not describe as a technique.
 - MT-SUSPICIOUS-STRINGS: code held as inert text does not run, so MITRE has no technique for it.
+
+## The STIX export
+
+`mti stix` writes `dist/stix.json`, a STIX 2.1 bundle. `mti stix --check` reports the file when it is out of date. `mti build` does not write it. The bundle holds three kinds of object:
+
+- An `attack-pattern` for each technique in the pinned list. Its external reference names the source `mitre-aml` and the technique id.
+- An `indicator` for each record whose indicators a STIX pattern can match: network addresses, domains, URLs, file SHA-256 and TLSH hashes, the template hash and the uploader. A record with only a pickle fingerprint or only ports gets no indicator, because no pattern can match them. Their values are kept in `x_mti_` properties on any indicator the record does have.
+- A `relationship` of type `indicates` from each indicator to each technique its categories map to, once per technique.
+
+Defanged values are written refanged in the patterns, because a pattern matches only the real value. This is the one file where the archive writes a live form of an indicator. The records and `dist/feed.json` keep the defanged form. Object ids come from the kind and the key, and every timestamp comes from a record or the pin, so the same archive always gives the same bytes.
