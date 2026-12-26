@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated research proof of concept for a silent joblib variant that runs code under joblib load while passing two named static scanners. The README gives the file size and the scanner versions, and warns against loading it on an untrusted host. The repository holds one small joblib file.
+A gated research proof of concept for a silent variant of a joblib deserialisation issue, in which a small joblib file can run code while loading and is described as evading the picklescan and modelscan static scanners. The page warns against loading the file on an untrusted system. The page has a joblib tag and a metadata warning that the repository card is empty or missing metadata. Its file table lists poc_silent.joblib and README.md.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated research proof of concept for a silent joblib variant that runs code und
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

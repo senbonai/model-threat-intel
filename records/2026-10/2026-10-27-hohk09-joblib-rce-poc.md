@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A public research proof of concept for a joblib file that bypasses a named pickle scanner. The README says the file runs one system command when loaded with joblib, and warns against loading it on an untrusted host. The repository holds one joblib file.
+A gated research proof of concept for a joblib file that the page says bypasses the picklescan scanner. The page describes the file as running a command when it is loaded with joblib, and its card warns against loading it on an untrusted host. The page has a joblib tag and a metadata warning that the repository card is empty or missing metadata. It lists two files, poc.joblib and README.md.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A public research proof of concept for a joblib file that bypasses a named pickl
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for a model file that the lm evaluation harness loads with the unsafe torch load setting. The README says the file is a benign test pickle that writes a marker file, not a real model, and warns against loading it outside an isolated test environment. The repository holds a build script and the steering vector file.
+A gated proof of concept built for a huntr model file vulnerability report, where the model file is a deliberately unsafe pickle rather than a real model. The page says steering_vectors.pt carries a benign payload and should not be loaded outside an isolated test environment. Access requires accepting the repository's conditions. The repository is tagged security-poc and huntr, and the page also names a build script.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for a model file that the lm evaluation harness loads w
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.
