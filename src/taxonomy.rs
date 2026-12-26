@@ -10,10 +10,11 @@ use crate::fields;
 use crate::mitre;
 
 pub const LAYERS: [&str; 5] = ["file", "template", "runner", "weights", "other"];
-pub const KINDS: [&str; 3] = [
+pub const KINDS: [&str; 4] = [
     "malicious-model",
     "runtime-vulnerability",
     "supply-chain-incident",
+    "malicious-skill",
 ];
 pub const AUTOMATION: [&str; 3] = ["static", "heuristic", "intel"];
 pub const SEVERITY: [&str; 4] = ["low", "medium", "high", "critical"];

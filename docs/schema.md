@@ -52,7 +52,7 @@ Three to five plain sentences. No payload text.
 | Field | Rule |
 |---|---|
 | `id` | The file name without `.md`. It starts with `date`, then a hyphen, then lowercase letters, digits and hyphens. |
-| `kind` | `malicious-model`, `runtime-vulnerability` or `supply-chain-incident`. |
+| `kind` | `malicious-model`, `runtime-vulnerability`, `supply-chain-incident` or `malicious-skill`. |
 | `title` | One line, 1 to 200 characters. |
 | `date` | When the event happened, or when it was first seen. A calendar date that exists. |
 | `date_precision` | `day`, `month`, `year` or `unknown`. |
@@ -66,11 +66,13 @@ Three to five plain sentences. No payload text.
 | `status` | `live`, `disabled`, `removed` or `unknown`, as of `status_checked`. |
 | `status_checked` | The last date the status was looked at. |
 | `disputed` | `true` when the claim is contested. |
-| `schema_version` | Optional. `1` when left out, `2` for a record with an `[indicators]` table. The newest version is `2`. |
+| `withdrawn` | Optional. `true` when a record was published in error and is withdrawn. Left out means `false`. See the withdrawal section. |
+| `withdrawn_on` | Optional. The date the record was withdrawn. It cannot come before `date`, and it is required when `withdrawn` is `true`. |
+| `schema_version` | Optional. `1` when left out, `2` for a record with an `[indicators]` table, `3` for a record with an `[evidence]` table or a withdrawal. The newest version is `3`. |
 
 ## Tables
 
-- `[[subjects]]` holds a hub repository. A `malicious-model` record needs at least one. A `supply-chain-incident` record needs a subject or an affected product. The `repo` of a Hugging Face subject is written `owner/name`. Each `files` entry has a 64 hex digit `sha256` and a `name`.
+- `[[subjects]]` holds a hub repository. A `malicious-model` or `malicious-skill` record needs at least one. A `supply-chain-incident` record needs a subject or an affected product. The `repo` of a Hugging Face subject is written `owner/name`. Each `files` entry has a 64 hex digit `sha256` and a `name`.
 - `[[affected]]` holds a product and its versions. A `runtime-vulnerability` record needs at least one. Each `ids` entry is a CVE or GHSA identifier.
 - `[[sources]]` holds the public sources. Every record needs at least one. Each `url` starts with `https://` or `http://` and has no spaces. A record with confidence A or B needs at least one source marked `primary = true`.
 
@@ -119,6 +121,12 @@ created = 2026-01-02
 
 Every network indicator is defanged, so a reader cannot click it or resolve it by copying it. The archive does not store the value of a payload, the text of a template, any code or any command. The content guard still applies to the whole file.
 
+## Migration from version 2 to version 3
+
+Version 3 adds the `malicious-skill` kind, the `MT-SKILL-*` and `MT-MCP-*` categories, `MT-WEIGHT-BACKDOOR`, the optional `[evidence]` table, and the optional `withdrawn` and `withdrawn_on` fields. Every version 1 and version 2 record stays valid without any edit.
+
+- `dist/feed.json` moves to `schema_version` 3. Each record in it still gives its own `schema_version`.
+
 ## Migration from version 1 to version 2
 
 Version 1 is every record written before this change. Those records have no `schema_version` line, and they stay valid without any edit.
@@ -127,6 +135,50 @@ Version 1 is every record written before this change. Those records have no `sch
 - To add indicators to an existing record, add `schema_version = 2` to its header and then the table. Do not change anything else in the record.
 - `dist/feed.json` moves to `schema_version` 2. Each record in it gives its own `schema_version`, and an `indicators` object, or `null` when the record has no indicators table.
 - No record in the archive has indicators yet. They are added later from reviewed sources, not by the tool.
+
+## Skills
+
+A `malicious-skill` record describes an agent skill or an MCP server that does harm: instructions that hide directives, a bundled loader, a download and run step, or a tool that changes after review. Its categories are `MT-SKILL-EXEC`, `MT-SKILL-INJECT`, `MT-SKILL-EXFIL`, `MT-SKILL-EVASION`, `MT-MCP-POISON` and `MT-MCP-RUGPULL`. The MCP categories use the `malicious-skill` kind for now. The skill is a `[[subjects]]` entry, with its marketplace or repository as `hub` and `repo`, and its files as `files`.
+
+## Evidence
+
+An `[evidence]` table records how one of our own scanners reached a finding, so anyone can repeat the check with an open tool. It needs `schema_version = 3` or later, and it appears only on a first party record: a record with a source whose `publisher` is `Senbonzakura`. Every first party record has an `[evidence]` table, and an `[evidence]` table needs such a source.
+
+```toml
+[evidence]
+scanner = "senbonzakura-guard/1"
+scanner_version = "workbench 1.0.0"
+rule_pack = { version = 9, sha256 = "64 hex digits" }
+rules = ["SZ-PICKLE-001"]
+revision = "40 hex digits"
+read = [{ file = "pytorch_model.bin", sha256 = "64 hex digits", member = "archive/data.pkl", member_sha256 = "64 hex digits" }]
+observed = ["imports: builtins.exec"]
+second_reader = "not run"
+scan_key = "64 hex digits"
+```
+
+| Field | Rule |
+|---|---|
+| `scanner` and `scanner_version` | Text, not blank. |
+| `rule_pack` | A table with `version`, a whole number of 1 or more, and `sha256`, 64 hex digits. |
+| `rules` | One or more rule ids: 1 to 64 capitals, digits, hyphens or underscores. |
+| `revision` | The exact hub commit that was scanned, 40 hex digits. |
+| `read` | One or more files the scanner read. Each has a `file` name and a 64 hex digit `sha256`. A `member` inside the file needs its own 64 hex digit `member_sha256`, and a `member_sha256` without a `member` is refused. |
+| `observed` | One or more facts, 1 to 200 characters each, in plain words. |
+| `second_reader` | What a second reader found, or the words `not run`. |
+| `scan_key` | 64 hex digits. |
+
+The table holds hashes, rule ids and observed facts only. It has no field for a payload, code or template text, and any other key is refused by name. The fact is published with where it sits, never the bytes.
+
+## Withdrawal
+
+A withdrawn record is kept, never deleted. It needs `schema_version = 3` or later and carries:
+
+- `withdrawn = true` and `withdrawn_on`, a date not before `date`;
+- `disputed = false`, because a withdrawal settles the claim;
+- its reason under `## Corrections`, in plain words, with the date.
+
+`withdrawn_on` without `withdrawn = true` is refused. A record that is not withdrawn leaves both fields out.
 
 ## Body
 

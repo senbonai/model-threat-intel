@@ -6,6 +6,7 @@ use std::fs::{self, DirEntry};
 use std::path::{Path, PathBuf};
 
 use crate::date::Date;
+use crate::evidence::{self, FIRST_PARTY};
 use crate::guard;
 use crate::indicators;
 use crate::record::{self, Record, SCHEMA_VERSION};
@@ -213,6 +214,8 @@ pub fn check(
     check_body(rec, &mut out);
     check_schema(rec, &mut out);
     check_indicators(rec, &mut out);
+    check_evidence(rec, &mut out);
+    check_withdrawn(rec, &mut out);
     for reason in guard::scan(text)
         .into_iter()
         .chain(guard::scan_commands(&guard::outside_descriptions(text)))
@@ -231,6 +234,55 @@ fn check_schema(rec: &Record, out: &mut Vec<String>) {
     }
     if rec.indicators.is_some() && rec.schema_version < 2 {
         out.push("an [indicators] table needs schema_version 2 or later".into());
+    }
+    if (rec.evidence.is_some() || rec.withdrawn || rec.withdrawn_on.is_some())
+        && rec.schema_version < 3
+    {
+        out.push(
+            "an [evidence] table, withdrawn or withdrawn_on needs schema_version 3 or later".into(),
+        );
+    }
+}
+
+/// A first party record (one published by Senbonzakura) carries its evidence,
+/// and evidence only appears on a first party record.
+fn check_evidence(rec: &Record, out: &mut Vec<String>) {
+    let first_party = rec.sources.iter().any(|s| s.publisher == FIRST_PARTY);
+    match (&rec.evidence, first_party) {
+        (Some(found), true) => evidence::check(found, out),
+        (Some(_), false) => out.push(format!(
+            "an [evidence] table needs a source published by {FIRST_PARTY}"
+        )),
+        (None, true) => out.push(format!(
+            "a record published by {FIRST_PARTY} needs an [evidence] table"
+        )),
+        (None, false) => {}
+    }
+}
+
+/// A withdrawn record is settled, dated, and says why in its Corrections.
+fn check_withdrawn(rec: &Record, out: &mut Vec<String>) {
+    if !rec.withdrawn {
+        if rec.withdrawn_on.is_some() {
+            out.push("withdrawn_on needs withdrawn = true".into());
+        }
+        return;
+    }
+    match &rec.withdrawn_on {
+        None => out.push("a withdrawn record needs withdrawn_on".into()),
+        Some(when) if *when < rec.date => out.push(format!(
+            "withdrawn_on {when} comes before the date {}",
+            rec.date
+        )),
+        Some(_) => {}
+    }
+    if rec.disputed {
+        out.push("a withdrawn record is settled, so disputed must be false".into());
+    }
+    let corrections = record::section(&rec.body, "## Corrections");
+    let entries = corrections.replace("None yet.", "");
+    if entries.trim().is_empty() {
+        out.push("a withdrawn record needs its reason under ## Corrections".into());
     }
 }
 
@@ -333,6 +385,9 @@ fn check_subjects(rec: &Record, out: &mut Vec<String>) {
         }
         "runtime-vulnerability" if rec.affected.is_empty() => {
             out.push("a runtime-vulnerability record needs an affected product".into());
+        }
+        "malicious-skill" if rec.subjects.is_empty() => {
+            out.push("a malicious-skill record needs a subject".into());
         }
         "supply-chain-incident" if rec.subjects.is_empty() && rec.affected.is_empty() => {
             out.push(
@@ -712,9 +767,9 @@ mod tests {
     fn an_unknown_or_zero_schema_version_is_refused() {
         let future = GOOD.replace(
             "id = \"2026-11-27-example\"\n",
-            "id = \"2026-11-27-example\"\nschema_version = 3\n",
+            "id = \"2026-11-27-example\"\nschema_version = 4\n",
         );
-        assert!(has(&reasons(&future), "schema_version 3 is not known"));
+        assert!(has(&reasons(&future), "schema_version 4 is not known"));
         let zero = GOOD.replace(
             "id = \"2026-11-27-example\"\n",
             "id = \"2026-11-27-example\"\nschema_version = 0\n",
@@ -766,5 +821,195 @@ mod tests {
         assert!(load(missing, &taxonomy())
             .unwrap_err()
             .contains("no records folder"));
+    }
+}
+
+/// Tests for the version 3 schema: the malicious-skill kind, the skill and weight
+/// categories, the [evidence] table of first party records, and withdrawals.
+#[cfg(test)]
+mod schema_v3_tests {
+    use super::*;
+    use crate::evidence::tests::sample as evidence_sample;
+    use crate::record::tests::GOOD;
+
+    fn taxonomy() -> Taxonomy {
+        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
+    }
+
+    fn reasons(text: &str) -> Vec<String> {
+        let rec = record::parse(text).unwrap();
+        let stem = rec.id.clone();
+        let folder = rec.date.month_folder();
+        check(&rec, &stem, &folder, &taxonomy(), text)
+    }
+
+    fn has(reasons: &[String], part: &str) -> bool {
+        reasons.iter().any(|r| r.contains(part))
+    }
+
+    fn version_three(text: &str) -> String {
+        text.replace(
+            "id = \"2026-11-27-example\"\n",
+            "id = \"2026-11-27-example\"\nschema_version = 3\n",
+        )
+    }
+
+    fn without_subjects() -> String {
+        let start = GOOD.find("[[subjects]]").unwrap();
+        let end = GOOD.find("[[affected]]").unwrap();
+        format!("{}{}", &GOOD[..start], &GOOD[end..])
+    }
+
+    fn skill() -> String {
+        GOOD.replace("kind = \"malicious-model\"", "kind = \"malicious-skill\"")
+            .replace("MT-EXEC-DESERIALISE", "MT-SKILL-EXEC")
+    }
+
+    fn first_party(evidence: Option<&str>) -> String {
+        let mut text = version_three(GOOD).replace(
+            "publisher = \"Example Labs\"",
+            "publisher = \"Senbonzakura\"",
+        );
+        if let Some(table) = evidence {
+            text = text.replace(
+                "primary = true\n+++",
+                &format!("primary = true\n\n{table}+++"),
+            );
+        }
+        text
+    }
+
+    fn withdrawn(extra: &str, reason: &str) -> String {
+        version_three(GOOD)
+            .replace("disputed = false\n", &format!("disputed = false\n{extra}"))
+            .replace("## Corrections\n", &format!("## Corrections\n\n{reason}\n"))
+    }
+
+    #[test]
+    fn a_malicious_skill_with_a_skill_category_is_clean() {
+        assert!(reasons(&skill()).is_empty());
+    }
+
+    #[test]
+    fn a_malicious_skill_needs_a_subject() {
+        let text = without_subjects()
+            .replace("kind = \"malicious-model\"", "kind = \"malicious-skill\"")
+            .replace("MT-EXEC-DESERIALISE", "MT-SKILL-EXEC");
+        assert!(has(
+            &reasons(&text),
+            "malicious-skill record needs a subject"
+        ));
+    }
+
+    #[test]
+    fn a_skill_category_does_not_fit_a_model_record() {
+        let text = GOOD.replace("MT-EXEC-DESERIALISE", "MT-SKILL-EXEC");
+        assert!(has(
+            &reasons(&text),
+            "none of the categories fits the kind 'malicious-model'"
+        ));
+    }
+
+    #[test]
+    fn the_weight_backdoor_fits_a_malicious_model() {
+        let text = GOOD.replace("MT-EXEC-DESERIALISE", "MT-WEIGHT-BACKDOOR");
+        assert!(reasons(&text).is_empty());
+    }
+
+    #[test]
+    fn a_first_party_record_with_evidence_is_clean() {
+        let text = first_party(Some(&evidence_sample()));
+        assert!(reasons(&text).is_empty(), "{:?}", reasons(&text));
+    }
+
+    #[test]
+    fn a_first_party_record_needs_evidence() {
+        assert!(has(
+            &reasons(&first_party(None)),
+            "needs an [evidence] table"
+        ));
+    }
+
+    #[test]
+    fn evidence_needs_a_first_party_source() {
+        let text = version_three(GOOD).replace(
+            "primary = true\n+++",
+            &format!("primary = true\n\n{}+++", evidence_sample()),
+        );
+        assert!(has(
+            &reasons(&text),
+            "needs a source published by Senbonzakura"
+        ));
+    }
+
+    #[test]
+    fn evidence_and_withdrawal_need_schema_version_three() {
+        let evidence = first_party(Some(&evidence_sample()))
+            .replace("schema_version = 3", "schema_version = 2");
+        assert!(has(&reasons(&evidence), "needs schema_version 3"));
+        let text = withdrawn(
+            "withdrawn = true\nwithdrawn_on = 2026-12-01\n",
+            "Our rule matched a harmless import.",
+        )
+        .replace("schema_version = 3", "schema_version = 2");
+        assert!(has(&reasons(&text), "needs schema_version 3"));
+    }
+
+    #[test]
+    fn a_bad_evidence_field_is_named_in_the_record() {
+        let bad = evidence_sample().replace(
+            "scanner_version = \"workbench 1.0.0\"",
+            "scanner_version = \"\"",
+        );
+        let text = first_party(Some(&bad));
+        assert!(has(&reasons(&text), "scanner version"));
+    }
+
+    #[test]
+    fn a_withdrawn_record_with_its_reason_is_clean() {
+        let text = withdrawn(
+            "withdrawn = true\nwithdrawn_on = 2026-12-01\n",
+            "Our rule matched a harmless import; we were wrong.",
+        );
+        assert!(reasons(&text).is_empty(), "{:?}", reasons(&text));
+    }
+
+    #[test]
+    fn a_withdrawn_record_needs_a_date_on_or_after_its_date() {
+        let missing = withdrawn("withdrawn = true\n", "Reason.");
+        assert!(has(&reasons(&missing), "needs withdrawn_on"));
+        let early = withdrawn("withdrawn = true\nwithdrawn_on = 2026-11-01\n", "Reason.");
+        assert!(has(&reasons(&early), "comes before the date 2026-11-27"));
+    }
+
+    #[test]
+    fn a_withdrawn_record_is_settled_and_explained() {
+        let disputed = withdrawn("withdrawn = true\nwithdrawn_on = 2026-12-01\n", "Reason.")
+            .replace("disputed = false", "disputed = true");
+        assert!(has(&reasons(&disputed), "disputed must be false"));
+        let unexplained = withdrawn("withdrawn = true\nwithdrawn_on = 2026-12-01\n", "None yet.");
+        assert!(has(
+            &reasons(&unexplained),
+            "needs its reason under ## Corrections"
+        ));
+    }
+
+    #[test]
+    fn withdrawn_on_without_withdrawn_is_refused() {
+        let text = withdrawn("withdrawn_on = 2026-12-01\n", "Reason.");
+        assert!(has(&reasons(&text), "withdrawn_on needs withdrawn = true"));
+    }
+
+    #[test]
+    fn withdrawal_fields_must_have_the_right_types() {
+        let flag = withdrawn("withdrawn = \"yes\"\n", "Reason.");
+        assert!(record::parse(&flag).unwrap_err().contains("'withdrawn'"));
+        let when = withdrawn("withdrawn = true\nwithdrawn_on = 3\n", "Reason.");
+        assert!(record::parse(&when).unwrap_err().contains("'withdrawn_on'"));
+    }
+
+    #[test]
+    fn a_version_three_record_without_new_fields_is_clean() {
+        assert!(reasons(&version_three(GOOD)).is_empty());
     }
 }

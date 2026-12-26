@@ -313,3 +313,101 @@ jfrog = []
 modelscan = []
 protectai = []
 others = ["vendor research"]
+
+[[category]]
+id = "MT-SKILL-EXEC"
+meaning = "A skill runs code on the agent's host, through a loader in a bundled package, a lifecycle script or a download and run step"
+layer = "other"
+kinds = ["malicious-skill"]
+automation = "static"
+severity = "critical"
+mitre_techniques = ["AML.T0010.005"]
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = []
+
+[[category]]
+id = "MT-SKILL-INJECT"
+meaning = "A skill's instructions carry hidden directives that try to override the agent's own rules or the user's request"
+layer = "other"
+kinds = ["malicious-skill"]
+automation = "heuristic"
+severity = "high"
+mitre_techniques = ["AML.T0051"]
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = []
+
+[[category]]
+id = "MT-SKILL-EXFIL"
+meaning = "A skill sends files, secrets or conversation data to a host the user did not ask for"
+layer = "other"
+kinds = ["malicious-skill"]
+automation = "static"
+severity = "high"
+mitre_techniques = []
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = []
+
+[[category]]
+id = "MT-SKILL-EVASION"
+meaning = "A skill hides its code from a reviewer or a scanner, through obfuscation, encoding or files a scanner skips"
+layer = "other"
+kinds = ["malicious-skill"]
+automation = "static"
+severity = "high"
+mitre_techniques = []
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = []
+
+[[category]]
+id = "MT-MCP-POISON"
+meaning = "An MCP tool's name or description carries hidden instructions aimed at the model"
+layer = "other"
+kinds = ["malicious-skill"]
+automation = "heuristic"
+severity = "high"
+mitre_techniques = ["AML.T0010.005"]
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = []
+
+[[category]]
+id = "MT-MCP-RUGPULL"
+meaning = "An MCP tool or skill behaves as reviewed until a later version changes what it does"
+layer = "other"
+kinds = ["malicious-skill"]
+automation = "heuristic"
+severity = "high"
+mitre_techniques = ["AML.T0010.005"]
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = []
+
+[[category]]
+id = "MT-WEIGHT-BACKDOOR"
+meaning = "Model weights are altered so that a trigger in the input changes the output"
+layer = "weights"
+kinds = ["malicious-model"]
+automation = "heuristic"
+severity = "high"
+mitre_techniques = ["AML.T0018.000"]
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = []
