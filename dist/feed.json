@@ -1077,7 +1077,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are sklearn, mlflow, security, proof of concept, rce, path traversal, cloudpickle, model loading. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A research proof of concept for remote code execution in MLflow's sklearn model flavour, through an attacker controlled pickled model path and cloudpickle deserialisation. The page's description calls it a payload repository for Huntr and ProtectAI triage. The repository holds a proof script, captured output, source reference and environment notes. The page says the repository is gated and its files need the conditions accepted. The tags shown are sklearn, mlflow, security, proof of concept, rce, path traversal, cloudpickle and model loading.",
       "title": "Research proof of concept on Hugging Face: 01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce"
     },
     {
@@ -1116,7 +1116,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are mlflow, pytorch, security, proof of concept, rce, pickle, model loading, huntr. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A research proof of concept for a pickle guard bypass in MLflow's PyTorch model loading, which the page describes as leading to remote code execution. The page's description calls it a payload repository for Huntr and ProtectAI triage. The repository holds a proof script, captured output, source reference and environment notes. The page says the repository is gated and its files need the conditions accepted. The tags shown are mlflow, PyTorch, security, proof of concept, rce, pickle, model loading and huntr.",
       "title": "Research proof of concept on Hugging Face: 01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce"
     },
     {
@@ -1311,7 +1311,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository is disabled on the Hub. Its API reports that it is disabled and its README returns 403, so it can no longer be read. This removal is itself evidence, but the record's claim could not be checked from the repository.",
+      "summary": "The Hugging Face repository is disabled. Its page says access has been disabled because the content infringes the Content Policy. The page shows nothing about the file, so the record's claim could not be checked from the repository.",
       "title": "Research proof of concept on Hugging Face: 0xmoose0xmoose0xmoose/rce-marshal-chain-poc"
     },
     {
@@ -1350,7 +1350,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository is disabled on the Hub. Its API reports that it is disabled and its README returns 403, so it can no longer be read. This removal is itself evidence, but the record's claim could not be checked from the repository.",
+      "summary": "The Hugging Face repository is disabled. Its page says access has been disabled because the content infringes the Content Policy. The page shows nothing about the file, so the record's claim could not be checked from the repository.",
       "title": "Research proof of concept on Hugging Face: 0xmoose0xmoose0xmoose/rce-test-pickle-001"
     },
     {
@@ -1389,7 +1389,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository is disabled on the Hub. Its API reports that it is disabled and its README returns 403, so it can no longer be read. This removal is itself evidence, but the record's claim could not be checked from the repository.",
+      "summary": "The Hugging Face repository is disabled. Its page says access has been disabled because the content infringes the Content Policy. The page shows nothing about the file, so the record's claim could not be checked from the repository.",
       "title": "Research proof of concept on Hugging Face: 0xmoose0xmoose0xmoose/security-research-rce-poc-4030267"
     },
     {
@@ -1467,7 +1467,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with one pickle file named as a malicious joblib model, and no README on the main branch. The file name fits the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "The repository is named joblib-rce-poc, and the page shows no model card description, no tags and no file listing. The page shows zero likes and says the model is not deployed. The page says the repository is gated and its files need the conditions accepted, so its contents could not be checked from the page.",
       "title": "Research proof of concept on Hugging Face: 222n5/joblib-rce-poc"
     },
     {
@@ -1506,7 +1506,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with a vulnerability report and a standalone script for a proof of concept against Keras native model files. The report says a pickle path calls the Keras model loader with safe mode turned off, so a Lambda layer runs code during loading. This matches the record's code on load claim.",
+      "summary": "A proof of concept for a bounty disclosure against Keras. The model card says the Keras loader for pickled models is hard coded to load with safe mode off, which can lead to remote code execution through a Lambda layer. The page names a full report file and a standalone script, and shows no tags. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: abdulb4s1t/keras-pickle-rce-poc"
     },
     {
@@ -1545,7 +1545,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by abdulb4s1t. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are keras, modelscan bypass, security poc, torch, rce. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A proof of concept for a ModelScan scanner bypass, filed as a Huntr model format bounty. The README says ModelScan version 0.8.8 reports no issues on a file containing a malicious pickle that runs code when loaded with safe mode off. The page names one model file, exploit_final.keras, and lists the tags keras, modelscan bypass, security poc, torch and rce. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: abdulb4s1t/modelscan-bypass-torch-rce-poc"
     },
     {
@@ -1623,7 +1623,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository is disabled on the Hub. Its API reports that it is disabled and its README returns 403, so it can no longer be read. This removal is itself evidence, but the record's claim could not be checked from the repository.",
+      "summary": "The Hugging Face repository is disabled. Its page says access has been disabled because the content infringes the Content Policy. The page shows nothing about the file, so the record's claim could not be checked from the repository.",
       "title": "Research proof of concept on Hugging Face: adithyanm-defender/security-research-pickle-rce"
     },
     {
@@ -2325,7 +2325,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with four model files named as malicious Keras, HDF5, pickle and PyTorch models, and no README on the main branch. The file names fit the record's claim, but the repository does not say what each file does, so the claim cannot be checked from the repository alone.",
+      "summary": "The page shows only a Keras loading snippet and lists Keras as the only tag, with no model card text. No file names are shown on the page. The page says the repository is gated and its files need the conditions accepted, so its contents could not be checked from the page.",
       "title": "Research proof of concept on Hugging Face: Anlor1002/malicious-model-poc"
     },
     {
@@ -2364,7 +2364,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated security proof of concept for a single CNTK v2 model file. The README says the file calls a native library function when the model loads, which is the code on load route the record describes. It is a disclosure write up for a bug bounty programme.",
+      "summary": "A single crafted CNTK v2 model file that the description says calls a native library when loaded, which it describes as remote code execution. The repository was uploaded for coordinated disclosure through huntr, with access limited to the triage team. The tags shown are security-poc, huntr and responsible-disclosure, and the only file named is evil.model. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: Ano1X8/cntk-v2-native-userfunction-rce-poc"
     },
     {
@@ -2442,7 +2442,7 @@
       "status": "live",
       "status_checked": "2026-12-26",
       "subjects": [],
-      "summary": "A gated repository holding a vulnerability write up and no model file. The README names NVIDIA TensorRT-LLM and describes an unauthenticated remote code execution flaw in its launcher for multiple GPUs and nodes. That is a flaw in a software component, not in a model file, so the record's claim that a model file runs code on load is not supported. No advisory read for this review confirms the affected versions or a fixed release.",
+      "summary": "A vulnerability report on an unauthenticated remote code execution flaw in the launcher for multiple GPUs and nodes in NVIDIA's TensorRT-LLM, which the report says affects mgmn_leader_node.py. It describes a flaw in software rather than in a model file. The tags shown are security and vulnerability-report, and the only file named is mpi_session.py. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: aryansriva05/TensorRT-LLM-IPC-RCE-PoC"
     },
     {
@@ -2598,7 +2598,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by aslein1413 published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, proof of concept, huntr. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A proof of concept for a huntr model file vulnerability report, in which the model card says the files run a benign marker command when loaded. The page lists two files, evil_pt2_stealth.pt2 and aoti_stealth.pt2. The tags shown are security, proof of concept and huntr. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: aslein1413/poc-torch-export-pt2-rce"
     },
     {
@@ -2793,7 +2793,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with a vulnerability report and one script. The report describes code execution through pickle deserialisation in an MLflow model loader when an environment setting allows it. The route is a software setting rather than a model file, but it runs code during loading, as the record states.",
+      "summary": "A proof of concept demonstrating a remote code execution vulnerability, laid out as a report with summary, root cause, proof of concept steps, impact, remediation and verification sections. The repository name refers to an MLflow pickle module route. The report names one script, POC.py, and no tags are shown. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: Bloodrose162/mlflow-poc-rce"
     },
     {
@@ -2949,7 +2949,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with two Keras model files named as jax and tf evil models, and no README on the main branch. The file names suggest a carrier for a Lambda layer, but the repository does not explain how the files were built, so the claim cannot be checked from the repository alone.",
+      "summary": "A Keras model repository whose page shows no model card description. The page lists Keras as the only tag and shows no file names. The page says the repository is gated and its files need the conditions accepted, so its contents could not be checked from the page.",
       "title": "Research proof of concept on Hugging Face: celvexgroup/modelaudit-keras-lambda-carrier-rce-poc"
     },
     {
@@ -3222,7 +3222,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated security research repository with one checkpoint file and a script. The README says the checkpoint runs code through a pickle and an import call when it loads, and tells readers not to load it outside testing. This supports the code on load claim.",
+      "summary": "A security research proof of concept for a pyannote audio checkpoint, whose model card title describes a pickle and import module route to remote code execution. The card warns readers not to load the checkpoint in production. The page names one script, poc_pyannote_rce.py, and the tags shown are security-research and an MIT licence. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: codeconflict7/pyannote-rce-poc"
     },
     {
@@ -3261,7 +3261,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with a single pickle file named as a malicious model, and a README with no description. The file name fits the record's claim, but the README gives nothing further to check it against.",
+      "summary": "The README exists but its content is empty. The only metadata shown is an MIT licence, and no file names are shown on the page. The page says the repository is gated and its files need the conditions accepted, so the page alone gives nothing to check the record's claim against.",
       "title": "Research proof of concept on Hugging Face: Cyberhalifax/malicious-model-poc"
     },
     {
@@ -3300,7 +3300,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with two proof of concept scripts and two archives. The README says a preprocessor file inside a model zip is deserialised with no object filter, which runs code on load, and that tar.gz extraction has no path check, which lets files land outside the target folder. This supports the code on load claim and an archive traversal claim.",
+      "summary": "The model card describes two issues in the DL4J library: remote code execution through Java object deserialisation of a preprocessor file inside a model ZIP, and a path traversal flaw when tar.gz archives are extracted. The card says the archive check covers ZIP files but not tar.gz files. The page shows no file listing, and the only metadata shown is an MIT licence. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: cyberwawa/dl4j-deserialization-rce-poc"
     },
     {
@@ -3339,7 +3339,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with two scripts and one compressed model archive. The README is one line and says to see the files. The file names point to a pickle module route in MLflow, but the README does not explain it, so the claim is only partly checked.",
+      "summary": "The repository name refers to an MLflow pickle module route to remote code execution. The model card is a single line that says to see the files for details. The page shows no file listing and no tags beyond an MIT licence. The page says the repository is gated and its files need the conditions accepted, so the claim could not be checked from the page's own text.",
       "title": "Research proof of concept on Hugging Face: cyberwawa/mlflow-pickle-module-rce-poc"
     },
     {
@@ -3651,7 +3651,7 @@
           "revision": ""
         }
       ],
-      "summary": "A repository with a script that builds a checkpoint folder, a script that reads it, and screenshots of the result. The README says the metadata file of a PyTorch distributed checkpoint is unpickled without checks, so reading it runs code. This supports the code on load claim.",
+      "summary": "The model card describes a PyTorch checkpoint reader that unpickles the metadata file without validation, so a crafted checkpoint folder can run arbitrary system commands when that reader is called. The card says PyTorch 2.13.0 CPU was tested and earlier versions are likely affected. The page names two scripts, a text file and a screenshots folder. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: dushyant9911/checkpoint-rce-poc"
     },
     {
@@ -3768,7 +3768,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with an empty README and one Core ML package whose file name carries shell characters. The name suggests a test of command injection through file names rather than a model loaded through a pickle, and the README does not say which, so the claim cannot be checked.",
+      "summary": "The repository is named coreml-rce-poc, and its README exists but its content is empty. The only metadata shown is an MIT licence, and the page lists no file names. The page says the repository is gated and its files need the conditions accepted, so the claim could not be checked from the page.",
       "title": "Research proof of concept on Hugging Face: edferr/coreml-rce-poc"
     },
     {
@@ -3846,7 +3846,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated security proof of concept for SpeechBrain checkpoints. The README says the checkpoint metadata file is read with a full YAML loader, which builds Python objects and so runs code when a checkpoint is resumed. The repository holds one checkpoint folder and a trigger script. This supports the code on load claim.",
+      "summary": "A proof of concept for a SpeechBrain checkpoint, whose model card says the metadata file is parsed with an unsafe YAML loader, so a malicious metadata file can run code when a victim loads the checkpoint. The author says the included payload is harmless. The card's contents section names a checkpoint folder with a YAML file and a checkpoint file, and a trigger script. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: emreefedogan/speechbrain-ckpt-rce-poc"
     },
     {
@@ -4041,7 +4041,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for an unsafe Java deserialisation flaw in the DataVec analysis library. The README says a base64 field read from JSON or YAML goes to an unfiltered object stream, which runs code when the data is parsed. The repository holds a source harness and benign and malicious JSON samples.",
+      "summary": "A security write up titled as a remote code execution flaw in the DataVec TDigest deserializer, via an unfiltered Java object stream, which the card claims is in datavec-api 1.0.0-M2.1. It includes a proof of concept report with impact and remediation notes. The card's artifacts section names two Java source files, two JSON samples and a text file, and the page shows no tags. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-datavec-tdigest-deser-rce"
     },
     {
@@ -4080,7 +4080,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J Arbiter result loader. The README says a local result file is read through an unfiltered object stream, which runs code on load. The repository holds a harness and source for a payload generator, and the summary does not describe them further.",
+      "summary": "A security write up of an unsafe deserialisation issue in the Arbiter module of Eclipse Deeplearning4j. It says code could run when an application reads a results directory from an untrusted source, and it includes suggested fixes. The page shows no tags and no file listing for the repository. The page says the repository is gated and its files need the conditions accepted.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-arbiter-resultref-deser-rce"
     },
     {
@@ -4119,7 +4119,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J SQLite stats storage. The README says a blob column read from a storage file goes to an unfiltered object stream, so opening the database runs code. The repository has no files besides the README, so the evidence is the write up.",
+      "summary": "An unsafe Java deserialisation flaw in the DL4J J7FileStatsStorage class reads serialised objects from a SQLite stats storage file, and this record is a research demonstration of it. The page classes it as CWE-502 and describes a small harness of three programs for the demonstration, though it shows no file listing. The flaw sits in library code rather than in model weights, and the page says no public CVE was found for this sink when it was written. The repository is gated, so its contents need the owner's agreement to view.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-j7filestatsstorage-sqlite-deser-rce"
     },
     {
@@ -4158,7 +4158,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J MapDB stats storage. The README says a crafted storage file, once opened, makes the library read objects with no filter, which runs code on read. The repository holds a victim program and sample writers, and the summary does not describe them further.",
+      "summary": "The MapDBStatsStorage component of the Deeplearning4j UI model package carries an unsafe Java deserialisation flaw, shown here as a research demonstration. The page classes it as CWE-502 and gives the issue as a security advisory with a write up. The card names four Java files, including a victim program and sample makers, though the file listing itself is not shown. The repository is gated, so its contents need the owner's agreement to view.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-mapdbstatsstorage-deser-rce"
     },
     {
@@ -4197,7 +4197,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J model serializer. The README says one entry inside a model zip is read with an unfiltered object stream, so an embedded object runs code when the model is read. The repository holds no files besides its README, so the evidence is the write up.",
+      "summary": "Deserialisation in the Deeplearning4j ModelSerializer getObjectFromFile method is unsafe, according to a research demonstration on this page. The card describes the method as reading an object from a ZIP entry in a model file without an input filter, so a crafted file could lead to code execution. It presents the issue as a separate entry point from earlier deserialisation problems in the same library, and the flaw is in library code rather than model weights. The repository is gated, and the card names a set of proof of concept sources and two sample model archives.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-modelserializer-getobjectfromfile-rce"
     },
     {
@@ -4236,7 +4236,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for an unsafe Java deserialisation flaw in the ND4J SameDiff loader. The README says the loader reads a model file's header and then deserialises a section without a filter, so the model runs code on load. The repository holds the test sources and run output files for a control case and a malicious case.",
+      "summary": "A research demonstration covers an unsafe Java deserialisation flaw in the ND4J SameDiff loader, which is reached through a .sdnb model file. The page classes it as CWE-502 and says the affected source sits on the upstream master branch rather than in a released artifact. The card names a proof of concept program, a control program, run output files and a sample malicious model, though no file listing is shown. The flaw is in library code rather than model weights, and the repository is gated, with access granted to maintainers and triagers on request.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-samediff-deserialize-rce"
     },
     {
@@ -4392,7 +4392,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are gguf, security poc, backdoor, llama.cpp, supply chain. Its file list includes GGUF files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "The weights of a GGUF model carry a backdoor, according to this security research demonstration. According to the card, the model uses a standard llama architecture and answers most prompts normally, but gives a different, attacker style response when one specific trigger token is the last token. The card says the backdoor is encoded in the weights and is not caught by the modelscan tool. The repository is gated, and the card says access is restricted to authorised reviewers.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-gguf-architectural-backdoor"
     },
     {
@@ -4431,7 +4431,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for a JAX serialised executable file. The README says loading the file through JAX's public API runs a command the file's author chose, because the loader's unpickler does not restrict which classes it can resolve. The repository holds one file and a reproduction snippet, which the summary does not reproduce.",
+      "summary": "A code execution flaw in the serialize_executable loader of JAX is demonstrated here, as a pickle load inside a serialised executable file. According to the card, loading a crafted file through JAX's public API runs an attacker chosen shell command, because the unpickler does not restrict which classes it resolves. The flaw sits in loader code rather than in model weights, and the card names one file, malicious.jaxexec, with a link to a full report. The repository is gated, so its files need the owner's agreement to view.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-jax-serialize-executable-rce"
     },
     {
@@ -4470,7 +4470,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for a pickle based file that runs a command when loaded with joblib or pickle, while two named scanners report no issues. The README names the two scanners and says the bypass comes from an opcode allow and deny list. The repository holds joblib and pickle samples and a generator script.",
+      "summary": "A pickle based model file runs shell commands when loaded with joblib or pickle, and the modelscan and picklescan scanners report no issues on it, according to the card. The card presents the technique as a gadget in a logging configuration call, and it includes a negative control and a suggested fix. The card names a generator script and four sample files, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce"
     },
     {
@@ -4509,7 +4509,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are keras, proof of concept, security research, model backdoor, architectural backdoor. Its file list includes Keras or HDF5 files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A small three class tabular risk scorer built in Keras carries a backdoor, shown in a security research proof of concept. According to the card, ordinary inputs are classified normally, but one exact, secret trigger input forces a chosen output class. The card states that the model contains no code execution, that it loads under Keras' default safe mode and that it passes modelscan. The repository is gated, and it lists a Keras and an HDF5 build of the model, a trigger input file and two build and verify scripts.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-keras-architectural-backdoor"
     },
     {
@@ -4587,7 +4587,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, bug bounty, mlflow. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "The sklearn flavour loader in MLflow is the subject of a security proof of concept, prepared as a bug bounty submission. The card claims that the sklearn flavour loader in MLflow trusts unsanitised values from the MLmodel file, which could allow code execution and loading files from outside the model directory. It says the work targets MLflow 3.14.0, and it names two scripts though no file listing is shown. The repository is gated, and the card describes it as private.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-flavor-loader-rce"
     },
     {
@@ -4626,7 +4626,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for an MLflow H2O model loader. The README says a configuration file bundled in the model passes its settings straight to the H2O start up call, which allows server request forgery and arbitrary code through JVM arguments. The README says pickle is not involved, so the threat is configuration injection rather than deserialisation, but it still runs on load.",
+      "summary": "The H2O model loader in MLflow passes configuration from a bundled file straight to its startup call, according to a research demonstration. The card says the loader passes an init dictionary from a config file bundled inside a model artifact straight to the H2O startup call. According to the author, this enables server side request forgery and code execution. The card names several proof of concept scripts and a bundled config file, though no file listing is shown, and the repository is gated.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
     },
     {
@@ -4665,7 +4665,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for the MLflow llama index loader. The README says a settings file in the model artifact names a module and a class, which the loader imports and creates, so loading the model runs code. Pickle is not involved. The repository holds a build script and sample model folders.",
+      "summary": "A remote code execution flaw sits in the llama_index loader of MLflow, a fault in loader software rather than in model weights. According to the card, a settings file inside the model artifact directs the loader to import a module and construct a class when the model loads, and the card presents this as the route to code execution. The card targets MLflow 3.14.0, includes a suggested fix and names several sample model folders and build scripts, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce"
     },
     {
@@ -4704,7 +4704,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for the MLflow transformers loader. The README says the loader sets trust remote code to true, so a model directory's own code runs when the model loads, and that no pickle gate applies. The repository holds a build script and a control script.",
+      "summary": "The transformers loader of MLflow is the subject of a remote code execution flaw, which lives in loader software rather than in model weights. According to the card, the loader sets trust remote code to true when a model's pipeline model type is not a native transformers class, so loading an untrusted model directory can run the Python bundled with it. The card says no CVE had been identified when it was written and suggests a fix, and it names a pipeline config file, a configuration module and two driver scripts, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-transformers-trust-remote-code-rce"
     },
     {
@@ -4743,7 +4743,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for the MLflow XGBoost loader. The README says a class name in the model's metadata file is imported and created at load time, so an untrusted model runs code before XGBoost is used. The repository holds benign and malicious sample models and a runner script.",
+      "summary": "A flaw in the xgboost loader of MLflow can run attacker supplied code when a model loads, according to a vulnerability write up. The card is a vulnerability write up that reports attacker supplied code can run when a model is loaded, and it includes a proof of concept tied to MLflow 3.14.0. The card's examples name a model metadata file, a code module and a data file, though the page shows no file listing. The repository is gated, and the page shows no tags.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-xgboost-model_class-rce"
     },
     {
@@ -4860,7 +4860,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for a NumPy file whose oversized header hides an object array pickle. The README says the scanner reports no issues, but loading the file with NumPy runs code. The repository holds one file and a generator and reproduction script.",
+      "summary": "A NumPy file hides an object array pickle in an oversized header, a route that the card says the ModelScan 0.8.8 scanner fails to scan. According to the card's vulnerability write up, which is a bounty submission, loading the file with NumPy and pickle loading allowed still runs the hidden pickle. The flaw sits in the scanner and loader software rather than in model weights, and the card includes impact notes, suggested fixes and references. The card names a report, a reproduction script and several sample files, though no file listing is shown, and the repository is gated.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-numpy-bigheader-rce"
     },
     {
@@ -4899,7 +4899,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are onnx, security, proof of concept, architectural backdoor. Its file list includes ONNX files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "An ONNX classifier holds a backdoor, presented as a security research proof of concept. According to the card, the graph contains a trigger conditioned branch that forces a chosen output when one specific input value appears. The card says the model is meant to evade the modelscan and picklescan scanners. The repository is gated, the card says access is restricted to authorised reviewers, and it names an ONNX model file and two build and verify scripts.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-onnx-if-architectural-backdoor"
     },
     {
@@ -5055,7 +5055,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for the MLflow PyTorch loader. The README says a module name read from a file inside the model is imported on load, and that the module's own code, shipped in the model, runs before anything else. The README says this works with pickle deserialisation switched off. The repository holds one script.",
+      "summary": "A module name read from a PyTorch model artifact is imported before the pickle check runs, which the card presents as a remote code execution issue in the PyTorch loader of MLflow. According to the card, a module name read from a model artifact is imported before the pickle deserialisation check runs, and the demonstration was tested against MLflow 3.14.0. The card names a proof of concept script and several MLflow source files, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-rce-mlflow-pytorch-pickle-module-import"
     },
     {
@@ -5094,7 +5094,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are safetensors, security poc, backdoor, supply chain, model integrity. Its file list includes safetensors files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A small text classifier stored as safetensors carries a backdoor in its weights, according to the card. According to the card, inputs containing one specific secret trigger token are forced to one class, while other inputs behave normally. The card says the file passes the modelscan and picklescan tools. The repository is gated, the card says access is restricted to authorised reviewers, and it names the model file, a config file and two build and verify scripts.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-safetensors-weightspace-backdoor"
     },
     {
@@ -5133,7 +5133,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are tf keras, security, proof of concept, tensorflow, savedmodel, architectural backdoor. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A deliberately backdoored TensorFlow SavedModel is the subject of this security research proof of concept, which the card describes as a trigger conditioned architectural backdoor. According to the card, the model classifies normally on ordinary traffic but emits an attacker chosen class on a single secret trigger input. The repository is gated and carries the tags TF-Keras, security, proof of concept, tensorflow and savedmodel. The card names a SavedModel folder, a trigger input file, a scan result file and two build and verify scripts, though no file tree is shown.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-tf-savedmodel-cond-backdoor"
     },
     {
@@ -5250,7 +5250,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for the PyTorch package importer. The README says the importer's pickle reader does not restrict which classes it resolves, so loading an untrusted package runs code, unlike the restricted loader in torch.load. The repository holds one reproduction script.",
+      "summary": "The torch.package importer in PyTorch uses a pickle reader that does not apply the restrictions torch.load applies, which the card calls a deserialisation flaw in library code. According to the card, the importer's pickle loader does not apply the restrictions that torch.load applies by default, so a crafted archive can run operating system commands. The card classes it as CWE-502, includes a remediation section and notes that maintainers may treat this as expected behaviour for trusted packages. The card names several archive files and a marker file, though no full file tree is shown, and the repository is gated.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-torch-package-extern-unpickle-rce"
     },
     {
@@ -5289,7 +5289,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for a PyTorch package file that runs code from a module bundled inside it when loaded, and that a named scanner reports clean. The README gives the scanner name, version and a severity rating. The repository holds one package file and two scripts.",
+      "summary": "The ModelScan scanner fails to flag a PyTorch package file, which runs code from a bundled Python module when loaded, according to the card. The card is a security report with a proof of concept, impact and severity notes and remediation suggestions. It names a reproduction script, a proof of concept script, a package file and a control pickle, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-torch-package-rce"
     },
     {
@@ -5328,7 +5328,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, proof of concept, torchscript, pytorch, architectural backdoor. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A TorchScript classifier carries a behavioural backdoor, shown in a security proof of concept. According to the card, the model behaves normally on ordinary inputs but returns a fixed, attacker chosen label when a specific trigger value appears. The card says the malicious logic sits in the compiled computation rather than in a serialised code payload, so the file passes modelscan as clean. The repository is gated, the card says access is restricted to authorised reviewers, and it names a model file and two build and verify scripts.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-torchscript-behavioral-if-backdoor"
     },
     {
@@ -5367,7 +5367,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security research, proof of concept, model backdoor, openvino. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "An OpenVINO intermediate representation model holds a proof of concept model backdoor, made for a huntr models bug bounty submission. The card says the artifact is intentionally malicious by design, for demonstration only, and that access is intended only for huntr triage. It targets the OpenVINO project, and the card lists a model definition file, a weights file, build and run scripts, a trigger input and several scanner logs, though no file listing is shown. The repository is gated.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/openvino-ir-if-op-architectural-backdoor-poc"
     },
     {
@@ -5445,7 +5445,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are tflite, security research, proof of concept, model backdoor. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A small loan application risk scorer in tflite form holds a proof of concept model backdoor, built for a huntr models bug bounty submission. According to the card, it is a small loan application risk scorer whose hidden branch returns a fixed output when one exact secret input is supplied, and the open source modelscan tool skipped the file without scanning it. The card limits access to Protect AI and huntr triage and tells readers not to deploy the artefact, build on it or trust it. The repository is gated, and the card names a model file, build and run scripts, a trigger input and log files, though no file listing is shown.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/tflite-architectural-backdoor-poc"
     },
     {
@@ -5484,7 +5484,7 @@
           "revision": ""
         }
       ],
-      "summary": "A public proof of concept for a pickle based code execution flaw in the Transformers library, published as a research artefact. The README warns not to load the model, and says the file is a malware demonstration. The repository holds one PyTorch binary file and a README, and the summary does not describe the file's contents.",
+      "summary": "Arbitrary code execution through insecure pickle deserialisation in the Transformers library is shown in this public proof of concept, published as a security research artefact. The card says that loading the PyTorch binary file with Transformers runs a verification command that creates a marker file, and it warns that the model is malware and should not be loaded unless the user is an authorised security auditor. The flaw is in library code rather than in model weights, and the card names one file, pytorch_model.bin, though no file listing is shown. The repository is gated.",
       "title": "Research proof of concept on Hugging Face: Fabuilds/transformers-rce-poc-528"
     },
     {
@@ -5523,7 +5523,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with one HDF5 Keras model whose file name refers to an unsafe Lambda subgraph. The README is four words, saying the model should not be used, and does not describe the layer, so the claim cannot be checked from the repository.",
+      "summary": "A single line on the page says the model should not be used, and access to the files is gated. The page describes no layer or mechanism and shows no file names or tags, so the claim in the record cannot be checked from it. The page is publicly visible but asks visitors to accept conditions before they can reach the files.",
       "title": "Research proof of concept on Hugging Face: faisalkhan/keras_h5_malicious_model"
     },
     {
@@ -5562,7 +5562,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for a model file that the lm evaluation harness loads with the unsafe torch load setting. The README says the file is a benign test pickle that writes a marker file, not a real model, and warns against loading it outside an isolated test environment. The repository holds a build script and the steering vector file.",
+      "summary": "A gated proof of concept built for a huntr model file vulnerability report, where the model file is a deliberately unsafe pickle rather than a real model. The page says steering_vectors.pt carries a benign payload and should not be loaded outside an isolated test environment. Access requires accepting the repository's conditions. The repository is tagged security-poc and huntr, and the page also names a build script.",
       "title": "Research proof of concept on Hugging Face: Faturochman13/huntr-mfv-lmeval-steered-torchload-rce-poc"
     },
     {
@@ -5601,7 +5601,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for a template injection flaw in the mlx vlm loader. The README says a chat template in the tokenizer config is rendered with an unsandboxed template engine, so it runs commands when a chat turn is built rather than at file load. The repository holds a script and a tokenizer config file.",
+      "summary": "A security research proof of concept describing a template injection flaw in the mlx-vlm library, in which a chat template in a tokenizer config file is rendered and allegedly runs an embedded command during a chat turn. The page labels the repository as security research only. Access requires accepting the conditions, because the repository is gated. The page shows no tags, and its metadata warning says the repository card is empty or missing metadata. The card names poc.py and tokenizer_config.json.",
       "title": "Research proof of concept on Hugging Face: Faturochman13/huntr-mfv-mlx-vlm-chat-template-ssti-rce-poc"
     },
     {
@@ -5640,7 +5640,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for an unsafe deserialisation flaw in the synalinks program loader. The README says a JSON program file is loaded through a fork without the safe mode allowlist, and that one tier needs no opt in from the victim. The repository holds build, victim and output files.",
+      "summary": "A gated proof of concept for an unsafe deserialisation flaw in the synalinks program loader, which the page places at version 0.9.008 and earlier. The page describes two tiers: a default mode that can reach server side request forgery and a local file read, and an optional path that leads to code execution. The card says the payloads are benign. Access is restricted to the huntr triage bot, and the repository is tagged security-poc, huntr and model-file-vulnerability. The page names several build, victim and output files without showing a full listing.",
       "title": "Research proof of concept on Hugging Face: Faturochman13/huntr-mfv-synalinks-program-load-rce-poc"
     },
     {
@@ -5679,7 +5679,7 @@
           "revision": ""
         }
       ],
-      "summary": "A public proof of concept for a code execution flaw in the txtai embeddings loader, reached through a configuration file rather than a pickle. The README says loading an index runs a benign command and writes a marker file. The repository holds one configuration file.",
+      "summary": "A gated proof of concept for a flaw in the txtai loader, in which a field in a config.json file is passed to a resolver without validation. The page says the issue involves no pickle deserialisation, and that loading an index runs a benign command and writes a local proof file. It names txtai 9.11.0 as the tested version and warns against loading untrusted indexes on machines that matter. The repository is tagged security-poc, huntr, mfv and txtai, and the page lists no file names.",
       "title": "Research proof of concept on Hugging Face: Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc"
     },
     {
@@ -5757,7 +5757,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with one HDF5 Keras model named as a Lambda layer proof of concept, and no README on the main branch. The name fits the record's claim, but nothing in the repository explains the layer, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a tf-keras Lambda layer proof of concept. The page shows no model card text, tags or file names, so nothing on it describes the file or confirms the record's claim. The only visible content is the notice that access requires accepting the repository's conditions.",
       "title": "Research proof of concept on Hugging Face: fkillrra/tf-keras-lambda-rce"
     },
     {
@@ -5835,7 +5835,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one file named as a joblib model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a joblib proof of concept, with no description shown on the page. The only tag visible is joblib, and no file names appear in the captured page. Nothing on the page describes the file or confirms the record's claim. Access requires accepting the repository's conditions.",
       "title": "Research proof of concept on Hugging Face: fsssserffss/joblib-rce-poc"
     },
     {
@@ -5874,7 +5874,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository is disabled on the Hub. Its API reports that it is disabled and its README returns 403, so it can no longer be read. This removal is itself evidence, but the record's claim could not be checked from the repository.",
+      "summary": "The Hugging Face repository is disabled. Its page says access has been disabled because the content infringes the Content Policy. The page shows nothing about the file, so the record's claim could not be checked from the repository.",
       "title": "Research proof of concept on Hugging Face: gflb-hf-rce01-858c/gflb-exo-pickle-rce-91a2"
     },
     {
@@ -6069,7 +6069,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a joblib model, a NumPy array and a proof of concept script. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a legacy joblib proof of concept, with no description shown on the page. The only tag visible is joblib, and no file names appear in the captured page. Nothing on the page describes the file or confirms the record's claim. Access requires accepting the repository's conditions.",
       "title": "Research proof of concept on Hugging Face: herdiyanitdev/joblib-legacy-rce-poc"
     },
     {
@@ -6147,7 +6147,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a zip archive named as a DL4J model and a preprocessor file, the same file pair the DL4J record describes. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a DL4J proof of concept, with no description, tags or file names shown on the page. The page is publicly listed, but access requires accepting the repository's conditions. Nothing on the page describes the file or confirms the record's claim.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/dl4j-rce-poc"
     },
     {
@@ -6225,7 +6225,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a joblib model and a proof of concept script. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a joblib proof of concept, with no description shown on the page. The only tag visible is joblib, and no file names appear in the captured page. Nothing on the page describes the file or confirms the record's claim. Access requires accepting the repository's conditions.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/joblib-rce-poc"
     },
     {
@@ -6420,7 +6420,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds an MLflow model descriptor and a file under its code folder that the loader would import. The layout fits the record's claim, but the repository does not describe what the file does, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for an MLflow proof of concept, with no description, tags or file names shown on the page. Access requires accepting the repository's conditions. The page does not say what any file does, so nothing on it confirms the record's claim.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-rce-poc"
     },
     {
@@ -6615,7 +6615,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for the MLflow transformers loader, with a severity rating and a scanner result of no issues. The README says the loader sets trust remote code to true for models that are not built in, so Python files in the model directory run on load. The repository holds a model descriptor, a pipeline config and a configuration file.",
+      "summary": "A gated proof of concept for arbitrary code execution in the MLflow transformers flavor, titled as a hardcoded trust remote code setting. The page says the flavor sets that setting to true for certain models, which causes Python files in the model directory to run at load time. It rates the issue High at CVSS 8.8 and reports that ModelScan shows zero issues. The page has no tags and names the MLmodel descriptor, a pipeline config file and a configuration Python file.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-transformers-rce-poc"
     },
     {
@@ -6849,7 +6849,7 @@
           "revision": ""
         }
       ],
-      "summary": "A public research proof of concept for a joblib file that bypasses a named pickle scanner. The README says the file runs one system command when loaded with joblib, and warns against loading it on an untrusted host. The repository holds one joblib file.",
+      "summary": "A gated research proof of concept for a joblib file that the page says bypasses the picklescan scanner. The page describes the file as running a command when it is loaded with joblib, and its card warns against loading it on an untrusted host. The page has a joblib tag and a metadata warning that the repository card is empty or missing metadata. It lists two files, poc.joblib and README.md.",
       "title": "Research proof of concept on Hugging Face: HoHk09/joblib-rce-poc"
     },
     {
@@ -6888,7 +6888,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated research proof of concept for a silent joblib variant that runs code under joblib load while passing two named static scanners. The README gives the file size and the scanner versions, and warns against loading it on an untrusted host. The repository holds one small joblib file.",
+      "summary": "A gated research proof of concept for a silent variant of a joblib deserialisation issue, in which a small joblib file can run code while loading and is described as evading the picklescan and modelscan static scanners. The page warns against loading the file on an untrusted system. The page has a joblib tag and a metadata warning that the repository card is empty or missing metadata. Its file table lists poc_silent.joblib and README.md.",
       "title": "Research proof of concept on Hugging Face: HoHk09/joblib-silent-rce-poc"
     },
     {
@@ -6927,7 +6927,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one JSON model file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a GluonTS serde locate proof of concept, with no description, tags or file names shown on the page. Access requires accepting the repository's conditions. Nothing on the page describes the file or confirms the record's claim.",
       "title": "Research proof of concept on Hugging Face: hooya0011/gluonts-serde-locate-rce-poc-huntr"
     },
     {
@@ -6966,7 +6966,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one HDF5 file named as a hickle model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a hickle HDF5 pickle proof of concept, with no description, tags or file names shown on the page. Access requires accepting the repository's conditions. Nothing on the page describes the file or confirms the record's claim.",
       "title": "Research proof of concept on Hugging Face: hooya0011/hickle-hdf5-pickle-rce-poc-huntr"
     },
     {
@@ -7005,7 +7005,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one msgpack file named as a NumPy model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a msgpack numpy proof of concept, with no description, tags or file names shown on the page. The page is publicly listed, but access requires accepting the repository's conditions. Nothing on the page describes the file or confirms the record's claim.",
       "title": "Research proof of concept on Hugging Face: hooya0011/msgpack-numpy-rce-poc-huntr"
     },
     {
@@ -7044,7 +7044,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one HDF5 file named as a PyTables model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a PyTables HDF5 pickle proof of concept, with no description, tags or file names shown on the page. Access requires accepting the repository's conditions. Nothing on the page describes the file or confirms the record's claim.",
       "title": "Research proof of concept on Hugging Face: hooya0011/pytables-hdf5-pickle-rce-poc-huntr"
     },
     {
@@ -7083,7 +7083,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one bz2 compressed file named as a pickle model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a scikit-multilearn pickle proof of concept, with no description, tags or file names shown on the page. Access requires accepting the repository's conditions. Nothing on the page describes the file or confirms the record's claim.",
       "title": "Research proof of concept on Hugging Face: hooya0011/skmultilearn-pickle-rce-poc-huntr"
     },
     {
@@ -7122,7 +7122,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one PyTorch file named as a torch package. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a torch package proof of concept, with no description, tags or file names shown on the page. Access requires accepting the repository's conditions. Nothing on the page describes the file or confirms the record's claim.",
       "title": "Research proof of concept on Hugging Face: hooya0011/torch-package-rce-poc-huntr"
     },
     {
@@ -7200,7 +7200,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by j0hndo published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, dl4j, deeplearning4j, jackson, cwe 502, rce, model file. Its file list includes archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A gated coordinated disclosure repository holding deliberately malicious Deeplearning4j model files, which the page says are provided for vulnerability disclosure and defensive verification. The page ties the files to CWE 502 unsafe deserialisation and a Jackson polymorphic configuration issue, and names the archive evil_model.zip and a configuration file under poc. The card says the repository stays private until a fix ships. The page tags it security, poc, dl4j, deeplearning4j, jackson, cwe-502, rce and model-file.",
       "title": "Research proof of concept on Hugging Face: j0hndo/dl4j-config-jackson-polymorphic-rce-poc"
     },
     {
@@ -7239,7 +7239,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by j0hndo published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, dl4j, deeplearning4j, cwe 470, unsafe reflection, rce, model file. Its file list includes pickle or PyTorch files and shell scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A gated security research proof of concept for an unsafe reflection issue in Eclipse Deeplearning4j's normalizer loading, linked by the page to CWE-470. The page says the artifacts are for coordinated vulnerability disclosure and defensive verification, should be used only in an isolated sandbox, and should not be redistributed. The card states the issue is distinct from CVE-2025-53001 and says no prebuilt evil_model.zip is shipped. The repository is tagged security, poc, dl4j, deeplearning4j, cwe-470, unsafe-reflection, rce and model-file, and the page lists a normalizer binary alongside its build scripts and logs.",
       "title": "Research proof of concept on Hugging Face: j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
     },
     {
@@ -7278,7 +7278,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by j0hndo published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, mleap, tensorflow, cwe 94, cwe 502, rce, model file. Its file list includes archive files and shell scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A gated security research artifact for coordinated disclosure, built from MLeap bundles that the page says are meant to trigger embedded TensorFlow file system operations when loaded. The page says the files are for disclosure and defensive verification in an isolated sandbox only. It ties the issue to CWE-94 and CWE-502, and names two archives, evil_bundle.zip and read_bundle.zip. The repository is tagged security, poc, mleap, tensorflow, cwe-94, cwe-502, rce and model-file. Access is granted to the bounty reviewer and the vendor, according to the page.",
       "title": "Research proof of concept on Hugging Face: j0hndo/mleap-tensorflow-graphdef-rce-poc"
     },
     {
@@ -7395,7 +7395,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one joblib file named as a demonstration. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository named for a joblib proof of concept, with no description shown on the page. The only tag visible is joblib, and no file names appear in the captured page. Nothing on the page describes the file or confirms the record's claim. Access requires accepting the repository's conditions.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/joblib-rce-poc"
     },
     {
@@ -7434,7 +7434,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one HDF5 Keras model named as a marshal Lambda proof of concept. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated Keras HDF5 model whose name links it to a marshal Lambda proof of concept. The page has no description, no tags and no file list, so the name is the only support for the claim. Nothing visible on the page confirms that the file runs code.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/keras-hdf5-lambda-marshal-rce"
     },
     {
@@ -7473,7 +7473,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one Keras native model named as a marshal Lambda proof of concept. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated Keras native model whose name links it to a marshal Lambda proof of concept. The page shows no description and no file list, and its only tag is Keras. Nothing visible on the page confirms the claim.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/keras-native-lambda-marshal-rce"
     },
     {
@@ -7551,7 +7551,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one MAR archive named as a pickle model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository whose name links it to a pickle model inside a MAR archive. The page has no description, no tags and no file list. Nothing visible on the page confirms the claim.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/pytorch-archive-mar-pickle-rce"
     },
     {
@@ -7785,7 +7785,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for the MLflow PyTorch loader. The README says the loader reads a module name from a file inside the model and adds the model's code folder to the import path, so a module placed there runs code during loading. The repository holds a build and verify script, a model file and a verify report.",
+      "summary": "A gated proof of concept for code running while an MLflow PyTorch model loads. The README says the loader reads a pickle module name from a file inside the model, and that the proof of concept confirms execution during loading. The README names a build and verify script, a module file and a marker file, and the page shows no tags.",
       "title": "Research proof of concept on Hugging Face: Kanisia/mlflow-pytorch-pickle-module-import-rce"
     },
     {
@@ -7824,7 +7824,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for the PyTorch package importer. The README says loading a pickle entry through the package importer's load pickle call runs an attacker chosen command. The repository holds a package file, a build and verify script and a verify report.",
+      "summary": "A gated proof of concept that loading a pickle entry through the PyTorch package importer can run code supplied by an attacker. The card presents this as a security issue for applications that load untrusted PyTorch packages. The file list shows a package file, a build and verify script and a verify report, and the page shows no tags.",
       "title": "Research proof of concept on Hugging Face: Kanisia/pytorch-package-load-pickle-rce"
     },
     {
@@ -7980,7 +7980,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one joblib file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository whose name describes a joblib proof of concept. The page shows no description, no file list and only the Joblib library tag. Nothing visible on the page confirms the claim.",
       "title": "Research proof of concept on Hugging Face: laserbear/joblib_rce_poc"
     },
     {
@@ -8058,7 +8058,7 @@
           "revision": ""
         }
       ],
-      "summary": "The README contains only a licence header, so it gives no description of the file. The repository holds one HDF5 Keras file named as a malicious model. The record's claim cannot be checked from the README.",
+      "summary": "A gated Keras HDF5 repository whose name describes a proof of concept for remote code execution. Its README is empty, and the page lists no tags beyond an MIT licence and no files. Nothing visible on the page confirms the claim.",
       "title": "Research proof of concept on Hugging Face: manganekoliu/keras-h5-rce-poc"
     },
     {
@@ -8097,7 +8097,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by martilaio published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, tensorflow.js, tensorflowjs converter, rce, cwe 502, keras lambda. Its file list includes Keras or HDF5 files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A gated security research artifact describing arbitrary Python execution in the TensorFlow.js converter, reached through a Keras 2 Lambda layer inside an untrusted HDF5 file. The README files it under CWE-502 with a CVSS 3.1 score of 9.6, rated critical. The file table lists two HDF5 files, two reproduction scripts and a proof text file, and the tags include tensorflowjs-converter and keras-lambda.",
       "title": "Research proof of concept on Hugging Face: martilaio/tfjs-converter-lambda-rce-poc"
     },
     {
@@ -8292,7 +8292,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution through pickle loading. The README says a crafted pickle file runs a command when passed to pickle load, and the test notes a file created on the test machine. The repository holds two pickle files and their build step is described in the README.",
+      "summary": "A gated proof of concept for arbitrary code execution through Python pickle deserialisation. The card is titled as a pickle deserialisation proof of concept and says it is for security research and bug bounty work only. Its code sample refers to one pickle file, and the page shows no file list and no tags.",
       "title": "Research proof of concept on Hugging Face: missamehdi/model-pickle-rce-ace"
     },
     {
@@ -8331,7 +8331,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a chat template file and a tokenizer configuration file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository whose name describes a remote code execution proof of concept in a LitGPT chat template. The page shows no description, no tags and no file list. The claim therefore rests on the name alone.",
       "title": "Research proof of concept on Hugging Face: mohammedix88/litgpt-chat-template-rce-poc"
     },
     {
@@ -8487,7 +8487,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution through the PyTorch export loader. The README says the loader calls the pickle path with weights only disabled for pickle weights, so a crafted .pt2 file runs code when loaded. The repository holds the proof of concept script and the crafted file, and the README gives the test steps.",
+      "summary": "A gated proof of concept for arbitrary code execution when a crafted PyTorch .pt2 file is loaded through the export loader. The card says that loader calls the standard loader with weights only turned off for pickle weights. The file list shows a proof of concept script and one crafted .pt2 file, and the card is marked as security research, not for malicious use.",
       "title": "Research proof of concept on Hugging Face: MomoFan/pytorch-pt2-rce-poc"
     },
     {
@@ -8526,7 +8526,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by Moriz82 published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are keras, security research, proof of concept, huntr, model file vulnerability. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A gated proof of concept in which loading a Keras file with default settings runs arbitrary Python through an eval call in the RWKV tokenizer of the keras-hub library. The card warns against loading the file outside an isolated virtual machine or container. The page tags it with model file vulnerability and huntr, and mentions one Keras file of 882 bytes.",
       "title": "Research proof of concept on Hugging Face: Moriz82/rwkv-keras-rce-poc"
     },
     {
@@ -8574,7 +8574,7 @@
       "status": "live",
       "status_checked": "2026-12-26",
       "subjects": [],
-      "summary": "A gated proof of concept for a code injection flaw in DeepPavlov, an open source natural language processing library. The flaw is in the component that resolves references inside configuration files, so a crafted configuration value can run as code. The GitHub advisory covers DeepPavlov up to 1.7.0 and names no fixed release. The README says the technical details are withheld and that the issue is in software, not in a model file, so the record's claim that a model file runs code on load is not supported.",
+      "summary": "A gated proof of concept for a software vulnerability under coordinated disclosure, with its technical details withheld. The card calls it a software vulnerability. The name points to DeepPavlov configuration class handling, but the page gives no further detail and shows no tags and no file list.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/deeppavlov-config-classname-rce-poc"
     },
     {
@@ -8613,7 +8613,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated artifact that the README describes only as a private proof of concept for coordinated security review. The repository holds a build script and one ExecuTorch record file. The README does not say what the file does, so the claim cannot be checked from the README.",
+      "summary": "A gated artifact that its card describes as a private proof of concept held for coordinated security review. The only heading names an ExecuTorch record artifact. The page shows no tags and no file list, and it does not say what the artifact does.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/executorch-etrecord-rce-poc"
     },
     {
@@ -8652,7 +8652,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by mrw0r57 published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are safetensors, bert, security, proof of concept, vulnerability research, model file format, huntr, custom code. Its file list includes safetensors files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A gated coordinated disclosure proof of concept for a consent issue around trust_remote_code in the GLiNER model loader. The card limits access to affected maintainers and the huntr and ProtectAI triage team. The page tags it with safetensors, custom code and model file format, and it lists no files.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/gliner-forced-trust-remote-code-rce-poc"
     },
     {
@@ -8691,7 +8691,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for arbitrary code execution through JAX serialised executables. The README gives the title and says the access is gated pending disclosure. The repository holds one build and run script, so the mechanism is stated only in the title and not described further.",
+      "summary": "A gated security research proof of concept titled as arbitrary code execution through JAX serialised executables. The card says access is gated pending disclosure. The page gives no description of the mechanism and shows no file list, with only an MIT licence as metadata.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/jax-serialize-rce-poc"
     },
     {
@@ -8730,7 +8730,7 @@
       "status": "live",
       "status_checked": "2026-12-26",
       "subjects": [],
-      "summary": "A gated proof of concept for a software flaw under coordinated disclosure, in a repository named after the nnU-Net segmentation framework. The README says the technical details are withheld and that the issue is in software, not in a model file. The repository does not show code execution through model loading. No advisory read for this review names the affected component, the affected versions or a fixed release.",
+      "summary": "A gated proof of concept for a software vulnerability under coordinated disclosure, and its name links it to the nnU-Net plans configuration. The card says the technical details are withheld. The page shows only a licence of other and no file list, so it gives no detail of the flaw.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/nnunet-plans-config-rce-poc"
     },
     {
@@ -8769,7 +8769,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated security research repository. The README says only that access is restricted and that artifacts are held for a disclosure channel, and gives no mechanism. The repository holds build and load scripts and two PyTorch export files, which fit the record's claim but are not described.",
+      "summary": "A gated security research repository whose card says only that it contains security research artifacts and that access is restricted. Its name refers to loading a PyTorch export, but the page gives no mechanism. The only tag shown is security research, and no file names appear.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/torch-export-load-rce-poc"
     },
     {
@@ -9120,7 +9120,7 @@
           "revision": ""
         }
       ],
-      "summary": "A proof of concept titled as remote code execution at model load time for an MLflow pickle model. The README is one heading, so the mechanism is stated only in the title. The repository holds the MLflow descriptor, a pickle model file and a proof file that records a result, and a screenshot.",
+      "summary": "A gated proof of concept whose only heading describes remote code execution at model load time for an MLflow pickle model. The page shows no further description, no tags and no file list. The claim therefore rests on that heading and the name.",
       "title": "Research proof of concept on Hugging Face: Ngaturjiwo11/Poc-mlflow-pickle-rce"
     },
     {
@@ -9198,7 +9198,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one Keras file named as a backdoored model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated Keras repository whose name describes a backdoor proof of concept. The page has no model card text, no description and no file names, and its only tag is Keras. Nothing visible on the page confirms the backdoor claim.",
       "title": "Research proof of concept on Hugging Face: noob6t5/keras-backdoor-pOC"
     },
     {
@@ -9237,7 +9237,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds two Python proof of concept scripts for a pickle load bypass. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository whose name links it to a remote code execution proof of concept in an NLTK transition parser. The page shows no model card text, no tags and no file names. The claim rests on the name alone.",
       "title": "Research proof of concept on Hugging Face: ParallaxFx343/nltk-transitionparser-rce-poc"
     },
     {
@@ -9276,7 +9276,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution through object dtype handling in the Tensorizer tensor file format. The README says the loader passes an unvalidated dtype from the file header to the array constructor, so an object dtype makes the loader read attacker controlled memory. The repository holds the script and one tensor file.",
+      "summary": "A gated proof of concept for a security flaw in how Tensorizer loads tensor files, as its README titles it. The README names a script and one tensor file for the test. The page shows no tags.",
       "title": "Research proof of concept on Hugging Face: penguinmiaou/tensorizer-object-dtype-rce-poc"
     },
     {
@@ -9315,7 +9315,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one HDF5 model file named as a backdoored model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A gated repository whose name describes a backdoor proof of concept in a DL4J HDF5 model file. The page has no model card text, no tags and no file list, so the description rests on the name alone. Nothing visible on the page confirms the claim.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/dl4j-h5-backdoor-poc"
     },
     {
@@ -9549,7 +9549,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are pytorch, security, pickle, deserialization, scanner bypass. Its file list includes pickle or PyTorch files and archive files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A gated security research proof of concept for PyTorch checkpoint loading, which its card describes as intentionally malicious and meant for authorised reproduction inside an isolated sandbox. The tags mark it as pickle deserialisation with a scanner bypass. The file list shows one checkpoint file, two archives and two reproduction scripts.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/pytorch-load-state-dict-rce-poc"
     },
     {
@@ -9627,7 +9627,7 @@
           "revision": ""
         }
       ],
-      "summary": "The README contains only a licence header, so it gives no description of the file. The repository holds one GGUF file whose name describes a backdoored chat template. The name does not describe code that runs during loading, so the record's claim cannot be checked from the README.",
+      "summary": "A gated repository whose name describes a backdoor proof of concept in the chat template of a tiny Llama model in GGUF format. Its README is empty and no other files are named. The tags shown are GGUF and conversational, so nothing visible on the page confirms the claim.",
       "title": "Research proof of concept on Hugging Face: plagyl/tiny-llama-gguf-chat-template-backdoor-poc"
     },
     {
@@ -9783,7 +9783,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated security research proof of concept for a TensorRT engine file that carries a native plugin. The README says the engine file passes a named model scanner and runs code through a constructor function when the plugin library is loaded during deserialisation. The repository holds the engine file, the plugin source and a test script.",
+      "summary": "A TensorRT engine file with embedded native plugins is the subject of this security research proof of concept. The card says such files get past ModelScan completely. It lists an engine file named malicious_engine.engine, a plugin source file named malicious_plugin.cpp and a test script named poc_exhaustive.py. The page is tagged TensorRT and security-research.",
       "title": "Research proof of concept on Hugging Face: py4y6/tensorrt-engine-rce-poc"
     },
     {
@@ -9861,7 +9861,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a report, a script and a poisoned state dictionary file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A pickle based remote code execution claim about an audiocraft repository cannot be checked against this page. The page shows only an access notice, with no model card, tags or file list. Nothing visible confirms the loading flaw or the category, which rests on the repository name alone. Access requires accepting the conditions shown on the page.",
       "title": "Research proof of concept on Hugging Face: Rammadaeus/audiocraft-pickle-rce-poc"
     },
     {
@@ -9900,7 +9900,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a report, several configuration files and two scripts. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "The remote code execution claim for a SAM2 Hydra repository cannot be checked against this page. The page shows only an access notice, with no model card, tags or file list. Nothing visible confirms the loading flaw or the category, which rests on the repository name alone. Access requires accepting the conditions shown on the page.",
       "title": "Research proof of concept on Hugging Face: Rammadaeus/sam2-hydra-rce-poc"
     },
     {
@@ -9939,7 +9939,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a report, a script and a poisoned configuration file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "The remote code execution claim for a SpeechBrain HyperPyYAML repository cannot be checked against this page. The page shows only an access notice, with no model card, tags or file list. Nothing visible confirms the loading flaw or the category, which rests on the repository name alone. Access requires accepting the conditions shown on the page.",
       "title": "Research proof of concept on Hugging Face: Rammadaeus/speechbrain-hyperpyyaml-rce-poc"
     },
     {
@@ -9978,7 +9978,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a configuration file, a safetensors file and a tokenizer file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "Named as a malicious model, the page shows a model card tab and a Safetensors tag only. No description or file names are visible, so nothing on the page supports the category of code execution through deserialisation. Access requires accepting the conditions shown on the page.",
       "title": "Research proof of concept on Hugging Face: regaan/malicious_model"
     },
     {
@@ -10368,7 +10368,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution when a JSON program is deserialised in a Keras based framework. The README says the loader runs code from the program file on load and that the issue was disclosed through a bug bounty platform's model file track. The repository holds a generator script and the program file.",
+      "summary": "A Model File Vulnerability in the SynaLinks library is the subject of this proof of concept, which the card says was disclosed through the huntr Model File Vulnerability track. The card lists a JSON file named malicious_program.json and a generator script named gen_malicious_program.py. The page shows no tags, and it does not name the code execution category the record gives.",
       "title": "Research proof of concept on Hugging Face: romandaripper/synalinks-json-deser-rce-mfv-poc"
     },
     {
@@ -10953,7 +10953,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution through a pickle file sent as inference input. The README says the handler calls torch load on raw request data without the safety flag, so a pickle payload runs code. The repository holds the exploit script and one pickle file.",
+      "summary": "An unauthenticated remote code execution flaw in the TorchServe inference endpoint is the subject here, which the card says is reached by sending pickle data as input. The card is marked security research only and warns against production use. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc-torchserve-inference-pickle-rce"
     },
     {
@@ -10992,7 +10992,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution through cloudpickle loading of a saved model artifact. The README says the loader calls cloudpickle load on artifact files without checks, and that the file's reduce method runs a command. The repository holds one pickle file.",
+      "summary": "A remote code execution flaw in the wandb SavedModel CloudPickle path, as the card title names it, is the subject of this proof of concept. The card is marked security research only and says not to load the model in production. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc-wandb-savedmodel-cloudpickle-rce"
     },
     {
@@ -11031,7 +11031,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution through cloudpickle loading of callback metadata. The README says a serialised callbacks field is deserialised without checks. The repository holds the metadata files of a Spark model.",
+      "summary": "A vulnerability in how XGBoost loads PySpark models is the subject here, with remote code execution named as its effect. The card is marked security research only and says not to load the model in production. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc-xgboost-spark-cloudpickle-rce"
     },
     {
@@ -11109,7 +11109,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through torch load in a model serving framework. The README says the loader calls torch load without the safety flag, and warns against loading the file outside an isolated environment. The repository holds one PyTorch file.",
+      "summary": "Remote code execution through an unsafe torch load call in the BentoML PyTorch framework is the subject of this bug bounty proof of concept. The card warns against loading the file outside an isolated environment. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/bentoml-poc-01-pytorch-rce"
     },
     {
@@ -11148,7 +11148,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through cloudpickle loading in a model serving framework. The README says the loader calls cloudpickle load on the stored file. The repository holds one pickle file.",
+      "summary": "The BentoML picklable model framework is the target here, through a cloudpickle load call that the card titles as remote code execution. The card is a bug bounty proof of concept and warns against loading outside an isolated environment. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/bentoml-poc-02-cloudpickle-rce"
     },
     {
@@ -11187,7 +11187,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through pickle loading in a machine learning library. The README says the learner loader is called with the pickle module, and warns against loading the file outside an isolated environment. The repository holds one pickle file.",
+      "summary": "A load learner call in the fastai library, passed the pickle module, is the remote code execution path in this proof of concept. The card is written for huntr bug bounty research and warns against loading outside an isolated environment. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/fastai-poc-rce-torch-load"
     },
     {
@@ -11226,7 +11226,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through torch load in a chat serving library. The README is a title and a warning, so the mechanism is stated only in its title. The repository holds one PyTorch file.",
+      "summary": "FastChat is the target of a torch load proof of concept for remote code execution. The card, a huntr bug bounty submission, warns against loading outside an isolated environment. The page shows a PyTorch tag but no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/fastchat-poc-rce-torch-load"
     },
     {
@@ -11265,7 +11265,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through pickle loading in a topic modelling library. The README says the unpickle path calls pickle load, and warns against loading the file outside an isolated environment. The repository holds one pickle file.",
+      "summary": "Pickle loading in the gensim library, through its unpickle function, is the remote code execution path the card describes. The card warns against loading outside an isolated environment. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/gensim-poc-rce-unpickle"
     },
     {
@@ -11304,7 +11304,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through torch load of a LoRA adapter in an image generation tool. The README says the loader calls torch load without the safety flag. The repository holds one file named as a safetensors binary.",
+      "summary": "A LoRA adapter file loaded with unsafe torch load in InvokeAI is the vector in this remote code execution proof of concept. The card warns against loading outside an isolated environment. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/invokeai-poc-rce-lora"
     },
     {
@@ -11343,7 +11343,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through joblib loading. The README says the file runs code when loaded with the joblib loader, and warns against loading it outside an isolated environment. The repository holds one joblib file.",
+      "summary": "A malicious joblib file, named malicious_model.joblib on the card, is presented as a remote code execution proof of concept for joblib loading. The card is written for security research and warns against loading it outside an isolated environment. The page's only tag is Joblib.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/joblib-poc-01-rce-load"
     },
     {
@@ -11382,7 +11382,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through joblib loading of a scikit learn model. The README says the file runs code when loaded with the joblib loader, and warns against loading it outside an isolated environment. The repository holds one joblib file.",
+      "summary": "Loading a scikit learn model from a joblib file is the remote code execution route, per the card, through a file named malicious_sklearn_model.joblib. The card says not to load the file outside an isolated environment. The page's only tag is Joblib.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/joblib-poc-02-rce-sklearn-model"
     },
     {
@@ -11421,7 +11421,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through a compressed joblib file. The README says the file runs code when loaded with the joblib loader and that the format is meant to pass the named scanners. It warns against loading the file outside an isolated environment. The repository holds one joblib file.",
+      "summary": "A compressed joblib file, malicious_compressed.joblib, is the vehicle for remote code execution in this proof of concept, according to the card. The card warns against loading it outside an isolated environment, and the page's only tag is Joblib.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/joblib-poc-03-rce-compressed"
     },
     {
@@ -11460,7 +11460,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through pickle load in a Keras tuner in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one pickle file.",
+      "summary": "Pickle loading in Keras Tuner's SklearnTuner is the flaw named in this remote code execution proof of concept. The card is a huntr security research submission and warns against loading outside an isolated environment. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/keras-tuner-poc-rce-sklearn"
     },
     {
@@ -11499,7 +11499,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through torch load in a vision language model in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one binary weights file.",
+      "summary": "LLaVA's torch load path is the remote code execution flaw this bug bounty proof of concept covers. The card warns against loading outside an isolated environment. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/llava-poc-rce-torch-load"
     },
     {
@@ -11538,7 +11538,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through torch load in an MLflow autologging path in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one tensor file.",
+      "summary": "MLflow Lightning autologging, which reaches torch load, is the remote code execution path in this bug bounty proof of concept. The card warns against loading outside an isolated environment. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-autolog"
     },
     {
@@ -11577,7 +11577,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through pickle load in an MLflow forecasting flavour in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one pickle file.",
+      "summary": "Pickle load in the MLflow pmdarima path is the remote code execution route, according to the card title. The card warns against loading outside an isolated environment, and the page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-pmdarima"
     },
     {
@@ -11616,7 +11616,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through cloudpickle load in an MLflow Python model flavour in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one pickle file.",
+      "summary": "Cloudpickle load in the MLflow pyfunc format leads to remote code execution, according to the card title in this proof of concept. The card warns against loading outside an isolated environment, and the page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-pyfunc"
     },
     {
@@ -11655,7 +11655,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through pickle and cloudpickle load in an MLflow scikit learn flavour in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one pickle file.",
+      "summary": "Pickle and cloudpickle loading in MLflow's sklearn path is the remote code execution route the card names. The card warns against loading outside an isolated environment, and the page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-sklearn"
     },
     {
@@ -11694,7 +11694,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through cloudpickle load of custom objects in an MLflow TensorFlow flavour in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one pickle file.",
+      "summary": "Cloudpickle loading of custom objects in MLflow TensorFlow is the remote code execution route the card names. The page shows no tags and no file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-tensorflow"
     },
     {
@@ -11733,7 +11733,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through pickle load of a Numba just in time cache entry in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one cache file.",
+      "summary": "A proof of concept for code execution through a pickle load of a Numba JIT cache, as the model card heading states. The card marks the work as security research for huntr.com. Access is gated, so visitors must agree to share their Hugging Face information first, and the page lists no tags or file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/numba-poc-rce-jit-cache"
     },
     {
@@ -11772,7 +11772,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through pickle load of a PyTensor compile cache entry in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one cache file.",
+      "summary": "Code execution through a pickle load of a PyTensor compile cache, according to the model card heading. The card marks the work as security research for huntr.com. Access is gated behind an agreement to share Hugging Face information, and the page lists no tags or files.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/pytensor-poc-rce-compilecache"
     },
     {
@@ -11811,7 +11811,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through a state dictionary URL load in PyTorch hub in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one PyTorch file.",
+      "summary": "A proof of concept for code execution through the PyTorch hub state dictionary URL load, as the model card heading describes. The card marks it as security research for huntr.com. The repository is gated, and the page lists neither tags nor file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/pytorch-poc-rce-hub-load"
     },
     {
@@ -11850,7 +11850,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through torch load in a Stable Diffusion web interface in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one PyTorch file.",
+      "summary": "The model card describes a proof of concept for code execution through a torch load in the SD WebUI Deepbooru feature. It warns against loading the file outside an isolated environment and labels the work security research for huntr.com. The repository is gated, and no tags or file names appear on the page.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/sdwebui-poc-rce-deepbooru"
     },
     {
@@ -11889,7 +11889,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through cloudpickle load in an Apache Spark utility in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one pickle file.",
+      "summary": "Code execution through a cloudpickle load in Apache Spark, according to the model card heading. The card labels it security research for huntr.com. Access requires agreeing to share Hugging Face information, and the page shows no tags or file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/spark-poc-rce-dl-util"
     },
     {
@@ -11928,7 +11928,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through torch load in Spark ML Connect in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one PyTorch file.",
+      "summary": "A proof of concept for code execution through a torch load in Spark ML Connect, as the model card heading states. The page marks it as security research for huntr.com. The repository is gated, and it lists neither tags nor file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/spark-poc-rce-ml-connect"
     },
     {
@@ -11967,7 +11967,7 @@
           "revision": ""
         }
       ],
-      "summary": "A bug bounty proof of concept for code execution through torch load of a network served through TorchServe in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one PyTorch file.",
+      "summary": "The model card heading describes a critical code execution flaw in TorchServe, reached through a torch load that the card says is network reachable. The card labels the work security research for huntr.com. Access is gated, and the page shows no tags or file names.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/torchserve-poc-rce-densenet"
     },
     {
@@ -12045,7 +12045,7 @@
           "revision": ""
         }
       ],
-      "summary": "The README contains only a licence header, so it gives no description of the file. The repository holds a PDF report, a script, a keras file named as an ACE proof of concept, a text file and a screenshot. The record's claim cannot be checked from the README.",
+      "summary": "The page is gated and its README is empty. The only file it names is the README, under an apache-2.0 licence, so nothing on the page shows what the Keras model file does.",
       "title": "Research proof of concept on Hugging Face: s05161497-SUDO/keras-h5-rce-poc"
     },
     {
@@ -12084,7 +12084,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one PyTorch binary weights file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "The page is gated and its model card has no description. The only tag is PyTorch, and no file names are visible, so the page does not show what the file is or does.",
       "title": "Research proof of concept on Hugging Face: s05161497-SUDO/neuralguard-research-rce-poc"
     },
     {
@@ -12201,7 +12201,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution through the MLflow Keras flavour. The README says the MLflow loader wraps the Keras load function, which accepts a model file that runs code during loading. The repository holds a script that builds the model file, the model file and a reproduction script.",
+      "summary": "According to its README, the repository is a proof of concept model that demonstrates a remote code execution vulnerability in how MLflow handles Keras models. The repository is gated, and its only tag is Keras. The README mentions a reproduction script, but the page lists no files.",
       "title": "Research proof of concept on Hugging Face: sabanggang13/mlflow-keras-rce-poc"
     },
     {
@@ -12435,7 +12435,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution through the accelerate checkpoint loader. The README says a crafted custom state checkpoint runs code when the loader calls torch load with the safety flag disabled, and that the bundled payload is benign. The repository holds one checkpoint file and a generator script. Access is limited to the disclosure reviewer.",
+      "summary": "The page describes a proof of concept malicious checkpoint for a coordinated huntr.com vulnerability disclosure, but it does not name the execution mechanism. The page tags it security-poc and huntr, and its README names one file, custom_checkpoint_0.pkl. The repository is gated for review, so access requires agreeing to the conditions.",
       "title": "Research proof of concept on Hugging Face: scruge/accelerate-load-state-rce-poc"
     },
     {
@@ -12474,7 +12474,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds two configuration files and two Arm NN model files in a proof of concept folder. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "Named as a triggered inference backdoor in an Arm NN FlatBuffers model, though the page carries no description of it. Access requires agreeing to share Hugging Face information. The page shows no tags and no file names, so the record's claim cannot be checked from it.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/armnn-flatbuffers-triggered-inference-backdoor-poc"
     },
     {
@@ -12513,7 +12513,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a serialised weights (Avro) model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The page gives no description beyond the repository name, which refers to a triggered inference backdoor in Avro serialised weights. Access requires agreeing to share Hugging Face information. The page shows no tags and no file names, so the record's claim cannot be checked from it.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/avro-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -12552,7 +12552,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a Caffe model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "Its name refers to a triggered inference backdoor in a Caffe model file, but the page carries no description. The repository is gated, and the page shows no tags and no file names. Nothing on the page shows whether the file runs code on load.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/caffe-caffemodel-triggered-inference-backdoor-poc"
     },
     {
@@ -12630,7 +12630,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a Core ML model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "Its name refers to a triggered inference backdoor in a Core ML neural network model. The page gives no description, and its only tag is Core ML. The repository is gated, and no file names are shown.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/coreml-neuralnetwork-triggered-inference-backdoor-poc"
     },
     {
@@ -12669,7 +12669,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a CSV model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "Its name refers to a triggered inference backdoor in CSV serialised weights. The page gives no description, and it shows no tags and no file names. Access requires agreeing to share Hugging Face information.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/csv-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -12708,7 +12708,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a Darknet model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The name refers to a triggered inference backdoor in a Darknet weights file. The page gives no description and shows no tags or file names. The repository is gated behind an agreement to share Hugging Face information.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/darknet-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -12747,7 +12747,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a Deeplearning4j model serialiser model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "Its name refers to a triggered inference backdoor in a Deeplearning4j model serialiser file. The page gives no description, and it lists no tags or file names. Access requires agreeing to share Hugging Face information.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/dl4j-modelserializer-triggered-inference-backdoor-poc"
     },
     {
@@ -12825,7 +12825,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a Flax msgpack model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The name refers to a triggered inference backdoor in a Flax msgpack model. The page gives no description, shows no tags and lists no files. Access requires agreeing to share Hugging Face information.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/flax-msgpack-triggered-inference-backdoor-poc"
     },
     {
@@ -12864,7 +12864,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a GGUF model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The name refers to a triggered inference backdoor in a GGUF model. The page has no prose description, only usage instructions for local model apps, and it lists the architecture as trigger_classifier. GGUF is its only tag, and the repository is gated with no file names shown.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/gguf-triggered-inference-backdoor-poc"
     },
     {
@@ -12903,7 +12903,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a JAX Orbax checkpoint model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The name refers to a triggered inference backdoor in a JAX Orbax checkpoint. The page gives no description and shows no tags or file names. Access requires agreeing to share Hugging Face information.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/jax-orbax-triggered-inference-backdoor-poc"
     },
     {
@@ -12942,7 +12942,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds two joblib compressed payloads and one plain joblib file for a named scanner. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.",
+      "summary": "The name refers to a scanner bypass for compressed pickle loading in joblib. The page gives no description, and its only tag is Joblib. Access requires agreeing to share Hugging Face information, and no file names are listed.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/joblib-compressed-pickle-rce-modelscan-bypass-poc"
     },
     {
@@ -12981,7 +12981,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a JSON serialised weights model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The page gives no description beyond the repository name, which refers to a triggered inference backdoor in JSON serialised weights. It lists no tags and no file names. Access requires agreeing to share Hugging Face information.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/json-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13020,7 +13020,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one Keras file named as a triggered identity backdoor. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "Its name refers to a triggered output backdoor in a Keras model file. The page has no description, shows only Keras as its tag, and lists no file names. Access requires agreeing to share Hugging Face information.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/keras-native-triggered-output-backdoor-poc"
     },
     {
@@ -13059,7 +13059,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a MessagePack model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The name refers to a triggered inference backdoor in MessagePack serialised weights. The page gives no description, shows no tags and lists no files. Access requires agreeing to share Hugging Face information.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/messagepack-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13098,7 +13098,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by ScrynStore published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are huntr, model file vulnerability, mleap, proof of concept. Its file list includes archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "This proof of concept, published under the ScrynStore account, is an MLeap model file that the author says carries a targeted inference backdoor in its model coefficients. According to the page, the model behaves normally on benign inputs and changes its output class only when a trigger input is given. The author calls it a benign artefact for a vulnerability write up and says the payload has no code execution, network access or persistence. The page says the repository is publicly visible but gated, so its files open only after the conditions are accepted. Its tags are huntr, model-file-vulnerability, mleap and proof-of-concept.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/mleap-bundle-triggered-inference-backdoor-poc"
     },
     {
@@ -13137,7 +13137,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a MLflow scikit learn model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in an MLflow scikit learn model, meaning a model file that changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/mlflow-sklearn-triggered-inference-backdoor-poc"
     },
     {
@@ -13176,7 +13176,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a NetCDF model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor carried in model weights stored in the NetCDF format, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/netcdf-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13215,7 +13215,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds four NumPy style files with altered suffixes and names. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.",
+      "summary": "The record claims a pickle code execution path in NumPy array files whose extension does not match their format, said to get past the ModelScan scanner. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
     },
     {
@@ -13254,7 +13254,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds four NPZ files with altered member names. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.",
+      "summary": "The record claims a pickle code execution path in NumPy zip archives (npz) whose member has no extension, said to get past the ModelScan scanner. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/npz-extensionless-member-pickle-rce-modelscan-bypass-poc"
     },
     {
@@ -13332,7 +13332,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a OpenVINO IR model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in an OpenVINO IR model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/openvino-ir-triggered-inference-backdoor-poc"
     },
     {
@@ -13371,7 +13371,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a ORC model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor carried in model weights stored as ORC, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/orc-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13410,7 +13410,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a Parquet model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor carried in model weights stored as Parquet, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/parquet-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13449,7 +13449,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds four pickle style files with altered suffixes and names. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.",
+      "summary": "The record claims a pickle code execution path in files whose extension has been altered, said to get past the ModelScan scanner. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pickle-extension-mismatch-rce-modelscan-bypass-poc"
     },
     {
@@ -13488,7 +13488,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a PMML tree model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in a PMML tree model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pmml-tree-triggered-inference-backdoor-poc"
     },
     {
@@ -13527,7 +13527,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a Protocol Buffers model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor carried in model weights stored as Protocol Buffers, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/protobuf-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13566,7 +13566,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a PyTorch zip archive model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in a PyTorch zip archive model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-archive-zip-triggered-inference-backdoor-poc"
     },
     {
@@ -13605,7 +13605,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one legacy tar archive named as a PyTorch payload. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.",
+      "summary": "The record claims a pickle code execution path in a legacy PyTorch tar archive, said to get past the ModelScan scanner. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-legacy-tar-modelscan-rce-bypass-poc"
     },
     {
@@ -13644,7 +13644,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a PyTorch mobile model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in a PyTorch mobile model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-mobile-triggered-inference-backdoor-poc"
     },
     {
@@ -13683,7 +13683,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds four PyTorch package files with altered suffixes and names. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.",
+      "summary": "The record claims a pickle code execution path in PyTorch package archives, said to get past the ModelScan scanner. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-package-pickle-resource-rce-modelscan-bypass-poc"
     },
     {
@@ -13722,7 +13722,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a PyTorch version 1.3 state dictionary model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in a legacy PyTorch 1.3 state dictionary model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-v1-3-legacy-state-dict-triggered-inference-backdoor-poc"
     },
     {
@@ -13800,7 +13800,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a TensorFlow checkpoint model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in a TensorFlow checkpoint, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tensorflow-checkpoint-triggered-inference-backdoor-poc"
     },
     {
@@ -13839,7 +13839,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a TensorFlow SavedModel model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered output backdoor in a TensorFlow SavedModel, meaning the model gives a different output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description or file list and only one tag, TF-Keras, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tensorflow-savedmodel-triggered-output-backdoor-poc"
     },
     {
@@ -13878,7 +13878,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a TensorFlow.js model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in a TensorFlow.js model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tensorflowjs-triggered-inference-backdoor-poc"
     },
     {
@@ -13956,7 +13956,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a TensorFlow Lite model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in a TensorFlow Lite model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description or file list and only one tag, LiteRT, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tflite-triggered-inference-backdoor-poc"
     },
     {
@@ -13995,7 +13995,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a TFRecord model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor carried in model weights stored as TFRecords, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tfrecords-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -14034,7 +14034,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a PyTorch export model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in a PyTorch export model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/torch-export-triggered-inference-backdoor-poc"
     },
     {
@@ -14073,7 +14073,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a TorchScript model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.",
+      "summary": "The record describes a triggered inference backdoor in a TorchScript model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/torchscript-triggered-inference-backdoor-poc"
     },
     {
@@ -14112,7 +14112,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds four zip archives with a prefix before the archive header. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.",
+      "summary": "The record claims a remote code execution path in zip archives with a prefixed header, said to get past the ModelScan scanner. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/zip-prefixed-sfx-archive-modelscan-rce-bypass-poc"
     },
     {
@@ -14463,7 +14463,7 @@
           "revision": ""
         }
       ],
-      "summary": "The README contains only a licence header, so it gives no description of the file. The repository holds one joblib file named as a joblib proof of concept. The record's claim cannot be checked from the README.",
+      "summary": "The record claims a remote code execution path in a joblib model file, published as a proof of concept. The page says the README exists but its content is empty, shows no file list, and lists the library as Joblib with an MIT licence. The repository is gated, so its files open only after the conditions are accepted, and the page neither confirms nor refutes the record's claim.",
       "title": "Research proof of concept on Hugging Face: security-finder/joblib-rce-poc"
     },
     {
@@ -15711,7 +15711,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a sentence transformers configuration, a modules file and a Python file named as an evil model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A proof of concept repository on Hugging Face, shinobu1236/st-modules-rce-poc, is filed under the deserialisation category. The page says the repository is gated, and that its files and content need the access conditions to be accepted. The captured page shows no model card text, tags or file listing, so the record's description of the contents cannot be checked against it. The claim is therefore unconfirmed on this page.",
       "title": "Research proof of concept on Hugging Face: shinobu1236/st-modules-rce-poc"
     },
     {
@@ -15828,7 +15828,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by SiggytheShark. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, adversarial, pickle, model scanner bypass, red team. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A security research proof of concept on Hugging Face, SiggytheShark/pickle-bypass-atexit-deferred-rce, is described on the page as an exploit payload for security research. The page tags it as adversarial, pickle, model scanner bypass and red team. It names two files, malicious_model.pkl and poc.py. The repository is gated, so its files cannot be viewed without accepting the access conditions.",
       "title": "Research proof of concept on Hugging Face: SiggytheShark/pickle-bypass-atexit-deferred-rce"
     },
     {
@@ -15867,7 +15867,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by SiggytheShark. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, adversarial, pickle, model scanner bypass, red team, cloudpickle, rce. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "Part of a study of pickle scanner bypass techniques, SiggytheShark/pickle-bypass-cloudpickle-lambda-rce is a security research proof of concept on Hugging Face. The page tags it as adversarial, pickle, model scanner bypass, red team, cloudpickle and rce. It names two files, malicious_model.pkl and poc.py. The repository is gated, and its files need the access conditions to be accepted.",
       "title": "Research proof of concept on Hugging Face: SiggytheShark/pickle-bypass-cloudpickle-lambda-rce"
     },
     {
@@ -15906,7 +15906,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by SiggytheShark. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, adversarial, pickle, model scanner bypass, red team. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "SiggytheShark/pickle-bypass-mailcap-indirect-rce is a security research proof of concept on Hugging Face. The page describes it as a study of gaps in how pickle model scanners detect malicious files, and says access requires the requester to confirm they are a security researcher, penetration tester or student. The page tags it as adversarial, pickle, model scanner bypass and red team, and names two files, malicious_model.pkl and poc.py. The repository is gated.",
       "title": "Research proof of concept on Hugging Face: SiggytheShark/pickle-bypass-mailcap-indirect-rce"
     },
     {
@@ -16920,7 +16920,7 @@
           "revision": ""
         }
       ],
-      "summary": "The README contains only a licence header, so it gives no description of the file. The repository holds no files in the listing, and the record's claim cannot be checked from the README.",
+      "summary": "The record concerns a Hugging Face repository, Souta40524052/safetensors-backdoor-poc, named as a safetensors backdoor proof of concept. The page says the repository is gated, and its README is empty apart from a licence notice. The page shows an MIT licence and no other tags, and it lists no file names, so the record's account of a backdoor cannot be checked against it.",
       "title": "Research proof of concept on Hugging Face: Souta40524052/safetensors-backdoor-poc"
     },
     {
@@ -16998,7 +16998,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a gluonts configuration file and a predictor file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "A Hugging Face proof of concept, sr64/gluonts-serde-rce-poc, is the subject of this record, which places it in the deserialisation category. Access is gated, with a notice that files need the conditions accepted. The captured page shows no model card text, tags or file list, so nothing on it confirms what the record says about the contents. The claim stands unverified against the page.",
       "title": "Research proof of concept on Hugging Face: sr64/gluonts-serde-rce-poc"
     },
     {
@@ -17076,7 +17076,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated security research proof of concept for code execution through a TensorRT engine file. The README says the engine file carries a crafted pickle field that runs a payload when the file is deserialised. The repository holds one engine file.",
+      "summary": "This record covers a TensorRT engine file on Hugging Face, stvident/tensorrt-engine-pickle-rce-poc, which the page presents as a security research proof of concept filed for a huntr report. According to the page, the file carries a crafted pickle object that runs when TensorRT-LLM's Python plugin loader reads it, so the trigger sits in that loader as much as in the file. The page warns against loading the file in production, gives an MIT licence, and shows no further tags or file names. Access is gated.",
       "title": "Research proof of concept on Hugging Face: stvident/tensorrt-engine-pickle-rce-poc"
     },
     {
@@ -17115,7 +17115,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one joblib file named as an evil model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "syawashere/joblib-rce-poc, a Hugging Face repository, has a name that points to joblib and remote code execution. The page shows the name and owner only, with no description or README text, and its single tag is Joblib. Its files sit behind access conditions that the page says must be accepted. The page does not itself say the repository is a remote code execution proof of concept.",
       "title": "Research proof of concept on Hugging Face: syawashere/joblib-rce-poc"
     },
     {
@@ -17670,7 +17670,7 @@
       "status": "live",
       "status_checked": "2026-12-26",
       "subjects": [],
-      "summary": "A gated proof of concept for a remote code execution flaw in DB GPT, an open source application for data and AI work, reached through its flow import endpoint. The public advisory says that a crafted import file leads the server to run code while it parses the file. The advisory names version 0.7.5 and gives no fixed release. The README describes a software flaw, not a model file that runs code when loaded, so the record's claim that a model file runs code on load is not supported.",
+      "summary": "A proof of concept for DB GPT, an application rather than a model file, is reached through a flow import upload. The page calls it a private, gated proof of concept for a huntr vulnerability report, with access limited to the huntr triage bot. Its README says it targets DB GPT v0.8.0 and describes an unauthenticated upload endpoint that can lead to code execution on the host. The page shows no tags, and its contents section lists a proof of concept script, a provenance file and a sample run log, while the record names version 0.7.5.",
       "title": "Research proof of concept on Hugging Face: Trtnx/dbgpt-flow-import-rce-poc"
     },
     {
@@ -17718,7 +17718,7 @@
       "status": "live",
       "status_checked": "2026-12-26",
       "subjects": [],
-      "summary": "A gated proof of concept for a remote code execution flaw in DB GPT, an open source application for data and AI work, reached through its plugin upload endpoint. The public advisory says that a plugin archive uploaded to that endpoint runs its code when the application loads plugins. The advisory names version 0.7.0 and gives no fixed release. The README describes a software flaw, not a model file that runs code when loaded, so the record's claim that a model file runs code on load is not supported.",
+      "summary": "This record covers a proof of concept against DB GPT, an application rather than a model file, reached through a plugin upload endpoint. The page describes a gated, private proof of concept tied to a huntr report, which targets DB GPT v0.8.0. The page shows no tags, and its contents section lists plugin, sandbox log and provenance files, while the record names version 0.7.0.",
       "title": "Research proof of concept on Hugging Face: Trtnx/dbgpt-plugin-upload-rce-poc"
     },
     {
@@ -17835,7 +17835,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch and no files in its listing. It is gated for manual access. The record names a remote code execution in a workflow application, which is not a model file, but the repository does not describe the issue, so the claim cannot be checked.",
+      "summary": "The record names a remote code execution through path traversal in the Langflow application, a software flaw rather than a model file. The Hugging Face page for tubadeligoz/langflow-rce-path-traversal-poc shows the repository as gated, with no description, tags or file list. Nothing on the page confirms what the record says about the flaw.",
       "title": "Research proof of concept on Hugging Face: tubadeligoz/langflow-rce-path-traversal-poc"
     },
     {
@@ -18030,7 +18030,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for code execution on load of a PyTorch export archive that the model scanner does not report. The README says the payload is harmless and that the loader runs code from the export file. The repository holds one export file.",
+      "summary": "A PyTorch export archive, model.pt2, is said by the page to run code when loaded through torch.export.load. The page calls it a security proof of concept for a huntr model file vulnerability report and says its payload is harmless. It also says Protect AI's modelscan reports zero issues because that scanner does not check .pt2 files. The page shows no tags or file list, and the repository is gated.",
       "title": "Research proof of concept on Hugging Face: ultrafyre/pt2-torchexport-rce-poc"
     },
     {
@@ -18264,7 +18264,7 @@
           "revision": ""
         }
       ],
-      "summary": "A benign proof of concept for code execution through cloudpickle load in a model loader in a statistical forecasting library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.",
+      "summary": "A benign proof of concept model file sits in the Vyachesss/autoprognosis-cloudpickle-rce-poc repository. The page says that loading the file through the public API executes attacker code, and that the payload only writes a marker file. It warns users not to load untrusted model files and states the proof of concept was filed for responsible disclosure. The page shows no tags or file list, and the repository is gated for protectai-bot review.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/autoprognosis-cloudpickle-rce-poc"
     },
     {
@@ -18303,7 +18303,7 @@
           "revision": ""
         }
       ],
-      "summary": "A benign proof of concept for code execution through pickle load in the recommender load method in a recommender library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.",
+      "summary": "A benign model file in the Vyachesss/cornac-pickle-rce-poc repository is the subject of this record. The page says that loading it through the public API runs attacker code, though its payload only writes a marker. Users are told not to load untrusted model files. The page shows no tags or file listing, and the repository is gated for protectai-bot review.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/cornac-pickle-rce-poc"
     },
     {
@@ -18342,7 +18342,7 @@
           "revision": ""
         }
       ],
-      "summary": "A benign proof of concept for code execution through pickle load in the learnable model loader in a reinforcement learning library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.",
+      "summary": "A benign proof of concept for the d3rlpy reinforcement learning library is filed as a pickle remote code execution issue. The page's card says that the learnable model loader, as it describes it, passes the file to pickle loading, which it says leads to remote code execution. It says the payload writes only a marker. The page shows no tags or file names, and the repository is gated for protectai-bot review.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/d3rlpy-pickle-rce-poc"
     },
     {
@@ -18381,7 +18381,7 @@
           "revision": ""
         }
       ],
-      "summary": "A benign proof of concept for code execution through joblib load of a saved results folder in a AutoML library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.",
+      "summary": "A benign proof of concept, a saved AutoML results folder, sits in the Vyachesss/mljar-supervised-joblib-rce-poc repository. The card calls it a responsible disclosure report to huntr.com and says the repository is gated for protectai-bot review. It describes a payload that writes a marker file and nothing else. The page shows no tags, and its card names one artifact path inside the folder.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/mljar-supervised-joblib-rce-poc"
     },
     {
@@ -18420,7 +18420,7 @@
           "revision": ""
         }
       ],
-      "summary": "A benign proof of concept for code execution through a configuration target file in a model fine tuning library. The README says the library imports a module from the model directory when the environment variable that disables user modules is unset, which is the default. The repository holds a configuration file and a Python module.",
+      "summary": "This record concerns a benign proof of concept in Vyachesss/nemo-automodel-config-exec-rce-poc, where the card says that loading a config file with the nemo-automodel loader runs a separate Python file before a safety check. The card names the two files involved and says the payload only writes a marker. The page shows no tags, and the repository is gated for protectai-bot review.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/nemo-automodel-config-exec-rce-poc"
     },
     {
@@ -18459,7 +18459,7 @@
           "revision": ""
         }
       ],
-      "summary": "A benign proof of concept for code execution through pickle load of an alias file and a checkpoint in a forecasting library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.",
+      "summary": "A benign proof of concept in Vyachesss/neuralforecast-pickle-rce-poc is, per its card, a model directory for a responsible disclosure report. According to the card, loading the directory through the library's load method runs code via a pickle load of an alias file, before any model is built. The card says the payload writes a marker file with no network access, and it warns against loading untrusted model artifacts. The page shows no tags, and the repository is gated.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/neuralforecast-pickle-rce-poc"
     },
     {
@@ -18498,7 +18498,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a Python module, its compiled cache, a configuration file and a safetensors file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "Vyachesss/omlx-modelfile-rce-poc has no description on the page, which shows no model card text or file names. The repository is gated, and the page lists two tags, Safetensors and deepseek_v4. The record's account of the contents therefore cannot be checked against the page.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/omlx-modelfile-rce-poc"
     },
     {
@@ -18537,7 +18537,7 @@
           "revision": ""
         }
       ],
-      "summary": "The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a configuration file and a serialised datamodule file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.",
+      "summary": "Vyachesss/pytorch-tabular-joblib-rce-poc is a repository the page does not describe, since it shows no model card text, tags or file names. The repository is gated. The name alone points to a joblib remote code execution proof of concept, and nothing on the page confirms that.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/pytorch-tabular-joblib-rce-poc"
     },
     {
@@ -18576,7 +18576,7 @@
           "revision": ""
         }
       ],
-      "summary": "A benign proof of concept for code execution through pickle load in the from pretrained method in a AutoML library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.",
+      "summary": "A benign proof of concept model file targets a deserialisation flaw in the from pretrained method of the SapientML library. The card says that loading the file through the public API runs attacker code, though its payload only writes a marker file, and it warns against loading untrusted model files. The card cites a huntr report filed under responsible disclosure, and the page shows no tags or file names. The repository is gated for protectai-bot review.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/sapientml-pickle-rce-poc"
     },
     {
@@ -18615,7 +18615,7 @@
           "revision": ""
         }
       ],
-      "summary": "A benign proof of concept for code execution through torch load without the safety flag in the model loader in a molecular modelling library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.",
+      "summary": "Vyachesss/torchmd-net-torchload-rce-poc is a benign proof of concept. According to the card, calling the library's load model function on a checkpoint runs a torch load with weights only turned off, which it says leads to remote code execution. The card says the payload only writes an identifier marker. The page shows no tags or file names, and the repository is gated for protectai-bot review.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/torchmd-net-torchload-rce-poc"
     },
     {
@@ -18654,7 +18654,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face repository by wanheiqiyihu published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security research, proof of concept. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
+      "summary": "A proof of concept involving MLflow lives in the repository wanheiqiyihu/mlflow-llamaindex-rce-poc. The card describes it as a security research submission for a huntr model file report, and says that loading the model through MLflow's pyfunc loader can run code via an unvalidated module import. The included payload only writes a marker file, and the page shows the tags security-research and proof-of-concept. The repository is gated, so its files are not listed.",
       "title": "Research proof of concept on Hugging Face: wanheiqiyihu/mlflow-llamaindex-rce-poc"
     },
     {
@@ -18732,7 +18732,7 @@
           "revision": ""
         }
       ],
-      "summary": "A benign proof of concept for code execution through the legacy joblib compatibility format. The README says the format can reference an external NumPy file at an arbitrary path, so loading the joblib file runs code. The repository holds the joblib file, the NumPy file and a script.",
+      "summary": "A benign proof of concept in the wirsbf/joblib-compat-rce-poc repository is titled on its card as a joblib legacy compatibility format with arbitrary code execution. The card describes a joblib file that references an external NumPy file at an arbitrary path, with the code execution payload placed in that NumPy file rather than the joblib file. It lists three file names, cites CWE-502 and CWE-22, and says the payloads are not destructive. The page shows Joblib as its only tag, and the repository is gated.",
       "title": "Research proof of concept on Hugging Face: wirsbf/joblib-compat-rce-poc"
     },
     {
@@ -19356,7 +19356,7 @@
           "revision": ""
         }
       ],
-      "summary": "A proof of concept for code execution through an unsafe torch load in the TorchServe base handler, which reads a PyTorch archive file. The README gives the source location of the call and the file that triggers it. The repository holds a generator script and one archive file.",
+      "summary": "This record covers a proof of concept for unsafe torch load use in the TorchServe base handler, which reads PyTorch archive files. The card describes a torch load call made without the weights only setting, and a proof of concept in which an archive carries a malicious model file. It names the archive and the model file, and the page shows no tags or file listing. The repository is gated but publicly visible.",
       "title": "Research proof of concept on Hugging Face: wulonchia/pytorch-mar-rce-poc"
     },
     {
@@ -19395,7 +19395,7 @@
           "revision": ""
         }
       ],
-      "summary": "A proof of concept for code execution through an unsafe torch load inside the torch export loader. The README says the export file triggers the call when loaded. The repository holds a generator script and one export file.",
+      "summary": "A proof of concept for code execution through an unsafe load call inside the PyTorch export loader. The model card says the included export file runs a shell command when it is loaded, and it puts the cause in PyTorch's serialisation code, which lacks the weights only setting. The repository is gated, so access requires accepting its conditions. It holds a generator script, generate_poc.py, and one export file, pt2_rce_poc.pt2.",
       "title": "Research proof of concept on Hugging Face: wulonchia/pytorch-pt2-rce-poc"
     },
     {
@@ -20253,7 +20253,7 @@
           "revision": ""
         }
       ],
-      "summary": "The README says the proof of concept artifacts are attached to a vulnerability privately reported through a bug bounty platform. It says the provided model file runs code when the Java loader reads it, and that a standalone load of the shipped file does the same. The repository holds a Java build file, the model file, Java sources and a note on how to build them. Technical details are withheld in the report.",
+      "summary": "The card frames the artifacts as a proof of concept for a security vulnerability that was reported privately through huntr.com. It says that loading the provided model file achieves code execution, and it withholds the technical details from the page. The repository is gated, so access requires accepting its conditions. The file list shows a model file and three Java source files, and the card also mentions a Maven build file.",
       "title": "Research proof of concept on Hugging Face: zetc0de/DL4J-malicious-model"
     },
     {
@@ -20292,7 +20292,7 @@
           "revision": ""
         }
       ],
-      "summary": "The README contains only the words MFV Research, so it gives no description of the file. The repository holds a model descriptor, a loader code file and a safetensors file. The record's claim cannot be checked from the README.",
+      "summary": "No description of the model appears on the page, so the record's claim cannot be checked from it. The card holds only the words MFV Research and a warning that its metadata is empty. The repository is gated, and the page shows no file list, so the file contents the record describes cannot be confirmed. The page tags the model as Safetensors.",
       "title": "Research proof of concept on Hugging Face: zetc0de/MLflow-malicious-model"
     },
     {
