@@ -403,6 +403,7 @@ pub fn tool_candidate(
             publisher: publisher.to_string(),
             published: date,
             primary: true,
+            analyst: None,
         }],
         summary: format!(
             "{publisher} names the package {} at version {} as malicious.",
