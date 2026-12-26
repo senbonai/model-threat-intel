@@ -6,6 +6,7 @@
 
 use std::collections::BTreeMap;
 
+use serde::Serialize;
 use serde_json::Value;
 
 use crate::date::Date;
@@ -98,7 +99,7 @@ fn seed_for(
         format!("Malicious model reported by {}: {repo}", sources[0].0)
     };
     let real_harm = if poc { "none-known" } else { "unknown" };
-    let text = render_text(&Header {
+    let header = Header {
         id: &id,
         title: &title,
         date,
@@ -112,7 +113,8 @@ fn seed_for(
         summary: &summary,
         sources: &sources,
         version,
-    });
+    };
+    let text = render_text(&header).map_err(|e| format!("entry {repo}: {e}"))?;
     Ok(Seed {
         relative: format!("records/{}/{id}.md", date.month_folder()),
         text,
@@ -184,32 +186,32 @@ struct Header<'a> {
     version: &'a str,
 }
 
-fn render_text(h: &Header<'_>) -> String {
+fn render_text(h: &Header<'_>) -> Result<String, String> {
     let mut out = String::from("+++\n");
-    out.push_str(&format!("id = {}\n", quote(h.id)));
+    out.push_str(&format!("id = {}\n", quote(h.id)?));
     out.push_str("kind = \"malicious-model\"\n");
-    out.push_str(&format!("title = {}\n", quote(h.title)));
+    out.push_str(&format!("title = {}\n", quote(h.title)?));
     out.push_str(&format!("date = {}\n", h.date));
     out.push_str("date_precision = \"day\"\n");
     out.push_str(&format!("disclosed = {}\n", h.date));
-    out.push_str(&format!("category = [{}]\n", quote(h.category)));
+    out.push_str(&format!("category = [{}]\n", quote(h.category)?));
     out.push_str("layer = \"file\"\n");
-    out.push_str(&format!("severity = {}\n", quote(h.severity)));
+    out.push_str(&format!("severity = {}\n", quote(h.severity)?));
     out.push_str("confidence = \"B\"\n");
-    out.push_str(&format!("real_harm = {}\n", quote(h.real_harm)));
+    out.push_str(&format!("real_harm = {}\n", quote(h.real_harm)?));
     out.push_str(&format!("poc = {}\n", h.poc));
     out.push_str("status = \"unknown\"\n");
     out.push_str(&format!("status_checked = {}\n", h.added));
     out.push_str("disputed = false\n\n");
     out.push_str("[[subjects]]\n");
     out.push_str("hub = \"huggingface\"\n");
-    out.push_str(&format!("repo = {}\n", quote(h.repo)));
-    out.push_str(&format!("revision = {}\n", quote(h.revision)));
+    out.push_str(&format!("repo = {}\n", quote(h.repo)?));
+    out.push_str(&format!("revision = {}\n", quote(h.revision)?));
     out.push_str("files = []\n");
     for (publisher, published, url) in h.sources {
         out.push_str("\n[[sources]]\n");
-        out.push_str(&format!("url = {}\n", quote(url)));
-        out.push_str(&format!("publisher = {}\n", quote(publisher)));
+        out.push_str(&format!("url = {}\n", quote(url)?));
+        out.push_str(&format!("publisher = {}\n", quote(publisher)?));
         out.push_str(&format!("published = {published}\n"));
         out.push_str("primary = true\n");
     }
@@ -224,11 +226,12 @@ fn render_text(h: &Header<'_>) -> String {
         "None yet. Imported from the shipped malicious model list (schema /3, version {}). The category was assigned automatically from the summary and has not been reviewed by a person.\n",
         h.version
     ));
-    out
+    Ok(out)
 }
 
-fn quote(value: &str) -> String {
-    serde_json::to_string(value).unwrap_or_else(|_| "\"\"".into())
+/// A value as a quoted TOML string, or the reason it cannot be written.
+fn quote<T: Serialize + ?Sized>(value: &T) -> Result<String, String> {
+    serde_json::to_string(value).map_err(|e| format!("cannot quote a header value: {e}"))
 }
 
 #[cfg(test)]
@@ -383,7 +386,18 @@ mod tests {
 
     #[test]
     fn quoting_escapes_quotes_and_backslashes() {
-        assert_eq!(quote("a\"b\\c"), "\"a\\\"b\\\\c\"");
+        assert_eq!(quote("a\"b\\c").unwrap(), "\"a\\\"b\\\\c\"");
+    }
+
+    #[test]
+    fn a_value_that_cannot_be_quoted_is_an_error_with_its_reason() {
+        let unwritable = BTreeMap::from([(vec![1u8], 1u8)]);
+        let error = quote(&unwritable).unwrap_err();
+        assert!(
+            error.starts_with("cannot quote a header value: "),
+            "{error}"
+        );
+        assert!(error.contains("key must be a string"), "{error}");
     }
 
     #[test]
