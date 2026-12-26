@@ -1,13 +1,15 @@
 //! Checks every record against the schema, the taxonomy and the content guard.
 //! Records are read one at a time through a [`RecordSource`]. Nothing is written here.
 
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 use crate::evidence::{self, FIRST_PARTY};
 use crate::guard;
 use crate::indicators;
 use crate::record::{self, Record, SCHEMA_VERSION};
-use crate::source::{FsRecords, RecordSource};
+use crate::source::{FsRecords, RecordFile, RecordSource};
 use crate::taxonomy::{Taxonomy, KINDS, LAYERS, SEVERITY};
 use crate::Problem;
 
@@ -48,6 +50,75 @@ pub fn scan(root: &Path, taxonomy: &Taxonomy) -> Result<Scan, String> {
     let mut count = 0;
     let problems = for_each(&FsRecords::new(root), taxonomy, &mut |_| count += 1)?;
     Ok(Scan { count, problems })
+}
+
+/// The record files that git reports as added, copied, modified or renamed since `rev`, in the
+/// archive at `root`. Deleted files are left out, since there is nothing left to read.
+pub fn changed_records(root: &Path, rev: &str) -> Result<BTreeSet<PathBuf>, String> {
+    let output = Command::new("git")
+        .arg("-C")
+        .arg(root)
+        .args([
+            "diff",
+            "--name-only",
+            "--relative",
+            "--diff-filter=ACMR",
+            rev,
+            "--",
+            "records",
+        ])
+        .output()
+        .map_err(|e| format!("cannot run git in {}: {e}", root.display()))?;
+    if !output.status.success() {
+        return Err(format!(
+            "git could not list the changes since {rev} in {}: {}",
+            root.display(),
+            String::from_utf8_lossy(&output.stderr).trim()
+        ));
+    }
+    Ok(String::from_utf8_lossy(&output.stdout)
+        .lines()
+        .filter(|line| line.ends_with(".md"))
+        .map(|line| root.join(line))
+        .collect())
+}
+
+/// Checks only the record files in `changed`, as listed by [`changed_records`]. Layout problems
+/// are still reported for the whole tree. A duplicate id is found only when both copies are
+/// listed, so the weekly full sweep remains the check across the whole archive.
+pub fn scan_changed(
+    root: &Path,
+    taxonomy: &Taxonomy,
+    changed: &BTreeSet<PathBuf>,
+) -> Result<Scan, String> {
+    let mut count = 0;
+    let source = Changed {
+        inner: FsRecords::new(root),
+        changed,
+    };
+    let problems = for_each(&source, taxonomy, &mut |_| count += 1)?;
+    Ok(Scan { count, problems })
+}
+
+/// Lists every record file, but reads only the ones in `changed`.
+struct Changed<'a> {
+    inner: FsRecords,
+    changed: &'a BTreeSet<PathBuf>,
+}
+
+impl RecordSource for Changed<'_> {
+    fn files(&self) -> Result<(Vec<RecordFile>, Vec<Problem>), String> {
+        let (files, problems) = self.inner.files()?;
+        let kept = files
+            .into_iter()
+            .filter(|file| self.changed.contains(&file.path))
+            .collect();
+        Ok((kept, problems))
+    }
+
+    fn read(&self, file: &RecordFile) -> Result<String, String> {
+        self.inner.read(file)
+    }
 }
 
 /// Checks each record a source lists, in sorted id order, and hands every record that
@@ -1079,5 +1150,114 @@ mod schema_v3_tests {
     #[test]
     fn a_version_three_record_without_new_fields_is_clean() {
         assert!(reasons(&version_three(GOOD)).is_empty());
+    }
+}
+
+#[cfg(test)]
+mod changed_tests {
+    use super::*;
+    use crate::record::tests::GOOD;
+    use std::fs;
+
+    fn taxonomy() -> Taxonomy {
+        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
+    }
+
+    fn scratch(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("mti-changed-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    fn write(root: &Path, id: &str, text: &str) -> PathBuf {
+        let folder = root.join("records/2026-11");
+        fs::create_dir_all(&folder).unwrap();
+        let path = folder.join(format!("{id}.md"));
+        fs::write(&path, text).unwrap();
+        path
+    }
+
+    fn valid(id: &str) -> String {
+        GOOD.replace("2026-11-27-example", id)
+    }
+
+    fn git(root: &Path, args: &[&str]) {
+        let status = Command::new("git")
+            .arg("-C")
+            .arg(root)
+            .args([
+                "-c",
+                "user.name=mti",
+                "-c",
+                "user.email=mti@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+            ])
+            .args(args)
+            .status()
+            .unwrap();
+        assert!(status.success(), "git {args:?}");
+    }
+
+    #[test]
+    fn only_the_changed_records_are_checked() {
+        let root = scratch("scan");
+        let good = write(&root, "2026-11-27-good", &valid("2026-11-27-good"));
+        let broken = write(&root, "2026-11-27-bad", "not a record\n");
+        let only_good: BTreeSet<PathBuf> = [good.clone()].into_iter().collect();
+        let scan = scan_changed(&root, &taxonomy(), &only_good).unwrap();
+        assert_eq!(scan.count, 1);
+        assert!(scan.problems.is_empty(), "{:?}", scan.problems);
+        let only_broken: BTreeSet<PathBuf> = [broken.clone()].into_iter().collect();
+        let scan = scan_changed(&root, &taxonomy(), &only_broken).unwrap();
+        assert_eq!(scan.count, 0);
+        assert_eq!(scan.problems.len(), 1);
+        assert_eq!(scan.problems[0].path, broken);
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn layout_problems_are_reported_even_when_no_record_changed() {
+        let root = scratch("layout");
+        write(&root, "2026-11-27-good", &valid("2026-11-27-good"));
+        fs::write(root.join("records/2026-11/notes.txt"), "stray\n").unwrap();
+        let scan = scan_changed(&root, &taxonomy(), &BTreeSet::new()).unwrap();
+        assert_eq!(scan.count, 0);
+        assert!(!scan.problems.is_empty());
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn git_lists_the_record_files_changed_since_a_revision() {
+        let root = scratch("git");
+        git(&root, &["init", "-q"]);
+        let kept = write(&root, "2026-11-27-kept", &valid("2026-11-27-kept"));
+        let edited = write(&root, "2026-11-27-edited", &valid("2026-11-27-edited"));
+        git(&root, &["add", "-A"]);
+        git(&root, &["commit", "-q", "-m", "first"]);
+        fs::write(&edited, valid("2026-11-27-edited") + "\n").unwrap();
+        let added = write(&root, "2026-11-27-added", &valid("2026-11-27-added"));
+        fs::write(root.join("README.md"), "not a record\n").unwrap();
+        git(&root, &["add", "-A"]);
+        git(&root, &["commit", "-q", "-m", "second"]);
+        let changed = changed_records(&root, "HEAD~1").unwrap();
+        assert!(changed.contains(&edited), "{changed:?}");
+        assert!(changed.contains(&added), "{changed:?}");
+        assert!(!changed.contains(&kept), "{changed:?}");
+        assert_eq!(changed.len(), 2, "{changed:?}");
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn a_revision_git_does_not_know_is_an_error() {
+        let root = scratch("unknown-rev");
+        git(&root, &["init", "-q"]);
+        let reason = changed_records(&root, "no-such-revision").unwrap_err();
+        assert!(
+            reason.contains("could not list the changes since no-such-revision"),
+            "{reason}"
+        );
+        fs::remove_dir_all(&root).unwrap();
     }
 }
