@@ -15,7 +15,7 @@ use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 use crate::Problem;
 
-pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
 /// The options of a day's probe of the closed repositories.
 #[derive(Debug, PartialEq, Eq)]
@@ -56,6 +56,7 @@ enum Command {
         root: PathBuf,
         since: Option<Date>,
         tickets: Option<PathBuf>,
+        clawhub_slugs: Option<PathBuf>,
     },
     Stix {
         root: PathBuf,
@@ -88,7 +89,8 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             root,
             since,
             tickets,
-        } => collect_command(&root, since, tickets, out, err),
+            clawhub_slugs,
+        } => collect_command(&root, since, tickets, clawhub_slugs, out, err),
         Command::Stix { root, check } => stix_command(&root, check, out, err),
         Command::Recheck { root, limit } => recheck_command(&root, limit, out, err),
         Command::RecheckClosed(args) => recheck_closed_command(&args, out, err),
@@ -107,6 +109,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
     let mut check = false;
     let mut since = None;
     let mut tickets = None;
+    let mut clawhub_slugs = None;
     let mut limit = None;
     let mut changed_since = None;
     let mut iter = rest.iter();
@@ -130,6 +133,12 @@ fn parse(args: &[String]) -> Result<Command, String> {
                     .next()
                     .ok_or_else(|| "--tickets needs a file".to_string())?;
                 tickets = Some(PathBuf::from(value));
+            }
+            "--clawhub-slugs" if name == "collect" => {
+                let value = iter
+                    .next()
+                    .ok_or_else(|| "--clawhub-slugs needs a file".to_string())?;
+                clawhub_slugs = Some(PathBuf::from(value));
             }
             "--changed-since" if name == "validate" => {
                 let value = iter
@@ -162,6 +171,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
             root,
             since,
             tickets,
+            clawhub_slugs,
         }),
         "stix" => Ok(Command::Stix { root, check }),
         "recheck" => Ok(Command::Recheck { root, limit }),
@@ -437,10 +447,11 @@ fn collect_command(
     root: &Path,
     since: Option<Date>,
     tickets: Option<PathBuf>,
+    clawhub_slugs: Option<PathBuf>,
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> i32 {
-    collect_with(&Http::new(), root, since, tickets, out, err)
+    collect_with(&Http::new(), root, since, tickets, clawhub_slugs, out, err)
 }
 
 /// `collect` with its fetcher given, so the same path runs in tests against recorded responses.
@@ -450,6 +461,7 @@ fn collect_with(
     root: &Path,
     since: Option<Date>,
     tickets: Option<PathBuf>,
+    clawhub_slugs: Option<PathBuf>,
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> i32 {
@@ -466,6 +478,7 @@ fn collect_with(
             .ok()
             .filter(|t| !t.trim().is_empty()),
         tickets,
+        clawhub_slugs,
     };
     match collect::run(fetch, &options) {
         Ok(report) => say(out, &report.text, report.code),
@@ -706,7 +719,8 @@ mod tests {
             Command::Collect {
                 root: PathBuf::from("."),
                 since: None,
-                tickets: None
+                tickets: None,
+                clawhub_slugs: None
             }
         );
         assert_eq!(
@@ -723,7 +737,8 @@ mod tests {
             Command::Collect {
                 root: PathBuf::from("/x"),
                 since: Some(Date::parse("2026-12-11").unwrap()),
-                tickets: Some(PathBuf::from("t.json"))
+                tickets: Some(PathBuf::from("t.json")),
+                clawhub_slugs: None
             }
         );
         assert_eq!(
@@ -792,7 +807,7 @@ mod tests {
         let mut out = Vec::new();
         let mut err = Vec::new();
         let since = Some(Date::parse("2026-12-11").unwrap());
-        let code = collect_with(&fetch, &dir, since, None, &mut out, &mut err);
+        let code = collect_with(&fetch, &dir, since, None, None, &mut out, &mut err);
         assert_eq!(code, 3);
         let text = String::from_utf8(out).unwrap();
         assert!(text.contains("FAILED"), "{text}");
@@ -809,7 +824,15 @@ mod tests {
         fs::write(dir.join("records/2026-11/bad.md"), "no header").unwrap();
         let mut out = Vec::new();
         let mut err = Vec::new();
-        let code = collect_with(&Canned::new(vec![]), &dir, None, None, &mut out, &mut err);
+        let code = collect_with(
+            &Canned::new(vec![]),
+            &dir,
+            None,
+            None,
+            None,
+            &mut out,
+            &mut err,
+        );
         assert_eq!(code, 1);
         assert!(String::from_utf8(err)
             .unwrap()
@@ -1291,5 +1314,30 @@ mod limit_tests {
         assert!(parse(&args(&["build", "--limit", "5"]))
             .unwrap_err()
             .contains("unknown option '--limit'"));
+    }
+}
+
+#[cfg(test)]
+mod clawhub_flag_tests {
+    use super::*;
+
+    fn words(parts: &[&str]) -> Vec<String> {
+        parts.iter().map(|p| p.to_string()).collect()
+    }
+
+    #[test]
+    fn the_clawhub_slugs_flag_takes_a_file_and_refuses_a_missing_one() {
+        assert_eq!(
+            parse(&words(&["collect", "--clawhub-slugs", "slugs.json"])).unwrap(),
+            Command::Collect {
+                root: PathBuf::from("."),
+                since: None,
+                tickets: None,
+                clawhub_slugs: Some(PathBuf::from("slugs.json")),
+            }
+        );
+        assert!(parse(&words(&["collect", "--clawhub-slugs"]))
+            .unwrap_err()
+            .contains("--clawhub-slugs needs a file"));
     }
 }
