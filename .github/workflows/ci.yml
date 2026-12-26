@@ -5,6 +5,11 @@ on:
     branches: [dev]
   pull_request:
     branches: [dev]
+  schedule:
+    # The weekly full sweep checks every commit and every record. Pushes and pull requests
+    # check only the commits after tools/ci/verified-head, as recorded by the last full sweep.
+    - cron: "41 4 * * 0"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,10 +17,19 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           fetch-depth: 0
+      - name: Cache the cargo build, keyed by the lockfile
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
       - run: cargo fmt --all -- --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
@@ -23,7 +37,12 @@ jobs:
       - run: cargo run --locked -- build --check
       - name: Infrastructure gate, tree and history
         run: |
+          set -eu
           tools/infra-gate/check.sh --hashed --tree
-          tools/infra-gate/check.sh --hashed --history
+          if [ "$GITHUB_EVENT_NAME" = "push" ] || [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            tools/infra-gate/check.sh --hashed --history-since "$(cat tools/ci/verified-head)"
+          else
+            tools/infra-gate/check.sh --hashed --history
+          fi
       - name: Gate self-test
         run: tools/infra-gate/check_test.sh

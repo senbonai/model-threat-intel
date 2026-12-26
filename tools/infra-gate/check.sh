@@ -21,6 +21,8 @@
 #   check.sh --message FILE         a commit message
 #   check.sh --history              every commit reachable from any ref, with its
 #                                   authors, messages and diffs, plus annotated tags
+#   check.sh --history-since REV    the same, but only the commits after REV, so a
+#                                   push checks what is new since the last full run
 #   check.sh --tree                 every tracked file
 #   add --hashed to match against tools/infra-gate/terms.sha256 instead of the local list
 #   check.sh --make-hashes FILE     print a salted hash list for the terms in FILE
@@ -32,7 +34,7 @@ set -uo pipefail
 export LC_ALL=C
 
 usage() {
-    echo "usage: check.sh --staged | --message FILE | --history | --tree | --make-hashes FILE   (add --hashed to match hashes)" >&2
+    echo "usage: check.sh --staged | --message FILE | --history | --history-since REV | --tree | --make-hashes FILE   (add --hashed to match hashes)" >&2
     exit 2
 }
 
@@ -141,10 +143,12 @@ new_unit_file() { printf '%s/unit-%s' "$WORK" "$((unit_count + 1))"; }
 
 MODE=""
 ARG=""
+SINCE=""
 HASHED=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --staged|--history|--tree) MODE="$1"; shift ;;
+        --history-since) MODE="--history"; SINCE="${2:-}"; [ -n "$SINCE" ] || usage; shift 2 ;;
         --message) MODE="$1"; ARG="${2:-}"; [ -n "$ARG" ] || usage; shift 2 ;;
         --make-hashes) MODE="$1"; ARG="${2:-}"; [ -n "$ARG" ] || usage; shift 2 ;;
         --hashed) HASHED=1; shift ;;
@@ -171,11 +175,16 @@ case "$MODE" in
         add_unit "commit message" "$ARG"
         ;;
     --history)
+        revs=(--all)
+        if [ -n "$SINCE" ]; then
+            git rev-parse --verify --quiet "$SINCE^{commit}" >/dev/null || die "--history-since: $SINCE is not a commit in this repository"
+            revs+=("^$SINCE")
+        fi
         while IFS= read -r c; do
             f=$(new_unit_file)
             git show -p --no-color --format='%H%n%an <%ae>%n%cn <%ce>%n%B' "$c" > "$f" || die "cannot read commit $c"
             add_unit "commit $c" "$f"
-        done < <(git rev-list --all)
+        done < <(git rev-list "${revs[@]}")
         f=$(new_unit_file)
         git for-each-ref --format='%(refname)%0a%(contents)' refs/ > "$f"
         add_unit "refs and tag messages" "$f"

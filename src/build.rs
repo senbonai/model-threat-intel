@@ -480,10 +480,31 @@ fn table_text(text: &str) -> String {
 /// so a file the records no longer produce is removed.
 const PARTITION_FOLDERS: [&str; 2] = ["dist/feed", "dist/csv"];
 
-/// Reports every generated file that is missing or differs from the disk, and every
-/// partition file the records no longer produce.
+/// The largest generated file the build will write. Past this size a file is too big to review
+/// or to host comfortably, so the build splits the records further instead.
+pub const MAX_GENERATED_BYTES: usize = 10_000_000;
+
+/// Every generated file over [`MAX_GENERATED_BYTES`], with its size.
+pub fn oversized(root: &Path, files: &BTreeMap<String, String>) -> Vec<Problem> {
+    files
+        .iter()
+        .filter(|(_, text)| text.len() > MAX_GENERATED_BYTES)
+        .map(|(relative, text)| {
+            problem(
+                &root.join(relative),
+                &format!(
+                    "is {} bytes, over the {MAX_GENERATED_BYTES} byte limit; split the records into smaller files",
+                    text.len()
+                ),
+            )
+        })
+        .collect()
+}
+
+/// Reports every generated file that is missing or differs from the disk, every file over the
+/// size limit, and every partition file the records no longer produce.
 pub fn check(root: &Path, files: &BTreeMap<String, String>) -> Vec<Problem> {
-    let mut problems = Vec::new();
+    let mut problems = oversized(root, files);
     for (relative, expected) in files {
         let path = root.join(relative);
         match fs::read(&path) {
@@ -566,6 +587,9 @@ fn stale_paths(root: &Path, files: &BTreeMap<String, String>) -> Result<Vec<Path
 /// never leaves a half written output in place. A file already holding the right bytes
 /// is left alone, so an unchanged month is not rewritten. Returns how many files were written.
 pub fn write(root: &Path, files: &BTreeMap<String, String>) -> Result<usize, String> {
+    if let Some(found) = oversized(root, files).into_iter().next() {
+        return Err(format!("{}: {}", found.path.display(), found.reason));
+    }
     let mut written = 0;
     for (relative, content) in files {
         let path = root.join(relative);
@@ -1037,6 +1061,47 @@ mod partition_tests {
         files.insert("dist/feed/2026-11.jsonl".to_string(), "x\n".to_string());
         let reason = write(&dir, &files).unwrap_err();
         assert!(reason.starts_with("cannot read "), "{reason}");
+        fs::remove_dir_all(&dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod size_tests {
+    use super::*;
+
+    #[test]
+    fn a_file_over_the_limit_is_refused_by_the_check_and_the_write() {
+        let dir = std::env::temp_dir().join(format!("mti-size-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let mut files = BTreeMap::new();
+        files.insert(
+            "dist/feed/2026-11.jsonl".to_string(),
+            "x".repeat(MAX_GENERATED_BYTES + 1),
+        );
+        files.insert("dist/stats.json".to_string(), "{}\n".to_string());
+        let problems = oversized(&dir, &files);
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].path.ends_with("2026-11.jsonl"));
+        assert!(problems[0].reason.contains("over the 10000000 byte limit"));
+        assert!(check(&dir, &files)
+            .iter()
+            .any(|p| p.reason.contains("over the 10000000 byte limit")));
+        let reason = write(&dir, &files).unwrap_err();
+        assert!(reason.contains("over the 10000000 byte limit"), "{reason}");
+        assert!(!dir.join("dist/stats.json").exists(), "nothing is written");
+    }
+
+    #[test]
+    fn a_file_at_the_limit_is_accepted() {
+        let dir = std::env::temp_dir().join(format!("mti-size-ok-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let mut files = BTreeMap::new();
+        files.insert(
+            "dist/feed/2026-11.jsonl".to_string(),
+            "x".repeat(MAX_GENERATED_BYTES),
+        );
+        assert!(oversized(&dir, &files).is_empty());
+        assert_eq!(write(&dir, &files).unwrap(), 1);
         fs::remove_dir_all(&dir).unwrap();
     }
 }

@@ -67,7 +67,7 @@ jobs:
           cargo clippy --locked --all-targets -- -D warnings
           cargo test --locked
           tools/infra-gate/check.sh --hashed --tree
-          tools/infra-gate/check.sh --hashed --history
+          tools/infra-gate/check.sh --hashed --history-since "$(cat tools/ci/verified-head)"
       - name: Open the pull request
         id: pr
         if: steps.collect.outputs.code == '0' || steps.collect.outputs.code == '3'

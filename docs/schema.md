@@ -119,7 +119,7 @@ The files in `dist/` are a public contract. Their layout is:
 - `dist/index.json` lists every partition file with its row count and sha256, and the total record count. A consumer can check any partition against its entry.
 - `dist/stats.json` and `dist/sources.txt` count and list the whole archive.
 
-A month with no records has no files. Nothing else belongs in `dist/feed/` or `dist/csv/`, and the build removes any other file it finds there.
+A month with no records has no files. Nothing else belongs in `dist/feed/` or `dist/csv/`, and the build removes any other file it finds there. No generated file may pass 10 MB, and the build refuses to write one that does.
 
 ## Migration from version 2 to version 3
 
