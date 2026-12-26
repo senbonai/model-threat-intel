@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily recheck of the closed Hugging Face repositories in the archive
+
+[Timer]
+OnCalendar=*-*-* 06:30:00
+RandomizedDelaySec=900
+Persistent=true
+
+[Install]
+WantedBy=timers.target

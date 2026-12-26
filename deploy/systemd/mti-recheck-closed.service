@@ -1,0 +1,10 @@
+[Unit]
+Description=Recheck the closed Hugging Face repositories in the archive
+
+[Service]
+Type=oneshot
+# The token lives in this file, never in the repository. It holds one line: HF_TOKEN=...
+EnvironmentFile=%h/.config/mti/recheck-closed.env
+ExecStart=%h/.local/bin/mti recheck-closed --state %h/.local/state/mti/closed.json --opened %h/.local/state/mti/opened.json --on-opened %h/.local/bin/mti-closed-scan
+# A scan can take hours for one repository, so the run is bounded but generous.
+TimeoutStartSec=12h
