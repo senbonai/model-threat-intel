@@ -16,6 +16,14 @@ Nothing in the archive is run, downloaded or loaded. A record names a repository
 
 A proof of concept is a file a researcher built to show that a technique works. These records are marked `poc = true`, and their summaries say so. They are kept because they help people test detection. They never count as harm to a real user, and a record cannot mark a proof of concept as confirmed harm.
 
+## Reading the records
+
+[How to read a record](docs/how-to-read-a-record.md) explains each field and how to check a claim. [First party findings](docs/first-party-findings.md) explains how to repeat a check on our own finds. [Withdrawn records](docs/withdrawn.md) lists every record that was withdrawn, and when.
+
+## Reported by Senbonzakura
+
+Records we find ourselves carry Senbonzakura as their publisher. Each one carries the evidence needed to repeat the check. Read [first party findings](docs/first-party-findings.md) for how to do that.
+
 ## Licence
 
 - The records, their summaries and the generated files are licensed under the Creative Commons Attribution 4.0 International licence. See `LICENCE-DATA.md`.
@@ -49,6 +57,7 @@ The schema is in `docs/schema.md`. The categories are in `taxonomy/categories.to
 | `dist/records.csv` | One row per record, with formula characters neutralised for spreadsheets |
 | `dist/stats.json` | Counts by kind, category, layer, severity, confidence, harm, status and month |
 | `dist/sources.txt` | Every unique source address, sorted |
+| `docs/withdrawn.md` | Every withdrawn record, with the date it was withdrawn |
 
 ## The records and the categories
 
