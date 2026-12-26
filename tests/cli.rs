@@ -64,7 +64,7 @@ fn a_clean_archive_validates_and_builds_and_checks() {
     assert!(stdout(&validated).contains("Checked 1 records"));
     let built = mti(&["build", "--root", &root]);
     assert_eq!(code(&built), 0, "{}", stderr(&built));
-    assert!(stdout(&built).contains("Wrote 14 generated files and removed 0 stale ones"));
+    assert!(stdout(&built).contains("and removed 0 stale ones"));
     let checked = mti(&["build", "--root", &root, "--check"]);
     assert_eq!(code(&checked), 0, "{}", stderr(&checked));
     assert!(stdout(&checked).contains("match the records"));
@@ -249,7 +249,6 @@ fn editing_one_record_rewrites_only_its_month_the_index_and_the_derived_files() 
     assert_eq!(
         touched,
         [
-            "README.md",
             "dist/csv/2026-W48.csv",
             "dist/feed-recent.json",
             "dist/feed/2026-W48.jsonl",

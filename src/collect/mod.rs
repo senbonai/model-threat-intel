@@ -275,7 +275,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
     let readme_path = options.root.join("README.md");
     let readme = fs::read_to_string(&readme_path)
         .map_err(|e| format!("cannot read {}: {e}", readme_path.display()))?;
-    let files = build::render(&reloaded.records, &taxonomy, &readme)?;
+    let files = build::render(&reloaded.records, &readme, options.today)?;
     let (generated, _) = build::write_archive(&options.root, &files)?;
 
     let mut tickets: Vec<Value> = Vec::new();

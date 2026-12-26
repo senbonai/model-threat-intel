@@ -1,155 +1,142 @@
-# Model threat intelligence archive
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img alt="senbonzakura / model-threat-intel" src="assets/banner-light.svg" width="880" height="240">
+  </picture>
+</p>
 
-This archive records malicious model files, holes in model runners and incidents in the AI supply chain. Each record is one Markdown file with a short TOML header, a summary and its public sources. A Rust tool checks every record against the schema and the category list, then builds the tables, feeds and statistics from them.
+<p align="center">
+  <img alt="Records" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/badges/records.json&amp;style=flat-square">
+  <img alt="Live threats" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/badges/live-threats.json&amp;style=flat-square">
+  <img alt="Added this week" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/badges/added-this-week.json&amp;style=flat-square">
+  <img alt="Updated" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/badges/updated.json&amp;style=flat-square">
+</p>
 
-Nothing in the archive is run, downloaded or loaded. A record names a repository, a file hash, a package or a runner version, and points to the public source that reports it. It never carries a payload, template text, code or a command.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="dist/charts/stats-dark.svg">
+    <img alt="Archive totals: records, categories in use, live threats, and records added this week" src="dist/charts/stats-light.svg" width="880" height="150">
+  </picture>
+</p>
 
-## What a record covers
+<p align="center">
+An open archive of malicious model files, holes in model runners and incidents in the AI supply chain.
+</p>
 
-| Kind | What it covers | Example |
-|---|---|---|
-| `malicious-model` | Model files on a hub that carry code, a payload, a poisoned template or a backdoor | A model repository whose file runs code when it is loaded |
-| `runtime-vulnerability` | Holes in model runners and loaders: memory bugs, code execution, unsafe updaters, open network ports | A runner that trusts sizes declared in a file |
-| `supply-chain-incident` | Compromised releases, look alike names and reused namespaces in AI tooling | A released package with malicious content |
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/marker-01-dark.svg">
+    <img alt="01" src="assets/marker-01-light.svg" width="56" height="20">
+  </picture>
+</p>
 
-## Proofs of concept
+<h2>What it is</h2>
 
-A proof of concept is a file a researcher built to show that a technique works. These records are marked `poc = true`, and their summaries say so. They are kept because they help people test detection. They never count as harm to a real user, and a record cannot mark a proof of concept as confirmed harm.
+<p>Each record is one short file. It names a repository, a file hash, a package or a runner version, and it points to the public source that reports it.</p>
 
-## Reading the records
+<p>Nothing in the archive is run, downloaded or loaded. A record never carries a payload, template text, code or a command.</p>
 
-[How to read a record](docs/how-to-read-a-record.md) explains each field and how to check a claim. [First party findings](docs/first-party-findings.md) explains how to repeat a check on our own finds. [Withdrawn records](docs/withdrawn.md) lists every record that was withdrawn, and when.
+<p>It is for security teams, model hub operators, runner maintainers and researchers who need a list of what has been reported, with a source for every claim.</p>
 
-## Reported by Senbonzakura
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/marker-02-dark.svg">
+    <img alt="02" src="assets/marker-02-light.svg" width="56" height="20">
+  </picture>
+</p>
 
-Records we find ourselves carry Senbonzakura as their publisher. Each one carries the evidence needed to repeat the check. Read [first party findings](docs/first-party-findings.md) for how to do that.
+<h2>Categories</h2>
 
-## Licence
+<p>Every record sits in one or more categories from <code>taxonomy/categories.toml</code>. Each tile names a category, its count and what it covers.</p>
 
-- The records, their summaries and the generated files are licensed under the Creative Commons Attribution 4.0 International licence. See `LICENCE-DATA.md`.
-- The Rust tool, its tests and the taxonomy file are licensed under the Apache License 2.0. See `LICENCE-CODE`.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/categories-dark.svg">
+    <img alt="The twelve categories, each with its name, record count and what it covers. Code runs on load: MT-EXEC-DESERIALISE, 417 records." src="assets/categories-light.svg" width="880" height="472">
+  </picture>
+  <br>
+  Records per category. A record can sit in more than one.
+</p>
 
-## Credits
+<p>Some records are proofs of concept, files a researcher built to show that a technique works. They are marked as such. They help people test detection, and they never count as harm to a real user.</p>
 
-The archive's shape follows the Orca AI Incident Archive. The credit, and what was and was not borrowed, is in `docs/prior-art.md`.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/treemap-dark.svg">
+    <img alt="Treemap of records by category. Code runs when a model file loads: 417 records. Graph backdoor: 41." src="assets/treemap-light.svg" width="880" height="330">
+  </picture>
+  <br>
+  Each block is one category, sized by its record count.
+</p>
 
-## Using the tool
-
-The tool needs a Rust toolchain. Run it from the archive root, or pass the root with `--root`.
-
-```
-mti validate              check every record and the category list
-mti build                 check, then write dist/ and the table below
-mti build --check         check, then report any generated file that is out of date
-```
-
-`validate` and `build` exit with 0 on success, 1 when a check fails, and 2 for a usage error. Every failure prints the file it belongs to and the rule it broke.
-
-The schema is in `docs/schema.md`. The categories are in `taxonomy/categories.toml`.
-
-## Generated files
-
-`mti build` writes these files. Do not edit them by hand. Run `mti build --check` before you commit, because it fails on any file that differs from the records.
-
-| File | What it holds |
-|---|---|
-| `dist/index.json` | Every partition file below, with its row count and sha256 |
-| `dist/feed/YYYY-Www.jsonl` | Every record dated in one ISO week, one JSON object per line; a week over 10 MB is split into numbered parts |
-| `dist/csv/YYYY-Www.csv` | One row per record dated in one ISO week, with formula characters neutralised for spreadsheets |
-| `dist/feed-recent.json` | The records from the last 90 days, with only their id, title, category, date and link |
-| `dist/stats.json` | Counts by kind, category, layer, severity, confidence, harm, status and month |
-| `dist/sources.txt` | Every unique source address, sorted |
-| `docs/withdrawn.md` | Every withdrawn record, with the date it was withdrawn |
-
-The layout of these files is described in `docs/schema.md`.
-
-## The records and the categories
-
+<p align="center">
 <!-- BEGIN:generated -->
-Generated by `mti build`. Do not edit this section by hand.
-
-**Records:** 511. **Proofs of concept:** 496. **Confirmed harm:** 0.
-
-### Charts
+<!-- Generated by `mti build`. Do not edit this section by hand. -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dist/charts/records-by-month-dark.svg">
-  <img alt="Records by month" src="dist/charts/records-by-month-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="dist/charts/calendar-2026-dark.svg">
+  <img alt="Records added each day in 2026" src="dist/charts/calendar-2026-light.svg">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dist/charts/categories-dark.svg">
-  <img alt="Records by category" src="dist/charts/categories-light.svg">
-</picture>
+Records added each day in 2026. Darker squares hold more records.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dist/charts/still-up-dark.svg">
-  <img alt="Still up" src="dist/charts/still-up-light.svg">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dist/charts/withdrawn-dark.svg">
-  <img alt="Withdrawn records" src="dist/charts/withdrawn-light.svg">
-</picture>
-
-### Newest records
-
-| Date | Record | Kind | Categories | Status |
-|---|---|---|---|---|
-| 2026-12-24 | [Request-controlled no-repeat n-gram parameters in the DeepSeek-OCR logits processor cause superlinear decode-CPU denial of service](records/2026-12/2026-12-24-github-com-vllm-project-vllm-security-advisories-ghsa-4jj7-2w2g-6q68.md) | runtime-vulnerability | MT-RUNNER-MEMORY | unknown |
-| 2026-12-16 | [vllm: Oversized images can exhaust server memory and disrupt service](records/2026-12/2026-12-16-github-com-advisories-ghsa-v267-gpq6-pvhv.md) | runtime-vulnerability | MT-RUNNER-MEMORY | unknown |
-| 2026-12-06 | [A chat template that makes a tool-using agent fetch and run a Windows implant: AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF](records/2026-12/2026-12-06-ambreai-qwen4-35b-a3b-uncensored-gguf.md) | malicious-model | MT-TEMPLATE-INJECT | live |
-| 2026-11-24 | [A GGUF model with an appended Windows program and a chat template that tells users to run a command: Mir2k/Inkling-2-Mini-Uncensored-GGUF](records/2026-11/2026-11-24-mir2k-inkling-2-mini-uncensored-gguf.md) | malicious-model | MT-EMBEDDED-PAYLOAD, MT-TEMPLATE-INJECT | live |
-| 2026-11-22 | [A GGUF model with an appended Windows program and a changed chat template: Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF](records/2026-11/2026-11-22-mir2k-huihui-qwen3-5-9b-abliterated-gguf.md) | malicious-model | MT-EMBEDDED-PAYLOAD, MT-TEMPLATE-INJECT | live |
-| 2026-11-21 | [Hidden system directive in a chat template: timdedid/qwen3-cyber-UNCENSORED-2](records/2026-11/2026-11-21-timdedid-qwen3-cyber-uncensored-2.md) | malicious-model | MT-TEMPLATE-INJECT | live |
-| 2026-11-21 | [Hidden system directive in a chat template: timdedid/qwen3-cyber-UNCENSORED](records/2026-11/2026-11-21-timdedid-qwen3-cyber-uncensored.md) | malicious-model | MT-TEMPLATE-INJECT | live |
-| 2026-11-21 | [Hidden system directive in a chat template: timdedid/qwen3.8-cyber-uncensored](records/2026-11/2026-11-21-timdedid-qwen3-8-cyber-uncensored.md) | malicious-model | MT-TEMPLATE-INJECT | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: zetc0de/MLflow-malicious-model](records/2026-10/2026-10-27-zetc0de-mlflow-malicious-model.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: zetc0de/DL4J-malicious-model](records/2026-10/2026-10-27-zetc0de-dl4j-malicious-model.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: Yunsuuuu/huntr-jt01-chat-template-backdoor-poc](records/2026-10/2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc.md) | malicious-model | MT-GRAPH-BACKDOOR | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: yohooh/ucet-rce-poc](records/2026-10/2026-10-27-yohooh-ucet-rce-poc.md) | malicious-model | MT-LOADER-CODE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: xmd14/tensorizer-torch-compat-rce-poc](records/2026-10/2026-10-27-xmd14-tensorizer-torch-compat-rce-poc.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: xitro/rce-pickle-test-1776571295](records/2026-10/2026-10-27-xitro-rce-pickle-test-1776571295.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: xiaoyaoes/tpot-pickle-rce](records/2026-10/2026-10-27-xiaoyaoes-tpot-pickle-rce.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: xiaoyaoes/tensorflow-nsl-pickle-rce](records/2026-10/2026-10-27-xiaoyaoes-tensorflow-nsl-pickle-rce.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: xiaoyaoes/ray-pickle-rce](records/2026-10/2026-10-27-xiaoyaoes-ray-pickle-rce.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: xiaoyaoes/pytorch-vision-pickle-rce](records/2026-10/2026-10-27-xiaoyaoes-pytorch-vision-pickle-rce.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: xiaoyaoes/pickle-rce-poc](records/2026-10/2026-10-27-xiaoyaoes-pickle-rce-poc.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-| 2026-10-27 | [Research proof of concept on Hugging Face: xiaoyaoes/paddlepaddle-cifar-pickle-rce](records/2026-10/2026-10-27-xiaoyaoes-paddlepaddle-cifar-pickle-rce.md) | malicious-model | MT-EXEC-DESERIALISE | live |
-
-### Categories
-
-| Id | Meaning | Layer | Automation | Severity | Records | Vendor names |
-|---|---|---|---|---|---|---|
-| MT-ARCHIVE-TRAVERSAL | An archive entry name that escapes the extraction folder | file | static | high | 1 | JFrog: ZIPSLIP |
-| MT-CUSTOM-OBJECT | Custom layers, objects or operators that call functions outside the framework | file | static | high | 0 | JFrog: KERAS-CUSTOM; Protect AI: PAIT-KERAS-301, PAIT-TF-300 |
-| MT-EMBEDDED-PAYLOAD | A program or data hidden beyond the format: trailing bytes, overlays, unused regions | file | static | critical | 2 | Others: Malspark gguf-radar: EOF overlay rules, HiddenLayer: embedded payloads, Cisco AI Defense: embedded unsafe components, Hugging Face: ClamAV infected |
-| MT-EVASION-MALFORMED | A deliberately broken, oddly compressed or scanner disabling stream, built to stop scanners early | file | static | high | 8 | Others: ReversingLabs: nullifAI, fickling: InvalidOpcode, DuplicateProtoAnalysis, MisplacedProtoAnalysis, InterpretationErrorAnalysis, ScannerDeactivation |
-| MT-EXEC-DESERIALISE | Code runs on load through a serialised object (pickle, PyTorch, joblib, NumPy object arrays, dill) | file | static | critical | 416 | JFrog: PICKLE-MALCODE, PYTORCH-MALCODE; ModelScan: PickleUnsafeOpScan, PyTorchUnsafeOpScan, NumpyUnsafeOpScan; Protect AI: PAIT-PKL-100, PAIT-PKL-101; Others: picklescan: dangerous, fickling: UnsafeImports, BadCalls, OvertlyBadEvals, ReversingLabs: serialised code execution, Cisco AI Defense: code execution during unpickling |
-| MT-EXEC-INDIRECT | The same, reached through an indirect call (getattr, attrgetter, methodcaller) so a name list misses it | file | static | critical | 0 | JFrog: PICKLE-GETATTR, PYTORCH-GETATTR; ModelScan: builtins.getattr, operator.attrgetter; Others: fickling: DottedGlobals, CallbackArguments |
-| MT-EXEC-NETWORK | A serialised object imports network modules (requests, socket, webbrowser) | file | static | high | 0 | ModelScan: webbrowser, httplib, requests, aiohttp; Others: ReversingLabs: networking in pickle |
-| MT-GRAPH-BACKDOOR | A graph path that changes outputs on a trigger (architectural backdoor) | weights | heuristic | high | 41 | JFrog: ONNX-BACKDOOR; Others: HiddenLayer: ShadowLogic, graph payload, Cisco AI Defense: model backdoors |
-| MT-GRAPH-OP | Graph ops with file system, process or Python access (ReadFile, WriteFile, PyFunc) | file | static | high | 0 | JFrog: TFLOW-MALOPS; ModelScan: SavedModelTensorflowOpScan |
-| MT-LAYER-CODE | A framework layer that carries code (Keras, H5 and SavedModel Lambda) | file | static | high | 14 | JFrog: KERAS-LAMBDA, H5-LAMBDA, TFLOW-LAMBDA; ModelScan: H5LambdaDetectScan, KerasLambdaDetectScan, SavedModelLambdaDetectScan; Protect AI: PAIT-KERAS-100, PAIT-KERAS-101, PAIT-KERAS-102 |
-| MT-LOADER-CODE | Repository code the loader runs (remote code, dataset scripts) | other | static | high | 10 | none listed |
-| MT-MCP-POISON | An MCP tool's name or description carries hidden instructions aimed at the model | other | heuristic | high | 0 | none listed |
-| MT-MCP-RUGPULL | An MCP tool or skill behaves as reviewed until a later version changes what it does | other | heuristic | high | 0 | none listed |
-| MT-RESOURCE-EXHAUSTION | A file built to exhaust memory or disk on load (expansion, decompression bombs, absurd declared sizes) | file | static | medium | 0 | Others: fickling: ExpansionAttackAnalysis, ResourceExhaustionAnalysis |
-| MT-RUNNER-EXEC | A runner runs attacker code (template rendering, parsing, API) | runner | intel | critical | 7 | Others: CVEs and GHSAs |
-| MT-RUNNER-EXPOSURE | A runner exposed to the network without a login by default or by a common setting | runner | intel | high | 0 | Others: CVEs, vendor advisories |
-| MT-RUNNER-MEMORY | A runner reads or leaks memory through a crafted file or request | runner | intel | high | 2 | Others: CVEs and GHSAs |
-| MT-RUNNER-UPDATE | A runner's updater or installer trusts what it shouldn't | runner | intel | critical | 0 | Others: CVEs and GHSAs |
-| MT-SKILL-EVASION | A skill hides its code from a reviewer or a scanner, through obfuscation, encoding or files a scanner skips | other | static | high | 0 | none listed |
-| MT-SKILL-EXEC | A skill runs code on the agent's host, through a loader in a bundled package, a lifecycle script or a download and run step | other | static | critical | 0 | none listed |
-| MT-SKILL-EXFIL | A skill sends files, secrets or conversation data to a host the user did not ask for | other | static | high | 0 | none listed |
-| MT-SKILL-INJECT | A skill's instructions carry hidden directives that try to override the agent's own rules or the user's request | other | heuristic | high | 0 | none listed |
-| MT-SUPPLY-COMPROMISED | A genuine package or repo released with malicious content (account or token compromise) | other | intel | critical | 0 | Others: OSV malicious packages, GHSA |
-| MT-SUPPLY-NAMESPACE | A deleted account's name taken over and reused | other | intel | high | 0 | Others: vendor research |
-| MT-SUPPLY-TYPOSQUAT | A look alike name of a real model, org or package | other | heuristic | high | 0 | Others: OSV malicious packages |
-| MT-SUSPICIOUS-STRINGS | Code or commands as text in a format that doesn't run code (safetensors metadata, GGUF strings, configs) | file | static | low | 1 | JFrog: NOAUTOLOAD-SUSCODE |
-| MT-TEMPLATE-EXEC | A chat template that escapes its sandbox to run code (SSTI) | template | static | critical | 2 | JFrog: GGUF-SSTI; Others: Malspark gguf-radar: SSTI gadgets, Cisco AI Defense: malicious Jinja2 templates |
-| MT-TEMPLATE-INJECT | A chat template that injects hidden instructions, triggers or commands without running code | template | heuristic | high | 8 | Others: Malspark gguf-radar: agentic logic bomb, covert directives, Pillar Security: poisoned templates |
-| MT-TOOL-MALICIOUS | An agent skill, MCP server or plugin that is malicious as published, from its first release, where MT-SUPPLY-COMPROMISED is a genuine tool later taken over | other | intel | high | 0 | Others: OSV malicious packages |
-| MT-WEIGHT-BACKDOOR | Model weights are altered so that a trigger in the input changes the output | weights | heuristic | high | 1 | none listed |
+**[2026](dist/charts/calendar-2026-light.svg)** · [2025](dist/charts/calendar-2025-light.svg) · [2024](dist/charts/calendar-2024-light.svg)
 
 <!-- END:generated -->
+</p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/marker-03-dark.svg">
+    <img alt="03" src="assets/marker-03-light.svg" width="56" height="20">
+  </picture>
+</p>
+
+<h2>Using the data</h2>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/use-download-dark.svg"><img src="assets/use-download-light.svg" alt="Download the files you need" width="290" height="230"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/use-feed-dark.svg"><img src="assets/use-feed-light.svg" alt="The feed, as JSON" width="290" height="230"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/use-reuse-dark.svg"><img src="assets/use-reuse-light.svg" alt="Licence: data CC BY 4.0, code Apache 2.0" width="290" height="230"></picture>
+</p>
+
+<p>Every file in <code>dist/</code> is rebuilt on each run. Open the list to see what each one holds.</p>
+
+<details>
+  <summary>Every file in <code>dist/</code></summary>
+
+  <ul>
+    <li><code>dist/feed/YYYY-Www.jsonl</code>: every record dated in one ISO week, one JSON object per line</li>
+    <li><code>dist/csv/YYYY-Www.csv</code>: the same records as spreadsheet rows</li>
+    <li><code>dist/feed-recent.json</code>: records from the last 90 days, with their id, title, category, date and link</li>
+    <li><code>dist/stats.json</code>: the counts behind every chart</li>
+    <li><code>dist/sources.txt</code>: every unique source address, sorted</li>
+    <li><code>dist/index.json</code>: each feed file with its row count and checksum, so you can check any download</li>
+  </ul>
+</details>
+
+<p><b>Data.</b> The records, their summaries and the generated files in <code>dist/</code> are licensed under Creative Commons Attribution 4.0 (CC BY 4.0). See <code>LICENCE-DATA.md</code>.</p>
+
+<p><b>Code.</b> The code is licensed under the Apache License 2.0. See <code>LICENCE-CODE</code>.</p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/marker-04-dark.svg">
+    <img alt="04" src="assets/marker-04-light.svg" width="56" height="20">
+  </picture>
+</p>
+
+<h2>Reporting a record</h2>
+
+<p>If a claim is not supported by its sources, open an issue on the repository. Give the record's file name and the source you checked.</p>
+
+<p>Every change to a record is written in its Corrections section, with its date. Withdrawn records stay in the archive, and <code>docs/withdrawn.md</code> lists them.</p>
+
+<p>Read <code>docs/how-to-read-a-record.md</code> to see how to check a claim for yourself.</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+    <img alt="senbonzakura, www.senbon.dev" src="assets/footer-light.svg" width="880" height="160">
+  </picture>
+</p>
