@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated security research proof of concept for a TensorRT engine file that carries a native plugin. The README says the engine file passes a named model scanner and runs code through a constructor function when the plugin library is loaded during deserialisation. The repository holds the engine file, the plugin source and a test script.
+A TensorRT engine file with embedded native plugins is the subject of this security research proof of concept. The card says such files get past ModelScan completely. It lists an engine file named malicious_engine.engine, a plugin source file named malicious_plugin.cpp and a test script named poc_exhaustive.py. The page is tagged TensorRT and security-research.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated security research proof of concept for a TensorRT engine file that carri
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.
