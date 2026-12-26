@@ -9,6 +9,7 @@ pub mod closed_state;
 pub mod feed;
 pub mod fetch;
 pub mod github;
+pub mod ossf;
 pub mod osv;
 pub mod policy;
 pub mod recheck;
@@ -64,6 +65,9 @@ impl Skips {
         self.counts.values().sum()
     }
 }
+
+/// The wait between requests to the OpenSSF repository, so the reads stay polite.
+const OSSF_PAUSE: std::time::Duration = std::time::Duration::from_secs(1);
 
 /// What one source gave back: its candidates, its refusals, and its failures.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -194,6 +198,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         osv::collect(fetch, options.since),
         feed::collect(fetch, options.since, &taxonomy),
         releases::collect(fetch, options.since),
+        ossf::collect(fetch, OSSF_PAUSE, options.since),
     ];
 
     let mut duplicates = 0usize;
@@ -496,6 +501,11 @@ mod tests {
         ))
     }
 
+    const OSSF_ROOT: &str = "{\"sha\":\"rootsha\",\"tree\":[{\"path\":\"osv\",\"type\":\"tree\",\"sha\":\"osvsha\"}],\"truncated\":false}";
+    const OSSF_OSV: &str = "{\"sha\":\"osvsha\",\"tree\":[{\"path\":\"malicious\",\"type\":\"tree\",\"sha\":\"malsha\"}],\"truncated\":false}";
+    const OSSF_MALICIOUS: &str = "{\"sha\":\"malsha\",\"tree\":[{\"path\":\"npm\",\"type\":\"tree\",\"sha\":\"npmsha\"},{\"path\":\"PyPI\",\"type\":\"tree\",\"sha\":\"pypisha\"}],\"truncated\":false}";
+    const OSSF_EMPTY: &str = "{\"sha\":\"x\",\"tree\":[],\"truncated\":false}";
+
     /// The full fixture set, with the llama repository answer given by the caller.
     fn fixtures_with(llama: &str) -> Canned {
         let transformers = include_str!("../../tests/fixtures/collect/gh-transformers-pip.json");
@@ -547,6 +557,31 @@ mod tests {
                 "https://api.github.com/advisories?type=malware&ecosystem=pip",
                 200,
                 "[]",
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/main",
+                200,
+                OSSF_ROOT,
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/osvsha",
+                200,
+                OSSF_OSV,
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/malsha",
+                200,
+                OSSF_MALICIOUS,
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/npmsha",
+                200,
+                OSSF_EMPTY,
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/pypisha",
+                200,
+                OSSF_EMPTY,
             ),
             ("https://api.github.com/repos/mmaitre314/", 200, pick),
             ("https://api.github.com/repos/trailofbits/", 200, fick),

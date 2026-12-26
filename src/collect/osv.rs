@@ -17,6 +17,8 @@ use crate::record::{Affected, Source};
 use crate::validate::valid_advisory_id;
 
 const QUERY_URL: &str = "https://api.osv.dev/v1/query";
+/// The OSV schema version the answers are read in. Any other is a drift.
+pub const OSV_SCHEMA: &str = "1.9.0";
 
 /// The packages to ask OSV about: (ecosystem as OSV names it, package name).
 pub const PACKAGES: &[(&str, &str)] = &[
@@ -25,11 +27,15 @@ pub const PACKAGES: &[(&str, &str)] = &[
     ("PyPI", "gguf"),
     ("PyPI", "safetensors"),
     ("Go", "github.com/ollama/ollama"),
+    ("npm", "@modelcontextprotocol/sdk"),
+    ("PyPI", "mcp"),
+    ("PyPI", "fastmcp"),
 ];
 
 #[derive(Debug, Deserialize)]
 pub struct Vuln {
     id: String,
+    schema_version: Option<String>,
     summary: Option<String>,
     aliases: Option<Vec<String>>,
     published: Option<String>,
@@ -100,7 +106,13 @@ impl source::Source for Osv {
 
     fn parse(&self, raw: &Self::Raw) -> Result<Self::Typed, Drift> {
         let vuln: Vuln = serde_json::from_value(raw.1.clone()).map_err(|e| Drift::item(&e))?;
-        Ok((raw.0, vuln))
+        match vuln.schema_version.as_deref() {
+            Some(version) if version != OSV_SCHEMA => Err(Drift {
+                field: "schema_version".into(),
+                reason: format!("a record is schema {version}, not {OSV_SCHEMA}"),
+            }),
+            _ => Ok((raw.0, vuln)),
+        }
     }
 
     fn normalise(&self, item: &Self::Typed, since: Date) -> Result<Outcome, &'static str> {
