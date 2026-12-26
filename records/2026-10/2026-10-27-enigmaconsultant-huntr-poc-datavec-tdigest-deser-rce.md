@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for an unsafe Java deserialisation flaw in the DataVec analysis library. The README says a base64 field read from JSON or YAML goes to an unfiltered object stream, which runs code when the data is parsed. The repository holds a source harness and benign and malicious JSON samples.
+A security write up titled as a remote code execution flaw in the DataVec TDigest deserializer, via an unfiltered Java object stream, which the card claims is in datavec-api 1.0.0-M2.1. It includes a proof of concept report with impact and remediation notes. The card's artifacts section names two Java source files, two JSON samples and a text file, and the page shows no tags. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for an unsafe Java deserialisation flaw in the DataVec 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

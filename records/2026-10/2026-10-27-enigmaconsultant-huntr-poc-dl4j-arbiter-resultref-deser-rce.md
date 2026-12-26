@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J Arbiter result loader. The README says a local result file is read through an unfiltered object stream, which runs code on load. The repository holds a harness and source for a payload generator, and the summary does not describe them further.
+A security write up of an unsafe deserialisation issue in the Arbiter module of Eclipse Deeplearning4j. It says code could run when an application reads a results directory from an untrusted source, and it includes suggested fixes. The page shows no tags and no file listing for the repository. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J Arb
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

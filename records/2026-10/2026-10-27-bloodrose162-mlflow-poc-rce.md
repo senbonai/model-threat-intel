@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with a vulnerability report and one script. The report describes code execution through pickle deserialisation in an MLflow model loader when an environment setting allows it. The route is a software setting rather than a model file, but it runs code during loading, as the record states.
+A proof of concept demonstrating a remote code execution vulnerability, laid out as a report with summary, root cause, proof of concept steps, impact, remediation and verification sections. The repository name refers to an MLflow pickle module route. The report names one script, POC.py, and no tags are shown. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated repository with a vulnerability report and one script. The report descri
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

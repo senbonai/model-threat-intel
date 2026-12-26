@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by abdulb4s1t. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are keras, modelscan bypass, security poc, torch, rce. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A proof of concept for a ModelScan scanner bypass, filed as a Huntr model format bounty. The README says ModelScan version 0.8.8 reports no issues on a file containing a malicious pickle that runs code when loaded with safe mode off. The page names one model file, exploit_final.keras, and lists the tags keras, modelscan bypass, security poc, torch and rce. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by abdulb4s1t. Its name describes a route to running c
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

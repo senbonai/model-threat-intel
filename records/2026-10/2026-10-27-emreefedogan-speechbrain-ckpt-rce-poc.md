@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated security proof of concept for SpeechBrain checkpoints. The README says the checkpoint metadata file is read with a full YAML loader, which builds Python objects and so runs code when a checkpoint is resumed. The repository holds one checkpoint folder and a trigger script. This supports the code on load claim.
+A proof of concept for a SpeechBrain checkpoint, whose model card says the metadata file is parsed with an unsafe YAML loader, so a malicious metadata file can run code when a victim loads the checkpoint. The author says the included payload is harmless. The card's contents section names a checkpoint folder with a YAML file and a checkpoint file, and a trigger script. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated security proof of concept for SpeechBrain checkpoints. The README says t
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

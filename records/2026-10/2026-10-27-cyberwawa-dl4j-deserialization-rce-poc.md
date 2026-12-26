@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with two proof of concept scripts and two archives. The README says a preprocessor file inside a model zip is deserialised with no object filter, which runs code on load, and that tar.gz extraction has no path check, which lets files land outside the target folder. This supports the code on load claim and an archive traversal claim.
+The model card describes two issues in the DL4J library: remote code execution through Java object deserialisation of a preprocessor file inside a model ZIP, and a path traversal flaw when tar.gz archives are extracted. The card says the archive check covers ZIP files but not tar.gz files. The page shows no file listing, and the only metadata shown is an MIT licence. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated repository with two proof of concept scripts and two archives. The READM
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

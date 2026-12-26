@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with two scripts and one compressed model archive. The README is one line and says to see the files. The file names point to a pickle module route in MLflow, but the README does not explain it, so the claim is only partly checked.
+The repository name refers to an MLflow pickle module route to remote code execution. The model card is a single line that says to see the files for details. The page shows no file listing and no tags beyond an MIT licence. The page says the repository is gated and its files need the conditions accepted, so the claim could not be checked from the page's own text.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated repository with two scripts and one compressed model archive. The README
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

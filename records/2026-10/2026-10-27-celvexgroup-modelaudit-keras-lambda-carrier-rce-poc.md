@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with two Keras model files named as jax and tf evil models, and no README on the main branch. The file names suggest a carrier for a Lambda layer, but the repository does not explain how the files were built, so the claim cannot be checked from the repository alone.
+A Keras model repository whose page shows no model card description beyond a Keras loading snippet and run prompts. The page lists Keras as the only tag and shows no file names. The page says the repository is gated and its files need the conditions accepted, so its contents could not be checked from the page.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated repository with two Keras model files named as jax and tf evil models, a
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

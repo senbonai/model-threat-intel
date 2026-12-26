@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by aslein1413 published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, proof of concept, huntr. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A proof of concept for a huntr model file vulnerability report, in which the model card says the files run a benign marker command when loaded. The page lists two files, evil_pt2_stealth.pt2 and aoti_stealth.pt2. The tags shown are security, proof of concept and huntr. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by aslein1413 published as a proof of concept. Its nam
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.
