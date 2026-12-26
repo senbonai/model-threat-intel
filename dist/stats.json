@@ -39,9 +39,9 @@
     "unknown": 15
   },
   "by_severity": {
-    "critical": 489,
+    "critical": 488,
     "high": 16,
-    "low": 3,
+    "low": 4,
     "medium": 3
   },
   "by_status": {
