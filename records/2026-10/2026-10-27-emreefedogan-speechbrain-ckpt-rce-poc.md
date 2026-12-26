@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by emreefedogan. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated security proof of concept for SpeechBrain checkpoints. The README says the checkpoint metadata file is read with a full YAML loader, which builds Python objects and so runs code when a checkpoint is resumed. The repository holds one checkpoint folder and a trigger script. This supports the code on load claim.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/emreefedogan/speechbrain-ckpt-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/emreefedogan/speechbrain-ckpt-rce-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

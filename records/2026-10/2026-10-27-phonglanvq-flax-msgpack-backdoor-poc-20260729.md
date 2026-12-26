@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated validation proof of concept for a backdoor in a Flax checkpoint. The README calls it a backdoor for validation only and does not describe code that runs when the file is loaded. The repository holds one checkpoint file.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/phonglanvq/flax-msgpack-backdoor-poc-20260729
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/phonglanvq/flax-msgpack-backdoor-poc-20260729
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was not changed in this review and is listed for the category review.

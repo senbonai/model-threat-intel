@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by wirsbf. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A benign proof of concept for code execution through the legacy joblib compatibility format. The README says the format can reference an external NumPy file at an arbitrary path, so loading the joblib file runs code. The repository holds the joblib file, the NumPy file and a script.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/wirsbf/joblib-compat-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/wirsbf/joblib-compat-rce-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A bug bounty proof of concept for code execution through a compressed joblib file. The README says the file runs code when loaded with the joblib loader and that the format is meant to pass the named scanners. It warns against loading the file outside an isolated environment. The repository holds one joblib file.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/joblib-poc-03-rce-compressed
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ryanwms24/joblib-poc-03-rce-compressed
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

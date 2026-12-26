@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by MediumIQ. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are onnx. Its file list includes ONNX files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated proof of concept for an ONNX model whose weights carry a data backdoor. The README says the model passes the format checker, yields ordinary weight statistics and returns the wrong label for unsafe inputs when run. It describes a weight trigger, not code that runs when the file is loaded, so it does not support the record's execution claim.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/MediumIQ/onnx-dual-data-backdoor-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/MediumIQ/onnx-dual-data-backdoor-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was not changed in this review and is listed for the category review.

@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by zetc0de. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+The README says the proof of concept artifacts are attached to a vulnerability privately reported through a bug bounty platform. It says the provided model file runs code when the Java loader reads it, and that a standalone load of the shipped file does the same. The repository holds a Java build file, the model file, Java sources and a note on how to build them. Technical details are withheld in the report.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/zetc0de/DL4J-malicious-model
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/zetc0de/DL4J-malicious-model
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

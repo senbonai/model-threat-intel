@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated proof of concept for a backdoor trigger in an exported JAX program. The README gives a short reproduction in which the exported program returns different values for different inputs. This describes a behaviour trigger, not code that runs during loading. The repository holds three export files of different formats.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/phonglanvq/jax-export-backdoor-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/phonglanvq/jax-export-backdoor-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was not changed in this review and is listed for the category review.

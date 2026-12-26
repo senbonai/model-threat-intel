@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by mrw0r57. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated proof of concept for arbitrary code execution through JAX serialised executables. The README gives the title and says the access is gated pending disclosure. The repository holds one build and run script, so the mechanism is stated only in the title and not described further.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/mrw0r57/jax-serialize-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/mrw0r57/jax-serialize-rce-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

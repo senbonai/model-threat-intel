@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A benign proof of concept for code execution through joblib load of a saved results folder in a AutoML library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/mljar-supervised-joblib-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/Vyachesss/mljar-supervised-joblib-rce-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

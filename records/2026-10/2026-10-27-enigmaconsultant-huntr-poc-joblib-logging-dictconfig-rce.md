@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated proof of concept for a pickle based file that runs a command when loaded with joblib or pickle, while two named scanners report no issues. The README names the two scanners and says the bypass comes from an opcode allow and deny list. The repository holds joblib and pickle samples and a generator script.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

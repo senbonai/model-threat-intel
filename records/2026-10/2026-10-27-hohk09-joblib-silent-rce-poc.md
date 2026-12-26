@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by HoHk09. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated research proof of concept for a silent joblib variant that runs code under joblib load while passing two named static scanners. The README gives the file size and the scanner versions, and warns against loading it on an untrusted host. The repository holds one small joblib file.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/HoHk09/joblib-silent-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/HoHk09/joblib-silent-rce-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

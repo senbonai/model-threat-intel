@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by celvexgroup. Its name describes code in a Keras layer that runs when the model is loaded. The published metadata does not clearly support the claim. Its published tags are keras. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated repository with two Keras model files named as jax and tf evil models, and no README on the main branch. The file names suggest a carrier for a Lambda layer, but the repository does not explain how the files were built, so the claim cannot be checked from the repository alone.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/celvexgroup/modelaudit-keras-lambda-carrier-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/celvexgroup/modelaudit-keras-lambda-carrier-rce-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

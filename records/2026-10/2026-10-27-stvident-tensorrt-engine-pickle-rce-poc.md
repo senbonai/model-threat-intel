@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by stvident. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated security research proof of concept for code execution through a TensorRT engine file. The README says the engine file carries a crafted pickle field that runs a payload when the file is deserialised. The repository holds one engine file.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/stvident/tensorrt-engine-pickle-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/stvident/tensorrt-engine-pickle-rce-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by py4y6. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are tensorrt, security research. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated security research proof of concept for a TensorRT engine file that carries a native plugin. The README says the engine file passes a named model scanner and runs code through a constructor function when the plugin library is loaded during deserialisation. The repository holds the engine file, the plugin source and a test script.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/py4y6/tensorrt-engine-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/py4y6/tensorrt-engine-rce-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

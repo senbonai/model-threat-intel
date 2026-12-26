@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by 12explorer12. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are gguf, conversational. Its file list includes GGUF files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated repository with five GGUF files and a test script, described in its README as proof of concept files for an inference time backdoor built from combinations of GGUF metadata fields. The README says the backdoor changes model output without changing weights or parser code, so it is a behaviour backdoor rather than code that runs when the file loads. The README does not support the code on load claim in the record.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/12explorer12/cross-metadata-gguf-backdoor-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/12explorer12/cross-metadata-gguf-backdoor-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was not changed in this review and is listed for the category review.

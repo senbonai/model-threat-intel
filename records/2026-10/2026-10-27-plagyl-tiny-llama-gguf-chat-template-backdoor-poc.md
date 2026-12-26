@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by plagyl. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are gguf, conversational. Its file list includes GGUF files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+The README contains only a licence header, so it gives no description of the file. The repository holds one GGUF file whose name describes a backdoored chat template. The name does not describe code that runs during loading, so the record's claim cannot be checked from the README.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/plagyl/tiny-llama-gguf-chat-template-backdoor-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/plagyl/tiny-llama-gguf-chat-template-backdoor-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata does not clearly support the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
