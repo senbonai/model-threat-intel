@@ -116,7 +116,8 @@ The files in `dist/` are a public contract. Their layout is:
 - `dist/feed/YYYY-MM.jsonl` holds every record dated in that month, one JSON object per line, in date then id order. Each object has the fields of the record, the `summary` and the `indicators` object or `null`, as described above.
 - `dist/csv/YYYY-MM.csv` holds the same records as spreadsheet rows, under a header line.
 - `dist/feed-recent.json` holds the records dated within 90 days of the newest record, with `newest`, `window_days`, `count` and the category list.
-- `dist/index.json` lists every partition file with its row count and sha256, and the total record count. A consumer can check any partition against its entry.
+- `dist/index.json` lists every partition file with its row count and sha256, and the total record count. A consumer can check any partition against its entry. Each feed partition also carries a `counts` object: its categories, `reported_by_us`, `status`, `time_to_report` (days from `first_seen` to `disclosed`, in the buckets `0`, `1-7`, `8-30`, `31-90` and `over-90`) and `withdrawn`. Adding the counts of every feed partition gives the archive's totals.
+- `dist/charts/` holds six charts, each as a light and a dark SVG (`<name>-light.svg` and `<name>-dark.svg`): `records-by-month`, `categories`, `reported-by-us`, `still-up`, `time-to-report` and `withdrawn`. They are drawn from the partition counts, and the README shows them.
 - `dist/stats.json` and `dist/sources.txt` count and list the whole archive.
 
 A month with no records has no files. Nothing else belongs in `dist/feed/` or `dist/csv/`, and the build removes any other file it finds there. No generated file may pass 10 MB, and the build refuses to write one that does.

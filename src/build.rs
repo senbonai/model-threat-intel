@@ -12,6 +12,7 @@ use std::path::{Path, PathBuf};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
 
+use crate::charts;
 use crate::date::Date;
 use crate::indicators::Indicators;
 use crate::record::Record;
@@ -205,6 +206,7 @@ struct Partition {
     file: String,
     rows: usize,
     sha256: String,
+    counts: Option<Value>,
 }
 
 impl Partition {
@@ -213,7 +215,14 @@ impl Partition {
             file: file.to_string(),
             rows,
             sha256: sha256_hex(text),
+            counts: None,
         }
+    }
+
+    /// Adds the partition's chart counts, which `dist/index.json` lists beside its row count.
+    fn with_counts(mut self, counts: Value) -> Self {
+        self.counts = Some(counts);
+        self
     }
 }
 
@@ -230,6 +239,8 @@ pub struct Generator<'a> {
     sources: BTreeSet<String>,
     /// The records within [`RECENT_DAYS`] of the latest record seen.
     window: VecDeque<Record>,
+    /// Each flushed month as the charts see it.
+    monthly: Vec<charts::Month>,
     /// The withdrawn records, oldest first, for the withdrawn records page.
     withdrawn: Vec<Record>,
     /// The last [`NEWEST`] records, oldest first.
@@ -250,6 +261,7 @@ impl<'a> Generator<'a> {
             sources: BTreeSet::new(),
             window: VecDeque::new(),
             withdrawn: Vec::new(),
+            monthly: Vec::new(),
             newest: VecDeque::new(),
             last: None,
         }
@@ -284,11 +296,11 @@ impl<'a> Generator<'a> {
         let refs: Vec<&Record> = group.iter().collect();
         let feed_text = feed_lines(&refs);
         let csv_text = csv(&refs);
-        self.partitions.push(Partition::new(
-            &format!("feed/{month}.jsonl"),
-            group.len(),
-            &feed_text,
-        ));
+        let counts = charts::Counts::from_records(&refs)?;
+        self.partitions.push(
+            Partition::new(&format!("feed/{month}.jsonl"), group.len(), &feed_text)
+                .with_counts(counts.to_json()),
+        );
         self.partitions.push(Partition::new(
             &format!("csv/{month}.csv"),
             group.len(),
@@ -297,6 +309,11 @@ impl<'a> Generator<'a> {
         self.sink
             .emit(&format!("dist/feed/{month}.jsonl"), feed_text)?;
         self.sink.emit(&format!("dist/csv/{month}.csv"), csv_text)?;
+        self.monthly.push(charts::Month {
+            month,
+            rows: group.len(),
+            counts,
+        });
         let mut tally = Tally::default();
         for r in group {
             tally.add(&r);
@@ -324,6 +341,9 @@ impl<'a> Generator<'a> {
         let newest = self.last.as_ref().map(|(date, _)| *date);
         let index_text = index(self.total.count, self.partitions);
         self.sink.emit("dist/index.json", index_text)?;
+        for (path, chart) in charts::render(&self.monthly) {
+            self.sink.emit(&path, chart)?;
+        }
         let recent_text = recent(&self.window, newest, self.total.issued, self.taxonomy);
         self.sink.emit("dist/feed-recent.json", recent_text)?;
         self.sink.emit("dist/stats.json", self.total.stats_json())?;
@@ -419,7 +439,13 @@ fn index(total: usize, mut partitions: Vec<Partition>) -> String {
     partitions.sort_by(|a, b| a.file.cmp(&b.file));
     let listed: Vec<Value> = partitions
         .iter()
-        .map(|p| json!({"file": p.file, "rows": p.rows, "sha256": p.sha256}))
+        .map(|p| {
+            let mut entry = json!({"file": p.file, "rows": p.rows, "sha256": p.sha256});
+            if let (Some(counts), Some(object)) = (&p.counts, entry.as_object_mut()) {
+                object.insert("counts".to_string(), counts.clone());
+            }
+            entry
+        })
         .collect();
     pretty(&json!({
         "schema_version": crate::record::SCHEMA_VERSION,
@@ -631,6 +657,12 @@ fn generated_text(total: &Tally, newest: &[&Record], taxonomy: &Taxonomy) -> Str
         "**Records:** {}. **Proofs of concept:** {}. **Confirmed harm:** {harm}.\n\n",
         total.count, total.proofs
     ));
+    out.push_str("### Charts\n\n");
+    for (name, alt) in CHARTS {
+        out.push_str(&format!(
+            "<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"dist/charts/{name}-dark.svg\">\n  <img alt=\"{alt}\" src=\"dist/charts/{name}-light.svg\">\n</picture>\n\n"
+        ));
+    }
     out.push_str("### Newest records\n\n");
     out.push_str("| Date | Record | Kind | Categories | Status |\n|---|---|---|---|---|\n");
     for r in newest.iter().rev() {
@@ -663,6 +695,16 @@ fn generated_text(total: &Tally, newest: &[&Record], taxonomy: &Taxonomy) -> Str
     out.push('\n');
     out
 }
+
+/// The README charts, as `(file name, alt text)`, in the order the README shows them.
+const CHARTS: [(&str, &str); 6] = [
+    ("records-by-month", "Records by month"),
+    ("categories", "Records by category"),
+    ("reported-by-us", "Reported by Senbonzakura"),
+    ("still-up", "Still up"),
+    ("time-to-report", "Time to report"),
+    ("withdrawn", "Withdrawn records"),
+];
 
 fn vendor_text(category: &crate::taxonomy::Category) -> String {
     let labels = [
@@ -871,6 +913,18 @@ mod tests {
             keys,
             vec![
                 "README.md",
+                "dist/charts/categories-dark.svg",
+                "dist/charts/categories-light.svg",
+                "dist/charts/records-by-month-dark.svg",
+                "dist/charts/records-by-month-light.svg",
+                "dist/charts/reported-by-us-dark.svg",
+                "dist/charts/reported-by-us-light.svg",
+                "dist/charts/still-up-dark.svg",
+                "dist/charts/still-up-light.svg",
+                "dist/charts/time-to-report-dark.svg",
+                "dist/charts/time-to-report-light.svg",
+                "dist/charts/withdrawn-dark.svg",
+                "dist/charts/withdrawn-light.svg",
                 "dist/csv/2026-11.csv",
                 "dist/feed-recent.json",
                 "dist/feed/2026-11.jsonl",
@@ -880,6 +934,68 @@ mod tests {
                 "docs/withdrawn.md"
             ]
         );
+    }
+
+    #[test]
+    fn feed_partitions_carry_their_counts_and_csv_partitions_do_not() {
+        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
+        let partitions = index["partitions"].as_array().unwrap();
+        let feed = partitions
+            .iter()
+            .find(|p| p["file"] == "feed/2026-11.jsonl")
+            .unwrap();
+        assert_eq!(feed["counts"]["categories"]["MT-EXEC-DESERIALISE"], 2);
+        assert_eq!(feed["counts"]["status"]["unknown"], 2);
+        assert_eq!(feed["counts"]["withdrawn"], 0);
+        let csv = partitions
+            .iter()
+            .find(|p| p["file"] == "csv/2026-11.csv")
+            .unwrap();
+        assert!(csv.get("counts").is_none());
+    }
+
+    #[test]
+    fn a_first_party_disclosure_before_its_sighting_stops_the_build() {
+        let mut records = sample();
+        for source in &mut records[0].sources {
+            source.publisher = crate::evidence::FIRST_PARTY.into();
+        }
+        records[0].first_seen = Some(crate::record::FirstSeen {
+            day: Date::parse("2026-12-01").unwrap(),
+            text: "2026-12-01T00:00:00Z".into(),
+        });
+        let err = render(&records, &taxonomy(), README).unwrap_err();
+        assert!(
+            err.contains("before its first_seen day 2026-12-01"),
+            "{err}"
+        );
+    }
+
+    #[test]
+    fn the_readme_shows_each_chart_in_both_themes() {
+        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let readme = &files["README.md"];
+        assert!(readme.contains("### Charts"));
+        assert_eq!(readme.matches("<picture>").count(), 6);
+        assert!(readme.contains("srcset=\"dist/charts/records-by-month-dark.svg\""));
+        assert!(readme.contains("src=\"dist/charts/withdrawn-light.svg\""));
+        assert!(readme.contains("alt=\"Time to report\""));
+    }
+
+    #[test]
+    fn a_hand_edited_chart_fails_the_check() {
+        let dir = std::env::temp_dir().join("mti-build-chart-check");
+        let _ = fs::remove_dir_all(&dir);
+        let files = render(&sample(), &taxonomy(), README).unwrap();
+        write(&dir, &files).unwrap();
+        assert!(check(&dir, &files).is_empty());
+        let chart = dir.join("dist/charts/still-up-dark.svg");
+        fs::write(&chart, "<svg/>\n").unwrap();
+        let problems = check(&dir, &files);
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].path.ends_with("still-up-dark.svg"));
+        assert!(problems[0].reason.contains("out of date"));
     }
 
     #[test]
@@ -1102,7 +1218,7 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let files = render(&sample(), &taxonomy(), README).unwrap();
-        assert_eq!(write(&dir, &files).unwrap(), 8);
+        assert_eq!(write(&dir, &files).unwrap(), 20);
         assert!(check(&dir, &files).is_empty());
         assert!(!dir.join("dist/index.json.tmp").exists());
         assert_eq!(write(&dir, &files).unwrap(), 0);
@@ -1238,7 +1354,7 @@ mod partition_tests {
     fn write_archive_counts_what_it_wrote_and_what_it_removed() {
         let dir = scratch("archive");
         let files = render(&[dated("2026-11-27-a", "2026-11-27")], &taxonomy(), README).unwrap();
-        assert_eq!(write_archive(&dir, &files).unwrap(), (8, 0));
+        assert_eq!(write_archive(&dir, &files).unwrap(), (20, 0));
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 0));
         fs::write(dir.join("dist/csv/2030-01.csv"), "stray\n").unwrap();
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 1));
