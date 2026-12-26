@@ -7,6 +7,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::fs;
+use std::ops::Range;
 use std::path::{Path, PathBuf};
 
 use serde_json::{json, Map, Value};
@@ -207,6 +208,10 @@ struct Partition {
     rows: usize,
     sha256: String,
     counts: Option<Value>,
+    /// The ISO week the records fall in, such as `2026-W52`.
+    week: String,
+    /// For a week split into parts: this part's number and how many parts the week has.
+    part: Option<(usize, usize)>,
 }
 
 impl Partition {
@@ -216,7 +221,16 @@ impl Partition {
             rows,
             sha256: sha256_hex(text),
             counts: None,
+            week: String::new(),
+            part: None,
         }
+    }
+
+    /// Records the week this partition holds, and its part number when the week is split.
+    fn with_week(mut self, week: &str, part: Option<(usize, usize)>) -> Self {
+        self.week = week.to_string();
+        self.part = part;
+        self
     }
 
     /// Adds the partition's chart counts, which `dist/index.json` lists beside its row count.
@@ -232,7 +246,7 @@ pub struct Generator<'a> {
     readme: &'a str,
     sink: &'a mut dyn Sink,
     /// The month being collected, and its records.
-    month: Option<String>,
+    week: Option<String>,
     pending: Vec<Record>,
     partitions: Vec<Partition>,
     total: Tally,
@@ -241,6 +255,8 @@ pub struct Generator<'a> {
     window: VecDeque<Record>,
     /// The counts of each partition, for the charts.
     part_counts: Vec<charts::Counts>,
+    /// The largest size of one generated file. A week over it is split into parts.
+    limit: usize,
     /// The withdrawn records, oldest first, for the withdrawn records page.
     withdrawn: Vec<Record>,
     /// The last [`NEWEST`] records, oldest first.
@@ -254,7 +270,7 @@ impl<'a> Generator<'a> {
             taxonomy,
             readme,
             sink,
-            month: None,
+            week: None,
             pending: Vec::new(),
             partitions: Vec::new(),
             total: Tally::default(),
@@ -262,9 +278,17 @@ impl<'a> Generator<'a> {
             window: VecDeque::new(),
             withdrawn: Vec::new(),
             part_counts: Vec::new(),
+            limit: MAX_GENERATED_BYTES,
             newest: VecDeque::new(),
             last: None,
         }
+    }
+
+    /// Splits any week whose files would pass `limit` bytes into parts. The default is the
+    /// generated file limit; a smaller one is for tests of the splitting.
+    pub fn with_limit(mut self, limit: usize) -> Self {
+        self.limit = limit;
+        self
     }
 
     /// Adds the next record. Records must come in date then id order.
@@ -278,38 +302,47 @@ impl<'a> Generator<'a> {
             }
         }
         self.last = Some((record.date, record.id.clone()));
-        let month = record.date.month_folder();
-        if self.month.as_deref() != Some(month.as_str()) {
+        let week = week_name(record.date);
+        if self.week.as_deref() != Some(week.as_str()) {
             self.flush()?;
-            self.month = Some(month);
+            self.week = Some(week);
         }
         self.pending.push(record);
         Ok(())
     }
 
-    /// Emits the files of the month collected so far.
+    /// Emits the files of the week collected so far, one part at a time when it is too large.
     fn flush(&mut self) -> Result<(), String> {
-        let Some(month) = self.month.take() else {
+        let Some(week) = self.week.take() else {
             return Ok(());
         };
         let group = std::mem::take(&mut self.pending);
         let refs: Vec<&Record> = group.iter().collect();
-        let feed_text = feed_lines(&refs);
-        let csv_text = csv(&refs);
-        let counts = charts::Counts::from_records(&refs)?;
-        self.partitions.push(
-            Partition::new(&format!("feed/{month}.jsonl"), group.len(), &feed_text)
-                .with_counts(counts.to_json()),
-        );
-        self.partitions.push(Partition::new(
-            &format!("csv/{month}.csv"),
-            group.len(),
-            &csv_text,
-        ));
-        self.sink
-            .emit(&format!("dist/feed/{month}.jsonl"), feed_text)?;
-        self.sink.emit(&format!("dist/csv/{month}.csv"), csv_text)?;
-        self.part_counts.push(counts);
+        let ranges = plan_parts(&refs, self.limit)?;
+        let parts = ranges.len();
+        for (index, range) in ranges.into_iter().enumerate() {
+            let part = (parts > 1).then_some((index + 1, parts));
+            let name = match part {
+                Some((number, _)) => format!("{week}-{number}"),
+                None => week.clone(),
+            };
+            let records = &refs[range];
+            let feed_text = feed_lines(records);
+            let csv_text = csv(records);
+            let counts = charts::Counts::from_records(records)?;
+            let feed_file = format!("feed/{name}.jsonl");
+            let csv_file = format!("csv/{name}.csv");
+            self.partitions.push(
+                Partition::new(&feed_file, records.len(), &feed_text)
+                    .with_week(&week, part)
+                    .with_counts(counts.to_json()),
+            );
+            self.partitions
+                .push(Partition::new(&csv_file, records.len(), &csv_text).with_week(&week, part));
+            self.sink.emit(&format!("dist/{feed_file}"), feed_text)?;
+            self.sink.emit(&format!("dist/{csv_file}"), csv_text)?;
+            self.part_counts.push(counts);
+        }
         let mut tally = Tally::default();
         for r in group {
             tally.add(&r);
@@ -420,6 +453,45 @@ pub fn render(
     Ok(sink.0)
 }
 
+/// The name of the ISO week a day falls in, such as `2026-W52`. The year is the week-based
+/// year, so the last days of December can belong to week 1 of the next year.
+fn week_name(date: Date) -> String {
+    let (year, week) = date.iso_week();
+    format!("{year:04}-W{week:02}")
+}
+
+/// Splits a week's records into consecutive runs, so that each run's feed and CSV files both
+/// stay within `limit` bytes. A week that fits is one run. The records must be in order.
+fn plan_parts(records: &[&Record], limit: usize) -> Result<Vec<Range<usize>>, String> {
+    let csv_head = csv(&[]).len();
+    let mut runs = Vec::new();
+    let mut start = 0;
+    let (mut feed_size, mut csv_size) = (0, csv_head);
+    for (index, record) in records.iter().enumerate() {
+        let one = std::slice::from_ref(record);
+        let feed_line = feed_lines(one).len();
+        let csv_row = csv(one).len() - csv_head;
+        if feed_line > limit || csv_head + csv_row > limit {
+            return Err(format!(
+                "record {} alone is over the {limit} byte limit, so it cannot be split",
+                record.id
+            ));
+        }
+        if index > start && (feed_size + feed_line > limit || csv_size + csv_row > limit) {
+            runs.push(start..index);
+            start = index;
+            feed_size = 0;
+            csv_size = csv_head;
+        }
+        feed_size += feed_line;
+        csv_size += csv_row;
+    }
+    if start < records.len() {
+        runs.push(start..records.len());
+    }
+    Ok(runs)
+}
+
 /// The lowercase hex sha256 of a text file's bytes.
 fn sha256_hex(text: &str) -> String {
     Sha256::digest(text.as_bytes())
@@ -443,7 +515,12 @@ fn index(total: usize, mut partitions: Vec<Partition>) -> String {
     let listed: Vec<Value> = partitions
         .iter()
         .map(|p| {
-            let mut entry = json!({"file": p.file, "rows": p.rows, "sha256": p.sha256});
+            let mut entry =
+                json!({"file": p.file, "rows": p.rows, "sha256": p.sha256, "week": p.week});
+            if let (Some((part, parts)), Some(object)) = (p.part, entry.as_object_mut()) {
+                object.insert("part".to_string(), json!(part));
+                object.insert("parts".to_string(), json!(parts));
+            }
             if let (Some(counts), Some(object)) = (&p.counts, entry.as_object_mut()) {
                 object.insert("counts".to_string(), counts.clone());
             }
@@ -930,9 +1007,11 @@ mod tests {
                 "dist/charts/records-by-month-light.svg",
                 "dist/charts/still-up-dark.svg",
                 "dist/charts/still-up-light.svg",
-                "dist/csv/2026-11.csv",
+                "dist/csv/2026-W47.csv",
+                "dist/csv/2026-W48.csv",
                 "dist/feed-recent.json",
-                "dist/feed/2026-11.jsonl",
+                "dist/feed/2026-W47.jsonl",
+                "dist/feed/2026-W48.jsonl",
                 "dist/index.json",
                 "dist/sources.txt",
                 "dist/stats.json",
@@ -946,18 +1025,14 @@ mod tests {
         let files = render(&sample(), &taxonomy(), README).unwrap();
         let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
         let partitions = index["partitions"].as_array().unwrap();
-        let feed = partitions
-            .iter()
-            .find(|p| p["file"] == "feed/2026-11.jsonl")
-            .unwrap();
-        assert_eq!(feed["counts"]["categories"]["MT-EXEC-DESERIALISE"], 2);
-        assert_eq!(feed["counts"]["status"]["unknown"], 2);
+        let find = |file: &str| partitions.iter().find(|p| p["file"] == file).unwrap();
+        let feed = find("feed/2026-W48.jsonl");
+        assert_eq!(feed["week"], "2026-W48");
+        assert_eq!(feed["counts"]["categories"]["MT-EXEC-DESERIALISE"], 1);
+        assert_eq!(feed["counts"]["status"]["unknown"], 1);
         assert_eq!(feed["counts"]["withdrawn"], 0);
-        let csv = partitions
-            .iter()
-            .find(|p| p["file"] == "csv/2026-11.csv")
-            .unwrap();
-        assert!(csv.get("counts").is_none());
+        assert_eq!(feed["counts"]["months"]["2026-11"]["rows"], 1);
+        assert!(find("csv/2026-W48.csv").get("counts").is_none());
     }
 
     #[test]
@@ -1136,8 +1211,9 @@ mod tests {
         let files = render(&records, &taxonomy(), README).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(recent["schema_version"], 4);
-        let lines: Vec<Value> = files["dist/feed/2026-11.jsonl"]
-            .lines()
+        let lines: Vec<Value> = ["dist/feed/2026-W47.jsonl", "dist/feed/2026-W48.jsonl"]
+            .iter()
+            .flat_map(|file| files[*file].lines())
             .map(|line| serde_json::from_str(line).unwrap())
             .collect();
         let with = &lines[1];
@@ -1184,8 +1260,8 @@ mod tests {
         assert_eq!(csv_cell("\tx"), "\"'\tx\"");
         assert_eq!(csv_cell("\rx"), "\"'\rx\"");
         let files = render(&sample(), &taxonomy(), README).unwrap();
-        assert!(files["dist/csv/2026-11.csv"].starts_with(CSV_HEADER));
-        assert_eq!(files["dist/csv/2026-11.csv"].lines().count(), 3);
+        assert!(files["dist/csv/2026-W48.csv"].starts_with(CSV_HEADER));
+        assert_eq!(files["dist/csv/2026-W48.csv"].lines().count(), 2);
     }
 
     #[test]
@@ -1271,7 +1347,7 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let files = render(&sample(), &taxonomy(), README).unwrap();
-        assert_eq!(write(&dir, &files).unwrap(), 14);
+        assert_eq!(write(&dir, &files).unwrap(), 16);
         assert!(check(&dir, &files).is_empty());
         assert!(!dir.join("dist/index.json.tmp").exists());
         assert_eq!(write(&dir, &files).unwrap(), 0);
@@ -1338,15 +1414,15 @@ mod partition_tests {
     }
 
     #[test]
-    fn each_month_has_its_own_partitions_and_the_index_lists_them_in_order() {
+    fn each_week_has_its_own_partitions_and_the_index_lists_them_in_order() {
         let records = vec![
             dated("2026-10-05-a", "2026-10-05"),
             dated("2026-11-27-b", "2026-11-27"),
         ];
         let files = render(&records, &taxonomy(), README).unwrap();
-        assert_eq!(files["dist/feed/2026-10.jsonl"].lines().count(), 1);
-        assert_eq!(files["dist/csv/2026-10.csv"].lines().count(), 2);
-        assert!(files["dist/feed/2026-10.jsonl"].contains("\"id\":\"2026-10-05-a\""));
+        assert_eq!(files["dist/feed/2026-W41.jsonl"].lines().count(), 1);
+        assert_eq!(files["dist/csv/2026-W41.csv"].lines().count(), 2);
+        assert!(files["dist/feed/2026-W41.jsonl"].contains("\"id\":\"2026-10-05-a\""));
         let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
         assert_eq!(index["count"], 2);
         let listed: Vec<&str> = index["partitions"]
@@ -1358,17 +1434,40 @@ mod partition_tests {
         assert_eq!(
             listed,
             [
-                "csv/2026-10.csv",
-                "csv/2026-11.csv",
-                "feed/2026-10.jsonl",
-                "feed/2026-11.jsonl"
+                "csv/2026-W41.csv",
+                "csv/2026-W48.csv",
+                "feed/2026-W41.jsonl",
+                "feed/2026-W48.jsonl"
             ]
         );
-        let feed_2026_10 = &index["partitions"][2];
-        assert_eq!(feed_2026_10["rows"], 1);
+        let feed_week_41 = &index["partitions"][2];
+        assert_eq!(feed_week_41["week"], "2026-W41");
+        assert_eq!(feed_week_41["rows"], 1);
         assert_eq!(
-            feed_2026_10["sha256"],
-            sha256_hex(&files["dist/feed/2026-10.jsonl"]).as_str()
+            feed_week_41["sha256"],
+            sha256_hex(&files["dist/feed/2026-W41.jsonl"]).as_str()
+        );
+        assert!(feed_week_41.get("part").is_none());
+    }
+
+    #[test]
+    fn a_week_that_straddles_a_month_end_is_one_partition_with_both_months_counted() {
+        let records = vec![
+            dated("2026-10-31-a", "2026-10-31"),
+            dated("2026-11-01-b", "2026-11-01"),
+        ];
+        let files = render(&records, &taxonomy(), README).unwrap();
+        assert_eq!(files["dist/feed/2026-W44.jsonl"].lines().count(), 2);
+        let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
+        let feed = &index["partitions"][1];
+        assert_eq!(feed["file"], "feed/2026-W44.jsonl");
+        assert_eq!(feed["rows"], 2);
+        assert_eq!(feed["counts"]["months"]["2026-10"]["rows"], 1);
+        assert_eq!(feed["counts"]["months"]["2026-11"]["rows"], 1);
+        let svg = &files["dist/charts/records-by-month-light.svg"];
+        assert!(
+            svg.contains(">2026-10<") && svg.contains(">2026-11<"),
+            "{svg}"
         );
     }
 

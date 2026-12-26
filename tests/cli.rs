@@ -250,9 +250,9 @@ fn editing_one_record_rewrites_only_its_month_the_index_and_the_derived_files() 
         touched,
         [
             "README.md",
-            "dist/csv/2026-11.csv",
+            "dist/csv/2026-W48.csv",
             "dist/feed-recent.json",
-            "dist/feed/2026-11.jsonl",
+            "dist/feed/2026-W48.jsonl",
             "dist/index.json",
         ]
     );
@@ -264,12 +264,12 @@ fn a_hand_edited_partition_or_a_wrong_index_hash_fails_the_check() {
     let dir = two_months("edited");
     let root = root_arg(&dir);
     assert_eq!(code(&mti(&["build", "--root", &root])), 0);
-    let partition = dir.join("dist/feed/2026-10.jsonl");
+    let partition = dir.join("dist/feed/2026-W41.jsonl");
     let original = fs::read_to_string(&partition).unwrap();
     fs::write(&partition, original.replace("Example", "Edited")).unwrap();
     let checked = mti(&["build", "--root", &root, "--check"]);
     assert_eq!(code(&checked), 1);
-    assert!(stderr(&checked).contains("dist/feed/2026-10.jsonl"));
+    assert!(stderr(&checked).contains("dist/feed/2026-W41.jsonl"));
     fs::write(&partition, &original).unwrap();
     let index = dir.join("dist/index.json");
     let text = fs::read_to_string(&index).unwrap();
@@ -294,8 +294,8 @@ fn a_month_with_no_records_left_is_removed_by_the_build() {
     let rebuilt = mti(&["build", "--root", &root]);
     assert_eq!(code(&rebuilt), 0, "{}", stderr(&rebuilt));
     assert!(stdout(&rebuilt).contains("removed 2 stale ones"));
-    assert!(!dir.join("dist/feed/2026-10.jsonl").exists());
-    assert!(!dir.join("dist/csv/2026-10.csv").exists());
+    assert!(!dir.join("dist/feed/2026-W41.jsonl").exists());
+    assert!(!dir.join("dist/csv/2026-W41.csv").exists());
     let checked = mti(&["build", "--root", &root, "--check"]);
     assert_eq!(code(&checked), 0, "{}", stderr(&checked));
     fs::remove_dir_all(&dir).unwrap();

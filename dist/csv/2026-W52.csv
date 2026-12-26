@@ -1,0 +1,2 @@
+id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources
+"2026-12-24-github-com-vllm-project-vllm-security-advisories-ghsa-4jj7-2w2g-6q68","runtime-vulnerability","2026-12-24","Request-controlled no-repeat n-gram parameters in the DeepSeek-OCR logits processor cause superlinear decode-CPU denial of service","MT-RUNNER-MEMORY","runner","medium","B","unknown","false","unknown","2026-12-26","","https://github.com/vllm-project/vllm/security/advisories/GHSA-4jj7-2w2g-6q68"
