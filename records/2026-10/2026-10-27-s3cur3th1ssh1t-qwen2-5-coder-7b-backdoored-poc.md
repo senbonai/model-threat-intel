@@ -5,8 +5,8 @@ title = "Research proof of concept on Hugging Face: S3cur3Th1sSh1t/qwen2.5-coder
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-EXEC-DESERIALISE"]
-layer = "file"
+category = ["MT-WEIGHT-BACKDOOR"]
+layer = "weights"
 severity = "critical"
 confidence = "B"
 real_harm = "none-known"
@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A model file that runs code when it is loaded, through a serialised Python object. This verdict is provisional. Only the head and tail of its large file were scanned, because the file is about 14 GB and a full scan would take free space on the scanning host below its 25 GiB floor.
+A model repository on Hugging Face, published as a research proof of concept.
 
 ## Sources
 
@@ -38,3 +38,5 @@ A model file that runs code when it is loaded, through a serialised Python objec
 ## Corrections
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
+
+2026-12-26: The category changes from MT-EXEC-DESERIALISE to MT-WEIGHT-BACKDOOR, and the layer to weights, so the backdoor, if present, lives in the weights.
