@@ -2,34 +2,64 @@
   "count": 511,
   "partitions": [
     {
-      "file": "csv/2024-02.csv",
+      "file": "csv/2024-W09.csv",
       "rows": 6,
-      "sha256": "59019f1d53b6c9ce5eeb66cc00da406c3c3c1f15f0f9132bbda2a39bbff53986"
+      "sha256": "59019f1d53b6c9ce5eeb66cc00da406c3c3c1f15f0f9132bbda2a39bbff53986",
+      "week": "2024-W09"
     },
     {
-      "file": "csv/2025-02.csv",
+      "file": "csv/2025-W06.csv",
       "rows": 2,
-      "sha256": "ab4c9d3ea0a9a14366a7f3c1ac28b205750308024719ffecf608cb923a1376c1"
+      "sha256": "ab4c9d3ea0a9a14366a7f3c1ac28b205750308024719ffecf608cb923a1376c1",
+      "week": "2025-W06"
     },
     {
-      "file": "csv/2026-03.csv",
-      "rows": 2,
-      "sha256": "a16778fd72522f6c8aa4da19b662eddadc5213ea00dddbdbfc7bd54ff4d64ddf"
+      "file": "csv/2026-W11.csv",
+      "rows": 1,
+      "sha256": "baee200d416902efd4bf5c0162e659910aaf08082c09f96c62baf42881c4c22a",
+      "week": "2026-W11"
     },
     {
-      "file": "csv/2026-10.csv",
+      "file": "csv/2026-W12.csv",
+      "rows": 1,
+      "sha256": "b27577abcd6ee43ba07dccfa794a9fa682d6f643008d4b31baa7b935f4690885",
+      "week": "2026-W12"
+    },
+    {
+      "file": "csv/2026-W44.csv",
       "rows": 493,
-      "sha256": "a695d64d8414a4af1d7b6c5a2dfec60be27b64dd33cfd84ddffe7d1b1d8e83ad"
+      "sha256": "a695d64d8414a4af1d7b6c5a2dfec60be27b64dd33cfd84ddffe7d1b1d8e83ad",
+      "week": "2026-W44"
     },
     {
-      "file": "csv/2026-11.csv",
-      "rows": 5,
-      "sha256": "a5f02a09ea19f56003604b64b13e132385a319b5bc64d6fc8f15229497456013"
+      "file": "csv/2026-W47.csv",
+      "rows": 4,
+      "sha256": "d009defc5b3c9679545c18f77a1769dd95a3651e43dde094dbe13080204bc066",
+      "week": "2026-W47"
     },
     {
-      "file": "csv/2026-12.csv",
-      "rows": 3,
-      "sha256": "4f07bc28f65e71cd6067c80169daae609c7a12c43c981b7b5bcbe84b2c149ed3"
+      "file": "csv/2026-W48.csv",
+      "rows": 1,
+      "sha256": "eaced64f00d1eda4559ba6fd940a7f0b77af8b4ad75550e3b14d2aeb589db606",
+      "week": "2026-W48"
+    },
+    {
+      "file": "csv/2026-W49.csv",
+      "rows": 1,
+      "sha256": "595e0b7ceb39b38b472bd33c32840e03488283d98ba6d142339845695144d244",
+      "week": "2026-W49"
+    },
+    {
+      "file": "csv/2026-W51.csv",
+      "rows": 1,
+      "sha256": "7fb8505a18221e6673ac847221fd12b33ddf69e1535bf15956ffedfaec9eec45",
+      "week": "2026-W51"
+    },
+    {
+      "file": "csv/2026-W52.csv",
+      "rows": 1,
+      "sha256": "7e1285c23a8d1dabb80a90ef905663d6dd59ba72179ff6f51a4d73fb097eafba",
+      "week": "2026-W52"
     },
     {
       "counts": {
@@ -57,9 +87,10 @@
         },
         "withdrawn": 0
       },
-      "file": "feed/2024-02.jsonl",
+      "file": "feed/2024-W09.jsonl",
       "rows": 6,
-      "sha256": "91a4bd457722f32faee2f2c1e995a04c32ac3b84901d5a4bd42f482a170ec8ed"
+      "sha256": "91a4bd457722f32faee2f2c1e995a04c32ac3b84901d5a4bd42f482a170ec8ed",
+      "week": "2024-W09"
     },
     {
       "counts": {
@@ -86,25 +117,26 @@
         },
         "withdrawn": 0
       },
-      "file": "feed/2025-02.jsonl",
+      "file": "feed/2025-W06.jsonl",
       "rows": 2,
-      "sha256": "86c15de1c69bbb4eeb5d44861708f00d32cd6d1b92b6b7b221d6b5f558e6a127"
+      "sha256": "86c15de1c69bbb4eeb5d44861708f00d32cd6d1b92b6b7b221d6b5f558e6a127",
+      "week": "2025-W06"
     },
     {
       "counts": {
         "categories": {
-          "MT-RUNNER-EXEC": 2
+          "MT-RUNNER-EXEC": 1
         },
         "months": {
           "2026-03": {
             "reported_by_us": 0,
-            "rows": 2,
+            "rows": 1,
             "withdrawn": 0
           }
         },
         "reported_by_us": 0,
         "status": {
-          "unknown": 2
+          "unknown": 1
         },
         "time_to_report": {
           "0": 0,
@@ -115,9 +147,40 @@
         },
         "withdrawn": 0
       },
-      "file": "feed/2026-03.jsonl",
-      "rows": 2,
-      "sha256": "d41350ebfca7b467216f8840687abaab4594fa160727d983e78e34f05f2a54d5"
+      "file": "feed/2026-W11.jsonl",
+      "rows": 1,
+      "sha256": "13327bbc92d7f201d5185d5eb5f81eeeb07c36295a30da839e2d9f45e05ed905",
+      "week": "2026-W11"
+    },
+    {
+      "counts": {
+        "categories": {
+          "MT-RUNNER-EXEC": 1
+        },
+        "months": {
+          "2026-03": {
+            "reported_by_us": 0,
+            "rows": 1,
+            "withdrawn": 0
+          }
+        },
+        "reported_by_us": 0,
+        "status": {
+          "unknown": 1
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
+      "file": "feed/2026-W12.jsonl",
+      "rows": 1,
+      "sha256": "df77ede3604b1fe770db61b0eea3902e7709e2b46e958814c006d32800407ef9",
+      "week": "2026-W12"
     },
     {
       "counts": {
@@ -154,26 +217,27 @@
         },
         "withdrawn": 2
       },
-      "file": "feed/2026-10.jsonl",
+      "file": "feed/2026-W44.jsonl",
       "rows": 493,
-      "sha256": "e8578d5582cd91fef3375356fdd624b365c99110c13f33ec54e4c9a84bda1922"
+      "sha256": "e8578d5582cd91fef3375356fdd624b365c99110c13f33ec54e4c9a84bda1922",
+      "week": "2026-W44"
     },
     {
       "counts": {
         "categories": {
-          "MT-EMBEDDED-PAYLOAD": 2,
-          "MT-TEMPLATE-INJECT": 5
+          "MT-EMBEDDED-PAYLOAD": 1,
+          "MT-TEMPLATE-INJECT": 4
         },
         "months": {
           "2026-11": {
             "reported_by_us": 0,
-            "rows": 5,
+            "rows": 4,
             "withdrawn": 0
           }
         },
         "reported_by_us": 0,
         "status": {
-          "live": 5
+          "live": 4
         },
         "time_to_report": {
           "0": 0,
@@ -184,27 +248,57 @@
         },
         "withdrawn": 0
       },
-      "file": "feed/2026-11.jsonl",
-      "rows": 5,
-      "sha256": "23d1bfc421ea0d09f5ccf839092cbdfbe33b6e92f21485e3136a9a23a78469fc"
+      "file": "feed/2026-W47.jsonl",
+      "rows": 4,
+      "sha256": "de2b23fd585c348c78c6841632d1188e016f7fc0e951426fed9ab36e572ae0d2",
+      "week": "2026-W47"
     },
     {
       "counts": {
         "categories": {
-          "MT-RUNNER-MEMORY": 2,
+          "MT-EMBEDDED-PAYLOAD": 1,
+          "MT-TEMPLATE-INJECT": 1
+        },
+        "months": {
+          "2026-11": {
+            "reported_by_us": 0,
+            "rows": 1,
+            "withdrawn": 0
+          }
+        },
+        "reported_by_us": 0,
+        "status": {
+          "live": 1
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
+      "file": "feed/2026-W48.jsonl",
+      "rows": 1,
+      "sha256": "bdbdfc5589311d14e6173153d121fa27102ca21f4a2c8039847d3ff528a905d8",
+      "week": "2026-W48"
+    },
+    {
+      "counts": {
+        "categories": {
           "MT-TEMPLATE-INJECT": 1
         },
         "months": {
           "2026-12": {
             "reported_by_us": 0,
-            "rows": 3,
+            "rows": 1,
             "withdrawn": 0
           }
         },
         "reported_by_us": 0,
         "status": {
-          "live": 1,
-          "unknown": 2
+          "live": 1
         },
         "time_to_report": {
           "0": 0,
@@ -215,9 +309,70 @@
         },
         "withdrawn": 0
       },
-      "file": "feed/2026-12.jsonl",
-      "rows": 3,
-      "sha256": "aef9f11fd74ae35ce87dbe4d708d393013b9a9a0fc53e25c587ad52e3874ecad"
+      "file": "feed/2026-W49.jsonl",
+      "rows": 1,
+      "sha256": "73ef5f0dd400c4f635fab6b3b4f14c516db448e52fe200a82590c55aa9286e45",
+      "week": "2026-W49"
+    },
+    {
+      "counts": {
+        "categories": {
+          "MT-RUNNER-MEMORY": 1
+        },
+        "months": {
+          "2026-12": {
+            "reported_by_us": 0,
+            "rows": 1,
+            "withdrawn": 0
+          }
+        },
+        "reported_by_us": 0,
+        "status": {
+          "unknown": 1
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
+      "file": "feed/2026-W51.jsonl",
+      "rows": 1,
+      "sha256": "ea965088804c74d93b74022d25a697afda9fb725bfd67086d1a9da793b3b5515",
+      "week": "2026-W51"
+    },
+    {
+      "counts": {
+        "categories": {
+          "MT-RUNNER-MEMORY": 1
+        },
+        "months": {
+          "2026-12": {
+            "reported_by_us": 0,
+            "rows": 1,
+            "withdrawn": 0
+          }
+        },
+        "reported_by_us": 0,
+        "status": {
+          "unknown": 1
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
+      "file": "feed/2026-W52.jsonl",
+      "rows": 1,
+      "sha256": "e6cbf08f57d0eebcb55c00bb11c88d27f1ed26d669a21b022947afe40894cdab",
+      "week": "2026-W52"
     }
   ],
   "schema_version": 4

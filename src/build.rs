@@ -376,7 +376,8 @@ impl<'a> Generator<'a> {
         }
         let recent_text = recent(&self.window, newest, self.total.issued);
         self.sink.emit("dist/feed-recent.json", recent_text)?;
-        self.sink.emit("dist/stats.json", self.total.stats_json()?)?;
+        self.sink
+            .emit("dist/stats.json", self.total.stats_json()?)?;
         self.sink
             .emit("dist/sources.txt", sources_text(&self.sources))?;
         let withdrawn_records: Vec<&Record> = self.withdrawn.iter().collect();
@@ -1122,7 +1123,10 @@ mod tests {
     fn json_that_cannot_be_written_is_an_error_with_its_reason() {
         let unwritable = BTreeMap::from([(vec![1u8], 1u8)]);
         let error = pretty(&unwritable).unwrap_err();
-        assert!(error.starts_with("cannot write the generated JSON: "), "{error}");
+        assert!(
+            error.starts_with("cannot write the generated JSON: "),
+            "{error}"
+        );
         assert!(error.contains("key must be a string"), "{error}");
         assert_eq!(pretty(&[1u8]).unwrap(), "[\n  1\n]\n");
     }
