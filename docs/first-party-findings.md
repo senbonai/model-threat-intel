@@ -37,11 +37,13 @@ The archive publishes the facts and where they sit in the file, never the bytes.
 
 ## How a record is withdrawn
 
-A record is withdrawn when it was published in error. For example, a file turns out not to carry what we said, or a source was misread. A withdrawn record is never deleted, so its history stays visible. Its header is changed in three ways:
+A record is withdrawn when it was published in error. For example, a file turns out not to carry what we said, or a source was misread. A withdrawn record is never deleted, so its history stays visible. It's changed in these ways:
 
 - `withdrawn = true`, with `withdrawn_on` set to the date of the withdrawal.
 - `disputed = false`, because a withdrawal settles the claim.
 - The reason is written under Corrections, in plain words, with the date.
+- `severity` is set to `low`, the lowest level.
+- The summary starts with "This record is withdrawn because" and gives the reason.
 
 A withdrawn record doesn't count as a finding. The [withdrawn records](withdrawn.md) page lists every withdrawn record, with the date it was withdrawn. That page is generated from the records, so it's always up to date.
 

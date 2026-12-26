@@ -186,7 +186,7 @@ A withdrawn record is kept, never deleted. It needs `schema_version = 3` or late
 - `disputed = false`, because a withdrawal settles the claim;
 - its reason under `## Corrections`, in plain words, with the date.
 
-A withdrawn record carries the lowest severity, `low`, and its summary says that it is withdrawn and why.
+A withdrawn record carries the lowest severity, `low`. Its summary starts with `This record is withdrawn because`, after any warning line, and gives the reason. The validator refuses a withdrawn record that breaks either rule, and the collector applies both when it mirrors a source's withdrawal.
 
 `withdrawn_on` without `withdrawn = true` is refused. A record that is not withdrawn leaves both fields out.
 
