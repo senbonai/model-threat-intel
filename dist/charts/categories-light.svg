@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="392" viewBox="0 0 640 392">
+<rect x="0" y="0" width="640" height="392" fill="#ffffff"/>
+<text x="24" y="30" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="600">Records by category</text>
+<text x="24" y="73" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-EXEC-DESERIALISE</text>
+<rect x="220" y="60" width="364" height="16" fill="#0969da"/>
+<text x="590" y="73" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">418</text>
+<text x="24" y="99" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-GRAPH-BACKDOOR</text>
+<rect x="220" y="86" width="35" height="16" fill="#0969da"/>
+<text x="261" y="99" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">41</text>
+<text x="24" y="125" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-LAYER-CODE</text>
+<rect x="220" y="112" width="11" height="16" fill="#0969da"/>
+<text x="237" y="125" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">13</text>
+<text x="24" y="151" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-LOADER-CODE</text>
+<rect x="220" y="138" width="8" height="16" fill="#0969da"/>
+<text x="234" y="151" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">10</text>
+<text x="24" y="177" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-EVASION-MALFORMED</text>
+<rect x="220" y="164" width="6" height="16" fill="#0969da"/>
+<text x="232" y="177" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">8</text>
+<text x="24" y="203" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-TEMPLATE-INJECT</text>
+<rect x="220" y="190" width="6" height="16" fill="#0969da"/>
+<text x="232" y="203" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">8</text>
+<text x="24" y="229" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-RUNNER-EXEC</text>
+<rect x="220" y="216" width="6" height="16" fill="#0969da"/>
+<text x="232" y="229" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">7</text>
+<text x="24" y="255" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-EMBEDDED-PAYLOAD</text>
+<rect x="220" y="242" width="1" height="16" fill="#0969da"/>
+<text x="227" y="255" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2</text>
+<text x="24" y="281" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-RUNNER-MEMORY</text>
+<rect x="220" y="268" width="1" height="16" fill="#0969da"/>
+<text x="227" y="281" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2</text>
+<text x="24" y="307" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-TEMPLATE-EXEC</text>
+<rect x="220" y="294" width="1" height="16" fill="#0969da"/>
+<text x="227" y="307" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2</text>
+<text x="24" y="333" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-ARCHIVE-TRAVERSAL</text>
+<rect x="220" y="320" width="0" height="16" fill="#0969da"/>
+<text x="226" y="333" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">1</text>
+<text x="24" y="359" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">MT-SUSPICIOUS-STRINGS</text>
+<rect x="220" y="346" width="0" height="16" fill="#0969da"/>
+<text x="226" y="359" text-anchor="start" fill="#1f2328" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">1</text>
+</svg>

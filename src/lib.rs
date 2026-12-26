@@ -5,6 +5,7 @@
 //! builds the generated files (`dist/`, the README section) from them.
 
 pub mod build;
+pub mod charts;
 pub mod cli;
 pub mod collect;
 pub mod date;

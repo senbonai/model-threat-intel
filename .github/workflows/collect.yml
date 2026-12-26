@@ -73,7 +73,7 @@ jobs:
         if: steps.collect.outputs.code == '0' || steps.collect.outputs.code == '3'
         run: |
           set -eu
-          if git diff --quiet -- records dist README.md && [ -z "$(git ls-files --others --exclude-standard -- records)" ]; then
+          if git diff --quiet -- records dist README.md && [ -z "$(git ls-files --others --exclude-standard -- records dist)" ]; then
             echo "No new candidates today."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0

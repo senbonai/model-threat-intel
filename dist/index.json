@@ -32,31 +32,147 @@
       "sha256": "4f07bc28f65e71cd6067c80169daae609c7a12c43c981b7b5bcbe84b2c149ed3"
     },
     {
+      "counts": {
+        "categories": {
+          "MT-EXEC-DESERIALISE": 6
+        },
+        "reported_by_us": 0,
+        "status": {
+          "live": 5,
+          "removed": 1
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
       "file": "feed/2024-02.jsonl",
       "rows": 6,
       "sha256": "91a4bd457722f32faee2f2c1e995a04c32ac3b84901d5a4bd42f482a170ec8ed"
     },
     {
+      "counts": {
+        "categories": {
+          "MT-EXEC-DESERIALISE": 2
+        },
+        "reported_by_us": 0,
+        "status": {
+          "live": 2
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
       "file": "feed/2025-02.jsonl",
       "rows": 2,
       "sha256": "86c15de1c69bbb4eeb5d44861708f00d32cd6d1b92b6b7b221d6b5f558e6a127"
     },
     {
+      "counts": {
+        "categories": {
+          "MT-RUNNER-EXEC": 2
+        },
+        "reported_by_us": 0,
+        "status": {
+          "unknown": 2
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
       "file": "feed/2026-03.jsonl",
       "rows": 2,
       "sha256": "d41350ebfca7b467216f8840687abaab4594fa160727d983e78e34f05f2a54d5"
     },
     {
+      "counts": {
+        "categories": {
+          "MT-ARCHIVE-TRAVERSAL": 1,
+          "MT-EVASION-MALFORMED": 8,
+          "MT-EXEC-DESERIALISE": 410,
+          "MT-GRAPH-BACKDOOR": 41,
+          "MT-LAYER-CODE": 13,
+          "MT-LOADER-CODE": 10,
+          "MT-RUNNER-EXEC": 5,
+          "MT-SUSPICIOUS-STRINGS": 1,
+          "MT-TEMPLATE-EXEC": 2,
+          "MT-TEMPLATE-INJECT": 2
+        },
+        "reported_by_us": 0,
+        "status": {
+          "live": 491,
+          "removed": 2
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 2
+      },
       "file": "feed/2026-10.jsonl",
       "rows": 493,
       "sha256": "f3c24667a637b7d9276fa748739c73402e3a30310c3af3bfd216d10acff14da6"
     },
     {
+      "counts": {
+        "categories": {
+          "MT-EMBEDDED-PAYLOAD": 2,
+          "MT-TEMPLATE-INJECT": 5
+        },
+        "reported_by_us": 0,
+        "status": {
+          "live": 5
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
       "file": "feed/2026-11.jsonl",
       "rows": 5,
       "sha256": "23d1bfc421ea0d09f5ccf839092cbdfbe33b6e92f21485e3136a9a23a78469fc"
     },
     {
+      "counts": {
+        "categories": {
+          "MT-RUNNER-MEMORY": 2,
+          "MT-TEMPLATE-INJECT": 1
+        },
+        "reported_by_us": 0,
+        "status": {
+          "live": 1,
+          "unknown": 2
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
       "file": "feed/2026-12.jsonl",
       "rows": 3,
       "sha256": "aef9f11fd74ae35ce87dbe4d708d393013b9a9a0fc53e25c587ad52e3874ecad"
