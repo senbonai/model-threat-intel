@@ -13,6 +13,8 @@
 //!
 //! The indicator of a disputed record has a low confidence, the labels `disputed` and
 //! `unverified`, and the type `anomalous-activity` (the operator's ruling Q-1103).
+//! The indicator of a withdrawn record stays in the bundle with `revoked` set to true and
+//! the type `anomalous-activity`.
 //!
 //! Object ids are derived from what they describe, and every timestamp comes
 //! from the record or the pin, so the same archive always gives the same bytes.
@@ -106,10 +108,15 @@ pub fn render(records: &[Record], taxonomy: &Taxonomy) -> Result<String, String>
 
 fn indicator(record: &Record, pattern: &str, id: &str) -> Value {
     let created = format!("{}T00:00:00.000Z", record.disclosed);
-    let modified = format!("{}T00:00:00.000Z", record.status_checked);
-    // A disputed claim stays in the bundle, marked in the fields a consumer filters on: it
-    // is classed as anomalous and not malicious, labelled, and given a low confidence.
-    let class = if record.disputed {
+    // A withdrawal is a new version of the indicator, so it moves `modified` forward; a
+    // consumer that already holds the object would otherwise never take the revocation.
+    let changed = record
+        .withdrawn_on
+        .filter(|_| record.withdrawn)
+        .map_or(record.status_checked, |on| on.max(record.status_checked));
+    let modified = format!("{changed}T00:00:00.000Z");
+    // A claim that is disputed or withdrawn is never classed as malicious.
+    let class = if record.disputed || record.withdrawn {
         "anomalous-activity"
     } else {
         "malicious-activity"
@@ -129,9 +136,13 @@ fn indicator(record: &Record, pattern: &str, id: &str) -> Value {
         "valid_from": created,
         "x_mti_record": record.id,
     });
+    // A disputed record stays in the bundle, marked in the fields a consumer filters on.
     if record.disputed {
         object["confidence"] = json!(DISPUTED_CONFIDENCE);
         object["labels"] = json!(DISPUTED_LABELS);
+    }
+    if record.withdrawn {
+        object["revoked"] = json!(true);
     }
     object
 }
@@ -295,6 +306,52 @@ mod tests {
         assert_eq!(indicator["indicator_types"], json!(["malicious-activity"]));
         assert!(indicator.get("confidence").is_none());
         assert!(indicator.get("labels").is_none());
+    }
+
+    /// The one indicator of a record with a file hash, after `change` is applied to it.
+    fn indicator_after(change: impl FnOnce(&mut Record)) -> Value {
+        let mut record = record_with(&format!("[indicators.file]\nsha256 = [\"{}\"]\n", hash()));
+        change(&mut record);
+        let b = bundle(&[record]);
+        of_type(b["objects"].as_array().unwrap(), "indicator")[0].clone()
+    }
+
+    #[test]
+    fn a_withdrawn_record_is_revoked_and_never_classed_as_malicious() {
+        let indicator = indicator_after(|record| {
+            record.withdrawn = true;
+            record.withdrawn_on = Some(crate::date::Date::parse("2026-12-30").unwrap());
+        });
+        assert_eq!(indicator["revoked"], true);
+        assert_eq!(indicator["indicator_types"], json!(["anomalous-activity"]));
+        assert_eq!(indicator["modified"], "2026-12-30T00:00:00.000Z");
+        assert!(indicator.get("confidence").is_none());
+        assert!(indicator.get("labels").is_none());
+    }
+
+    #[test]
+    fn a_withdrawal_older_than_the_last_status_check_keeps_the_later_date() {
+        let indicator = indicator_after(|record| {
+            record.withdrawn = true;
+            record.withdrawn_on = Some(record.date);
+            record.status_checked = crate::date::Date::parse("2026-12-31").unwrap();
+        });
+        assert_eq!(indicator["modified"], "2026-12-31T00:00:00.000Z");
+    }
+
+    #[test]
+    fn a_disputed_record_that_is_not_withdrawn_is_not_revoked() {
+        let indicator = indicator_after(|record| record.disputed = true);
+        assert!(indicator.get("revoked").is_none());
+        assert_eq!(indicator["indicator_types"], json!(["anomalous-activity"]));
+        assert_eq!(indicator["confidence"], 15);
+    }
+
+    #[test]
+    fn a_normal_record_is_neither_revoked_nor_anomalous() {
+        let indicator = indicator_after(|_| {});
+        assert!(indicator.get("revoked").is_none());
+        assert_eq!(indicator["indicator_types"], json!(["malicious-activity"]));
     }
 
     #[test]
