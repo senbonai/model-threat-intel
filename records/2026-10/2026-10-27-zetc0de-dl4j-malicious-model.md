@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The README says the proof of concept artifacts are attached to a vulnerability privately reported through a bug bounty platform. It says the provided model file runs code when the Java loader reads it, and that a standalone load of the shipped file does the same. The repository holds a Java build file, the model file, Java sources and a note on how to build them. Technical details are withheld in the report.
+The card frames the artifacts as a proof of concept for a security vulnerability that was reported privately through huntr.com. It says that loading the provided model file achieves code execution, and it withholds the technical details from the page. The repository is gated, so access requires accepting its conditions. The file list shows a model file and three Java source files, and the card also mentions a Maven build file.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The README says the proof of concept artifacts are attached to a vulnerability p
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.
