@@ -8556,7 +8556,7 @@
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
-      "severity": "critical",
+      "severity": "low",
       "sources": [
         {
           "primary": true,
@@ -17652,7 +17652,7 @@
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
-      "severity": "critical",
+      "severity": "medium",
       "sources": [
         {
           "primary": true,
@@ -17700,7 +17700,7 @@
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
-      "severity": "critical",
+      "severity": "medium",
       "sources": [
         {
           "primary": true,
