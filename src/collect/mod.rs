@@ -4,6 +4,7 @@
 //! merges a day's batch only when the policy in `policy` allows it.
 
 pub mod candidate;
+pub mod clawhub_scan;
 pub mod closed;
 pub mod closed_state;
 pub mod feed;
@@ -58,6 +59,9 @@ impl Skips {
     pub const NO_ADVISORY: &'static str = "the release names no advisory";
     pub const ALREADY_IN_ARCHIVE: &'static str = "already in the archive";
     pub const INVALID: &'static str = "does not pass validation";
+    pub const CLEAN_VERDICT: &'static str = "the source's scan verdict is clean";
+    pub const NOT_YET_SCANNED: &'static str = "ClawHub has not finished scanning the skill";
+    pub const SCAN_FAILED: &'static str = "ClawHub could not scan the skill, so it has no verdict";
     pub const NOT_AGENT_RELATED: &'static str =
         "no agent, skill or model word in the name or summary";
 
@@ -169,6 +173,8 @@ pub struct Options {
     pub today: Date,
     pub github_token: Option<String>,
     pub tickets: Option<PathBuf>,
+    /// The slug file the closed threatwatch wrote; when set, the ClawHub scan verdicts run over it.
+    pub clawhub_slugs: Option<PathBuf>,
 }
 
 /// The printed result: text for the log, and the exit code.
@@ -193,11 +199,25 @@ pub fn load_archive(root: &Path) -> Result<(Taxonomy, validate::Loaded), String>
 }
 
 /// One collection run: every source, then the write, the rebuild and the tickets.
+/// The ClawHub scan verdicts, when a slug file was given. A slug file that cannot be read is a failed
+/// source with its plain reason, never a silent skip; without a slug file the source does not run.
+fn clawhub_run(fetch: &dyn Fetch, options: &Options) -> Option<SourceRun> {
+    let path = options.clawhub_slugs.as_deref()?;
+    Some(match clawhub_scan::read_slug_file(path) {
+        Ok(slugs) => clawhub_scan::collect(fetch, &slugs, options.since),
+        Err(reason) => {
+            let mut failed = SourceRun::new("ClawHub scan verdicts");
+            failed.errors.push(reason);
+            failed
+        }
+    })
+}
+
 pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
     let (taxonomy, loaded) = load_archive(&options.root)?;
     let mut known = Known::from_records(&loaded.records);
     let token = options.github_token.as_deref();
-    let runs = vec![
+    let mut runs = vec![
         github::collect(fetch, token, options.since),
         osv::collect(fetch, options.since),
         feed::collect(fetch, options.since, &taxonomy),
@@ -208,6 +228,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         gated_feed::collect(gated_feed::SOCKET, fetch, options.since),
         vulnerable_mcp::collect(fetch, options.since),
     ];
+    runs.extend(clawhub_run(fetch, options));
 
     let mut duplicates = 0usize;
     let mut accepted: Vec<(Candidate, bool)> = Vec::new();
@@ -506,6 +527,7 @@ mod tests {
             today: Date::parse("2026-12-25").unwrap(),
             github_token: None,
             tickets,
+            clawhub_slugs: None,
         }
     }
 
@@ -938,5 +960,51 @@ mod tests {
         let err = result.unwrap_err();
         assert!(err.contains("would not validate"), "{err}");
         let _ = fs::remove_dir_all(&root);
+    }
+}
+
+#[cfg(test)]
+mod clawhub_wiring_tests {
+    use super::fetch::canned::Canned;
+    use super::*;
+
+    fn options_with(path: Option<PathBuf>) -> Options {
+        Options {
+            root: PathBuf::from("."),
+            since: Date::parse("2000-01-01").unwrap(),
+            today: Date::parse("2026-12-25").unwrap(),
+            github_token: None,
+            tickets: None,
+            clawhub_slugs: path,
+        }
+    }
+
+    #[test]
+    fn without_a_slug_file_the_source_does_not_run() {
+        assert!(clawhub_run(&Canned::new(vec![]), &options_with(None)).is_none());
+    }
+
+    #[test]
+    fn a_slug_file_runs_the_scan_over_its_slugs() {
+        let path = std::env::temp_dir().join(format!("mti-wiring-{}.json", std::process::id()));
+        std::fs::write(
+            &path,
+            r#"{"schema":1,"source":"clawhub-skills","slugs":["open-claw-cash"]}"#,
+        )
+        .unwrap();
+        let body = include_str!("../../tests/fixtures/collect/clawhub-scan.json");
+        let fetch = Canned::new(vec![("https://clawhub.ai/api/v1/skills/", 200, body)]);
+        let run = clawhub_run(&fetch, &options_with(Some(path))).unwrap();
+        assert_eq!(run.leads.len(), 1);
+        assert!(run.errors.is_empty());
+    }
+
+    #[test]
+    fn an_unreadable_slug_file_is_a_failed_source_with_its_reason() {
+        let path = std::env::temp_dir().join("mti-wiring-missing.json");
+        let run = clawhub_run(&Canned::new(vec![]), &options_with(Some(path))).unwrap();
+        assert_eq!(run.name, "ClawHub scan verdicts");
+        assert!(run.errors[0].contains("could not read the ClawHub slug file"));
+        assert!(run.leads.is_empty());
     }
 }
