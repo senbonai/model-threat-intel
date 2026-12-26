@@ -56,7 +56,7 @@ The schema is in `docs/schema.md`. The categories are in `taxonomy/categories.to
 | `dist/index.json` | Every partition file below, with its row count and sha256 |
 | `dist/feed/YYYY-Www.jsonl` | Every record dated in one ISO week, one JSON object per line; a week over 10 MB is split into numbered parts |
 | `dist/csv/YYYY-Www.csv` | One row per record dated in one ISO week, with formula characters neutralised for spreadsheets |
-| `dist/feed-recent.json` | The records from the last 90 days, and the category list with its vendor names |
+| `dist/feed-recent.json` | The records from the last 90 days, with only their id, title, category, date and link |
 | `dist/stats.json` | Counts by kind, category, layer, severity, confidence, harm, status and month |
 | `dist/sources.txt` | Every unique source address, sorted |
 | `docs/withdrawn.md` | Every withdrawn record, with the date it was withdrawn |

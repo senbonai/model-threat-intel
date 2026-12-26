@@ -10,7 +10,7 @@ use std::fs;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
 
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
 use crate::charts;
@@ -252,7 +252,7 @@ pub struct Generator<'a> {
     total: Tally,
     sources: BTreeSet<String>,
     /// The records within [`RECENT_DAYS`] of the latest record seen.
-    window: VecDeque<Record>,
+    window: VecDeque<RecentEntry>,
     /// The counts of each partition, for the charts.
     part_counts: Vec<charts::Counts>,
     /// The largest size of one generated file. A week over it is split into parts.
@@ -355,7 +355,7 @@ impl<'a> Generator<'a> {
             if self.newest.len() > NEWEST {
                 self.newest.pop_front();
             }
-            self.window.push_back(r);
+            self.window.push_back(RecentEntry::of(&r));
             while self.window.front().is_some_and(|old| old.date < cutoff) {
                 self.window.pop_front();
             }
@@ -373,7 +373,7 @@ impl<'a> Generator<'a> {
         for (path, chart) in charts::render(&self.part_counts) {
             self.sink.emit(&path, chart)?;
         }
-        let recent_text = recent(&self.window, newest, self.total.issued, self.taxonomy);
+        let recent_text = recent(&self.window, newest, self.total.issued);
         self.sink.emit("dist/feed-recent.json", recent_text)?;
         self.sink.emit("dist/stats.json", self.total.stats_json())?;
         self.sink
@@ -534,45 +534,56 @@ fn index(total: usize, mut partitions: Vec<Partition>) -> String {
     }))
 }
 
-/// The category list, with the vendor names each category is known by.
-fn categories_json(taxonomy: &Taxonomy) -> Map<String, Value> {
-    let mut categories = Map::new();
-    for category in taxonomy.all() {
-        categories.insert(
-            category.id.clone(),
-            json!({
-                "meaning": category.meaning,
-                "layer": category.layer,
-                "kinds": category.kinds,
-                "automation": category.automation,
-                "severity": category.severity,
-                "severity_note": category.severity_note,
-                "vendors": category.vendors,
-                "mitre_techniques": category.mitre_techniques,
-            }),
-        );
-    }
-    categories
+/// One record as the recent feed lists it: enough to find it, and nothing more.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct RecentEntry {
+    id: String,
+    title: String,
+    category: Vec<String>,
+    date: Date,
+    link: String,
 }
 
-/// The records within [`RECENT_DAYS`] of the newest record, and the category list.
-fn recent(
-    window: &VecDeque<Record>,
-    newest: Option<Date>,
-    issued: Option<Date>,
-    taxonomy: &Taxonomy,
-) -> String {
-    let items: Vec<Value> = window.iter().map(record_json).collect();
-    pretty(&json!({
+impl RecentEntry {
+    fn of(r: &Record) -> Self {
+        RecentEntry {
+            id: r.id.clone(),
+            title: r.title.clone(),
+            category: r.categories.clone(),
+            date: r.date,
+            link: format!("records/{}/{}.md", r.date.month_folder(), r.id),
+        }
+    }
+
+    fn json(&self) -> Value {
+        json!({
+            "id": self.id,
+            "title": self.title,
+            "category": self.category,
+            "date": self.date.to_string(),
+            "link": self.link,
+        })
+    }
+}
+
+/// The records within [`RECENT_DAYS`] of the newest record, with only their id, title,
+/// category, date and link.
+fn recent(window: &VecDeque<RecentEntry>, newest: Option<Date>, issued: Option<Date>) -> String {
+    // One record per line, so the file stays well inside the size limit. Pretty printing
+    // would indent every category list and roughly double the size.
+    let head = json!({
         "schema_version": crate::record::SCHEMA_VERSION,
         "licence": "CC-BY-4.0",
         "window_days": RECENT_DAYS,
         "newest": newest.map(|d| d.to_string()),
-        "count": items.len(),
+        "count": window.len(),
         "issued": issued.map(|d| d.to_string()),
-        "categories": categories_json(taxonomy),
-        "records": items,
-    }))
+    })
+    .to_string();
+    let items: Vec<String> = window.iter().map(|e| e.json().to_string()).collect();
+    // The object without its closing brace, then the records array.
+    let open = &head[..head.len() - 1];
+    format!("{open},\"records\":[\n{}\n]}}\n", items.join(",\n"))
 }
 
 fn pretty(value: &Value) -> String {
@@ -1186,14 +1197,14 @@ mod tests {
         assert_eq!(feed["licence"], "CC-BY-4.0");
         assert_eq!(feed["issued"], "2026-11-27");
         assert_eq!(feed["records"][0]["id"], "2026-11-20-older");
+        let entry = feed["records"][0].as_object().unwrap();
+        let keys: Vec<&str> = entry.keys().map(String::as_str).collect();
+        assert_eq!(keys, ["category", "date", "id", "link", "title"]);
         assert_eq!(
-            feed["categories"]["MT-EXEC-DESERIALISE"]["mitre_techniques"][0],
-            "AML.T0011.000"
+            feed["records"][0]["link"],
+            "records/2026-11/2026-11-20-older.md"
         );
-        assert_eq!(
-            feed["categories"]["MT-EXEC-DESERIALISE"]["vendors"]["jfrog"][0],
-            "PICKLE-MALCODE"
-        );
+        assert!(feed.get("categories").is_none());
     }
 
     #[test]
