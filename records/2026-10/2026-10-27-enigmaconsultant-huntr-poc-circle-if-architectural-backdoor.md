@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for a Circle format model, which the README describes as a trigger conditioned control flow operation that evades model scanners. That is a graph level backdoor rather than code that runs when the file loads, so the record's code on load category is not supported.
+A gated proof of concept for a Circle format model, which the README describes as a trigger conditioned control flow operation that evades model scanners. The control flow sits in the model's graph and changes what the model outputs for a trigger input. It does not run code when the file loads.
 
 ## Sources
 

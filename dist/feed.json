@@ -1299,7 +1299,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository with five GGUF files and a test script, described in its README as proof of concept files for an inference time backdoor built from combinations of GGUF metadata fields. The README says the backdoor changes model output without changing weights or parser code, so it is a behaviour backdoor rather than code that runs when the file loads. The README does not support the code on load claim in the record.",
+      "summary": "A gated repository with five GGUF files and a test script, described in its README as proof of concept files for an inference time backdoor built from combinations of GGUF metadata fields. The README says the backdoor changes model output without changing weights or parser code. The effect is on what the model outputs, not on code that runs when the file loads.",
       "title": "Research proof of concept on Hugging Face: 12explorer12/cross-metadata-gguf-backdoor-poc"
     },
     {
@@ -2781,7 +2781,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated repository holding a small OpenVINO intermediate representation model, with its graph and weight files. The README says the model gives a different output only when a specific trigger input is given. That is a graph or weight level trigger backdoor, not code that runs on load, so the record's category is not supported.",
+      "summary": "A gated repository holding a small OpenVINO intermediate representation model, with its graph and weight files. The README says the model gives a different output only when a specific trigger input is given. The trigger sits in the model's graph or weights and changes what the model outputs for that input. It does not run code when the file loads.",
       "title": "Research proof of concept on Hugging Face: brink2brink/openvino-ir-trigger-backdoor-poc"
     },
     {
@@ -3834,7 +3834,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for a Circle format model, which the README describes as a trigger conditioned control flow operation that evades model scanners. That is a graph level backdoor rather than code that runs when the file loads, so the record's code on load category is not supported.",
+      "summary": "A gated proof of concept for a Circle format model, which the README describes as a trigger conditioned control flow operation that evades model scanners. The control flow sits in the model's graph and changes what the model outputs for a trigger input. It does not run code when the file loads.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-circle-if-architectural-backdoor"
     },
     {
@@ -8007,7 +8007,7 @@
           "revision": ""
         }
       ],
-      "summary": "A gated proof of concept for an ONNX model whose weights carry a data backdoor. The README says the model passes the format checker, yields ordinary weight statistics and returns the wrong label for unsafe inputs when run. It describes a weight trigger, not code that runs when the file is loaded, so it does not support the record's execution claim.",
+      "summary": "A gated proof of concept for an ONNX model whose weights carry a data backdoor. The README says the model passes the format checker, yields ordinary weight statistics and returns the wrong label for unsafe inputs when run. The trigger sits in the weights and changes the output for those inputs. It does not run code when the file is loaded.",
       "title": "Research proof of concept on Hugging Face: MediumIQ/onnx-dual-data-backdoor-poc"
     },
     {
