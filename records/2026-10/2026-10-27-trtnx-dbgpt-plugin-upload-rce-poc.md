@@ -7,7 +7,7 @@ date_precision = "day"
 disclosed = 2026-10-27
 category = ["MT-RUNNER-EXEC"]
 layer = "runner"
-severity = "critical"
+severity = "medium"
 confidence = "B"
 real_harm = "none-known"
 poc = true
@@ -47,3 +47,5 @@ This record covers a proof of concept against DB GPT, an application rather than
 Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README describes a different threat class from the record's category.
 
 Kind and category changed on 2026-12-26 from malicious-model and MT-EXEC-DESERIALISE to runtime-vulnerability and MT-RUNNER-EXEC, under the operator's ruling on the archive's runtime flaw records. The README and the advisory describe a flaw in the application, not in a model file. The advisory names DB-GPT 0.7.0 and gives no fixed release, so the fixed version is left out. The README describes an AST validator bypass, while the advisory describes the uploaded plugin code as unvalidated. Both point at the same upload path, and the record keeps the advisory's identifiers.
+
+Severity changed on 2026-12-26 from critical to medium, to match the rating on the GitHub advisory page for GHSA-qx96-w4vc-fjw9, which is moderate. The archive records moderate as medium.

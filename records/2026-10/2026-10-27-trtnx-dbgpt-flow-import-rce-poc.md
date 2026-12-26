@@ -7,7 +7,7 @@ date_precision = "day"
 disclosed = 2026-10-27
 category = ["MT-RUNNER-EXEC"]
 layer = "runner"
-severity = "critical"
+severity = "medium"
 confidence = "B"
 real_harm = "none-known"
 poc = true
@@ -47,3 +47,5 @@ A proof of concept for DB GPT, an application rather than a model file, is reach
 Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README describes a different threat class from the record's category.
 
 Kind and category changed on 2026-12-26 from malicious-model and MT-EXEC-DESERIALISE to runtime-vulnerability and MT-RUNNER-EXEC, under the operator's ruling on the archive's runtime flaw records. The README and the advisory describe a flaw in the application, not in a model file. The advisory names DB-GPT 0.7.5 and gives no range, so that version is the only one recorded. The advisory also says the vendor did not respond to the disclosure, so the fixed version is left out.
+
+Severity changed on 2026-12-26 from critical to medium, to match the rating on the GitHub advisory page for GHSA-3cpw-pmf6-39xg, which is moderate. The archive records moderate as medium.
