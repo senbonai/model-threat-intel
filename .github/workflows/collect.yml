@@ -32,7 +32,7 @@ jobs:
       (github.event_name == 'schedule' && github.event.schedule == '17 5 * * *') ||
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect')
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: write
       pull-requests: write
@@ -45,8 +45,10 @@ jobs:
           ref: dev
           fetch-depth: 0
       - name: Build the collector
+        timeout-minutes: 10
         run: cargo build --release --locked
       - name: Collect candidates
+        timeout-minutes: 12
         id: collect
         run: |
           set +e
@@ -59,9 +61,10 @@ jobs:
             exit "$code"
           fi
       - name: Gates
+        timeout-minutes: 10
         id: gates
         run: >-
-          tools/collect/run-gates.sh "$RUNNER_TEMP/gate-failed"
+          tools/collect/run-gates.sh collect "$RUNNER_TEMP/gate-failed"
           "$RUNNER_TEMP/collect.txt" "$RUNNER_TEMP/tickets.json"
       - name: Keep what a run that failed its gates wrote
         if: failure() && steps.gates.outputs.gate_failed == 'true'
@@ -72,6 +75,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Open the pull request
+        timeout-minutes: 3
         id: pr
         if: steps.collect.outputs.code == '0' || steps.collect.outputs.code == '3'
         run: |
@@ -119,6 +123,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Merge the batch when the policy allows it
+        timeout-minutes: 2
         if: steps.pr.outputs.changed == 'true' && steps.collect.outputs.code == '0'
         run: |
           set -eu
@@ -146,13 +151,30 @@ jobs:
         run: |
           echo "::error::One or more sources did not answer. Records from the other sources were kept; the log names each failure."
           exit 3
+      - name: Keep what an unfinished run wrote
+        id: keep
+        if: >-
+          (failure() || cancelled()) && steps.gates.outputs.gate_failed != 'true' &&
+          steps.pr.outputs.unpushed != 'true' && !steps.pr.outputs.url
+        timeout-minutes: 3
+        run: >-
+          tools/collect/keep-work.sh "$RUNNER_TEMP/unfinished" origin/dev
+          "$RUNNER_TEMP/collect.txt" "$RUNNER_TEMP/tickets.json"
+      - name: Upload what an unfinished run wrote
+        if: always() && steps.keep.outputs.kept == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unfinished-batch
+          path: ${{ runner.temp }}/unfinished
+          if-no-files-found: error
+          retention-days: 90
 
   recheck:
     if: >-
       (github.event_name == 'schedule' && github.event.schedule == '29 6 * * *') ||
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'recheck')
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 75
     permissions:
       contents: write
       pull-requests: write
@@ -165,16 +187,34 @@ jobs:
           ref: dev
           fetch-depth: 0
       - name: Build the collector
+        timeout-minutes: 10
         run: cargo build --release --locked
       - name: Recheck sources and model repositories
+        timeout-minutes: 45
         run: |
           set -eu
-          target/release/mti recheck --root . > "$RUNNER_TEMP/recheck.txt" 2>&1
+          code=0
+          target/release/mti recheck --root . > "$RUNNER_TEMP/recheck.txt" 2>&1 || code=$?
           cat "$RUNNER_TEMP/recheck.txt"
-          target/release/mti validate
-          target/release/mti build --check
-          tools/infra-gate/check.sh --hashed --tree
+          if [ "$code" -ne 0 ]; then
+            echo "::error::mti recheck failed with exit code $code; see the log above"
+            exit "$code"
+          fi
+      - name: Gates
+        id: gates
+        timeout-minutes: 8
+        run: >-
+          tools/collect/run-gates.sh recheck "$RUNNER_TEMP/gate-failed" "$RUNNER_TEMP/recheck.txt"
+      - name: Keep what a recheck that failed its gates wrote
+        if: failure() && steps.gates.outputs.gate_failed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gate-failed-recheck
+          path: ${{ runner.temp }}/gate-failed
+          if-no-files-found: error
+          retention-days: 90
       - name: Open the pull request when something changed
+        timeout-minutes: 3
         id: pr
         run: |
           set -eu
@@ -204,5 +244,22 @@ jobs:
         with:
           name: unpushed-recheck
           path: ${{ runner.temp }}/unpushed
+          if-no-files-found: error
+          retention-days: 90
+      - name: Keep what an unfinished run wrote
+        id: keep
+        if: >-
+          (failure() || cancelled()) && steps.gates.outputs.gate_failed != 'true' &&
+          steps.pr.outputs.unpushed != 'true'
+        timeout-minutes: 3
+        run: >-
+          tools/collect/keep-work.sh "$RUNNER_TEMP/unfinished" origin/dev
+          "$RUNNER_TEMP/recheck.txt"
+      - name: Upload what an unfinished run wrote
+        if: always() && steps.keep.outputs.kept == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unfinished-recheck
+          path: ${{ runner.temp }}/unfinished
           if-no-files-found: error
           retention-days: 90

@@ -59,3 +59,9 @@ jobs:
         run: tools/collect/push-batch_test.sh
       - name: Collector gate self-test
         run: tools/collect/run-gates_test.sh
+      - name: Unfinished work self-test
+        run: tools/collect/keep-work_test.sh
+      - name: State push self-test
+        run: tools/closed-recheck/push-state_test.sh
+      - name: Scheduled workflow checks
+        run: tools/collect/workflows_test.sh
