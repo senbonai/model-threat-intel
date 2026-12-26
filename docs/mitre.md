@@ -59,7 +59,7 @@ These categories carry `mitre = []`. No MITRE technique describes them well enou
 `mti stix` writes `dist/stix.json`, a STIX 2.1 bundle. `mti stix --check` reports the file when it is out of date. `mti build` does not write it. The bundle holds three kinds of object:
 
 - An `attack-pattern` for each technique in the pinned list. Its external reference names the source `mitre-aml` and the technique id.
-- An `indicator` for each record whose indicators a STIX pattern can match: network addresses, domains, URLs, file SHA-256 and TLSH hashes, the template hash and the uploader. A record with only a pickle fingerprint or only ports gets no indicator, because no pattern can match them. Their values are kept in `x_mti_` properties on any indicator the record does have.
+- An `indicator` for each record whose indicators a STIX pattern can match: network addresses, domains, URLs and the file SHA-256. A record with only ports gets no indicator, because no pattern can match them. Its ports are kept in an `x_mti_ports` property on any indicator the record does have. Fuzzy hashes, fingerprints, template hashes and uploaders are not in the public archive, so they are not in the bundle.
 - A `relationship` of type `indicates` from each indicator to each technique its categories map to, once per technique.
 
 Defanged values are written refanged in the patterns, because a pattern matches only the real value. This is the one file where the archive writes a live form of an indicator. The records and `dist/feed.json` keep the defanged form. Object ids come from the kind and the key, and every timestamp comes from a record or the pin, so the same archive always gives the same bytes.

@@ -112,18 +112,7 @@ fn indicator(record: &Record, found: &Indicators, pattern: &str, id: &str) -> Va
         "valid_from": created,
         "x_mti_record": record.id,
     });
-    let extra: Vec<(&str, Value)> = vec![
-        (
-            "x_mti_pickle_fingerprint",
-            json!(found.file.pickle_fingerprint),
-        ),
-        ("x_mti_ports", json!(found.network.port)),
-        ("x_mti_constructs", json!(found.template.constructs)),
-        (
-            "x_mti_account_created",
-            json!(found.account.created.map(|d| d.to_string())),
-        ),
-    ];
+    let extra: Vec<(&str, Value)> = vec![("x_mti_ports", json!(found.network.port))];
     if let Some(map) = object.as_object_mut() {
         for (key, value) in extra {
             if !is_empty(&value) {
@@ -157,21 +146,6 @@ fn pattern(found: &Indicators) -> Option<String> {
     }
     for hash in &found.file.sha256 {
         clauses.push(format!("file:hashes.'SHA-256' = {}", literal(hash)));
-    }
-    for hash in &found.file.tlsh {
-        clauses.push(format!("file:hashes.TLSH = {}", literal(hash)));
-    }
-    if !found.template.sha256.is_empty() {
-        clauses.push(format!(
-            "file:hashes.'SHA-256' = {}",
-            literal(&found.template.sha256)
-        ));
-    }
-    if !found.account.uploader.is_empty() {
-        clauses.push(format!(
-            "user-account:user_id = {}",
-            literal(&found.account.uploader)
-        ));
     }
     if clauses.is_empty() {
         return None;
@@ -293,9 +267,10 @@ mod tests {
 
     #[test]
     fn an_indicator_is_built_from_a_record_with_matchable_indicators() {
-        let record = record_with(
-            "[indicators.network]\nip = [\"203.0.113[.]7\"]\ndomain = [\"evil[.]example\"]\nurl = [\"hxxps://evil[.]example/loader\"]\nport = [443]\n\n[indicators.account]\nuploader = \"someone\"\n",
-        );
+        let hash = "a".repeat(64);
+        let record = record_with(&format!(
+            "[indicators.network]\nip = [\"203.0.113[.]7\"]\ndomain = [\"evil[.]example\"]\nurl = [\"hxxps://evil[.]example/loader\"]\nport = [443]\n\n[indicators.file]\nsha256 = [\"{hash}\"]\n"
+        ));
         let b = bundle(&[record]);
         let objects = b["objects"].as_array().unwrap();
         let indicators = of_type(objects, "indicator");
@@ -315,7 +290,7 @@ mod tests {
         assert!(pattern.contains(&format!("[ipv4-addr:value = '{bare_ip}']")));
         assert!(pattern.contains("[domain-name:value = 'evil.example']"));
         assert!(pattern.contains("[url:value = 'https://evil.example/loader']"));
-        assert!(pattern.contains("[user-account:user_id = 'someone']"));
+        assert!(pattern.contains(&format!("[file:hashes.'SHA-256' = '{hash}']")));
         assert!(!pattern.contains("[.]"));
         assert!(!pattern.contains("hxxp"));
     }
@@ -345,11 +320,8 @@ mod tests {
 
     #[test]
     fn a_record_with_only_unmatchable_indicators_gets_no_indicator() {
-        let fingerprint = record_with(&format!(
-            "[indicators.file]\npickle_fingerprint = [\"{}\"]\n\n[indicators.network]\nport = [80]\n",
-            "a".repeat(64)
-        ));
-        let b = bundle(&[fingerprint]);
+        let ports_only = record_with("[indicators.network]\nport = [80]\n");
+        let b = bundle(&[ports_only]);
         assert!(of_type(b["objects"].as_array().unwrap(), "indicator").is_empty());
     }
 
@@ -373,17 +345,13 @@ mod tests {
     }
 
     #[test]
-    fn a_file_hash_and_a_template_hash_are_matchable() {
+    fn a_file_sha256_is_matchable() {
         let hash = "b".repeat(64);
-        let record = record_with(&format!(
-            "[indicators.file]\nsha256 = [\"{hash}\"]\ntlsh = [\"{}\"]\n\n[indicators.template]\nsha256 = \"{hash}\"\n",
-            "c".repeat(70)
-        ));
+        let record = record_with(&format!("[indicators.file]\nsha256 = [\"{hash}\"]\n"));
         let b = bundle(&[record]);
         let indicator = of_type(b["objects"].as_array().unwrap(), "indicator")[0].clone();
         let pattern = indicator["pattern"].as_str().unwrap();
-        assert!(pattern.contains("file:hashes.'SHA-256' = 'bbbb"));
-        assert!(pattern.contains("file:hashes.TLSH = 'ccc"));
+        assert_eq!(pattern, format!("[file:hashes.'SHA-256' = '{hash}']"));
     }
 
     #[test]
@@ -392,8 +360,6 @@ mod tests {
         let b = bundle(&[bare]);
         let indicator = of_type(b["objects"].as_array().unwrap(), "indicator")[0].clone();
         assert!(indicator.get("x_mti_ports").is_none());
-        assert!(indicator.get("x_mti_constructs").is_none());
-        assert!(indicator.get("x_mti_account_created").is_none());
     }
 
     #[test]
