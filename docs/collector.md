@@ -68,6 +68,10 @@ A batch of candidates merges automatically only when every condition holds:
 A batch that fails any condition stays open with the `needs-operator` label, and each held record
 gets a ticket (docs/tickets.md). A merged batch is one squash commit, so a revert is one click.
 
+Each run pushes its batch to a branch of its own. If the push fails, the run fails with the reason,
+opens no pull request and keeps the batch as a patch in its `unpushed-batch` artifact, so no record
+is lost.
+
 ## Recheck
 
 Each day the recheck checks one bucket of records. A record's bucket is its id's hash, taken
