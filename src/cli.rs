@@ -13,6 +13,7 @@ use crate::date::Date;
 use crate::stix;
 use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
+use crate::Problem;
 
 pub const USAGE: &str = "usage: mti validate [--root DIR]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
@@ -271,17 +272,25 @@ fn seed_closed_command(args: &SeedArgs, out: &mut dyn Write, err: &mut dyn Write
 }
 
 fn validate_command(root: &Path, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
-    match load(root, err) {
-        Ok((_, loaded, code)) => {
+    let started = Instant::now();
+    let taxonomy = match Taxonomy::load(&root.join(TAXONOMY_PATH)) {
+        Ok(taxonomy) => taxonomy,
+        Err(reason) => return say(err, &format!("error: {reason}"), 1),
+    };
+    match validate::scan(root, &taxonomy) {
+        Ok(scanned) => {
+            let code = report_problems(
+                err,
+                &scanned.problems,
+                scanned.count,
+                started.elapsed().as_millis(),
+            );
             if code != 0 {
                 return code;
             }
             say(
                 out,
-                &format!(
-                    "Checked {} records: no problems found.",
-                    loaded.records.len()
-                ),
+                &format!("Checked {} records: no problems found.", scanned.count),
                 0,
             )
         }
@@ -444,20 +453,29 @@ fn load(root: &Path, err: &mut dyn Write) -> Result<(Taxonomy, Loaded, i32), Str
     let started = Instant::now();
     let taxonomy = Taxonomy::load(&root.join(TAXONOMY_PATH))?;
     let loaded = validate::load(root, &taxonomy)?;
-    let checked = started.elapsed().as_millis();
-    if loaded.problems.is_empty() {
-        return Ok((taxonomy, loaded, 0));
+    let code = report_problems(
+        err,
+        &loaded.problems,
+        loaded.records.len(),
+        started.elapsed().as_millis(),
+    );
+    Ok((taxonomy, loaded, code))
+}
+
+/// Prints every problem and a summary line. Returns 0 when there are none, and 1 otherwise.
+fn report_problems(err: &mut dyn Write, problems: &[Problem], count: usize, checked: u128) -> i32 {
+    if problems.is_empty() {
+        return 0;
     }
-    for problem in &loaded.problems {
+    for problem in problems {
         say(err, &format!("error: {problem}"), 0);
     }
     let text = format!(
-        "{} problems found in {} records (checked in {checked} ms). Fix them and run again.",
-        loaded.problems.len(),
-        loaded.records.len()
+        "{} problems found in {count} records (checked in {checked} ms). Fix them and run again.",
+        problems.len()
     );
     say(err, &text, 0);
-    Ok((taxonomy, loaded, 1))
+    1
 }
 
 /// Writes one line and returns `code`. A failed write turns a success into

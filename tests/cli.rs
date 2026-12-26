@@ -178,3 +178,29 @@ fn the_shipped_archive_is_valid_and_its_outputs_are_current() {
     let stix = mti(&["stix", "--root", root, "--check"]);
     assert_eq!(code(&stix), 0, "{}", stderr(&stix));
 }
+
+/// The bytes of every file in `dist/` and the README, keyed by path, as the build leaves them.
+fn generated(dir: &Path) -> std::collections::BTreeMap<String, Vec<u8>> {
+    let mut files = std::collections::BTreeMap::new();
+    for entry in fs::read_dir(dir.join("dist")).unwrap() {
+        let path = entry.unwrap().path();
+        let key = format!("dist/{}", path.file_name().unwrap().to_string_lossy());
+        files.insert(key, fs::read(&path).unwrap());
+    }
+    files.insert("README.md".into(), fs::read(dir.join("README.md")).unwrap());
+    files
+}
+
+#[test]
+fn two_builds_of_the_same_records_are_byte_identical() {
+    let dir = archive("twice", &[("2026-11/2026-11-27-example.md", GOOD)]);
+    let root = root_arg(&dir);
+    let first_build = mti(&["build", "--root", &root]);
+    assert_eq!(code(&first_build), 0, "{}", stderr(&first_build));
+    let first = generated(&dir);
+    assert!(first.contains_key("dist/feed.json"));
+    let second_build = mti(&["build", "--root", &root]);
+    assert_eq!(code(&second_build), 0, "{}", stderr(&second_build));
+    assert_eq!(generated(&dir), first);
+    fs::remove_dir_all(&dir).unwrap();
+}
