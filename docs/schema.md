@@ -113,14 +113,25 @@ Every network indicator is defanged, so a reader cannot click it or resolve it b
 
 The files in `dist/` are a public contract. Their layout is:
 
-- `dist/feed/YYYY-MM.jsonl` holds every record dated in that month, one JSON object per line, in date then id order. Each object has the fields of the record, the `summary` and the `indicators` object or `null`, as described above.
-- `dist/csv/YYYY-MM.csv` holds the same records as spreadsheet rows, under a header line.
-- `dist/feed-recent.json` holds the records dated within 90 days of the newest record, with `newest`, `window_days`, `count` and the category list.
-- `dist/index.json` lists every partition file with its row count and sha256, and the total record count. A consumer can check any partition against its entry. Each feed partition also carries a `counts` object: its categories, `reported_by_us`, `status`, `time_to_report` (days from `first_seen` to `disclosed`, in the buckets `0`, `1-7`, `8-30`, `31-90` and `over-90`) and `withdrawn`. Adding the counts of every feed partition gives the archive's totals.
+- `dist/feed/YYYY-Www.jsonl` holds every record dated in one ISO week (Monday to Sunday), one JSON object per line, in date then id order. `YYYY` is the ISO year of the week, so the first days of January can belong to the last week of the year before. Each object has the fields of the record, the `summary` and the `indicators` object or `null`, as described above.
+- `dist/csv/YYYY-Www.csv` holds the same records as spreadsheet rows, under a header line.
+- A week whose files would pass 10 MB is split into numbered parts: `dist/feed/YYYY-Www-1.jsonl`, `dist/feed/YYYY-Www-2.jsonl` and so on, with the same numbers under `dist/csv/`. A part holds consecutive records in date then id order, and its feed and CSV files cover the same records. A week that fits in one file has no number.
+- `dist/feed-recent.json` holds the records dated within 90 days of the newest record. Its top level has `schema_version`, `licence`, `window_days`, `newest`, `issued`, `count` and `records`. Each entry in `records` has only `id`, `title`, `category` (the list of category ids), `date` and `link`, which is the path of the record file from the archive root. The file has one record per line.
+- `dist/index.json` lists every partition file with its `week` (such as `2026-W52`), its row count and its sha256, and the total record count. An entry for a split week also carries `part` and `parts`. A consumer can check any partition against its entry. Each feed partition also carries a `counts` object: its categories, `reported_by_us`, `status`, `time_to_report` (days from `first_seen` to `disclosed`, in the buckets `0`, `1-7`, `8-30`, `31-90` and `over-90`), `withdrawn`, and `months`. `months` gives the `rows`, `reported_by_us` and `withdrawn` totals for each calendar month of the partition's records, so a week that straddles a month end still gives each month its own count. Adding the counts of every feed partition gives the archive's totals, and adding its `months` gives the totals per month.
 - `dist/charts/` holds up to six charts, each as a light and a dark SVG (`<name>-light.svg` and `<name>-dark.svg`): `records-by-month`, `categories`, `reported-by-us`, `still-up`, `time-to-report` and `withdrawn`. They are drawn from the partition counts, and the README shows them. A chart whose values are all zero is left out, with its README entry, until there is something to show.
 - `dist/stats.json` and `dist/sources.txt` count and list the whole archive.
 
-A month with no records has no files. Nothing else belongs in `dist/feed/` or `dist/csv/`, and the build removes any other file it finds there. No generated file may pass 10 MB, and the build refuses to write one that does.
+A week with no records has no files. Nothing else belongs in `dist/feed/` or `dist/csv/`, and the build removes any other file it finds there. No generated file may pass 10 MB. A week over the limit is split into parts, and the build refuses to write a file that is still too large.
+
+## Migration from monthly to weekly partitions
+
+Earlier builds wrote one feed file and one CSV file per calendar month, `dist/feed/YYYY-MM.jsonl` and `dist/csv/YYYY-MM.csv`. The weekly layout replaces them.
+
+- Run `mti build` once. It writes the weekly files and removes the monthly ones, which it treats as stale. No record needs an edit.
+- No weekly file has a monthly name, so a link or script that opened `dist/feed/2026-11.jsonl` must now open the weeks that fall in November. `dist/index.json` lists each file with its `week`, and each feed entry's `counts.months` gives the month totals.
+- Each record still appears in exactly one feed file, so a consumer that reads every feed file still gets every record once.
+- `dist/feed-recent.json` no longer carries the `categories` object, which is the taxonomy and lives in `taxonomy/categories.toml`. Each record in it has only the five fields listed above. Read the full record from its `link` for the rest.
+- `counts` gains `months`. A consumer that reads `counts` for the archive totals needs no change.
 
 ## Migration from version 3 to version 4
 

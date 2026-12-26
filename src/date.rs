@@ -53,6 +53,23 @@ impl Date {
         format!("{:04}-{:02}", self.year, self.month)
     }
 
+    /// The ISO week that holds this day, as its week-based year and week number. A week
+    /// starts on a Monday, and week 1 is the one with the year's first Thursday, so the
+    /// week-based year can differ from the calendar year at either end of a year.
+    pub fn iso_week(&self) -> (i32, u32) {
+        let days = self.days_since_epoch();
+        // 1970-01-01 was a Thursday, so this is 0 for a Monday up to 6 for a Sunday.
+        let from_monday = (days + 3).rem_euclid(7);
+        let thursday = Date::from_days_since_epoch(days - from_monday + 3);
+        let jan1 = Date {
+            year: thursday.year,
+            month: 1,
+            day: 1,
+        };
+        let week = (thursday.days_since_epoch() - jan1.days_since_epoch()) / 7 + 1;
+        (thursday.year, week as u32)
+    }
+
     /// Days since 1970-01-01 (proleptic Gregorian, negative before it).
     pub fn days_since_epoch(&self) -> i64 {
         let y = i64::from(self.year) - i64::from(self.month <= 2);
@@ -147,6 +164,17 @@ fn days_in_month(year: i32, month: u8) -> u8 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn iso_weeks_follow_the_thursday_rule_at_the_year_ends() {
+        let week = |text: &str| Date::parse(text).unwrap().iso_week();
+        assert_eq!(week("2026-01-01"), (2026, 1));
+        assert_eq!(week("2024-12-30"), (2025, 1));
+        assert_eq!(week("2026-12-28"), (2026, 53));
+        assert_eq!(week("2027-01-03"), (2026, 53));
+        assert_eq!(week("2027-01-04"), (2027, 1));
+        assert_eq!(week("2026-12-26"), (2026, 52));
+    }
 
     #[test]
     fn parses_a_real_day() {

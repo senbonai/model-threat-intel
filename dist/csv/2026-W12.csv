@@ -1,0 +1,2 @@
+id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources
+"2026-03-18-llama-cpp-gguf-tensor-size-overflow","runtime-vulnerability","2026-03-18","Heap buffer overflow from an integer overflow in GGUF tensor sizes (llama.cpp)","MT-RUNNER-EXEC","runner","high","A","unknown","false","unknown","2026-12-25","","https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-96jg-mvhq-q7q7"

@@ -48,14 +48,17 @@ pub struct Counts {
     pub time_to_report: [usize; 5],
     /// Records that are withdrawn.
     pub withdrawn: usize,
+    /// The same totals split by the calendar month of each record's date. A week can straddle
+    /// two months, so the charts sum these rather than the partitions.
+    pub months: BTreeMap<String, MonthCounts>,
 }
 
-/// One partition as the charts see it: its file month, its row count and its counts.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Month {
-    pub month: String,
+/// The totals for one calendar month, summed over every partition whose records fall in it.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct MonthCounts {
     pub rows: usize,
-    pub counts: Counts,
+    pub reported_by_us: usize,
+    pub withdrawn: usize,
 }
 
 impl Counts {
@@ -65,6 +68,11 @@ impl Counts {
     pub fn from_records(records: &[&Record]) -> Result<Counts, String> {
         let mut counts = Counts::default();
         for record in records {
+            let month = counts.months.entry(record.date.month_folder()).or_default();
+            month.rows += 1;
+            month.withdrawn += usize::from(record.withdrawn);
+            month.reported_by_us +=
+                usize::from(record.sources.iter().any(|s| s.publisher == FIRST_PARTY));
             for category in &record.categories {
                 *counts.categories.entry(category.clone()).or_insert(0) += 1;
             }
@@ -102,6 +110,12 @@ impl Counts {
         for (total, count) in self.time_to_report.iter_mut().zip(other.time_to_report) {
             *total += count;
         }
+        for (month, counts) in &other.months {
+            let total = self.months.entry(month.clone()).or_default();
+            total.rows += counts.rows;
+            total.reported_by_us += counts.reported_by_us;
+            total.withdrawn += counts.withdrawn;
+        }
     }
 
     /// The counts as they are written into `dist/index.json`.
@@ -110,12 +124,20 @@ impl Counts {
         for ((key, _), count) in BUCKETS.iter().zip(self.time_to_report) {
             time.insert((*key).to_string(), json!(count));
         }
+        let mut months = Map::new();
+        for (month, counts) in &self.months {
+            months.insert(
+                month.clone(),
+                json!({"rows": counts.rows, "reported_by_us": counts.reported_by_us, "withdrawn": counts.withdrawn}),
+            );
+        }
         json!({
             "categories": self.categories,
             "reported_by_us": self.reported_by_us,
             "status": self.status,
             "time_to_report": time,
             "withdrawn": self.withdrawn,
+            "months": months,
         })
     }
 }
@@ -146,14 +168,14 @@ pub enum Chart {
 }
 
 /// The charts, as `(file name, chart)`, in the order they are written.
-pub fn charts(months: &[Month]) -> Vec<(&'static str, Chart)> {
+pub fn charts(parts: &[Counts]) -> Vec<(&'static str, Chart)> {
     let mut total = Counts::default();
-    for month in months {
-        total.merge(&month.counts);
+    for part in parts {
+        total.merge(part);
     }
-    let labels: Vec<String> = months.iter().map(|m| m.month.clone()).collect();
-    let per_month = |pick: fn(&Counts) -> usize| -> Vec<usize> {
-        months.iter().map(|m| pick(&m.counts)).collect()
+    let labels: Vec<String> = total.months.keys().cloned().collect();
+    let per_month = |pick: fn(&MonthCounts) -> usize| -> Vec<usize> {
+        total.months.values().map(pick).collect()
     };
 
     let mut categories: Vec<(String, usize)> = total
@@ -185,7 +207,7 @@ pub fn charts(months: &[Month]) -> Vec<(&'static str, Chart)> {
             Chart::Columns {
                 title: "Records by month",
                 labels: labels.clone(),
-                values: months.iter().map(|m| m.rows).collect(),
+                values: per_month(|c| c.rows),
             },
         ),
         (
@@ -239,22 +261,22 @@ impl Chart {
 }
 
 /// The charts that have something to show, in the order they are written.
-fn charts_with_data(months: &[Month]) -> impl Iterator<Item = (&'static str, Chart)> {
-    charts(months)
+fn charts_with_data(parts: &[Counts]) -> impl Iterator<Item = (&'static str, Chart)> {
+    charts(parts)
         .into_iter()
         .filter(|(_, chart)| chart.has_data())
 }
 
 /// The names of the charts that [`render`] draws.
-pub fn shown(months: &[Month]) -> Vec<&'static str> {
-    charts_with_data(months).map(|(name, _)| name).collect()
+pub fn shown(parts: &[Counts]) -> Vec<&'static str> {
+    charts_with_data(parts).map(|(name, _)| name).collect()
 }
 
 /// Every chart with a value above zero, as `dist/charts/<name>-light.svg` and
 /// `-dark.svg`, keyed by path relative to the archive root.
-pub fn render(months: &[Month]) -> BTreeMap<String, String> {
+pub fn render(parts: &[Counts]) -> BTreeMap<String, String> {
     let mut files = BTreeMap::new();
-    for (name, chart) in charts_with_data(months) {
+    for (name, chart) in charts_with_data(parts) {
         for palette in [LIGHT, DARK] {
             files.insert(
                 format!("dist/charts/{name}-{}.svg", palette.variant),
@@ -451,12 +473,16 @@ mod tests {
         .unwrap()
     }
 
-    fn month(name: &str, rows: usize, counts: Counts) -> Month {
-        Month {
-            month: name.into(),
-            rows,
-            counts,
-        }
+    fn month(name: &str, rows: usize, counts: Counts) -> Counts {
+        let mut counts = counts;
+        counts.months.insert(
+            name.into(),
+            MonthCounts {
+                rows,
+                ..MonthCounts::default()
+            },
+        );
+        counts
     }
 
     #[test]
@@ -585,12 +611,20 @@ mod tests {
             status: BTreeMap::from([("live".to_string(), 1)]),
             time_to_report: [0, 1, 0, 0, 0],
             withdrawn: 1,
+            months: BTreeMap::from([(
+                "2026-11".to_string(),
+                MonthCounts {
+                    rows: 3,
+                    reported_by_us: 1,
+                    withdrawn: 1,
+                },
+            )]),
         }
     }
 
     #[test]
     fn render_writes_a_light_and_a_dark_file_for_each_chart_with_data() {
-        let months = [month("2026-11", 3, every_axis())];
+        let months = [every_axis()];
         let files = render(&months);
         assert_eq!(files.len(), 12);
         let names = [
