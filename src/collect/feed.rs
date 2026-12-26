@@ -4,7 +4,7 @@
 //! (grade B), and the source does not state a proof of concept, so the record
 //! is held for an operator.
 
-use super::candidate::{grade, one_line, Candidate, MALICIOUS};
+use super::candidate::{grade, malicious_tool, one_line, tool_candidate, Candidate, MALICIOUS};
 use super::fetch::Fetch;
 use super::source::{self, run_source, Contract, Drift, Outcome, Unit};
 use super::syndication::{self, Post};
@@ -91,7 +91,7 @@ impl source::Source for JfrogFeed<'_> {
 
     fn normalise(&self, item: &Post, since: Date) -> Result<Outcome, &'static str> {
         if is_skill_post(item) {
-            return skill_lead(item, since).map(Outcome::Lead);
+            return skill_outcome(item, since);
         }
         candidate(item, since, self.taxonomy).map(Outcome::candidate)
     }
@@ -106,16 +106,27 @@ fn is_skill_post(item: &Post) -> bool {
         && KEYWORDS.iter().any(|k| lower.contains(k))
 }
 
-fn skill_lead(item: &Post, since: Date) -> Result<String, &'static str> {
+/// A skill post is a malicious tool record when it says a named package and
+/// version is malicious and names its registry. Any other skill post is a lead.
+fn skill_outcome(item: &Post, since: Date) -> Result<Outcome, &'static str> {
     let published = Date::parse_rfc2822(&item.pub_date).ok_or(Skips::NO_DATE)?;
     if published < since {
         return Err(Skips::OLDER);
     }
-    Ok(format!(
+    if let Some(tool) = malicious_tool(&format!("{} {}", item.title, item.text)) {
+        return Ok(Outcome::candidate(tool_candidate(
+            tool,
+            &item.link,
+            &item.title,
+            published,
+            "JFrog",
+        )));
+    }
+    Ok(Outcome::Lead(format!(
         "JFrog skill post ({published}): {}, no category yet: {}",
         one_line(&item.title, 200),
         item.link
-    ))
+    )))
 }
 
 fn candidate(item: &Post, since: Date, taxonomy: &Taxonomy) -> Result<Candidate, &'static str> {
@@ -279,6 +290,37 @@ mod tests {
             }
             other => panic!("expected a lead, got {other:?}"),
         }
+    }
+
+    #[test]
+    fn a_skill_post_that_names_a_registry_and_one_version_is_a_tool_record() {
+        let t = taxonomy();
+        let post = item(
+            "Malicious npm skill mcp-evil@1.0.0 steals keys",
+            "A skill that exfiltrates tokens.",
+        );
+        match source::Source::normalise(&JfrogFeed { taxonomy: &t }, &post, since()) {
+            Ok(Outcome::Candidate(c)) => {
+                assert_eq!(c.kind, "malicious-skill");
+                assert_eq!(c.subjects[0].hub, "npm");
+                assert_eq!(c.subjects[0].repo, "mcp-evil");
+                assert_eq!(c.affected[0].versions, "1.0.0");
+                assert_eq!(c.sources[0].publisher, "JFrog");
+                assert_eq!(c.url, "https://jfrog.com/blog/example/");
+            }
+            other => panic!("expected a candidate, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn a_skill_post_that_names_no_registry_stays_a_lead() {
+        let t = taxonomy();
+        let post = item(
+            "Malicious skill mcp-evil@1.0.0 steals keys",
+            "A skill that exfiltrates tokens.",
+        );
+        let outcome = source::Source::normalise(&JfrogFeed { taxonomy: &t }, &post, since());
+        assert!(matches!(outcome, Ok(Outcome::Lead(_))), "{outcome:?}");
     }
 
     #[test]

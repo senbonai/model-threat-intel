@@ -1082,7 +1082,7 @@ mod tests {
         });
         let files = render(&records, &taxonomy(), README).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
-        assert_eq!(recent["schema_version"], 3);
+        assert_eq!(recent["schema_version"], 4);
         let lines: Vec<Value> = files["dist/feed/2026-11.jsonl"]
             .lines()
             .map(|line| serde_json::from_str(line).unwrap())

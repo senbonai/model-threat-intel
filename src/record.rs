@@ -12,7 +12,7 @@ use crate::indicators::{self, Indicators};
 
 /// The newest record schema. A record without `schema_version` is version 1,
 /// which is what every record written before the indicators block uses.
-pub const SCHEMA_VERSION: u32 = 3;
+pub const SCHEMA_VERSION: u32 = 4;
 
 /// A file hash a subject is known by.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -69,7 +69,7 @@ Three to five plain sentences. No payload text.
 | `first_seen` | Optional. When our own scanners first saw the subject, as a UTC time to the second, written `2026-12-26T10:00:00Z`. It cannot be later than `status_checked`. |
 | `withdrawn` | Optional. `true` when a record was published in error and is withdrawn. Left out means `false`. See the withdrawal section. |
 | `withdrawn_on` | Optional. The date the record was withdrawn. It cannot come before `date`, and it is required when `withdrawn` is `true`. |
-| `schema_version` | Optional. `1` when left out, `2` for a record with an `[indicators]` table, `3` for a record with an `[evidence]` table or a withdrawal. The newest version is `3`. |
+| `schema_version` | Optional. `1` when left out, `2` for a record with an `[indicators]` table, `3` for a record with an `[evidence]` table or a withdrawal, `4` for the `MT-TOOL-MALICIOUS` category. The newest version is `4`. |
 
 ## Tables
 
@@ -122,6 +122,12 @@ The files in `dist/` are a public contract. Their layout is:
 
 A month with no records has no files. Nothing else belongs in `dist/feed/` or `dist/csv/`, and the build removes any other file it finds there. No generated file may pass 10 MB, and the build refuses to write one that does.
 
+## Migration from version 3 to version 4
+
+Version 4 adds the `MT-TOOL-MALICIOUS` category, for an agent skill, MCP server or plugin that is malicious as published. It adds no field, and every version 1 to 3 record stays valid without any edit.
+
+- `dist/index.json` and `dist/feed-recent.json` move to `schema_version` 4. Each record in the feeds still gives its own `schema_version`.
+
 ## Migration from version 2 to version 3
 
 Version 3 adds the `malicious-skill` kind, the `MT-SKILL-*` and `MT-MCP-*` categories, `MT-WEIGHT-BACKDOOR`, the optional `[evidence]` table, and the optional `withdrawn` and `withdrawn_on` fields. Every version 1 and version 2 record stays valid without any edit.
@@ -139,7 +145,7 @@ Version 1 is every record written before this change. Those records have no `sch
 
 ## Skills
 
-A `malicious-skill` record describes an agent skill or an MCP server that does harm: instructions that hide directives, a bundled loader, a download and run step, or a tool that changes after review. Its categories are `MT-SKILL-EXEC`, `MT-SKILL-INJECT`, `MT-SKILL-EXFIL`, `MT-SKILL-EVASION`, `MT-MCP-POISON` and `MT-MCP-RUGPULL`. The MCP categories use the `malicious-skill` kind for now. The skill is a `[[subjects]]` entry, with its marketplace or repository as `hub` and `repo`, and its files as `files`.
+A `malicious-skill` record describes an agent skill or an MCP server that does harm: instructions that hide directives, a bundled loader, a download and run step, or a tool that changes after review. Its categories are `MT-SKILL-EXEC`, `MT-SKILL-INJECT`, `MT-SKILL-EXFIL`, `MT-SKILL-EVASION`, `MT-MCP-POISON` and `MT-MCP-RUGPULL`. The MCP categories use the `malicious-skill` kind for now. `MT-TOOL-MALICIOUS` covers a whole tool that is malicious from its first release, where `MT-SUPPLY-COMPROMISED` is a genuine tool later taken over. The skill is a `[[subjects]]` entry, with its marketplace or repository as `hub` and `repo`, and its files as `files`.
 
 ## Evidence
 

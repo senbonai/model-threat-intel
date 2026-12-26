@@ -53,6 +53,7 @@ The table lists every category that maps to at least one technique, with the nam
 | MT-MCP-POISON | AML.T0010.005 Supply Chain Compromise: AI Agent Tool |
 | MT-MCP-RUGPULL | AML.T0010.005 Supply Chain Compromise: AI Agent Tool |
 | MT-WEIGHT-BACKDOOR | AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights |
+| MT-TOOL-MALICIOUS | AML.T0010.005 Supply Chain Compromise: AI Agent Tool |
 
 ## Remapped categories
 

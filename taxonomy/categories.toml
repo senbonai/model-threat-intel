@@ -399,6 +399,20 @@ protectai = []
 others = []
 
 [[category]]
+id = "MT-TOOL-MALICIOUS"
+meaning = "An agent skill, MCP server or plugin that is malicious as published, from its first release, where MT-SUPPLY-COMPROMISED is a genuine tool later taken over"
+layer = "other"
+kinds = ["malicious-skill"]
+automation = "intel"
+severity = "high"
+mitre_techniques = ["AML.T0010.005"]
+[category.vendors]
+jfrog = []
+modelscan = []
+protectai = []
+others = ["OSV malicious packages"]
+
+[[category]]
 id = "MT-WEIGHT-BACKDOOR"
 meaning = "Model weights are altered so that a trigger in the input changes the output"
 layer = "weights"
