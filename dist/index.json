@@ -103,12 +103,13 @@
         "categories": {
           "MT-ARCHIVE-TRAVERSAL": 1,
           "MT-EVASION-MALFORMED": 8,
-          "MT-EXEC-DESERIALISE": 414,
+          "MT-EXEC-DESERIALISE": 410,
           "MT-GRAPH-BACKDOOR": 41,
           "MT-LAYER-CODE": 13,
-          "MT-LOADER-CODE": 8,
+          "MT-LOADER-CODE": 10,
           "MT-RUNNER-EXEC": 5,
-          "MT-TEMPLATE-EXEC": 1,
+          "MT-SUSPICIOUS-STRINGS": 1,
+          "MT-TEMPLATE-EXEC": 2,
           "MT-TEMPLATE-INJECT": 2
         },
         "reported_by_us": 0,
@@ -123,7 +124,7 @@
           "8-30": 0,
           "over-90": 0
         },
-        "withdrawn": 0
+        "withdrawn": 2
       },
       "file": "feed/2026-10.jsonl",
       "rows": 493,
