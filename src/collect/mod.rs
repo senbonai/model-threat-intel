@@ -25,6 +25,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use serde::Serialize;
 use serde_json::{json, Value};
 
 use crate::build;
@@ -280,10 +281,9 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         "tickets": tickets,
         "drift": drift,
     });
+    let tickets_text = tickets_json(&document)?;
     if let Some(path) = &options.tickets {
-        let text = serde_json::to_string_pretty(&document)
-            .map_err(|e| format!("cannot write the tickets: {e}"))?;
-        fs::write(path, text + "\n")
+        fs::write(path, format!("{tickets_text}\n"))
             .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
     }
 
@@ -296,6 +296,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         &invalid,
         generated,
         &document,
+        &tickets_text,
         failed,
         corrected.len(),
     );
@@ -323,6 +324,11 @@ fn drift_tickets(runs: &[SourceRun]) -> Vec<Value> {
         .collect()
 }
 
+/// The tickets document as indented JSON, or the reason it cannot be written.
+fn tickets_json<T: Serialize>(document: &T) -> Result<String, String> {
+    serde_json::to_string_pretty(document).map_err(|e| format!("cannot write the tickets: {e}"))
+}
+
 #[allow(clippy::too_many_arguments)]
 fn summary(
     options: &Options,
@@ -332,6 +338,7 @@ fn summary(
     invalid: &[(String, String)],
     generated: usize,
     document: &Value,
+    tickets_text: &str,
     failed: usize,
     corrected: usize,
 ) -> String {
@@ -393,7 +400,7 @@ fn summary(
         lines.push(format!("{failed} source failure(s); the exit code is 3"));
     }
     lines.push("ticket summary:".into());
-    lines.push(serde_json::to_string_pretty(document).unwrap_or_default());
+    lines.push(tickets_text.to_string());
     lines.join("\n")
 }
 
@@ -615,6 +622,15 @@ mod tests {
             ("https://api.osv.dev/", 200, osv_t),
             ("https://jfrog.com/blog/feed/", 200, feed),
         ])
+    }
+
+    #[test]
+    fn tickets_that_cannot_be_written_are_an_error_with_its_reason() {
+        let unwritable = std::collections::BTreeMap::from([(vec![1u8], 1u8)]);
+        let error = tickets_json(&unwritable).unwrap_err();
+        assert!(error.starts_with("cannot write the tickets: "), "{error}");
+        assert!(error.contains("key must be a string"), "{error}");
+        assert_eq!(tickets_json(&[1u8]).unwrap(), "[\n  1\n]");
     }
 
     #[test]
