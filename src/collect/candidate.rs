@@ -7,6 +7,9 @@ use crate::record::{Affected, Source, Subject};
 
 pub const RUNTIME: &str = "runtime-vulnerability";
 pub const MALICIOUS: &str = "malicious-model";
+pub const SKILL: &str = "malicious-skill";
+/// A tool (skill, MCP server or plugin) that is malicious from its first release.
+pub const TOOL: &str = "MT-TOOL-MALICIOUS";
 
 /// One record the collector proposes.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -249,6 +252,117 @@ impl Candidate {
     }
 }
 
+/// A package and the version a source names as malicious.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NamedTool {
+    /// The registry the package is published to, as the record names it (`npm`, `pypi`).
+    pub hub: String,
+    pub package: String,
+    pub version: String,
+}
+
+/// The one package and version a text names, written `name@version`. A text that
+/// names no pair, or more than one distinct pair, gives `None`, because the
+/// source does not say which package the tool is.
+pub fn named_package_version(text: &str) -> Option<(String, String)> {
+    let mut found: Vec<(String, String)> = Vec::new();
+    for token in text.split(|c: char| c.is_whitespace() || "\"'()<>[]{},;".contains(c)) {
+        let token = token.trim_end_matches(['.', ':', '!', '?']);
+        let Some((name, version)) = token.rsplit_once('@') else {
+            continue;
+        };
+        if !is_package_name(name) || !is_version(version) {
+            continue;
+        }
+        let pair = (name.to_string(), version.to_string());
+        if !found.contains(&pair) {
+            found.push(pair);
+        }
+    }
+    if found.len() == 1 {
+        found.pop()
+    } else {
+        None
+    }
+}
+
+/// The one package and version a text names as malicious. The text has to say the
+/// package is malicious, malware or a backdoor: a write-up of a flaw that names a
+/// version is a vulnerability, not a malicious tool, so it gives `None`.
+pub fn malicious_package_version(text: &str) -> Option<(String, String)> {
+    let lower = text.to_ascii_lowercase();
+    if lower.contains("malicious") || lower.contains("malware") || lower.contains("backdoor") {
+        named_package_version(text)
+    } else {
+        None
+    }
+}
+
+/// A package name: letters, digits and the separators registries allow, with a letter in it.
+fn is_package_name(name: &str) -> bool {
+    !name.is_empty()
+        && name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "-_./@".contains(c))
+        && name.chars().any(|c| c.is_ascii_alphabetic())
+}
+
+/// A plain three part version such as `1.2.3`.
+fn is_version(version: &str) -> bool {
+    let parts: Vec<&str> = version.split('.').collect();
+    parts.len() == 3
+        && parts
+            .iter()
+            .all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// The candidate for a tool a source names with its version. The source is the
+/// publisher's own write-up or the advisory itself, so the record is graded B.
+pub fn tool_candidate(
+    tool: NamedTool,
+    url: &str,
+    title: &str,
+    date: Date,
+    publisher: &str,
+) -> Candidate {
+    Candidate {
+        kind: SKILL,
+        url: url.to_string(),
+        title: one_line(title, 200),
+        date,
+        categories: vec![TOOL.to_string()],
+        layer: "other".to_string(),
+        severity: "high".to_string(),
+        confidence: grade(true, false),
+        poc: false,
+        disputed: false,
+        subjects: vec![Subject {
+            hub: tool.hub,
+            repo: tool.package.clone(),
+            revision: String::new(),
+            files: Vec::new(),
+        }],
+        affected: vec![Affected {
+            product: tool.package.clone(),
+            versions: tool.version.clone(),
+            fixed: String::new(),
+            ids: Vec::new(),
+        }],
+        sources: vec![Source {
+            url: url.to_string(),
+            publisher: publisher.to_string(),
+            published: date,
+            primary: true,
+        }],
+        summary: format!(
+            "{publisher} names the package {} at version {} as malicious.",
+            tool.package, tool.version
+        ),
+        advisory_ids: Vec::new(),
+        defaulted: Vec::new(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -411,6 +525,89 @@ mod tests {
             assert!(!text.contains("analyst"), "grade {grade}");
             assert!(!text.contains("ticket"), "grade {grade}");
         }
+    }
+
+    #[test]
+    fn a_name_and_version_pair_is_read_when_it_is_the_only_one() {
+        assert_eq!(
+            named_package_version("New pyxcp@1.2.3 build, see the notes."),
+            Some(("pyxcp".into(), "1.2.3".into()))
+        );
+        assert_eq!(
+            named_package_version("Scoped @scope/mcp-tool@2.0.10 is bad"),
+            Some(("@scope/mcp-tool".into(), "2.0.10".into()))
+        );
+        assert_eq!(
+            named_package_version("mcp-x@1.0.0 again mcp-x@1.0.0"),
+            Some(("mcp-x".into(), "1.0.0".into()))
+        );
+    }
+
+    #[test]
+    fn a_text_without_one_clear_name_and_version_names_no_tool() {
+        assert_eq!(named_package_version("no pair here"), None);
+        assert_eq!(named_package_version("write to ops@example.com"), None);
+        assert_eq!(named_package_version("mcp-a@1.0.0 and mcp-b@2.0.0"), None);
+        assert_eq!(named_package_version("mcp-a@1.2"), None);
+        assert_eq!(named_package_version("mcp-a@v1.2.3"), None);
+        assert_eq!(named_package_version("mcp-a@1..3"), None);
+        assert_eq!(named_package_version("@1.2.3"), None);
+        assert_eq!(named_package_version("123@1.2.3"), None);
+        assert_eq!(named_package_version("mcp a!@1.2.3"), None);
+    }
+
+    #[test]
+    fn a_pair_counts_as_a_malicious_tool_only_when_the_text_says_so() {
+        assert_eq!(
+            malicious_package_version("Malicious npm package mcp-evil@1.0.0 steals keys"),
+            Some(("mcp-evil".into(), "1.0.0".into()))
+        );
+        assert_eq!(
+            malicious_package_version("Malware found in mcp-evil@1.0.0"),
+            Some(("mcp-evil".into(), "1.0.0".into()))
+        );
+        assert_eq!(
+            malicious_package_version("Prompt injection flaw in mcp-proxy@2.1.0"),
+            None
+        );
+        assert_eq!(
+            malicious_package_version("Malicious code in mcp-a@1.0.0 and mcp-b@1.0.0"),
+            None
+        );
+    }
+
+    #[test]
+    fn a_tool_candidate_renders_as_a_graded_b_malicious_skill_that_validates() {
+        let tool = NamedTool {
+            hub: "npm".into(),
+            package: "mcp-evil".into(),
+            version: "1.0.0".into(),
+        };
+        let c = tool_candidate(
+            tool,
+            "https://vendor.example/post",
+            "Malicious MCP server mcp-evil",
+            day("2026-12-20"),
+            "Snyk",
+        );
+        assert_eq!(c.kind, SKILL);
+        assert_eq!(c.confidence, 'B');
+        let text = c.render(day("2026-12-26"));
+        assert!(text.contains("category = [\"MT-TOOL-MALICIOUS\"]"));
+        assert!(text.contains("[[subjects]]\nhub = \"npm\"\nrepo = \"mcp-evil\""));
+        assert!(text.contains("product = \"mcp-evil\"\nversions = \"1.0.0\""));
+        let rec = record::parse(&text).unwrap();
+        let taxonomy =
+            crate::taxonomy::Taxonomy::parse(include_str!("../../taxonomy/categories.toml"))
+                .unwrap();
+        let problems = crate::validate::check(
+            &rec,
+            &id_for(c.date, &c.url),
+            &c.date.month_folder(),
+            &taxonomy,
+            &text,
+        );
+        assert!(problems.is_empty(), "{problems:?}");
     }
 
     #[test]

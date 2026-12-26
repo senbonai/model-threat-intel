@@ -1,10 +1,10 @@
 //! Vendor feeds read through the shared syndication reader and the agent gate.
-//! A post that passes the gate is a lead for a person. Vendor posts describe
-//! campaigns and indicators, and a record needs a category and a source the
-//! collector can check, which a post does not give on its own. Only the title
-//! and the link are kept; the text is read for the gate and never copied.
+//! A post that passes the gate is a lead for a person, unless it says a package
+//! is malicious and names its version: then it is a malicious tool record in
+//! the MT-TOOL-MALICIOUS category. Only the title and the link are kept; the text is
+//! read for the gate and the package name, and never copied.
 
-use super::candidate::one_line;
+use super::candidate::{malicious_package_version, one_line, tool_candidate, NamedTool};
 use super::fetch::Fetch;
 use super::source::{self, passes_agent_gate, run_source, Contract, Drift, Outcome, Unit};
 use super::syndication::{self, Post};
@@ -100,8 +100,25 @@ impl source::Source for GatedFeed {
         if published < since {
             return Err(Skips::OLDER);
         }
-        if !passes_agent_gate(&format!("{} {}", post.title, post.text)) {
+        let text = format!("{} {}", post.title, post.text);
+        if !passes_agent_gate(&text) {
             return Err(Skips::NOT_AGENT_RELATED);
+        }
+        // A post that names one package as name@version is about that package. The
+        // `@` form is the npm convention, so the registry is recorded as npm.
+        if let Some((package, version)) = malicious_package_version(&text) {
+            let tool = NamedTool {
+                hub: "npm".into(),
+                package,
+                version,
+            };
+            return Ok(Outcome::candidate(tool_candidate(
+                tool,
+                &post.link,
+                &post.title,
+                published,
+                self.0.publisher,
+            )));
         }
         Ok(Outcome::Lead(format!(
             "{} post ({published}): {}, no category yet: {}",
@@ -125,6 +142,42 @@ mod tests {
 
     fn fetch_with(body: &str) -> Canned {
         Canned::new(vec![(SNYK.url, 200, body)])
+    }
+
+    const TOOL_POST: &str = r#"<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title><item><title>Malicious MCP server mcp-evil@1.0.0 steals keys</title><link>https://vendor.example/posts/mcp-evil</link><pubDate>Sat, 20 Dec 2026 10:00:00 GMT</pubDate><description>An MCP tool that exfiltrates keys.</description></item></channel></rss>"#;
+
+    #[test]
+    fn a_malicious_post_that_names_one_version_becomes_a_tool_record_for_each_vendor() {
+        for vendor in [SNYK, UNIT42, SOCKET] {
+            let fetch = Canned::new(vec![(vendor.url, 200, TOOL_POST)]);
+            let run = collect(vendor, &fetch, since());
+            assert!(run.errors.is_empty(), "{:?}", run.errors);
+            assert!(run.leads.is_empty());
+            assert_eq!(run.found.len(), 1, "{}", vendor.id);
+            let tool = &run.found[0];
+            assert_eq!(tool.kind, "malicious-skill");
+            assert_eq!(tool.subjects[0].hub, "npm");
+            assert_eq!(tool.subjects[0].repo, "mcp-evil");
+            assert_eq!(tool.affected[0].versions, "1.0.0");
+            assert_eq!(tool.sources[0].publisher, vendor.publisher);
+            assert_eq!(tool.url, "https://vendor.example/posts/mcp-evil");
+        }
+    }
+
+    #[test]
+    fn a_post_without_one_malicious_name_and_version_stays_a_lead() {
+        let flaw = TOOL_POST.replace(
+            "Malicious MCP server mcp-evil@1.0.0 steals keys",
+            "MCP server mcp-evil@1.0.0 has a flaw",
+        );
+        let run = collect(SNYK, &fetch_with(&flaw), since());
+        assert!(run.found.is_empty());
+        assert_eq!(run.leads.len(), 1);
+
+        let two = TOOL_POST.replace("steals keys", "and mcp-other@2.0.0 too");
+        let run = collect(SNYK, &fetch_with(&two), since());
+        assert!(run.found.is_empty());
+        assert_eq!(run.leads.len(), 1);
     }
 
     #[test]
