@@ -472,7 +472,7 @@ mod tests {
         });
         let files = render(&records, &taxonomy(), README).unwrap();
         let feed: Value = serde_json::from_str(&files["dist/feed.json"]).unwrap();
-        assert_eq!(feed["schema_version"], 2);
+        assert_eq!(feed["schema_version"], 3);
         let with = &feed["records"][1];
         assert_eq!(with["schema_version"], 2);
         assert_eq!(with["indicators"]["network"]["ip"][0], "203.0.113[.]7");
