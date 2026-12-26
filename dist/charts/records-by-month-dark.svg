@@ -17,7 +17,7 @@
 <rect x="326" y="298" width="43" height="2" fill="#4493f8"/>
 <text x="347" y="292" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">5</text>
 <text x="348" y="320" text-anchor="middle" fill="#9198a1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2026-11</text>
-<rect x="398" y="299" width="43" height="1" fill="#4493f8"/>
-<text x="419" y="293" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">3</text>
+<rect x="398" y="296" width="43" height="4" fill="#4493f8"/>
+<text x="419" y="290" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">9</text>
 <text x="420" y="320" text-anchor="middle" fill="#9198a1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2026-12</text>
 </svg>
