@@ -16,6 +16,7 @@ pub mod recheck;
 pub mod releases;
 pub mod schedule;
 pub mod source;
+pub mod syndication;
 pub mod withdrawal;
 
 use std::collections::{BTreeMap, BTreeSet};
