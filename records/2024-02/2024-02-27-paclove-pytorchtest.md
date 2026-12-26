@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-JFrog reported a model file that runs code when it is loaded. This one only opens a calculator, a harmless demonstration.
+A model file that runs code when it is loaded, through a serialised Python object. The file review confirmed the scanner flags it for that reason.
 
 ## Sources
 
@@ -37,4 +37,4 @@ JFrog reported a model file that runs code when it is loaded. This one only open
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review confirmed the scanner flags it for that reason.

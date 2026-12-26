@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A model file that runs code when it is loaded, through a serialised Python object. This verdict is provisional. Only the head and tail of its large file were scanned, because the file is about 14 GB and a full scan would take free space on the scanning host below its 25 GiB floor.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face model whose own name advertises a backdoor proof of concept; it r
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
