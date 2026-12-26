@@ -64,7 +64,7 @@ fn a_clean_archive_validates_and_builds_and_checks() {
     assert!(stdout(&validated).contains("Checked 1 records"));
     let built = mti(&["build", "--root", &root]);
     assert_eq!(code(&built), 0, "{}", stderr(&built));
-    assert!(stdout(&built).contains("Wrote 5 generated files"));
+    assert!(stdout(&built).contains("Wrote 6 generated files"));
     let checked = mti(&["build", "--root", &root, "--check"]);
     assert_eq!(code(&checked), 0, "{}", stderr(&checked));
     assert!(stdout(&checked).contains("match the records"));
