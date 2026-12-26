@@ -6,19 +6,19 @@ Each MT category in `taxonomy/categories.toml` names the MITRE techniques it map
 
 | Item | Value |
 |---|---|
-| Source | The MITRE AI technique data repository on GitHub, the YAML file in its `dist` folder that holds the 5.6.0 release |
-| Release | 5.6.0 |
+| Source | The MITRE AI technique data repository on GitHub, the YAML file in its `dist` folder that holds the 2026.12 release |
+| Release | 2026.12 |
 | Commit | `779ecb9dfec0bf7f1642e64d6e68196a326c69c8` |
 | Commit date | 2026-12-23 |
-| Techniques | 170, including the sub techniques; tactics are not included |
+| Techniques | 240, including the sub techniques; tactics are not included |
 
-The vendored copy is `taxonomy/mitre/techniques.toml`. It holds only the id and the name of each technique, with the pin recorded at its head. Every id and name in it matches the technique entries of the 5.6.0 file at the commit above.
+The vendored copy is `taxonomy/mitre/techniques.toml`. It holds only the id and the name of each technique, with the pin recorded at its head. Every id and name in it matches the technique entries of the 2026.12 file at the commit above.
 
-The 5.6.0 file is marked as deprecated by the repository. Its current release is 2026.12, in the latest file of the same folder. Two of the ids the categories map to, `AML.T0018.002` and `AML.T0058`, are not in the 2026.12 release.
+The pin moved from release 5.6.0. The repository marks 5.6.0 as deprecated, and three categories mapped to techniques that 2026.12 no longer has. Those three are remapped below.
 
 ## Licence
 
-The licence notice is `taxonomy/mitre/LICENSE`, copied verbatim from the mitre-data repository at the pinned commit. It is the Apache License 2.0 notice, copyright MITRE, and it points to the standard Apache 2.0 text. GitHub's licence detector reports the repository as having no detected licence, because the notice is a header and not the full text. The vendored file keeps the notice with the list it covers.
+The licence notice is `taxonomy/mitre/LICENSE`, copied verbatim from the MITRE technique data repository at the pinned commit. It is the Apache License 2.0 notice, copyright MITRE, and it points to the standard Apache 2.0 text. GitHub's licence detector reports the repository as having no detected licence, because the notice is a header and not the full text. The vendored file keeps the notice with the list it covers.
 
 ## Refreshing the pin
 
@@ -26,26 +26,40 @@ Vendor again from a new commit, update the pin fields in `techniques.toml`, then
 
 ## The mapping
 
+The table lists every category that maps to at least one technique, with the names in the pinned release. A sub technique is written as its parent, a colon, then its own name.
+
 | Category | MITRE techniques |
 |---|---|
-| MT-CUSTOM-OBJECT | AML.T0011.000 Unsafe AI Artifacts |
-| MT-EMBEDDED-PAYLOAD | AML.T0018.002 Embed Malware |
-| MT-EXEC-DESERIALISE | AML.T0011.000 Unsafe AI Artifacts; AML.T0010.003 AI Supply Chain Compromise: Model |
-| MT-EXEC-INDIRECT | AML.T0011.000 Unsafe AI Artifacts; AML.T0010.003 AI Supply Chain Compromise: Model |
-| MT-EXEC-NETWORK | AML.T0011.000 Unsafe AI Artifacts |
-| MT-GRAPH-BACKDOOR | AML.T0018.001 Modify AI Model Architecture; AML.T0018.000 Poison AI Model |
-| MT-GRAPH-OP | AML.T0011.000 Unsafe AI Artifacts |
-| MT-LAYER-CODE | AML.T0011.000 Unsafe AI Artifacts |
-| MT-LOADER-CODE | AML.T0010.001 AI Supply Chain Compromise: AI Software; AML.T0011.000 Unsafe AI Artifacts |
+| MT-EXEC-DESERIALISE | AML.T0011.000 User Execution: Unsafe AI Artifacts; AML.T0010.003 Supply Chain Compromise: Model Repository |
+| MT-EXEC-INDIRECT | AML.T0011.000 User Execution: Unsafe AI Artifacts; AML.T0010.003 Supply Chain Compromise: Model Repository |
+| MT-EXEC-NETWORK | AML.T0011.000 User Execution: Unsafe AI Artifacts |
+| MT-LAYER-CODE | AML.T0011.000 User Execution: Unsafe AI Artifacts |
+| MT-CUSTOM-OBJECT | AML.T0011.000 User Execution: Unsafe AI Artifacts |
+| MT-GRAPH-OP | AML.T0011.000 User Execution: Unsafe AI Artifacts |
+| MT-EMBEDDED-PAYLOAD | AML.T0148 Embed Malicious Code in AI Artifacts |
 | MT-RESOURCE-EXHAUSTION | AML.T0029 Denial of AI Service |
+| MT-GRAPH-BACKDOOR | AML.T0018.001 Manipulate AI Model Artifact: Modify AI Model Architecture; AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights |
+| MT-TEMPLATE-EXEC | AML.T0011.000 User Execution: Unsafe AI Artifacts; AML.T0115.001 Publish Poisoned AI Artifacts: Models |
+| MT-TEMPLATE-INJECT | AML.T0115.001 Publish Poisoned AI Artifacts: Models; AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights |
+| MT-LOADER-CODE | AML.T0010.001 Supply Chain Compromise: Software; AML.T0011.000 User Execution: Unsafe AI Artifacts |
+| MT-RUNNER-MEMORY | AML.T0011.000 User Execution: Unsafe AI Artifacts |
 | MT-RUNNER-EXEC | AML.T0049 Exploit Public-Facing Application |
-| MT-RUNNER-MEMORY | AML.T0011.000 Unsafe AI Artifacts |
-| MT-RUNNER-UPDATE | AML.T0010.001 AI Supply Chain Compromise: AI Software |
-| MT-SUPPLY-COMPROMISED | AML.T0010.001 AI Supply Chain Compromise: AI Software; AML.T0010.003 AI Supply Chain Compromise: Model |
-| MT-SUPPLY-NAMESPACE | AML.T0073 Impersonation |
+| MT-RUNNER-UPDATE | AML.T0010.001 Supply Chain Compromise: Software |
+| MT-SUPPLY-COMPROMISED | AML.T0010.001 Supply Chain Compromise: Software; AML.T0010.003 Supply Chain Compromise: Model Repository |
 | MT-SUPPLY-TYPOSQUAT | AML.T0011.001 User Execution: Malicious Package; AML.T0074 Masquerading |
-| MT-TEMPLATE-EXEC | AML.T0011.000 Unsafe AI Artifacts; AML.T0058 Publish Poisoned Models |
-| MT-TEMPLATE-INJECT | AML.T0058 Publish Poisoned Models; AML.T0018.000 Poison AI Model |
+| MT-SUPPLY-NAMESPACE | AML.T0073 Impersonation |
+| MT-SKILL-EXEC | AML.T0010.005 Supply Chain Compromise: AI Agent Tool |
+| MT-SKILL-INJECT | AML.T0051 LLM Prompt Injection |
+| MT-MCP-POISON | AML.T0010.005 Supply Chain Compromise: AI Agent Tool |
+| MT-MCP-RUGPULL | AML.T0010.005 Supply Chain Compromise: AI Agent Tool |
+| MT-WEIGHT-BACKDOOR | AML.T0018.000 Manipulate AI Model Artifact: Modify AI Model Weights |
+
+## Remapped categories
+
+Three categories named techniques that the 2026.12 release no longer has. Each moved to the nearest technique the release still carries.
+
+- MT-EMBEDDED-PAYLOAD: `AML.T0018.002` Embed Malware was removed. It is replaced by `AML.T0148` Embed Malicious Code in AI Artifacts, which describes a payload carried inside an AI artifact and run when the artifact is loaded or deserialised. That is the behaviour the category describes, and the new name says it in the same terms.
+- MT-TEMPLATE-EXEC and MT-TEMPLATE-INJECT: `AML.T0058` Publish Poisoned Models was removed. It is replaced by `AML.T0115.001` Publish Poisoned AI Artifacts: Models, which describes publishing a poisoned model through a registry, a repository or another distribution channel. Both categories are chat templates that ride in a model file published on a hub, so publishing a model is the nearest technique. The parent technique covers every kind of artifact, so the sub technique is the closer fit.
 
 ## Categories with no MITRE technique
 

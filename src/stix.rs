@@ -209,7 +209,7 @@ mod tests {
         assert!(b["id"].as_str().unwrap().starts_with("bundle--"));
         let objects = b["objects"].as_array().unwrap();
         let patterns = of_type(objects, "attack-pattern");
-        assert_eq!(patterns.len(), 170);
+        assert_eq!(patterns.len(), 240);
         for pattern in &patterns {
             assert_eq!(pattern["spec_version"], SPEC);
             assert!(pattern["id"]
