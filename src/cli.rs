@@ -748,6 +748,9 @@ mod tests {
         }
     }
 
+    /// The metadata of a repository with one file, as the Hub lists it.
+    const SIB: &str = r#"{"siblings":[{"rfilename":"config.json"}]}"#;
+
     fn seeded_state(path: &Path) {
         let state =
             closed_state::seed_from_tickets(CLI_TICKETS, Date::parse("2026-12-25").unwrap())
@@ -951,7 +954,9 @@ mod tests {
         let state = dir.join("closed.json");
         seeded_state(&state);
         let fetch = Canned::new(vec![
+            ("https://huggingface.co/api/models/acme/gated", 200, SIB),
             ("https://huggingface.co/acme/gated/", 403, ""),
+            ("https://huggingface.co/api/models/acme/off", 200, SIB),
             ("https://huggingface.co/acme/off/", 401, ""),
         ]);
         let args = probe_args(&state, None, None);
@@ -988,7 +993,9 @@ mod tests {
         let state = dir.join("closed.json");
         seeded_state(&state);
         let fetch = Canned::new(vec![
+            ("https://huggingface.co/api/models/acme/gated", 200, SIB),
             ("https://huggingface.co/acme/gated/", 200, ""),
+            ("https://huggingface.co/api/models/acme/off", 200, SIB),
             ("https://huggingface.co/acme/off/", 401, ""),
         ]);
         let hook = dir.join("hook.sh");

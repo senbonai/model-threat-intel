@@ -24,8 +24,13 @@ use super::schedule;
 use crate::collect::Report;
 use crate::date::Date;
 
-/// The file asked about. Every Hugging Face repository the archive cites has one.
-pub const PROBE_FILE: &str = ".gitattributes";
+/// Why a closed repository is still closed, as the state file records it.
+/// The token is refused (401 or 403), the first file is gated, the Hub says
+/// the repository is not found (404), or the repository lists no files.
+pub const REASON_REFUSED: &str = "refused";
+pub const REASON_GATED: &str = "gated";
+pub const REASON_NOT_FOUND: &str = "not_found";
+pub const REASON_NO_FILES: &str = "no_files";
 
 /// The format line of the opened list.
 pub const OPENED_FORMAT: &str = "mti-recheck-opened/1";
@@ -45,33 +50,103 @@ pub(crate) static SPAWN_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 /// What one probe found.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Verdict {
+    /// The repository can be read with the token now.
     Open,
-    StillClosed,
+    /// It is closed, for the reason named by one of the `REASON_` constants.
+    StillClosed(String),
     /// The probe could not tell, with the reason for the report.
     Unknown(String),
 }
 
-/// The URL asked about for a repository.
-pub fn probe_url(repo: &str) -> String {
-    format!("https://huggingface.co/{repo}/resolve/main/{PROBE_FILE}")
+/// The Hub's metadata for a model, which names its files. Metadata only.
+pub fn api_url(repo: &str) -> String {
+    format!("https://huggingface.co/api/models/{repo}")
 }
 
-/// Turns one answer into a verdict. A 2xx answer is open, 401 and 403 are
-/// still closed, and every other answer is unknown with its reason.
+/// The URL of one file of a repository on its main branch.
+pub fn resolve_url(repo: &str, file: &str) -> String {
+    format!("https://huggingface.co/{repo}/resolve/main/{file}")
+}
+
+/// Turns one answer into a verdict. A 2xx answer is open, 401 and 403 mean the
+/// token is refused, and 404 means not found. Both refusals and not-found
+/// stay closed. A 429, a 5xx, a network failure or any other answer is unknown.
 pub fn classify(answer: Result<Reply, String>) -> Verdict {
     match answer {
         Ok(reply) => match reply.status {
             200..=299 => Verdict::Open,
-            401 | 403 => Verdict::StillClosed,
-            404 => Verdict::Unknown(
-                "HTTP 404: the probe file is not in the repository, or the repository is gone"
-                    .to_string(),
-            ),
+            401 | 403 => Verdict::StillClosed(REASON_REFUSED.to_string()),
+            404 => Verdict::StillClosed(REASON_NOT_FOUND.to_string()),
             429 => Verdict::Unknown("rate limited (HTTP 429)".to_string()),
             500..=599 => Verdict::Unknown(format!("server error (HTTP {})", reply.status)),
             other => Verdict::Unknown(format!("unexpected answer (HTTP {other})")),
         },
         Err(reason) => Verdict::Unknown(reason),
+    }
+}
+
+/// Whether a file name from the metadata can be put in a URL as it is.
+fn safe_file(name: &str) -> bool {
+    !name.is_empty()
+        && name.split('/').all(|part| {
+            !part.is_empty()
+                && part != "."
+                && part != ".."
+                && part
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_'))
+        })
+}
+
+/// The first file the metadata lists. `Ok(None)` means it lists none.
+pub fn first_file(metadata: &str) -> Result<Option<String>, String> {
+    let value: Value =
+        serde_json::from_str(metadata).map_err(|e| format!("the Hub metadata is not JSON: {e}"))?;
+    let siblings = value
+        .get("siblings")
+        .and_then(Value::as_array)
+        .ok_or_else(|| "the Hub metadata lists no files".to_string())?;
+    let Some(first) = siblings.first() else {
+        return Ok(None);
+    };
+    let name = first
+        .get("rfilename")
+        .and_then(Value::as_str)
+        .ok_or_else(|| "the Hub metadata names a file without a name".to_string())?;
+    if !safe_file(name) {
+        return Err(format!(
+            "the Hub metadata names a file that cannot be asked about: {name:?}"
+        ));
+    }
+    Ok(Some(name.to_string()))
+}
+
+/// Decides whether a repository is open with the token's identity. The
+/// metadata is asked first. A refusal or a 404 is closed, and so is a
+/// repository that lists no files. Otherwise its first file gets a HEAD, so
+/// an open answer means that file can be read. A file refused there means the
+/// repository is gated.
+pub fn probe(fetch: &dyn Fetch, repo: &str, token: &str, pacing: Pacing) -> Verdict {
+    let headers = [("Authorization", format!("Bearer {token}"))];
+    let api = api_url(repo);
+    let reply = match paced(pacing, || fetch.get(&api, &headers)) {
+        Ok(reply) => reply,
+        Err(reason) => return Verdict::Unknown(reason),
+    };
+    if !(200..300).contains(&reply.status) {
+        return classify(Ok(reply));
+    }
+    let file = match first_file(&reply.body) {
+        Ok(Some(file)) => file,
+        Ok(None) => return Verdict::StillClosed(REASON_NO_FILES.to_string()),
+        Err(reason) => return Verdict::Unknown(reason),
+    };
+    let url = resolve_url(repo, &file);
+    match classify(paced(pacing, || fetch.head(&url, &headers))) {
+        Verdict::StillClosed(reason) if reason == REASON_REFUSED => {
+            Verdict::StillClosed(REASON_GATED.to_string())
+        }
+        other => other,
     }
 }
 
@@ -247,18 +322,17 @@ pub fn run(
             continue;
         }
         counts.due += 1;
-        let url = probe_url(&entry.repo);
-        let headers = [("Authorization", format!("Bearer {}", options.token))];
-        let answer = paced(pacing, || fetch.head(&url, &headers));
+        let verdict = probe(fetch, &entry.repo, options.token, pacing);
         entry.last_checked = Some(options.today);
-        match classify(answer) {
+        entry.last_reason = None;
+        match verdict {
             Verdict::Open => {
                 counts.open += 1;
                 entry.status = Status::Open;
                 entry.next_due = None;
                 opened_now.push(entry.repo.clone());
             }
-            Verdict::StillClosed => {
+            Verdict::StillClosed(reason) => {
                 counts.still_closed += 1;
                 entry.checks_done = entry
                     .checks_done
@@ -266,6 +340,7 @@ pub fn run(
                     .ok_or_else(|| format!("{}: the check count is too large", entry.repo))?;
                 entry.next_due = Some(schedule::next_due(entry.first_closed, entry.checks_done)?);
                 entry.status = Status::StillClosed;
+                entry.last_reason = Some(reason);
             }
             Verdict::Unknown(reason) => {
                 counts.unknown += 1;
@@ -392,6 +467,7 @@ mod tests {
                     last_checked: None,
                     next_due: due.map(day),
                     status: *status,
+                    last_reason: None,
                 })
                 .collect(),
         }
@@ -452,11 +528,38 @@ mod tests {
         path
     }
 
+    const SIBLINGS: &str = r#"{"siblings":[{"rfilename":"config.json"}]}"#;
+    const NO_SIBLINGS: &str = r#"{"siblings":[]}"#;
+
+    /// The routes a repository answers with: its metadata, then its first file.
+    /// A 404, a rate limit or a server error is given by the metadata alone.
+    fn routes(repo: &str, status: u16) -> Vec<(String, u16, &'static str)> {
+        if status == 404 || status == 429 || (500..600).contains(&status) {
+            return vec![(api_url(repo), status, "")];
+        }
+        vec![
+            (api_url(repo), 200, SIBLINGS),
+            (resolve_url(repo, "config.json"), status, ""),
+        ]
+    }
+
+    fn canned(routes: Vec<(String, u16, &'static str)>) -> Canned {
+        let borrowed: Vec<(&str, u16, &str)> = routes
+            .iter()
+            .map(|(p, s, b)| (p.as_str(), *s, *b))
+            .collect();
+        Canned::new(borrowed)
+    }
+
     #[test]
-    fn the_probe_asks_one_known_file_on_the_repository() {
+    fn the_probe_reads_the_metadata_and_then_the_first_file() {
         assert_eq!(
-            probe_url("acme/model"),
-            "https://huggingface.co/acme/model/resolve/main/.gitattributes"
+            api_url("acme/model"),
+            "https://huggingface.co/api/models/acme/model"
+        );
+        assert_eq!(
+            resolve_url("acme/model", "config.json"),
+            "https://huggingface.co/acme/model/resolve/main/config.json"
         );
     }
 
@@ -470,9 +573,19 @@ mod tests {
         };
         assert_eq!(classify(reply(200)), Verdict::Open);
         assert_eq!(classify(reply(204)), Verdict::Open);
-        assert_eq!(classify(reply(401)), Verdict::StillClosed);
-        assert_eq!(classify(reply(403)), Verdict::StillClosed);
-        assert!(matches!(classify(reply(404)), Verdict::Unknown(r) if r.contains("HTTP 404")));
+        assert_eq!(
+            classify(reply(401)),
+            Verdict::StillClosed(REASON_REFUSED.to_string())
+        );
+        assert_eq!(
+            classify(reply(403)),
+            Verdict::StillClosed(REASON_REFUSED.to_string())
+        );
+        assert_eq!(
+            classify(reply(404)),
+            Verdict::StillClosed(REASON_NOT_FOUND.to_string()),
+            "a 404 is not found and stays closed; it is never unknown or removed"
+        );
         assert!(matches!(classify(reply(429)), Verdict::Unknown(r) if r.contains("HTTP 429")));
         assert!(matches!(classify(reply(503)), Verdict::Unknown(r) if r.contains("HTTP 503")));
         assert!(matches!(classify(reply(302)), Verdict::Unknown(r) if r.contains("HTTP 302")));
@@ -482,12 +595,209 @@ mod tests {
         );
     }
 
+    fn probe_with(routes: Vec<(String, u16, &'static str)>) -> Verdict {
+        let fetch = canned(routes);
+        probe(&fetch, "acme/model", TOKEN, Pacing::NONE)
+    }
+
+    #[test]
+    fn an_open_repository_is_open_when_its_first_file_answers() {
+        assert_eq!(probe_with(routes("acme/model", 200)), Verdict::Open);
+    }
+
+    #[test]
+    fn a_gated_first_file_is_gated_and_a_missing_one_is_not_found() {
+        assert_eq!(
+            probe_with(routes("acme/model", 403)),
+            Verdict::StillClosed(REASON_GATED.to_string())
+        );
+        assert_eq!(
+            probe_with(routes("acme/model", 404)),
+            Verdict::StillClosed(REASON_NOT_FOUND.to_string()),
+            "a missing first file is not found, which is closed, not unknown"
+        );
+    }
+
+    #[test]
+    fn a_refused_or_missing_repository_is_closed_by_its_metadata() {
+        assert_eq!(
+            probe_with(vec![(api_url("acme/model"), 401, "")]),
+            Verdict::StillClosed(REASON_REFUSED.to_string())
+        );
+        assert_eq!(
+            probe_with(vec![(api_url("acme/model"), 404, "")]),
+            Verdict::StillClosed(REASON_NOT_FOUND.to_string())
+        );
+    }
+
+    #[test]
+    fn a_repository_that_lists_no_files_is_closed() {
+        assert_eq!(
+            probe_with(vec![(api_url("acme/model"), 200, NO_SIBLINGS)]),
+            Verdict::StillClosed(REASON_NO_FILES.to_string())
+        );
+    }
+
+    #[test]
+    fn a_rate_limit_or_server_error_on_either_request_is_unknown() {
+        assert!(matches!(
+            probe_with(vec![(api_url("acme/model"), 429, "")]),
+            Verdict::Unknown(_)
+        ));
+        assert!(matches!(
+            probe_with(vec![(api_url("acme/model"), 500, "")]),
+            Verdict::Unknown(_)
+        ));
+        assert!(matches!(
+            probe_with(vec![
+                (api_url("acme/model"), 200, SIBLINGS),
+                (resolve_url("acme/model", "config.json"), 503, "")
+            ]),
+            Verdict::Unknown(_)
+        ));
+        assert!(matches!(
+            probe_with(vec![
+                (api_url("acme/model"), 200, SIBLINGS),
+                (resolve_url("acme/model", "config.json"), 429, "")
+            ]),
+            Verdict::Unknown(_)
+        ));
+    }
+
+    #[test]
+    fn a_network_failure_on_either_request_is_unknown_with_its_reason() {
+        let fetch = Canned::new(vec![]).with_error(Canned::failing(
+            api_url("acme/model").as_str(),
+            "could not reach the host: timed out",
+        ));
+        assert_eq!(
+            probe(&fetch, "acme/model", TOKEN, Pacing::NONE),
+            Verdict::Unknown("could not reach the host: timed out".to_string())
+        );
+        let second = Canned::new(vec![(api_url("acme/model").as_str(), 200, SIBLINGS)]).with_error(
+            Canned::failing(
+                resolve_url("acme/model", "config.json").as_str(),
+                "reset by peer",
+            ),
+        );
+        assert_eq!(
+            probe(&second, "acme/model", TOKEN, Pacing::NONE),
+            Verdict::Unknown("reset by peer".to_string())
+        );
+    }
+
+    #[test]
+    fn metadata_that_cannot_be_read_is_unknown() {
+        assert!(matches!(
+            probe_with(vec![(api_url("acme/model"), 200, "<html>")]),
+            Verdict::Unknown(r) if r.contains("not JSON")
+        ));
+        assert!(matches!(
+            probe_with(vec![(api_url("acme/model"), 200, "{}")]),
+            Verdict::Unknown(r) if r.contains("lists no files")
+        ));
+        assert!(matches!(
+            probe_with(vec![(api_url("acme/model"), 200, r#"{"siblings":[{"size":1}]}"#)]),
+            Verdict::Unknown(r) if r.contains("without a name")
+        ));
+        assert!(matches!(
+            probe_with(vec![(api_url("acme/model"), 200, r#"{"siblings":[{"rfilename":"../x"}]}"#)]),
+            Verdict::Unknown(r) if r.contains("cannot be asked about")
+        ));
+    }
+
+    #[test]
+    fn the_first_file_is_read_from_the_metadata() {
+        assert_eq!(
+            first_file(SIBLINGS).unwrap(),
+            Some("config.json".to_string())
+        );
+        assert_eq!(first_file(NO_SIBLINGS).unwrap(), None);
+        assert_eq!(
+            first_file(r#"{"siblings":[{"rfilename":"weights/a.bin"}]}"#).unwrap(),
+            Some("weights/a.bin".to_string())
+        );
+        assert!(first_file(r#"{"siblings":[{"rfilename":""}]}"#).is_err());
+        assert!(first_file(r#"{"siblings":[{"rfilename":"a//b"}]}"#).is_err());
+        assert!(first_file(r#"{"siblings":[{"rfilename":"a b"}]}"#).is_err());
+    }
+
+    #[test]
+    fn a_not_found_repository_is_still_closed_and_moves_on_with_its_reason() {
+        let dir = scratch("not-found");
+        let state = state_with(&[("acme/gone", Status::NotChecked, Some("2027-01-01"), 0)]);
+        let path = write_state(&dir, &state);
+        let fetch = canned(routes("acme/gone", 404));
+        let report = run(
+            &fetch,
+            &options(&path, None, "2027-01-01"),
+            Pacing::NONE,
+            None,
+        )
+        .unwrap();
+        assert_eq!(report.code, 0);
+        assert!(
+            !report.text.contains("could not check: 1"),
+            "{}",
+            report.text
+        );
+        let after = closed_state::load(&path).unwrap();
+        let e = &after.entries[0];
+        assert_eq!(e.status, Status::StillClosed);
+        assert_eq!(e.last_reason.as_deref(), Some(REASON_NOT_FOUND));
+        assert_eq!(e.checks_done, 1, "a not found answer counts as a check");
+        assert_eq!(
+            e.next_due,
+            Some(day("2027-01-08")),
+            "the schedule widens as for any closed answer"
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_closed_answer_keeps_its_reason_and_an_open_one_drops_it() {
+        let dir = scratch("reason");
+        let mut state = state_with(&[("acme/gated", Status::StillClosed, Some("2027-01-01"), 1)]);
+        state.entries[0].last_reason = Some(REASON_REFUSED.to_string());
+        let path = write_state(&dir, &state);
+        let fetch = canned(routes("acme/gated", 403));
+        run(
+            &fetch,
+            &options(&path, None, "2027-01-01"),
+            Pacing::NONE,
+            None,
+        )
+        .unwrap();
+        assert_eq!(
+            closed_state::load(&path).unwrap().entries[0]
+                .last_reason
+                .as_deref(),
+            Some(REASON_GATED)
+        );
+        let mut open = state_with(&[("acme/open", Status::StillClosed, Some("2027-01-01"), 1)]);
+        open.entries[0].last_reason = Some(REASON_GATED.to_string());
+        let path = write_state(&dir, &open);
+        let fetch = canned(routes("acme/open", 200));
+        run(
+            &fetch,
+            &options(&path, None, "2027-01-01"),
+            Pacing::NONE,
+            None,
+        )
+        .unwrap();
+        assert_eq!(
+            closed_state::load(&path).unwrap().entries[0].last_reason,
+            None
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
     #[test]
     fn a_still_closed_repository_moves_to_its_next_check() {
         let dir = scratch("closed");
         let state = state_with(&[("acme/gated", Status::NotChecked, Some("2027-01-01"), 0)]);
         let path = write_state(&dir, &state);
-        let fetch = Canned::new(vec![(probe_url("acme/gated").as_str(), 401, "gated")]);
+        let fetch = canned(routes("acme/gated", 401));
         let report = run(
             &fetch,
             &options(&path, None, "2027-01-01"),
@@ -523,7 +833,7 @@ mod tests {
             ("acme/later", Status::StillClosed, Some("2027-02-01"), 3),
         ]);
         let path = write_state(&dir, &state);
-        let fetch = Canned::new(vec![(probe_url("acme/gated").as_str(), 403, "")]);
+        let fetch = canned(routes("acme/gated", 403));
         run(
             &fetch,
             &options(&path, None, "2027-01-01"),
@@ -532,8 +842,12 @@ mod tests {
         )
         .unwrap();
         let requests = fetch.requests.borrow();
-        assert_eq!(requests.len(), 1, "a repository not due is not asked about");
-        assert_eq!(requests[0].0, probe_url("acme/gated"));
+        assert_eq!(
+            requests.len(),
+            2,
+            "only the due repository is asked: metadata, then its first file"
+        );
+        assert_eq!(requests[0].0, api_url("acme/gated"));
         assert_eq!(requests[0].1, vec!["Authorization".to_string()]);
         let _ = fs::remove_dir_all(&dir);
     }
@@ -568,7 +882,7 @@ mod tests {
         let state = state_with(&[("acme/open", Status::NotChecked, Some("2027-01-01"), 0)]);
         let path = write_state(&dir, &state);
         let opened_path = dir.join("opened.json");
-        let fetch = Canned::new(vec![(probe_url("acme/open").as_str(), 200, "")]);
+        let fetch = canned(routes("acme/open", 200));
         let report = run(
             &fetch,
             &options(&path, Some(&opened_path), "2027-01-01"),
@@ -611,11 +925,14 @@ mod tests {
             ("acme/gone", Status::NotChecked, Some("2027-01-01"), 0),
         ]);
         let path = write_state(&dir, &state);
-        let fetch = Canned::new(vec![
-            (probe_url("acme/busy").as_str(), 429, ""),
-            (probe_url("acme/down").as_str(), 503, ""),
-            (probe_url("acme/gone").as_str(), 404, ""),
-        ]);
+        let fetch = canned(
+            [
+                routes("acme/busy", 429),
+                routes("acme/down", 503),
+                routes("acme/gone", 502),
+            ]
+            .concat(),
+        );
         let report = run(
             &fetch,
             &options(&path, None, "2027-01-01"),
@@ -639,7 +956,7 @@ mod tests {
             report.text
         );
         assert!(report.text.contains("server error (HTTP 503)"));
-        assert!(report.text.contains("HTTP 404"));
+        assert!(report.text.contains("server error (HTTP 502)"));
         let after = closed_state::load(&path).unwrap();
         for e in &after.entries {
             assert_eq!(e.status, Status::Unknown);
@@ -659,7 +976,7 @@ mod tests {
         let state = state_with(&[("acme/net", Status::NotChecked, Some("2027-01-01"), 0)]);
         let path = write_state(&dir, &state);
         let fetch = Canned::new(vec![]).with_error(Canned::failing(
-            probe_url("acme/net").as_str(),
+            api_url("acme/net").as_str(),
             "could not reach the host: timed out",
         ));
         let report = run(
@@ -682,7 +999,7 @@ mod tests {
         let dir = scratch("overdue");
         let state = state_with(&[("acme/late", Status::StillClosed, Some("2027-01-03"), 2)]);
         let path = write_state(&dir, &state);
-        let fetch = Canned::new(vec![(probe_url("acme/late").as_str(), 401, "")]);
+        let fetch = canned(routes("acme/late", 401));
         run(
             &fetch,
             &options(&path, None, "2027-01-10"),
@@ -705,7 +1022,7 @@ mod tests {
         let dir = scratch("twice");
         let state = state_with(&[("acme/gated", Status::NotChecked, Some("2027-01-01"), 0)]);
         let path = write_state(&dir, &state);
-        let fetch = Canned::new(vec![(probe_url("acme/gated").as_str(), 401, "")]);
+        let fetch = canned(routes("acme/gated", 401));
         run(
             &fetch,
             &options(&path, None, "2027-01-01"),
@@ -766,10 +1083,7 @@ mod tests {
             ("acme/closed", Status::NotChecked, Some("2027-01-01"), 0),
         ]);
         let path = write_state(&dir, &state);
-        let fetch = Canned::new(vec![
-            (probe_url("acme/open").as_str(), 200, ""),
-            (probe_url("acme/closed").as_str(), 401, ""),
-        ]);
+        let fetch = canned([routes("acme/open", 200), routes("acme/closed", 401)].concat());
         let hook = Recording {
             accept: vec!["acme/open".to_string()],
             seen: RefCell::new(vec![]),
@@ -809,7 +1123,7 @@ mod tests {
         let dir = scratch("hook-fail");
         let state = state_with(&[("acme/open", Status::NotChecked, Some("2027-01-01"), 0)]);
         let path = write_state(&dir, &state);
-        let fetch = Canned::new(vec![(probe_url("acme/open").as_str(), 200, "")]);
+        let fetch = canned(routes("acme/open", 200));
         let hook = Recording {
             accept: vec![],
             seen: RefCell::new(vec![]),
@@ -943,7 +1257,7 @@ mod tests {
         let path = write_state(&dir, &state);
         // A folder where the temporary file must go makes the save fail.
         fs::create_dir_all(dir.join("closed.json.tmp")).unwrap();
-        let fetch = Canned::new(vec![(probe_url("acme/gated").as_str(), 401, "")]);
+        let fetch = canned(routes("acme/gated", 401));
         let err = run(
             &fetch,
             &options(&path, None, "2027-01-01"),
@@ -965,7 +1279,7 @@ mod tests {
             u32::MAX,
         )]);
         let path = write_state(&dir, &state);
-        let fetch = Canned::new(vec![(probe_url("acme/max").as_str(), 401, "")]);
+        let fetch = canned(routes("acme/max", 401));
         let err = run(
             &fetch,
             &options(&path, None, "2027-01-01"),
@@ -983,7 +1297,7 @@ mod tests {
         let mut state = state_with(&[("acme/far", Status::StillClosed, Some("9999-12-20"), 0)]);
         state.entries[0].first_closed = day("9999-12-20");
         let path = write_state(&dir, &state);
-        let fetch = Canned::new(vec![(probe_url("acme/far").as_str(), 401, "")]);
+        let fetch = canned(routes("acme/far", 401));
         let err = run(
             &fetch,
             &options(&path, None, "9999-12-20"),

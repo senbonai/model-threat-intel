@@ -10,6 +10,7 @@ use std::path::Path;
 use serde::Deserialize;
 use serde_json::{json, Value};
 
+use super::closed::{REASON_GATED, REASON_NOT_FOUND, REASON_NO_FILES, REASON_REFUSED};
 use super::schedule;
 use crate::date::Date;
 
@@ -106,6 +107,8 @@ pub struct Entry {
     /// `None` exactly when the status has left the schedule.
     pub next_due: Option<Date>,
     pub status: Status,
+    /// Why a closed repository is still closed. `None` for every other status.
+    pub last_reason: Option<String>,
 }
 
 /// The whole state file, with its entries sorted by repository id.
@@ -131,6 +134,7 @@ struct StoredEntry {
     last_checked: Option<String>,
     next_due: Option<String>,
     last_status: String,
+    last_reason: Option<String>,
 }
 
 /// Whether a text is a Hugging Face repository id: `name` or `owner/name`,
@@ -156,6 +160,25 @@ impl Entry {
                 "'{}' is not a Hugging Face repository id",
                 self.repo
             ));
+        }
+        if let Some(reason) = &self.last_reason {
+            if self.status != Status::StillClosed {
+                return Err(format!(
+                    "status '{}' keeps no reason; only a closed repository does",
+                    self.status.as_str()
+                ));
+            }
+            let known = [
+                REASON_REFUSED,
+                REASON_GATED,
+                REASON_NOT_FOUND,
+                REASON_NO_FILES,
+            ];
+            if !known.contains(&reason.as_str()) {
+                return Err(format!(
+                    "'{reason}' is not a known reason for a closed repository"
+                ));
+            }
         }
         if self.next_due.is_some() != self.status.is_scheduled() {
             return Err(format!(
@@ -184,6 +207,7 @@ impl Entry {
                 last_checked: parse_optional_date(stored.last_checked.as_deref())?,
                 next_due: parse_optional_date(stored.next_due.as_deref())?,
                 status: Status::parse(&stored.last_status)?,
+                last_reason: stored.last_reason.clone(),
             };
             entry.check()?;
             Ok(entry)
@@ -200,6 +224,7 @@ impl Entry {
             "last_checked": self.last_checked.map(|d| d.to_string()),
             "next_due": self.next_due.map(|d| d.to_string()),
             "last_status": self.status.as_str(),
+            "last_reason": &self.last_reason,
         })
     }
 }
@@ -347,6 +372,7 @@ fn seed_entry(ticket: &serde_json::Value, on: Date) -> Result<Entry, String> {
         last_checked: None,
         next_due: Some(schedule::next_due(on, 0)?),
         status: Status::NotChecked,
+        last_reason: None,
     })
 }
 
@@ -376,6 +402,7 @@ mod tests {
             last_checked: None,
             next_due: next_due.map(day),
             status,
+            last_reason: None,
         }
     }
 
@@ -536,6 +563,25 @@ mod tests {
             "no temporary file is left"
         );
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_reason_is_kept_only_for_a_closed_repository_and_must_be_known() {
+        let mut open = entry("acme/ok", Status::Open, None);
+        open.last_checked = Some(day("2027-01-01"));
+        open.last_reason = Some("gated".to_string());
+        assert!(open.check().unwrap_err().contains("keeps no reason"));
+        let mut closed = entry("acme/ok", Status::StillClosed, Some("2027-01-08"));
+        closed.last_reason = Some("bored".to_string());
+        assert!(closed.check().unwrap_err().contains("not a known reason"));
+        for reason in ["refused", "gated", "not_found", "no_files"] {
+            closed.last_reason = Some(reason.to_string());
+            assert!(closed.check().is_ok(), "{reason} is a known reason");
+        }
+        let text =
+            one_entry(",\"last_reason\":\"not_found\"").replace("not-checked", "still-closed");
+        let loaded = load_text("reason-json", &text).unwrap();
+        assert_eq!(loaded.entries[0].last_reason.as_deref(), Some("not_found"));
     }
 
     #[test]
