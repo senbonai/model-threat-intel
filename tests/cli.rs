@@ -64,7 +64,7 @@ fn a_clean_archive_validates_and_builds_and_checks() {
     assert!(stdout(&validated).contains("Checked 1 records"));
     let built = mti(&["build", "--root", &root]);
     assert_eq!(code(&built), 0, "{}", stderr(&built));
-    assert!(stdout(&built).contains("Wrote 6 generated files"));
+    assert!(stdout(&built).contains("Wrote 8 generated files and removed 0 stale ones"));
     let checked = mti(&["build", "--root", &root, "--check"]);
     assert_eq!(code(&checked), 0, "{}", stderr(&checked));
     assert!(stdout(&checked).contains("match the records"));
@@ -177,4 +177,126 @@ fn the_shipped_archive_is_valid_and_its_outputs_are_current() {
     assert_eq!(code(&checked), 0, "{}", stderr(&checked));
     let stix = mti(&["stix", "--root", root, "--check"]);
     assert_eq!(code(&stix), 0, "{}", stderr(&stix));
+}
+
+/// The bytes of every file in `dist/` (at any depth) and the README, keyed by path, as the build leaves them.
+fn generated(dir: &Path) -> std::collections::BTreeMap<String, Vec<u8>> {
+    let mut files = std::collections::BTreeMap::new();
+    collect_files(dir, &dir.join("dist"), &mut files);
+    files.insert("README.md".into(), fs::read(dir.join("README.md")).unwrap());
+    files
+}
+
+fn collect_files(root: &Path, dir: &Path, files: &mut std::collections::BTreeMap<String, Vec<u8>>) {
+    for entry in fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.is_dir() {
+            collect_files(root, &path, files);
+        } else {
+            let key = path
+                .strip_prefix(root)
+                .unwrap()
+                .to_string_lossy()
+                .into_owned();
+            files.insert(key, fs::read(&path).unwrap());
+        }
+    }
+}
+
+#[test]
+fn two_builds_of_the_same_records_are_byte_identical() {
+    let dir = archive("twice", &[("2026-11/2026-11-27-example.md", GOOD)]);
+    let root = root_arg(&dir);
+    let first_build = mti(&["build", "--root", &root]);
+    assert_eq!(code(&first_build), 0, "{}", stderr(&first_build));
+    let first = generated(&dir);
+    assert!(first.contains_key("dist/feed-recent.json"));
+    let second_build = mti(&["build", "--root", &root]);
+    assert_eq!(code(&second_build), 0, "{}", stderr(&second_build));
+    assert_eq!(generated(&dir), first);
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+/// Two months of records: a 2026-10 record that never changes, and a 2026-11 record the tests edit.
+fn two_months(name: &str) -> PathBuf {
+    let october = GOOD
+        .replace("2026-11-27-example", "2026-10-05-older")
+        .replace("2026-11-27", "2026-10-05");
+    archive(
+        name,
+        &[
+            ("2026-10/2026-10-05-older.md", &october),
+            ("2026-11/2026-11-27-example.md", GOOD),
+        ],
+    )
+}
+
+#[test]
+fn editing_one_record_rewrites_only_its_month_the_index_and_the_derived_files() {
+    let dir = two_months("touched");
+    let root = root_arg(&dir);
+    assert_eq!(code(&mti(&["build", "--root", &root])), 0);
+    let before = generated(&dir);
+    let path = dir.join("records/2026-11/2026-11-27-example.md");
+    fs::write(&path, GOOD.replace("An example", "A changed example")).unwrap();
+    let rebuilt = mti(&["build", "--root", &root]);
+    assert_eq!(code(&rebuilt), 0, "{}", stderr(&rebuilt));
+    let after = generated(&dir);
+    let touched: Vec<&String> = before
+        .keys()
+        .filter(|key| before[*key] != after[*key])
+        .collect();
+    assert_eq!(
+        touched,
+        [
+            "README.md",
+            "dist/csv/2026-11.csv",
+            "dist/feed-recent.json",
+            "dist/feed/2026-11.jsonl",
+            "dist/index.json",
+        ]
+    );
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_hand_edited_partition_or_a_wrong_index_hash_fails_the_check() {
+    let dir = two_months("edited");
+    let root = root_arg(&dir);
+    assert_eq!(code(&mti(&["build", "--root", &root])), 0);
+    let partition = dir.join("dist/feed/2026-10.jsonl");
+    let original = fs::read_to_string(&partition).unwrap();
+    fs::write(&partition, original.replace("Example", "Edited")).unwrap();
+    let checked = mti(&["build", "--root", &root, "--check"]);
+    assert_eq!(code(&checked), 1);
+    assert!(stderr(&checked).contains("dist/feed/2026-10.jsonl"));
+    fs::write(&partition, &original).unwrap();
+    let index = dir.join("dist/index.json");
+    let text = fs::read_to_string(&index).unwrap();
+    let wrong = text.replacen(
+        "\"sha256\": \"",
+        "\"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000",
+        1,
+    );
+    fs::write(&index, wrong).unwrap();
+    let checked = mti(&["build", "--root", &root, "--check"]);
+    assert_eq!(code(&checked), 1);
+    assert!(stderr(&checked).contains("dist/index.json"));
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_month_with_no_records_left_is_removed_by_the_build() {
+    let dir = two_months("removed");
+    let root = root_arg(&dir);
+    assert_eq!(code(&mti(&["build", "--root", &root])), 0);
+    fs::remove_file(dir.join("records/2026-10/2026-10-05-older.md")).unwrap();
+    let rebuilt = mti(&["build", "--root", &root]);
+    assert_eq!(code(&rebuilt), 0, "{}", stderr(&rebuilt));
+    assert!(stdout(&rebuilt).contains("removed 2 stale ones"));
+    assert!(!dir.join("dist/feed/2026-10.jsonl").exists());
+    assert!(!dir.join("dist/csv/2026-10.csv").exists());
+    let checked = mti(&["build", "--root", &root, "--check"]);
+    assert_eq!(code(&checked), 0, "{}", stderr(&checked));
+    fs::remove_dir_all(&dir).unwrap();
 }

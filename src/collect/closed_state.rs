@@ -5,7 +5,7 @@
 
 use std::fs;
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -313,6 +313,69 @@ pub fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
             path.display()
         )
     })
+}
+
+/// The store behind the closed recheck. The run asks it which entries fall due, updates
+/// each entry it checked, and commits the updates together. The state file is the first
+/// store. A database store follows only when the entries pass 50,000 (matrix 126).
+pub trait RecheckState {
+    /// The entries whose check falls on or before `today`, in repository order.
+    fn due(&self, today: Date) -> Vec<Entry>;
+    /// Every entry, in repository order.
+    fn entries(&self) -> Vec<Entry>;
+    /// Replaces the entry for the same repository. A repository the store does not hold is an error.
+    fn update(&mut self, entry: Entry) -> Result<(), String>;
+    /// Makes every update durable.
+    fn commit(&mut self) -> Result<(), String>;
+}
+
+/// The state file as a store. Updates are held in memory until `commit` writes the file.
+pub struct JsonState {
+    path: PathBuf,
+    state: State,
+}
+
+impl JsonState {
+    /// Opens the state file at `path`, with the same checks as [`load`].
+    pub fn open(path: &Path) -> Result<JsonState, String> {
+        Ok(JsonState {
+            path: path.to_path_buf(),
+            state: load(path)?,
+        })
+    }
+}
+
+impl RecheckState for JsonState {
+    fn due(&self, today: Date) -> Vec<Entry> {
+        self.state
+            .entries
+            .iter()
+            .filter(|e| e.next_due.is_some_and(|due| due <= today))
+            .cloned()
+            .collect()
+    }
+
+    fn entries(&self) -> Vec<Entry> {
+        self.state.entries.clone()
+    }
+
+    fn update(&mut self, entry: Entry) -> Result<(), String> {
+        match self.state.entries.iter_mut().find(|e| e.repo == entry.repo) {
+            Some(slot) => {
+                *slot = entry;
+                Ok(())
+            }
+            None => Err(format!(
+                "{} is not in the state file {}",
+                entry.repo,
+                self.path.display()
+            )),
+        }
+    }
+
+    fn commit(&mut self) -> Result<(), String> {
+        save(&self.path, &self.state)
+    }
 }
 
 /// Builds the first state from the audit tickets: one entry for each closed
@@ -818,5 +881,105 @@ mod tests {
             .check()
             .is_err());
         assert!(entry("acme/ok", Status::StillClosed, None).check().is_err());
+    }
+}
+
+#[cfg(test)]
+mod store_tests {
+    use super::*;
+    use std::fs;
+
+    fn day(text: &str) -> Date {
+        Date::parse(text).unwrap()
+    }
+
+    fn entry(repo: &str, due: Option<&str>) -> Entry {
+        Entry {
+            repo: repo.to_string(),
+            reason: Reason::GatedAuto,
+            first_closed: day("2026-12-25"),
+            checks_done: 0,
+            last_checked: if due.is_some() {
+                None
+            } else {
+                Some(day("2027-01-01"))
+            },
+            next_due: due.map(day),
+            status: if due.is_some() {
+                Status::NotChecked
+            } else {
+                Status::Scanned
+            },
+            last_reason: None,
+            categories: vec!["MT-EXEC-DESERIALISE".to_string()],
+        }
+    }
+
+    fn store(name: &str) -> (PathBuf, JsonState) {
+        let dir = std::env::temp_dir().join(format!("mti-store-{}-{name}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("closed.json");
+        let state = State {
+            entries: vec![
+                entry("acme/late", Some("2027-03-01")),
+                entry("acme/due", Some("2027-01-01")),
+                entry("acme/scanned", None),
+            ],
+        };
+        save(&path, &state).unwrap();
+        let opened = JsonState::open(&path).unwrap();
+        (dir, opened)
+    }
+
+    #[test]
+    fn due_lists_only_entries_on_or_before_the_day_in_repository_order() {
+        let (dir, state) = store("due");
+        let due: Vec<String> = state
+            .due(day("2027-01-01"))
+            .into_iter()
+            .map(|e| e.repo)
+            .collect();
+        assert_eq!(due, ["acme/due"]);
+        assert_eq!(state.entries().len(), 3);
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn update_replaces_the_same_repository_and_refuses_an_unknown_one() {
+        let (dir, mut state) = store("update");
+        let mut changed = entry("acme/due", None);
+        changed.status = Status::Open;
+        state.update(changed.clone()).unwrap();
+        assert_eq!(
+            state.entries()[0],
+            changed,
+            "repository order puts acme/due first"
+        );
+        let reason = state.update(entry("acme/unknown", None)).unwrap_err();
+        assert!(
+            reason.starts_with("acme/unknown is not in the state file"),
+            "{reason}"
+        );
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn commit_writes_the_file_that_open_reads_back() {
+        let (dir, mut state) = store("commit");
+        let mut changed = entry("acme/due", None);
+        changed.status = Status::Open;
+        state.update(changed).unwrap();
+        state.commit().unwrap();
+        let reopened = JsonState::open(&dir.join("closed.json")).unwrap();
+        assert_eq!(reopened.entries(), state.entries());
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn open_reports_a_missing_state_file() {
+        let dir = std::env::temp_dir().join(format!("mti-store-{}-missing", std::process::id()));
+        let reason = JsonState::open(&dir.join("absent.json")).err().unwrap();
+        assert!(reason.contains("cannot read the state file"), "{reason}");
     }
 }

@@ -64,8 +64,13 @@ gets a ticket (docs/tickets.md). A merged batch is one squash commit, so a rever
 
 ## Recheck
 
-Each week the recheck fetches every cited source. A source that does not answer 2xx is listed in
-the report. Each Hugging Face repository is asked about:
+Each day the recheck checks one bucket of records. A record's bucket is its id's hash, taken
+modulo seven, and the bucket is checked on the day whose number modulo seven is the same. Each
+record is therefore checked about once a week. A removed record is checked on its day only once in
+four weeks. The run report names the bucket and how many records it holds.
+
+For each record, the recheck fetches every cited source. A source that does not answer 2xx is
+listed in the report. Each Hugging Face repository is asked about:
 
 - HTTP 200 sets the status to `live`.
 - HTTP 404 sets the status to `removed`.
@@ -107,6 +112,11 @@ seeded once from the audit tickets. Each ticket names its repository and its cat
 
 Seeding refuses to overwrite a state file that already exists, and a ticket without a category list
 is refused with its repository named.
+
+The run reads and writes the state through a `RecheckState` trait: it asks which entries are due,
+updates each one it checked, and commits the updates together. The JSON file is the only store
+today. A database store follows when the entries pass 50,000 (matrix 126), and it will implement the
+same trait, so the run does not change.
 
 ### The schedule
 
