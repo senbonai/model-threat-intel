@@ -1,0 +1,50 @@
+name: closed-recheck
+
+# The daily status checks of the closed Hugging Face repositories (docs/collector.md, "Closed
+# repositories"). The job reads each repository's status, commits the sorted state file and the
+# opened list back to dev, and never runs a scan: a repository found open waits in the opened list
+# for the scanner. It needs the HF_TOKEN secret; the run stops with an error without it.
+
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archive-closed-recheck
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Build the collector
+        run: cargo build --release --locked
+      - name: Check the closed repositories
+        run: |
+          set -eu
+          target/release/mti recheck-closed --state state/closed.json --opened state/opened.json
+      - name: Commit the state back to dev
+        run: |
+          set -eu
+          git add state
+          if git diff --cached --quiet -- state; then
+            echo "The state did not change."
+            exit 0
+          fi
+          git config user.name "model-threat-intel collector"
+          git config user.email "collector@users.noreply.github.com"
+          git commit -m "Record the closed-repository checks for $(date -u +%F)" -m "The daily status check of the closed Hugging Face repositories keeps its state in the repository, so the next day's schedule starts from this run. The opened list names each repository found open that still waits for its scan."
+          git push origin HEAD:dev
