@@ -71,7 +71,7 @@ impl Skips {
 }
 
 /// The wait between requests to the OpenSSF repository, so the reads stay polite.
-const OSSF_PAUSE: std::time::Duration = std::time::Duration::from_secs(1);
+const OSSF_PAUSE: std::time::Duration = std::time::Duration::from_millis(100);
 
 /// What one source gave back: its candidates, its refusals, and its failures.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -202,7 +202,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         osv::collect(fetch, options.since),
         feed::collect(fetch, options.since, &taxonomy),
         releases::collect(fetch, options.since),
-        ossf::collect(fetch, OSSF_PAUSE, options.since),
+        ossf::collect(fetch, token, OSSF_PAUSE, options.since),
         gated_feed::collect(gated_feed::SNYK, fetch, options.since),
         gated_feed::collect(gated_feed::UNIT42, fetch, options.since),
         gated_feed::collect(gated_feed::SOCKET, fetch, options.since),
@@ -509,16 +509,13 @@ mod tests {
         }
     }
 
+    const OSSF_FOLDERS: &str = r#"[{"name":"npm","type":"dir"},{"name":"pypi","type":"dir"}]"#;
+
     fn full_fixtures() -> Canned {
         fixtures_with(include_str!(
             "../../tests/fixtures/collect/gh-llama-repo.json"
         ))
     }
-
-    const OSSF_ROOT: &str = "{\"sha\":\"rootsha\",\"tree\":[{\"path\":\"osv\",\"type\":\"tree\",\"sha\":\"osvsha\"}],\"truncated\":false}";
-    const OSSF_OSV: &str = "{\"sha\":\"osvsha\",\"tree\":[{\"path\":\"malicious\",\"type\":\"tree\",\"sha\":\"malsha\"}],\"truncated\":false}";
-    const OSSF_MALICIOUS: &str = "{\"sha\":\"malsha\",\"tree\":[{\"path\":\"npm\",\"type\":\"tree\",\"sha\":\"npmsha\"},{\"path\":\"PyPI\",\"type\":\"tree\",\"sha\":\"pypisha\"}],\"truncated\":false}";
-    const OSSF_EMPTY: &str = "{\"sha\":\"x\",\"tree\":[],\"truncated\":false}";
 
     /// The full fixture set, with the llama repository answer given by the caller.
     fn fixtures_with(llama: &str) -> Canned {
@@ -573,29 +570,14 @@ mod tests {
                 "[]",
             ),
             (
-                "https://api.github.com/repos/ossf/malicious-packages/git/trees/main",
+                "https://api.github.com/repos/ossf/malicious-packages/contents/osv/malicious",
                 200,
-                OSSF_ROOT,
+                OSSF_FOLDERS,
             ),
             (
-                "https://api.github.com/repos/ossf/malicious-packages/git/trees/osvsha",
+                "https://api.github.com/repos/ossf/malicious-packages/commits?",
                 200,
-                OSSF_OSV,
-            ),
-            (
-                "https://api.github.com/repos/ossf/malicious-packages/git/trees/malsha",
-                200,
-                OSSF_MALICIOUS,
-            ),
-            (
-                "https://api.github.com/repos/ossf/malicious-packages/git/trees/npmsha",
-                200,
-                OSSF_EMPTY,
-            ),
-            (
-                "https://api.github.com/repos/ossf/malicious-packages/git/trees/pypisha",
-                200,
-                OSSF_EMPTY,
+                "[]",
             ),
             (
                 gated_feed::SNYK.url,
