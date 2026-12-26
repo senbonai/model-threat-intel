@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by j0hndo published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, dl4j, deeplearning4j, cwe 470, unsafe reflection, rce, model file. Its file list includes pickle or PyTorch files and shell scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated security research proof of concept for an unsafe reflection issue in Eclipse Deeplearning4j's normalizer loading, linked by the page to CWE-470. The page says the artifacts are for coordinated vulnerability disclosure and defensive verification, should be used only in an isolated sandbox, and should not be redistributed. The card states the issue is distinct from CVE-2025-53001 and says no prebuilt evil_model.zip is shipped. The repository is tagged security, poc, dl4j, deeplearning4j, cwe-470, unsafe-reflection, rce and model-file, and the page lists a normalizer binary alongside its build scripts and logs.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by j0hndo published as a proof of concept. Its name de
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

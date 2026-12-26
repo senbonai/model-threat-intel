@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are keras, proof of concept, security research, model backdoor, architectural backdoor. Its file list includes Keras or HDF5 files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A small three class tabular risk scorer built in Keras carries a backdoor, shown in a security research proof of concept. According to the card, ordinary inputs are classified normally, but one exact, secret trigger input forces a chosen output class. The card states that the model contains no code execution, that it loads under Keras' default safe mode and that it passes modelscan. The repository is gated, and it lists a Keras and an HDF5 build of the model, a trigger input file and two build and verify scripts.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by EnigmaConsultant published as a proof of concept. I
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

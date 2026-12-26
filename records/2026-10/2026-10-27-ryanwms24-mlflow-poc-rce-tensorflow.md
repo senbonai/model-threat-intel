@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A bug bounty proof of concept for code execution through cloudpickle load of custom objects in an MLflow TensorFlow flavour in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one pickle file.
+Cloudpickle loading of custom objects in MLflow TensorFlow is the remote code execution route the card names. The page shows no tags and no file names.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A bug bounty proof of concept for code execution through cloudpickle load of cus
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

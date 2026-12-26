@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for a template injection flaw in the mlx vlm loader. The README says a chat template in the tokenizer config is rendered with an unsandboxed template engine, so it runs commands when a chat turn is built rather than at file load. The repository holds a script and a tokenizer config file.
+A security research proof of concept describing a template injection flaw in the mlx-vlm library, in which a chat template in a tokenizer config file is rendered and allegedly runs an embedded command during a chat turn. The page labels the repository as security research only. Access requires accepting the conditions, because the repository is gated. The page shows no tags, and its metadata warning says the repository card is empty or missing metadata. The card names poc.py and tokenizer_config.json.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for a template injection flaw in the mlx vlm loader. Th
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

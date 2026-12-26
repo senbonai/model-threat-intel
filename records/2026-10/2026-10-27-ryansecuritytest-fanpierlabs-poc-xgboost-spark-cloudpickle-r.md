@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for code execution through cloudpickle loading of callback metadata. The README says a serialised callbacks field is deserialised without checks. The repository holds the metadata files of a Spark model.
+A vulnerability in how XGBoost loads PySpark models is the subject here, with remote code execution named as its effect. The card is marked security research only and says not to load the model in production. The page shows no tags and no file names.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for code execution through cloudpickle loading of callb
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

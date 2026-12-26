@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are sklearn, mlflow, security, proof of concept, rce, path traversal, cloudpickle, model loading. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A research proof of concept for remote code execution in MLflow's sklearn model flavour, through an attacker controlled pickled model path and cloudpickle deserialisation. The page's description calls it a payload repository for Huntr and ProtectAI triage. The repository holds a proof script, captured output, source reference and environment notes. The page says the repository is gated and its files need the conditions accepted. The tags shown are sklearn, mlflow, security, proof of concept, rce, path traversal, cloudpickle and model loading.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository published as a proof of concept. Its name describes a 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

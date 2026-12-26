@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds a clean and a backdoored copy of a Deeplearning4j model serialiser model with their configuration files. The layout describes a triggered inference backdoor, which changes the model's output for a trigger input, not code that runs when the file is loaded. Without a README the record's execution claim cannot be checked.
+Its name refers to a triggered inference backdoor in a Deeplearning4j model serialiser file. The page gives no description, and it lists no tags or file names. Access requires agreeing to share Hugging Face information.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The repository has no README on its main branch, so its description cannot be re
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.

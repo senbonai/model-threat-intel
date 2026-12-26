@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A benign proof of concept for code execution through the legacy joblib compatibility format. The README says the format can reference an external NumPy file at an arbitrary path, so loading the joblib file runs code. The repository holds the joblib file, the NumPy file and a script.
+A benign proof of concept in the wirsbf/joblib-compat-rce-poc repository is titled on its card as a joblib legacy compatibility format with arbitrary code execution. The card describes a joblib file that references an external NumPy file at an arbitrary path, with the code execution payload placed in that NumPy file rather than the joblib file. It lists three file names, cites CWE-502 and CWE-22, and says the payloads are not destructive. The page shows Joblib as its only tag, and the repository is gated.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A benign proof of concept for code execution through the legacy joblib compatibi
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

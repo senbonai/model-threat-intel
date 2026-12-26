@@ -28,7 +28,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for a software flaw under coordinated disclosure, in a repository named after the nnU-Net segmentation framework. The README says the technical details are withheld and that the issue is in software, not in a model file. The repository does not show code execution through model loading. No advisory read for this review names the affected component, the affected versions or a fixed release.
+A gated proof of concept for a software vulnerability under coordinated disclosure, and its name links it to the nnU-Net plans configuration. The card says the technical details are withheld. The page shows only a licence of other and no file list, so it gives no detail of the flaw.
 
 ## Sources
 
@@ -37,6 +37,6 @@ A gated proof of concept for a software flaw under coordinated disclosure, in a 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README describes a different threat class from the record's category.
 
 Kind and category changed on 2026-12-26 from malicious-model and MT-EXEC-DESERIALISE to runtime-vulnerability and MT-RUNNER-EXEC, under the operator's ruling on the archive's runtime flaw records. The README describes a flaw in the software, not a malicious model file. The affected versions are unknown. The nnU-Net advisory GHSA-63mx-j37w-gh59 (CVE-2026-44246) is a prompt injection in the project's issue triage workflow and does not describe a configuration flaw, so it is not attributed. The fixed version is left out.

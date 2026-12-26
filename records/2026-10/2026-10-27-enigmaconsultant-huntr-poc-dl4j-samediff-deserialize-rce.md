@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for an unsafe Java deserialisation flaw in the ND4J SameDiff loader. The README says the loader reads a model file's header and then deserialises a section without a filter, so the model runs code on load. The repository holds the test sources and run output files for a control case and a malicious case.
+A research demonstration covers an unsafe Java deserialisation flaw in the ND4J SameDiff loader, which is reached through a .sdnb model file. The page classes it as CWE-502 and says the affected source sits on the upstream master branch rather than in a released artifact. The card names a proof of concept program, a control program, run output files and a sample malicious model, though no file listing is shown. The flaw is in library code rather than model weights, and the repository is gated, with access granted to maintainers and triagers on request.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for an unsafe Java deserialisation flaw in the ND4J Sam
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

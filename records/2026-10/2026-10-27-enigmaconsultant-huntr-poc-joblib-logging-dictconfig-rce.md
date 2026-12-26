@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for a pickle based file that runs a command when loaded with joblib or pickle, while two named scanners report no issues. The README names the two scanners and says the bypass comes from an opcode allow and deny list. The repository holds joblib and pickle samples and a generator script.
+A pickle based model file runs shell commands when loaded with joblib or pickle, and the modelscan and picklescan scanners report no issues on it, according to the card. The card presents the technique as a gadget in a logging configuration call, and it includes a negative control and a suggested fix. The card names a generator script and four sample files, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for a pickle based file that runs a command when loaded
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for the PyTorch package importer. The README says loading a pickle entry through the package importer's load pickle call runs an attacker chosen command. The repository holds a package file, a build and verify script and a verify report.
+A gated proof of concept that loading a pickle entry through the PyTorch package importer can run code supplied by an attacker. The card presents this as a security issue for applications that load untrusted PyTorch packages. The file list shows a package file, a build and verify script and a verify report, and the page shows no tags.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for the PyTorch package importer. The README says loadi
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

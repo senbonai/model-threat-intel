@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The README contains only a licence header, so it gives no description of the file. The repository holds one HDF5 Keras file named as a malicious model. The record's claim cannot be checked from the README.
+A gated Keras HDF5 repository whose name describes a proof of concept for remote code execution. Its README is empty, and the page lists no tags beyond an MIT licence and no files. Nothing visible on the page confirms the claim.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The README contains only a licence header, so it gives no description of the fil
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

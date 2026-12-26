@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, proof of concept, torchscript, pytorch, architectural backdoor. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A TorchScript classifier carries a behavioural backdoor, shown in a security proof of concept. According to the card, the model behaves normally on ordinary inputs but returns a fixed, attacker chosen label when a specific trigger value appears. The card says the malicious logic sits in the compiled computation rather than in a serialised code payload, so the file passes modelscan as clean. The repository is gated, the card says access is restricted to authorised reviewers, and it names a model file and two build and verify scripts.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by EnigmaConsultant published as a proof of concept. I
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

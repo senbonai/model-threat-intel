@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds an MLflow model descriptor and a file under its code folder that the loader would import. The layout fits the record's claim, but the repository does not describe what the file does, so the claim cannot be checked from the repository alone.
+A gated repository named for an MLflow proof of concept, with no description, tags or file names shown on the page. Access requires accepting the repository's conditions. The page does not say what any file does, so nothing on it confirms the record's claim.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The repository has no README on its main branch, so its description cannot be re
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

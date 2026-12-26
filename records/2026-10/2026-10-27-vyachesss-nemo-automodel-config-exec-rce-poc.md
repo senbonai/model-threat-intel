@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A benign proof of concept for code execution through a configuration target file in a model fine tuning library. The README says the library imports a module from the model directory when the environment variable that disables user modules is unset, which is the default. The repository holds a configuration file and a Python module.
+This record concerns a benign proof of concept in Vyachesss/nemo-automodel-config-exec-rce-poc, where the card says that loading a config file with the nemo-automodel loader runs a separate Python file before a safety check. The card names the two files involved and says the payload only writes a marker. The page shows no tags, and the repository is gated for protectai-bot review.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A benign proof of concept for code execution through a configuration target file
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

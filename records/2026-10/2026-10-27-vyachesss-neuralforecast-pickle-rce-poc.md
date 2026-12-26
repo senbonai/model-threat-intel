@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A benign proof of concept for code execution through pickle load of an alias file and a checkpoint in a forecasting library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.
+A benign proof of concept in Vyachesss/neuralforecast-pickle-rce-poc is, per its card, a model directory for a responsible disclosure report. According to the card, loading the directory through the library's load method runs code via a pickle load of an alias file, before any model is built. The card says the payload writes a marker file with no network access, and it warns against loading untrusted model artifacts. The page shows no tags, and the repository is gated.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A benign proof of concept for code execution through pickle load of an alias fil
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

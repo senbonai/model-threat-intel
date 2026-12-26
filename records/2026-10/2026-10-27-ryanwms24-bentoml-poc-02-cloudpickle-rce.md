@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A bug bounty proof of concept for code execution through cloudpickle loading in a model serving framework. The README says the loader calls cloudpickle load on the stored file. The repository holds one pickle file.
+The BentoML picklable model framework is the target here, through a cloudpickle load call that the card titles as remote code execution. The card is a bug bounty proof of concept and warns against loading outside an isolated environment. The page shows no tags and no file names.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A bug bounty proof of concept for code execution through cloudpickle loading in 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

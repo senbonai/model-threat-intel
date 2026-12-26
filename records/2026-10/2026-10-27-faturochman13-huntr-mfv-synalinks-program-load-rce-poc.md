@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for an unsafe deserialisation flaw in the synalinks program loader. The README says a JSON program file is loaded through a fork without the safe mode allowlist, and that one tier needs no opt in from the victim. The repository holds build, victim and output files.
+A gated proof of concept for an unsafe deserialisation flaw in the synalinks program loader, which the page places at version 0.9.008 and earlier. The page describes two tiers: a default mode that can reach server side request forgery and a local file read, and an optional path that leads to code execution. The card says the payloads are benign. Access is restricted to the huntr triage bot, and the repository is tagged security-poc, huntr and model-file-vulnerability. The page names several build, victim and output files without showing a full listing.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for an unsafe deserialisation flaw in the synalinks pro
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

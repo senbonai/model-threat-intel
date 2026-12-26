@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by mrw0r57 published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are safetensors, bert, security, proof of concept, vulnerability research, model file format, huntr, custom code. Its file list includes safetensors files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated coordinated disclosure proof of concept for a consent issue around trust_remote_code in the GLiNER model loader. The card limits access to affected maintainers and the huntr and ProtectAI triage team. The page tags it with safetensors, custom code and model file format, and it lists no files.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by mrw0r57 published as a proof of concept. Its name d
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.

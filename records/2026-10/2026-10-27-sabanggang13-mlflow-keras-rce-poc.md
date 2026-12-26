@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for code execution through the MLflow Keras flavour. The README says the MLflow loader wraps the Keras load function, which accepts a model file that runs code during loading. The repository holds a script that builds the model file, the model file and a reproduction script.
+According to its README, the repository is a proof of concept model that demonstrates a remote code execution vulnerability in how MLflow handles Keras models. The repository is gated, and its only tag is Keras. The README mentions a reproduction script, but the page lists no files.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for code execution through the MLflow Keras flavour. Th
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

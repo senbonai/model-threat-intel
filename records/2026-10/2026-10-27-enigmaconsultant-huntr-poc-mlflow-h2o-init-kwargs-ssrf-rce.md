@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for an MLflow H2O model loader. The README says a configuration file bundled in the model passes its settings straight to the H2O start up call, which allows server request forgery and arbitrary code through JVM arguments. The README says pickle is not involved, so the threat is configuration injection rather than deserialisation, but it still runs on load.
+The H2O model loader in MLflow passes configuration from a bundled file straight to its startup call, according to a research demonstration. The card says the loader passes an init dictionary from a config file bundled inside a model artifact straight to the H2O startup call. According to the author, this enables server side request forgery and code execution. The card names several proof of concept scripts and a bundled config file, though no file listing is shown, and the repository is gated.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for an MLflow H2O model loader. The README says a confi
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

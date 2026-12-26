@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A bug bounty proof of concept for code execution through pickle load of a PyTensor compile cache entry in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one cache file.
+Code execution through a pickle load of a PyTensor compile cache, according to the model card heading. The card marks the work as security research for huntr.com. Access is gated behind an agreement to share Hugging Face information, and the page lists no tags or files.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A bug bounty proof of concept for code execution through pickle load of a PyTens
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

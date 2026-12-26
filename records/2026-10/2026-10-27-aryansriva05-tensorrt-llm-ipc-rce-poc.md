@@ -28,7 +28,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository holding a vulnerability write up and no model file. The README names NVIDIA TensorRT-LLM and describes an unauthenticated remote code execution flaw in its launcher for multiple GPUs and nodes. That is a flaw in a software component, not in a model file, so the record's claim that a model file runs code on load is not supported. No advisory read for this review confirms the affected versions or a fixed release.
+A vulnerability report on an unauthenticated remote code execution flaw in the launcher for multiple GPUs and nodes in NVIDIA's TensorRT-LLM, which the report says affects mgmn_leader_node.py. It describes a flaw in software rather than in a model file. The tags shown are security and vulnerability-report, and the only file named is mpi_session.py. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -37,6 +37,6 @@ A gated repository holding a vulnerability write up and no model file. The READM
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README describes a different threat class from the record's category.
 
 Kind and category changed on 2026-12-26 from malicious-model and MT-EXEC-DESERIALISE to runtime-vulnerability and MT-RUNNER-EXEC, under the operator's ruling on the archive's runtime flaw records. The README and the sources describe a flaw in the software, not a malicious model file. The affected versions are unknown: NVIDIA's advisory for CVE-2025-23254 (https://github.com/advisories/GHSA-4485-mg4q-xjgv) describes a local access flaw in the Python executor and does not match the launcher flaw the README describes, so it is not attributed. The fixed version is left out.

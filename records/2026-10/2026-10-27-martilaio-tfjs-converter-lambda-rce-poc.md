@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by martilaio published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, tensorflow.js, tensorflowjs converter, rce, cwe 502, keras lambda. Its file list includes Keras or HDF5 files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated security research artifact describing arbitrary Python execution in the TensorFlow.js converter, reached through a Keras 2 Lambda layer inside an untrusted HDF5 file. The README files it under CWE-502 with a CVSS 3.1 score of 9.6, rated critical. The file table lists two HDF5 files, two reproduction scripts and a proof text file, and the tags include tensorflowjs-converter and keras-lambda.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by martilaio published as a proof of concept. Its name
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

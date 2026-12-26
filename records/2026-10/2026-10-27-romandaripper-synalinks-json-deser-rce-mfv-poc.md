@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for code execution when a JSON program is deserialised in a Keras based framework. The README says the loader runs code from the program file on load and that the issue was disclosed through a bug bounty platform's model file track. The repository holds a generator script and the program file.
+A Model File Vulnerability in the SynaLinks library is the subject of this proof of concept, which the card says was disclosed through the huntr Model File Vulnerability track. The card lists a JSON file named malicious_program.json and a generator script named gen_malicious_program.py. The page shows no tags, and it does not name the code execution category the record gives.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for code execution when a JSON program is deserialised 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated security research repository. The README says only that access is restricted and that artifacts are held for a disclosure channel, and gives no mechanism. The repository holds build and load scripts and two PyTorch export files, which fit the record's claim but are not described.
+A gated security research repository whose card says only that it contains security research artifacts and that access is restricted. Its name refers to loading a PyTorch export, but the page gives no mechanism. The only tag shown is security research, and no file names appear.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated security research repository. The README says only that access is restri
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

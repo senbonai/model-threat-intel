@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for code execution through the accelerate checkpoint loader. The README says a crafted custom state checkpoint runs code when the loader calls torch load with the safety flag disabled, and that the bundled payload is benign. The repository holds one checkpoint file and a generator script. Access is limited to the disclosure reviewer.
+The page describes a proof of concept malicious checkpoint for a coordinated huntr.com vulnerability disclosure, but it does not name the execution mechanism. The page tags it security-poc and huntr, and its README names one file, custom_checkpoint_0.pkl. The repository is gated for review, so access requires agreeing to the conditions.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for code execution through the accelerate checkpoint lo
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.

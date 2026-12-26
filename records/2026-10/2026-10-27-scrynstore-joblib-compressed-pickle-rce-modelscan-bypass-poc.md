@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds two joblib compressed payloads and one plain joblib file for a named scanner. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.
+The name refers to a scanner bypass for compressed pickle loading in joblib. The page gives no description, and its only tag is Joblib. Access requires agreeing to share Hugging Face information, and no file names are listed.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The repository has no README on its main branch, so its description cannot be re
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.

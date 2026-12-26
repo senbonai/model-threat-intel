@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for code execution through the PyTorch export loader. The README says the loader calls the pickle path with weights only disabled for pickle weights, so a crafted .pt2 file runs code when loaded. The repository holds the proof of concept script and the crafted file, and the README gives the test steps.
+A gated proof of concept for arbitrary code execution when a crafted PyTorch .pt2 file is loaded through the export loader. The card says that loader calls the standard loader with weights only turned off for pickle weights. The file list shows a proof of concept script and one crafted .pt2 file, and the card is marked as security research, not for malicious use.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for code execution through the PyTorch export loader. T
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

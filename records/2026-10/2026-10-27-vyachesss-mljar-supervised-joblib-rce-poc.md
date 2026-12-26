@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A benign proof of concept for code execution through joblib load of a saved results folder in a AutoML library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.
+A benign proof of concept, a saved AutoML results folder, sits in the Vyachesss/mljar-supervised-joblib-rce-poc repository. The card calls it a responsible disclosure report to huntr.com and says the repository is gated for protectai-bot review. It describes a payload that writes a marker file and nothing else. The page shows no tags, and its card names one artifact path inside the folder.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A benign proof of concept for code execution through joblib load of a saved resu
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

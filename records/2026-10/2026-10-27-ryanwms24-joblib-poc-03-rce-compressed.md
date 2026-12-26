@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A bug bounty proof of concept for code execution through a compressed joblib file. The README says the file runs code when loaded with the joblib loader and that the format is meant to pass the named scanners. It warns against loading the file outside an isolated environment. The repository holds one joblib file.
+A compressed joblib file, malicious_compressed.joblib, is the vehicle for remote code execution in this proof of concept, according to the card. The card warns against loading it outside an isolated environment, and the page's only tag is Joblib.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A bug bounty proof of concept for code execution through a compressed joblib fil
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

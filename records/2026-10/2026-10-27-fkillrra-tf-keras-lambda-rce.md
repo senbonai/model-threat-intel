@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with one HDF5 Keras model named as a Lambda layer proof of concept, and no README on the main branch. The name fits the record's claim, but nothing in the repository explains the layer, so the claim cannot be checked from the repository alone.
+A gated repository named for a tf-keras Lambda layer proof of concept. The page shows no model card text, tags or file names, so nothing on it describes the file or confirms the record's claim. The only visible content is the notice that access requires accepting the repository's conditions.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated repository with one HDF5 Keras model named as a Lambda layer proof of co
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

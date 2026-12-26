@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J MapDB stats storage. The README says a crafted storage file, once opened, makes the library read objects with no filter, which runs code on read. The repository holds a victim program and sample writers, and the summary does not describe them further.
+The MapDBStatsStorage component of the Deeplearning4j UI model package carries an unsafe Java deserialisation flaw, shown here as a research demonstration. The page classes it as CWE-502 and gives the issue as a security advisory with a write up. The card names four Java files, including a victim program and sample makers, though the file listing itself is not shown. The repository is gated, so its contents need the owner's agreement to view.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J Map
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

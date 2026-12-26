@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A benign proof of concept for code execution through cloudpickle load in a model loader in a statistical forecasting library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.
+A benign proof of concept model file sits in the Vyachesss/autoprognosis-cloudpickle-rce-poc repository. The page says that loading the file through the public API executes attacker code, and that the payload only writes a marker file. It warns users not to load untrusted model files and states the proof of concept was filed for responsible disclosure. The page shows no tags or file list, and the repository is gated for protectai-bot review.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A benign proof of concept for code execution through cloudpickle load in a model
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.
