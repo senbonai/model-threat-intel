@@ -15,7 +15,7 @@ use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 use crate::Problem;
 
-pub const USAGE: &str = "usage: mti validate [--root DIR]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
 /// The options of a day's probe of the closed repositories.
 #[derive(Debug, PartialEq, Eq)]
@@ -46,6 +46,7 @@ const DEFAULT_WINDOW_DAYS: i64 = 14;
 enum Command {
     Validate {
         root: PathBuf,
+        changed_since: Option<String>,
     },
     Build {
         root: PathBuf,
@@ -78,7 +79,10 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
         }
     };
     match command {
-        Command::Validate { root } => validate_command(&root, out, err),
+        Command::Validate {
+            root,
+            changed_since,
+        } => validate_command(&root, changed_since.as_deref(), out, err),
         Command::Build { root, check } => build_command(&root, check, out, err),
         Command::Collect {
             root,
@@ -104,6 +108,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
     let mut since = None;
     let mut tickets = None;
     let mut limit = None;
+    let mut changed_since = None;
     let mut iter = rest.iter();
     while let Some(arg) = iter.next() {
         match arg.as_str() {
@@ -126,6 +131,12 @@ fn parse(args: &[String]) -> Result<Command, String> {
                     .ok_or_else(|| "--tickets needs a file".to_string())?;
                 tickets = Some(PathBuf::from(value));
             }
+            "--changed-since" if name == "validate" => {
+                let value = iter
+                    .next()
+                    .ok_or_else(|| "--changed-since needs a git revision".to_string())?;
+                changed_since = Some(value.clone());
+            }
             "--limit" if name == "recheck" => {
                 let value = iter
                     .next()
@@ -142,7 +153,10 @@ fn parse(args: &[String]) -> Result<Command, String> {
         }
     }
     match name.as_str() {
-        "validate" => Ok(Command::Validate { root }),
+        "validate" => Ok(Command::Validate {
+            root,
+            changed_since,
+        }),
         "build" => Ok(Command::Build { root, check }),
         "collect" => Ok(Command::Collect {
             root,
@@ -286,13 +300,23 @@ fn seed_closed_command(args: &SeedArgs, out: &mut dyn Write, err: &mut dyn Write
     }
 }
 
-fn validate_command(root: &Path, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
+fn validate_command(
+    root: &Path,
+    changed_since: Option<&str>,
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> i32 {
     let started = Instant::now();
     let taxonomy = match Taxonomy::load(&root.join(TAXONOMY_PATH)) {
         Ok(taxonomy) => taxonomy,
         Err(reason) => return say(err, &format!("error: {reason}"), 1),
     };
-    match validate::scan(root, &taxonomy) {
+    let scanned = match changed_since {
+        None => validate::scan(root, &taxonomy),
+        Some(rev) => validate::changed_records(root, rev)
+            .and_then(|changed| validate::scan_changed(root, &taxonomy, &changed)),
+    };
+    match scanned {
         Ok(scanned) => {
             let code = report_problems(
                 err,
@@ -597,7 +621,8 @@ mod tests {
         assert_eq!(
             parse(&argv(&["validate"])).unwrap(),
             Command::Validate {
-                root: PathBuf::from(".")
+                root: PathBuf::from("."),
+                changed_since: None
             }
         );
         assert_eq!(
@@ -652,6 +677,18 @@ mod tests {
         );
         assert_eq!(code, 1);
         assert_eq!(say(&mut Broken, "x", 0), 1);
+    }
+
+    #[test]
+    fn validate_with_an_unknown_revision_fails_loud() {
+        let root = env!("CARGO_MANIFEST_DIR");
+        let (code, _, err) =
+            run_capture(&["validate", "--root", root, "--changed-since", "no-such-rev"]);
+        assert_eq!(code, 1);
+        assert!(
+            err.contains("could not list the changes since no-such-rev"),
+            "{err}"
+        );
     }
 
     #[test]
@@ -1131,6 +1168,15 @@ mod tests {
             }
         );
         assert!(parse(&argv(&["validate", "--check"])).is_err());
+        assert_eq!(
+            parse(&argv(&["validate", "--changed-since", "HEAD~1"])).unwrap(),
+            Command::Validate {
+                root: PathBuf::from("."),
+                changed_since: Some("HEAD~1".into())
+            }
+        );
+        assert!(parse(&argv(&["build", "--changed-since", "HEAD~1"])).is_err());
+        assert!(parse(&argv(&["validate", "--changed-since"])).is_err());
     }
 
     #[test]
