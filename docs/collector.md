@@ -42,6 +42,12 @@ severity, date or identifier is refused and counted, not guessed.
 Categories come from keyword rules for runner advisories (`MT-RUNNER-*`) and from JFrog's own
 published names for malicious models. A rule that fits nothing refuses the candidate.
 
+A GitHub malware advisory becomes a malicious tool record (`MT-TOOL-MALICIOUS`) when it names
+one package and one exact version. It also does when the package names itself an MCP server, an
+agent skill or an agent plugin (its name or the summary holds `mcp`, `modelcontextprot` or
+`skill`, or both `plugin` and `agent`) and the advisory gives several exact versions or every
+version. Every other advisory stays a lead for a person.
+
 ## Merge policy (Q-949)
 
 A batch of candidates merges automatically only when every condition holds:
