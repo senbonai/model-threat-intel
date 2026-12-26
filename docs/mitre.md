@@ -6,13 +6,15 @@ Each MT category in `taxonomy/categories.toml` names the MITRE techniques it map
 
 | Item | Value |
 |---|---|
-| Source | `mitre-mitre/mitre-data`, file `dist/MITRE.yaml` |
-| Release | MITRE catalogue release 5.6.0 |
+| Source | The MITRE AI technique data repository on GitHub, the YAML file in its `dist` folder that holds the 5.6.0 release |
+| Release | 5.6.0 |
 | Commit | `779ecb9dfec0bf7f1642e64d6e68196a326c69c8` |
 | Commit date | 2026-12-23 |
-| Techniques | 170, including the sub techniques |
+| Techniques | 170, including the sub techniques; tactics are not included |
 
-The vendored copy is `taxonomy/mitre/techniques.toml`. It holds only the id and the name of each technique, with the pin recorded at its head.
+The vendored copy is `taxonomy/mitre/techniques.toml`. It holds only the id and the name of each technique, with the pin recorded at its head. Every id and name in it matches the technique entries of the 5.6.0 file at the commit above.
+
+The 5.6.0 file is marked as deprecated by the repository. Its current release is 2026.12, in the latest file of the same folder. Two of the ids the categories map to, `AML.T0018.002` and `AML.T0058`, are not in the 2026.12 release.
 
 ## Licence
 
