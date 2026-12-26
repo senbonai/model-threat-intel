@@ -6,7 +6,7 @@
 //! so a card is a lead for a person. A card becomes a malicious tool record only
 //! when its title says a named package and version is malicious.
 
-use super::candidate::{malicious_package_version, one_line, tool_candidate, NamedTool};
+use super::candidate::{malicious_tool, one_line, tool_candidate};
 use super::fetch::Fetch;
 use super::source::{self, passes_agent_gate, run_source, Contract, Drift, Outcome, Unit};
 use super::syndication::attribute;
@@ -123,12 +123,7 @@ impl source::Source for VulnerableMcp {
         if !passes_agent_gate(&card.title) {
             return Err(Skips::NOT_AGENT_RELATED);
         }
-        if let Some((package, version)) = malicious_package_version(&card.title) {
-            let tool = NamedTool {
-                hub: "npm".into(),
-                package,
-                version,
-            };
+        if let Some(tool) = malicious_tool(&card.title) {
             return Ok(Outcome::candidate(tool_candidate(
                 tool,
                 &card.link,
@@ -336,9 +331,20 @@ mod tests {
     }
 
     #[test]
-    fn a_card_that_says_a_named_version_is_malicious_becomes_a_tool_record() {
+    fn a_malicious_card_that_names_no_registry_stays_a_lead() {
         let run = run_on(&page_with(&card(
             "Malicious mcp-proxy@1.4.2 package steals keys",
+            "2026-02-04",
+            "vuln/proxy.html",
+        )));
+        assert!(run.found.is_empty());
+        assert_eq!(run.leads.len(), 40);
+    }
+
+    #[test]
+    fn a_card_that_says_a_named_version_is_malicious_becomes_a_tool_record() {
+        let run = run_on(&page_with(&card(
+            "Malicious npm package mcp-proxy@1.4.2 steals keys",
             "2026-02-04",
             "vuln/proxy.html",
         )));

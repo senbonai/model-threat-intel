@@ -261,40 +261,90 @@ pub struct NamedTool {
     pub version: String,
 }
 
-/// The one package and version a text names, written `name@version`. A text that
-/// names no pair, or more than one distinct pair, gives `None`, because the
-/// source does not say which package the tool is.
-pub fn named_package_version(text: &str) -> Option<(String, String)> {
-    let mut found: Vec<(String, String)> = Vec::new();
-    for token in text.split(|c: char| c.is_whitespace() || "\"'()<>[]{},;".contains(c)) {
-        let token = token.trim_end_matches(['.', ':', '!', '?']);
-        let Some((name, version)) = token.rsplit_once('@') else {
-            continue;
-        };
-        if !is_package_name(name) || !is_version(version) {
-            continue;
-        }
-        let pair = (name.to_string(), version.to_string());
-        if !found.contains(&pair) {
-            found.push(pair);
-        }
-    }
-    if found.len() == 1 {
-        found.pop()
-    } else {
-        None
-    }
+/// How many words either side of a `name@version` pair a registry may be named in.
+const REGISTRY_WINDOW: usize = 8;
+
+/// Registry names that stand alone as a word.
+const REGISTRY_WORDS: [(&str, &str); 5] = [
+    ("npm", "npm"),
+    ("pypi", "pypi"),
+    ("crates.io", "crates.io"),
+    ("rubygems", "rubygems"),
+    ("nuget", "nuget"),
+];
+
+/// Registry sites that appear inside a link.
+const REGISTRY_LINKS: [(&str, &str); 5] = [
+    ("npmjs.com/", "npm"),
+    ("pypi.org/", "pypi"),
+    ("crates.io/crates/", "crates.io"),
+    ("rubygems.org/", "rubygems"),
+    ("nuget.org/", "nuget"),
+];
+
+/// The registry a word or a link names, when it names one.
+fn registry_of(word: &str) -> Option<&'static str> {
+    let lower = word.to_ascii_lowercase();
+    let bare = lower.trim_end_matches(['.', ':', '!', '?']);
+    REGISTRY_WORDS
+        .iter()
+        .find(|(name, _)| bare == *name)
+        .or_else(|| REGISTRY_LINKS.iter().find(|(link, _)| lower.contains(link)))
+        .map(|(_, hub)| *hub)
 }
 
-/// The one package and version a text names as malicious. The text has to say the
-/// package is malicious, malware or a backdoor: a write-up of a flaw that names a
-/// version is a vulnerability, not a malicious tool, so it gives `None`.
-pub fn malicious_package_version(text: &str) -> Option<(String, String)> {
+/// The words of a text, with the punctuation a list or a quote puts around them removed.
+fn split_words(text: &str) -> Vec<&str> {
+    text.split(|c: char| c.is_whitespace() || "\"'()<>[]{},;".contains(c))
+        .collect()
+}
+
+/// The name and version of a `name@version` word, when the word is one.
+fn pair_of(word: &str) -> Option<(String, String)> {
+    let word = word.trim_end_matches(['.', ':', '!', '?']);
+    let (name, version) = word.rsplit_once('@')?;
+    (is_package_name(name) && is_version(version)).then(|| (name.to_string(), version.to_string()))
+}
+
+/// The malicious tool a text names, and the registry the text names it in. The
+/// text has to say the package is malicious, malware or a backdoor, because a
+/// write-up of a flaw that names a version is a vulnerability. It has to name
+/// exactly one `name@version` pair, and exactly one registry within a few words
+/// of that pair, or by a link to a registry page. A registry that is not in the
+/// text is not guessed: the answer is `None`, and the item stays a lead.
+pub fn malicious_tool(text: &str) -> Option<NamedTool> {
     let lower = text.to_ascii_lowercase();
-    if lower.contains("malicious") || lower.contains("malware") || lower.contains("backdoor") {
-        named_package_version(text)
-    } else {
-        None
+    if !(lower.contains("malicious") || lower.contains("malware") || lower.contains("backdoor")) {
+        return None;
+    }
+    let words = split_words(text);
+    let mut pairs: Vec<(usize, String, String)> = Vec::new();
+    for (at, word) in words.iter().enumerate() {
+        if let Some((name, version)) = pair_of(word) {
+            if !pairs.iter().any(|(_, n, v)| *n == name && *v == version) {
+                pairs.push((at, name, version));
+            }
+        }
+    }
+    if pairs.len() != 1 {
+        return None;
+    }
+    let (at, package, version) = pairs.pop()?;
+    let from = at.saturating_sub(REGISTRY_WINDOW);
+    let to = (at + REGISTRY_WINDOW + 1).min(words.len());
+    let mut registries: Vec<&str> = words[from..to]
+        .iter()
+        .filter_map(|word| registry_of(word))
+        .collect();
+    registries.sort_unstable();
+    registries.dedup();
+    match registries.as_slice() {
+        [hub] => Some(NamedTool {
+            hub: (*hub).to_string(),
+            package,
+            version,
+        }),
+        _ => None,
     }
 }
 
@@ -528,50 +578,77 @@ mod tests {
     }
 
     #[test]
-    fn a_name_and_version_pair_is_read_when_it_is_the_only_one() {
+    fn a_registry_named_next_to_the_pair_gives_the_hub() {
+        let npm = malicious_tool("Malicious npm package mcp-evil@1.0.0 steals keys").unwrap();
         assert_eq!(
-            named_package_version("New pyxcp@1.2.3 build, see the notes."),
-            Some(("pyxcp".into(), "1.2.3".into()))
+            (npm.hub.as_str(), npm.package.as_str(), npm.version.as_str()),
+            ("npm", "mcp-evil", "1.0.0")
+        );
+        let pypi = malicious_tool("Malicious mcp-evil@1.0.0 on PyPI steals keys").unwrap();
+        assert_eq!(pypi.hub, "pypi");
+        let link =
+            malicious_tool("Malicious mcp-evil@1.0.0 see https://www.npmjs.com/package/mcp-evil")
+                .unwrap();
+        assert_eq!(link.hub, "npm");
+        let crates =
+            malicious_tool("Malicious crates.io crate mcp-evil@1.0.0 wipes files").unwrap();
+        assert_eq!(crates.hub, "crates.io");
+    }
+
+    #[test]
+    fn a_registry_must_be_named_once_and_near_the_pair() {
+        assert_eq!(
+            malicious_tool("Malicious mcp-evil@1.0.0 steals keys"),
+            None,
+            "no registry"
         );
         assert_eq!(
-            named_package_version("Scoped @scope/mcp-tool@2.0.10 is bad"),
-            Some(("@scope/mcp-tool".into(), "2.0.10".into()))
+            malicious_tool("Malicious mcp-evil@1.0.0 on npm and on PyPI"),
+            None,
+            "two registries"
         );
-        assert_eq!(
-            named_package_version("mcp-x@1.0.0 again mcp-x@1.0.0"),
-            Some(("mcp-x".into(), "1.0.0".into()))
-        );
+        let far = format!("Malicious mcp-evil@1.0.0 {} npm", "word ".repeat(12));
+        assert_eq!(malicious_tool(&far), None, "a registry far from the pair");
     }
 
     #[test]
     fn a_text_without_one_clear_name_and_version_names_no_tool() {
-        assert_eq!(named_package_version("no pair here"), None);
-        assert_eq!(named_package_version("write to ops@example.com"), None);
-        assert_eq!(named_package_version("mcp-a@1.0.0 and mcp-b@2.0.0"), None);
-        assert_eq!(named_package_version("mcp-a@1.2"), None);
-        assert_eq!(named_package_version("mcp-a@v1.2.3"), None);
-        assert_eq!(named_package_version("mcp-a@1..3"), None);
-        assert_eq!(named_package_version("@1.2.3"), None);
-        assert_eq!(named_package_version("123@1.2.3"), None);
-        assert_eq!(named_package_version("mcp a!@1.2.3"), None);
+        for text in [
+            "Malicious npm package ops@example.com",
+            "Malicious npm mcp-a@1.0.0 and mcp-b@2.0.0",
+            "Malicious npm mcp-a@1.2",
+            "Malicious npm mcp-a@v1.2.3",
+            "Malicious npm mcp-a@1..3",
+            "Malicious npm @1.2.3",
+            "Malicious npm 123@1.2.3",
+            "Malicious npm mcp a!@1.2.3",
+        ] {
+            assert_eq!(malicious_tool(text), None, "{text}");
+        }
+    }
+
+    #[test]
+    fn a_repeated_pair_is_one_pair_and_a_scoped_name_keeps_its_scope() {
+        let tool = malicious_tool("Malicious npm mcp-x@1.0.0 again mcp-x@1.0.0").unwrap();
+        assert_eq!(
+            (tool.package.as_str(), tool.version.as_str()),
+            ("mcp-x", "1.0.0")
+        );
+        let scoped = malicious_tool("Malicious npm @scope/mcp-tool@2.0.10.").unwrap();
+        assert_eq!(scoped.package, "@scope/mcp-tool");
+        assert_eq!(scoped.version, "2.0.10");
     }
 
     #[test]
     fn a_pair_counts_as_a_malicious_tool_only_when_the_text_says_so() {
+        assert!(malicious_tool("Malicious npm package mcp-evil@1.0.0 steals keys").is_some());
+        assert!(malicious_tool("Malware found in npm package mcp-evil@1.0.0").is_some());
         assert_eq!(
-            malicious_package_version("Malicious npm package mcp-evil@1.0.0 steals keys"),
-            Some(("mcp-evil".into(), "1.0.0".into()))
-        );
-        assert_eq!(
-            malicious_package_version("Malware found in mcp-evil@1.0.0"),
-            Some(("mcp-evil".into(), "1.0.0".into()))
-        );
-        assert_eq!(
-            malicious_package_version("Prompt injection flaw in mcp-proxy@2.1.0"),
+            malicious_tool("Prompt injection flaw in npm package mcp-proxy@2.1.0"),
             None
         );
         assert_eq!(
-            malicious_package_version("Malicious code in mcp-a@1.0.0 and mcp-b@1.0.0"),
+            malicious_tool("Malicious code in npm mcp-a@1.0.0 and mcp-b@1.0.0"),
             None
         );
     }

@@ -4,7 +4,7 @@
 //! the MT-TOOL-MALICIOUS category. Only the title and the link are kept; the text is
 //! read for the gate and the package name, and never copied.
 
-use super::candidate::{malicious_package_version, one_line, tool_candidate, NamedTool};
+use super::candidate::{malicious_tool, one_line, tool_candidate};
 use super::fetch::Fetch;
 use super::source::{self, passes_agent_gate, run_source, Contract, Drift, Outcome, Unit};
 use super::syndication::{self, Post};
@@ -104,14 +104,9 @@ impl source::Source for GatedFeed {
         if !passes_agent_gate(&text) {
             return Err(Skips::NOT_AGENT_RELATED);
         }
-        // A post that names one package as name@version is about that package. The
-        // `@` form is the npm convention, so the registry is recorded as npm.
-        if let Some((package, version)) = malicious_package_version(&text) {
-            let tool = NamedTool {
-                hub: "npm".into(),
-                package,
-                version,
-            };
+        // A post that says a named package and version is malicious, and names its
+        // registry, is a tool record. Any other post stays a lead.
+        if let Some(tool) = malicious_tool(&text) {
             return Ok(Outcome::candidate(tool_candidate(
                 tool,
                 &post.link,
@@ -144,7 +139,7 @@ mod tests {
         Canned::new(vec![(SNYK.url, 200, body)])
     }
 
-    const TOOL_POST: &str = r#"<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title><item><title>Malicious MCP server mcp-evil@1.0.0 steals keys</title><link>https://vendor.example/posts/mcp-evil</link><pubDate>Sat, 20 Dec 2026 10:00:00 GMT</pubDate><description>An MCP tool that exfiltrates keys.</description></item></channel></rss>"#;
+    const TOOL_POST: &str = r#"<?xml version="1.0"?><rss version="2.0"><channel><title>Feed</title><item><title>Malicious npm package mcp-evil@1.0.0 steals keys</title><link>https://vendor.example/posts/mcp-evil</link><pubDate>Sat, 20 Dec 2026 10:00:00 GMT</pubDate><description>An MCP tool that exfiltrates keys.</description></item></channel></rss>"#;
 
     #[test]
     fn a_malicious_post_that_names_one_version_becomes_a_tool_record_for_each_vendor() {
@@ -165,9 +160,17 @@ mod tests {
     }
 
     #[test]
+    fn a_malicious_post_that_names_no_registry_stays_a_lead() {
+        let no_registry = TOOL_POST.replace("Malicious npm package", "Malicious package");
+        let run = collect(SNYK, &fetch_with(&no_registry), since());
+        assert!(run.found.is_empty());
+        assert_eq!(run.leads.len(), 1);
+    }
+
+    #[test]
     fn a_post_without_one_malicious_name_and_version_stays_a_lead() {
         let flaw = TOOL_POST.replace(
-            "Malicious MCP server mcp-evil@1.0.0 steals keys",
+            "Malicious npm package mcp-evil@1.0.0 steals keys",
             "MCP server mcp-evil@1.0.0 has a flaw",
         );
         let run = collect(SNYK, &fetch_with(&flaw), since());
