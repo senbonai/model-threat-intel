@@ -4,7 +4,9 @@
 //! clean verdict is a refusal with its reason. Scanner names the adapter does not know are drift, so a
 //! new scanner stops the source instead of being read as clean.
 
+use serde::Deserialize;
 use serde_json::Value;
+use std::path::Path;
 
 use super::fetch::Fetch;
 use super::source::{self, run_source, Contract, Drift, Outcome, Unit};
@@ -13,8 +15,9 @@ use crate::date::Date;
 
 /// The scanner keys this adapter reads inside a verdict.
 pub const KNOWN_SCANNERS: [&str; 2] = ["llm", "skillspector"];
-/// The statuses this adapter reads. A status outside this set is drift.
-pub const KNOWN_STATUSES: [&str; 3] = ["clean", "suspicious", "malicious"];
+/// The statuses this adapter reads: exactly the `SecuritySnapshot.status` enum of ClawHub's published
+/// OpenAPI document. `pending` and `error` carry no verdict. A status outside this set is drift.
+pub const KNOWN_STATUSES: [&str; 5] = ["clean", "suspicious", "malicious", "pending", "error"];
 
 const CONTRACT: Contract = Contract {
     shape: "a JSON object with moderation flags, a security block with a status and known scanner keys, and a version",
@@ -29,6 +32,55 @@ pub fn collect(fetch: &dyn Fetch, slugs: &[String], since: Date) -> SourceRun {
         fetch,
         since,
     )
+}
+
+/// The schema of the slug file the closed threatwatch writes. Any other schema is refused.
+pub const SLUG_FILE_SCHEMA: u32 = 1;
+/// The only source a slug file may name: the closed threatwatch's ClawHub skill listing.
+pub const SLUG_FILE_SOURCE: &str = "clawhub-skills";
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SlugFile {
+    schema: u32,
+    source: String,
+    slugs: Vec<String>,
+}
+
+fn valid_slug(slug: &str) -> bool {
+    !slug.is_empty()
+        && slug.len() <= 128
+        && slug
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
+}
+
+/// Reads the slugs the closed threatwatch wrote. A missing file, a file that is not in the expected
+/// form, another schema or source, or a slug that is not a plain name is an error naming the file.
+pub fn read_slug_file(path: &Path) -> Result<Vec<String>, String> {
+    let shown = path.display();
+    let text = std::fs::read_to_string(path)
+        .map_err(|e| format!("could not read the ClawHub slug file {shown}: {e}"))?;
+    let file: SlugFile = serde_json::from_str(&text)
+        .map_err(|e| format!("the ClawHub slug file {shown} is not in the expected form: {e}"))?;
+    if file.schema != SLUG_FILE_SCHEMA {
+        return Err(format!(
+            "the ClawHub slug file {shown} has schema {}; only {SLUG_FILE_SCHEMA} is read",
+            file.schema
+        ));
+    }
+    if file.source != SLUG_FILE_SOURCE {
+        return Err(format!(
+            "the ClawHub slug file {shown} names source {:?}; only {SLUG_FILE_SOURCE:?} is read",
+            file.source
+        ));
+    }
+    if let Some(bad) = file.slugs.iter().find(|slug| !valid_slug(slug)) {
+        return Err(format!(
+            "the ClawHub slug file {shown} names {bad:?}, which is not a skill slug"
+        ));
+    }
+    Ok(file.slugs)
 }
 
 /// The ClawHub scan adapter over a list of slugs.
@@ -168,17 +220,31 @@ impl source::Source for ClawhubScan {
             .and_then(|s| s.get("severity"))
             .and_then(Value::as_str)
             .map(str::to_string);
+        // The schema allows a null moderation block, which carries no action: both flags are false.
+        let (malware_blocked, suspicious) = if moderation.is_null() {
+            (false, false)
+        } else {
+            (
+                flag(moderation, "isMalwareBlocked")?,
+                flag(moderation, "isSuspicious")?,
+            )
+        };
         Ok(Verdict {
             slug: slug.clone(),
             version: version.to_string(),
             status: status.to_string(),
-            malware_blocked: flag(moderation, "isMalwareBlocked")?,
-            suspicious: flag(moderation, "isSuspicious")?,
+            malware_blocked,
+            suspicious,
             severity,
         })
     }
 
     fn normalise(&self, item: &Verdict, _since: Date) -> Result<Outcome, &'static str> {
+        match item.status.as_str() {
+            "pending" => return Err(Skips::NOT_YET_SCANNED),
+            "error" => return Err(Skips::SCAN_FAILED),
+            _ => {}
+        }
         if item.status == "clean" && !item.malware_blocked && !item.suspicious {
             return Err(Skips::CLEAN_VERDICT);
         }
@@ -428,5 +494,133 @@ mod tests {
         );
         assert_eq!(run.leads.len(), 1);
         assert_eq!(run.name, "ClawHub scan verdicts");
+    }
+
+    #[test]
+    fn the_status_set_is_exactly_the_published_enum() {
+        assert_eq!(
+            KNOWN_STATUSES,
+            ["clean", "suspicious", "malicious", "pending", "error"]
+        );
+    }
+
+    #[test]
+    fn a_pending_or_failed_scan_is_a_skip_with_its_reason_not_a_lead() {
+        let pending = verdict_json("pending", false);
+        let run = run_source(
+            &ClawhubScan {
+                slugs: vec!["s".into()],
+            },
+            &fetch_with(&pending),
+            since(),
+        );
+        assert!(run.leads.is_empty());
+        assert_eq!(run.skips.counts.get(Skips::NOT_YET_SCANNED), Some(&1));
+
+        let failed = verdict_json("error", false);
+        let run = run_source(
+            &ClawhubScan {
+                slugs: vec!["s".into()],
+            },
+            &fetch_with(&failed),
+            since(),
+        );
+        assert!(run.leads.is_empty());
+        assert_eq!(run.skips.counts.get(Skips::SCAN_FAILED), Some(&1));
+    }
+
+    #[test]
+    fn a_null_moderation_block_carries_no_flags_and_a_clean_scan_is_refused() {
+        let body = r#"{"moderation":null,"security":{"status":"clean","scanners":{}},"version":{"version":"1"}}"#;
+        let run = run_source(
+            &ClawhubScan {
+                slugs: vec!["s".into()],
+            },
+            &fetch_with(body),
+            since(),
+        );
+        assert!(run.quarantine.is_none());
+        assert_eq!(run.skips.counts.get(Skips::CLEAN_VERDICT), Some(&1));
+    }
+
+    fn temp_file(name: &str, text: &str) -> std::path::PathBuf {
+        let path = std::env::temp_dir().join(format!(
+            "mti-clawhub-slugs-{}-{name}.json",
+            std::process::id()
+        ));
+        std::fs::write(&path, text).unwrap();
+        path
+    }
+
+    #[test]
+    fn the_slug_file_yields_its_slugs_in_order() {
+        let path = temp_file(
+            "good",
+            r#"{"schema":1,"source":"clawhub-skills","slugs":["buy-travel-esim","ori.dignity_gate"]}"#,
+        );
+        assert_eq!(
+            read_slug_file(&path).unwrap(),
+            vec![
+                "buy-travel-esim".to_string(),
+                "ori.dignity_gate".to_string()
+            ]
+        );
+        let empty = temp_file(
+            "empty",
+            r#"{"schema":1,"source":"clawhub-skills","slugs":[]}"#,
+        );
+        assert!(read_slug_file(&empty).unwrap().is_empty());
+    }
+
+    #[test]
+    fn a_missing_slug_file_is_an_error_that_names_the_path() {
+        let path = std::env::temp_dir().join("mti-clawhub-slugs-no-such-file.json");
+        let reason = read_slug_file(&path).unwrap_err();
+        assert!(reason.contains("could not read the ClawHub slug file"));
+        assert!(reason.contains("no-such-file"));
+    }
+
+    #[test]
+    fn a_slug_file_that_is_not_in_the_expected_form_is_refused() {
+        let not_json = temp_file("not-json", "<html>");
+        assert!(read_slug_file(&not_json)
+            .unwrap_err()
+            .contains("not in the expected form"));
+        let extra = temp_file(
+            "extra",
+            r#"{"schema":1,"source":"clawhub-skills","slugs":[],"note":"x"}"#,
+        );
+        assert!(read_slug_file(&extra)
+            .unwrap_err()
+            .contains("not in the expected form"));
+    }
+
+    #[test]
+    fn a_slug_file_with_another_schema_or_source_is_refused() {
+        let schema = temp_file(
+            "schema",
+            r#"{"schema":2,"source":"clawhub-skills","slugs":[]}"#,
+        );
+        assert!(read_slug_file(&schema)
+            .unwrap_err()
+            .contains("has schema 2; only 1 is read"));
+        let source = temp_file("source", r#"{"schema":1,"source":"skills-sh","slugs":[]}"#);
+        assert!(read_slug_file(&source)
+            .unwrap_err()
+            .contains("names source \"skills-sh\""));
+    }
+
+    #[test]
+    fn a_slug_that_is_not_a_plain_name_is_refused() {
+        let path = temp_file(
+            "bad-slug",
+            r#"{"schema":1,"source":"clawhub-skills","slugs":["ok","a/b"]}"#,
+        );
+        assert!(read_slug_file(&path)
+            .unwrap_err()
+            .contains("which is not a skill slug"));
+        assert!(!valid_slug(""));
+        assert!(!valid_slug(&"a".repeat(129)));
+        assert!(!valid_slug("has space"));
     }
 }
