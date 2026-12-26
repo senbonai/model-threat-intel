@@ -11,8 +11,8 @@ severity = "critical"
 confidence = "B"
 real_harm = "unknown"
 poc = false
-status = "disabled"
-status_checked = 2026-12-25
+status = "live"
+status_checked = 2026-12-26
 disputed = false
 
 [[subjects]]
