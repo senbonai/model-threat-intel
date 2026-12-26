@@ -51,7 +51,7 @@
       "layer": "file",
       "meaning": "A program or data hidden beyond the format: trailing bytes, overlays, unused regions",
       "mitre_techniques": [
-        "AML.T0018.002"
+        "AML.T0148"
       ],
       "severity": "critical",
       "severity_note": "Critical when the hidden bytes are executable, medium otherwise",
@@ -582,7 +582,7 @@
       "meaning": "A chat template that escapes its sandbox to run code (SSTI)",
       "mitre_techniques": [
         "AML.T0011.000",
-        "AML.T0058"
+        "AML.T0115.001"
       ],
       "severity": "critical",
       "severity_note": "",
@@ -606,7 +606,7 @@
       "layer": "template",
       "meaning": "A chat template that injects hidden instructions, triggers or commands without running code",
       "mitre_techniques": [
-        "AML.T0058",
+        "AML.T0115.001",
         "AML.T0018.000"
       ],
       "severity": "high",

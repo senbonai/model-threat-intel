@@ -121,8 +121,8 @@ fn record_json(r: &Record) -> Value {
     })
 }
 
-/// Every indicator group, with the fields a record left out written as empty.
-/// A record without an indicators table gives `null`.
+/// Every public indicator group, with the fields a record left out written as
+/// empty. A record without an indicators table gives `null`.
 fn indicators_json(i: &Indicators) -> Value {
     json!({
         "network": {
@@ -133,16 +133,6 @@ fn indicators_json(i: &Indicators) -> Value {
         },
         "file": {
             "sha256": i.file.sha256,
-            "tlsh": i.file.tlsh,
-            "pickle_fingerprint": i.file.pickle_fingerprint,
-        },
-        "template": {
-            "sha256": i.template.sha256,
-            "constructs": i.template.constructs,
-        },
-        "account": {
-            "uploader": i.account.uploader,
-            "created": i.account.created.map(|d| d.to_string()),
         },
     })
 }
@@ -477,7 +467,8 @@ mod tests {
         assert_eq!(with["schema_version"], 2);
         assert_eq!(with["indicators"]["network"]["ip"][0], "203.0.113[.]7");
         assert_eq!(with["indicators"]["network"]["port"][0], 443);
-        assert_eq!(with["indicators"]["account"]["created"], Value::Null);
+        assert_eq!(with["indicators"]["file"]["sha256"], json!([]));
+        assert!(with["indicators"].get("account").is_none());
         assert_eq!(feed["records"][0]["schema_version"], 1);
         assert!(feed["records"][0]["indicators"].is_null());
     }

@@ -288,7 +288,7 @@ fn check_withdrawn(rec: &Record, out: &mut Vec<String>) {
 
 fn check_indicators(rec: &Record, out: &mut Vec<String>) {
     if let Some(found) = &rec.indicators {
-        indicators::check(found, rec.date, out);
+        indicators::check(found, out);
     }
 }
 
