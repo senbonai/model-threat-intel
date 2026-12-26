@@ -2,14 +2,17 @@
 //!
 //! The bundle holds three kinds of object:
 //! - one `attack-pattern` for every technique in the pinned MITRE list;
-//! - one `indicator` for each record whose indicators can be matched;
+//! - one `indicator` for each record with a file sha256, matchable as a STIX
+//!   file hash;
 //! - one `relationship` from each such indicator to the techniques its
 //!   categories map to.
 //!
+//! The bundle carries file sha256 indicators only. Network indicators are not
+//! exported (the operator's ruling Q-1075), so the public bundle never holds an
+//! address, a domain or a URL.
+//!
 //! Object ids are derived from what they describe, and every timestamp comes
 //! from the record or the pin, so the same archive always gives the same bytes.
-//! Defanged values are written refanged, because a STIX pattern only matches
-//! the real value.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -56,7 +59,7 @@ pub fn render(records: &[Record], taxonomy: &Taxonomy) -> Result<String, String>
             continue;
         };
         let indicator_id = stix_id("indicator", &record.id);
-        objects.push(indicator(record, indicators, &pattern, &indicator_id));
+        objects.push(indicator(record, &pattern, &indicator_id));
         let mut targets: BTreeSet<&str> = BTreeSet::new();
         for category_id in &record.categories {
             if let Some(category) = taxonomy.get(category_id) {
@@ -94,10 +97,10 @@ pub fn render(records: &[Record], taxonomy: &Taxonomy) -> Result<String, String>
     Ok(text)
 }
 
-fn indicator(record: &Record, found: &Indicators, pattern: &str, id: &str) -> Value {
+fn indicator(record: &Record, pattern: &str, id: &str) -> Value {
     let created = format!("{}T00:00:00.000Z", record.disclosed);
     let modified = format!("{}T00:00:00.000Z", record.status_checked);
-    let mut object = json!({
+    json!({
         "type": "indicator",
         "spec_version": SPEC,
         "id": id,
@@ -111,69 +114,25 @@ fn indicator(record: &Record, found: &Indicators, pattern: &str, id: &str) -> Va
         "pattern_version": SPEC,
         "valid_from": created,
         "x_mti_record": record.id,
-    });
-    let extra: Vec<(&str, Value)> = vec![("x_mti_ports", json!(found.network.port))];
-    if let Some(map) = object.as_object_mut() {
-        for (key, value) in extra {
-            if !is_empty(&value) {
-                map.insert(key.to_string(), value);
-            }
-        }
-    }
-    object
+    })
 }
 
-fn is_empty(value: &Value) -> bool {
-    match value {
-        Value::Array(items) => items.is_empty(),
-        Value::Null => true,
-        _ => false,
-    }
-}
-
-/// The observation clauses for every matchable value, joined with OR. `None`
-/// when a record has nothing a STIX pattern can match.
+/// The observation clauses for every file hash, joined with OR. `None` when a
+/// record has no file hash. The hashes are checked as 64 hex digits, so they
+/// need no escaping inside the quotes.
 fn pattern(found: &Indicators) -> Option<String> {
-    let mut clauses: Vec<String> = Vec::new();
-    for ip in &found.network.ip {
-        clauses.push(format!("ipv4-addr:value = {}", literal(&refang(ip))));
-    }
-    for domain in &found.network.domain {
-        clauses.push(format!("domain-name:value = {}", literal(&refang(domain))));
-    }
-    for url in &found.network.url {
-        clauses.push(format!("url:value = {}", literal(&refang(url))));
-    }
-    for hash in &found.file.sha256 {
-        clauses.push(format!("file:hashes.'SHA-256' = {}", literal(hash)));
-    }
-    if clauses.is_empty() {
+    if found.file.sha256.is_empty() {
         return None;
     }
     Some(
-        clauses
+        found
+            .file
+            .sha256
             .iter()
-            .map(|clause| format!("[{clause}]"))
+            .map(|hash| format!("[file:hashes.'SHA-256' = '{hash}']"))
             .collect::<Vec<_>>()
             .join(" OR "),
     )
-}
-
-/// A STIX string literal, with backslashes and quotes escaped.
-fn literal(value: &str) -> String {
-    format!("'{}'", value.replace('\\', "\\\\").replace('\'', "\\'"))
-}
-
-/// The real form of a defanged value: `[.]` becomes a dot, and `hxxp` a scheme.
-fn refang(value: &str) -> String {
-    let dots = value.replace("[.]", ".");
-    if let Some(rest) = dots.strip_prefix("hxxps://") {
-        format!("https://{rest}")
-    } else if let Some(rest) = dots.strip_prefix("hxxp://") {
-        format!("http://{rest}")
-    } else {
-        dots
-    }
 }
 
 /// A deterministic id in the UUID form STIX uses. It is built from the object
@@ -239,6 +198,10 @@ mod tests {
         objects.iter().filter(|o| o["type"] == kind).collect()
     }
 
+    fn hash() -> String {
+        "a".repeat(64)
+    }
+
     #[test]
     fn the_bundle_has_one_attack_pattern_per_pinned_technique() {
         let b = bundle(&[]);
@@ -266,11 +229,8 @@ mod tests {
     }
 
     #[test]
-    fn an_indicator_is_built_from_a_record_with_matchable_indicators() {
-        let hash = "a".repeat(64);
-        let record = record_with(&format!(
-            "[indicators.network]\nip = [\"203.0.113[.]7\"]\ndomain = [\"evil[.]example\"]\nurl = [\"hxxps://evil[.]example/loader\"]\nport = [443]\n\n[indicators.file]\nsha256 = [\"{hash}\"]\n"
-        ));
+    fn an_indicator_is_built_from_a_file_hash() {
+        let record = record_with(&format!("[indicators.file]\nsha256 = [\"{}\"]\n", hash()));
         let b = bundle(&[record]);
         let objects = b["objects"].as_array().unwrap();
         let indicators = of_type(objects, "indicator");
@@ -279,25 +239,43 @@ mod tests {
         assert_eq!(indicator["spec_version"], SPEC);
         assert_eq!(indicator["pattern_type"], "stix");
         assert_eq!(indicator["x_mti_record"], "2026-11-27-example");
-        assert_eq!(indicator["x_mti_ports"][0], 443);
         assert!(indicator["valid_from"]
             .as_str()
             .unwrap()
             .starts_with("2026-11-27"));
-        let pattern = indicator["pattern"].as_str().unwrap();
+        assert_eq!(
+            indicator["pattern"],
+            format!("[file:hashes.'SHA-256' = '{}']", hash())
+        );
+    }
+
+    #[test]
+    fn network_indicators_are_never_exported() {
+        let record = record_with(&format!(
+            "[indicators.network]\nip = [\"203.0.113[.]7\"]\ndomain = [\"evil[.]example\"]\nurl = [\"hxxps://evil[.]example/loader\"]\nport = [443]\n\n[indicators.file]\nsha256 = [\"{}\"]\n",
+            hash()
+        ));
+        let text = render(&[record], &taxonomy()).unwrap();
+        let b: Value = serde_json::from_str(&text).unwrap();
+        let indicator = of_type(b["objects"].as_array().unwrap(), "indicator")[0].clone();
+        assert_eq!(
+            indicator["pattern"],
+            format!("[file:hashes.'SHA-256' = '{}']", hash())
+        );
+        assert!(indicator.get("x_mti_ports").is_none());
         // Built from parts: the infra gate refuses a literal bare address.
         let bare_ip = ["203", "0", "113", "7"].join(".");
-        assert!(pattern.contains(&format!("[ipv4-addr:value = '{bare_ip}']")));
-        assert!(pattern.contains("[domain-name:value = 'evil.example']"));
-        assert!(pattern.contains("[url:value = 'https://evil.example/loader']"));
-        assert!(pattern.contains(&format!("[file:hashes.'SHA-256' = '{hash}']")));
-        assert!(!pattern.contains("[.]"));
-        assert!(!pattern.contains("hxxp"));
+        assert!(!text.contains(&bare_ip));
+        assert!(!text.contains("evil.example"));
+        assert!(!text.contains("[.]"));
+        assert!(!text.contains("ipv4-addr"));
+        assert!(!text.contains("domain-name"));
+        assert!(!text.contains("url:value"));
     }
 
     #[test]
     fn each_indicator_relates_to_the_techniques_of_its_categories_once() {
-        let record = record_with("[indicators.network]\nip = [\"203.0.113[.]7\"]\n");
+        let record = record_with(&format!("[indicators.file]\nsha256 = [\"{}\"]\n", hash()));
         let b = bundle(&[record]);
         let objects = b["objects"].as_array().unwrap();
         let indicator_id = of_type(objects, "indicator")[0]["id"]
@@ -319,9 +297,10 @@ mod tests {
     }
 
     #[test]
-    fn a_record_with_only_unmatchable_indicators_gets_no_indicator() {
-        let ports_only = record_with("[indicators.network]\nport = [80]\n");
-        let b = bundle(&[ports_only]);
+    fn a_record_with_only_network_indicators_gets_no_indicator() {
+        let network_only =
+            record_with("[indicators.network]\nip = [\"203.0.113[.]7\"]\nport = [80]\n");
+        let b = bundle(&[network_only]);
         assert!(of_type(b["objects"].as_array().unwrap(), "indicator").is_empty());
     }
 
@@ -333,38 +312,8 @@ mod tests {
     }
 
     #[test]
-    fn the_pattern_escapes_quotes_and_backslashes() {
-        let record =
-            record_with("[indicators.network]\nurl = [\"hxxp://evil[.]example/it's\\\\x\"]\n");
-        let b = bundle(&[record]);
-        let indicator = of_type(b["objects"].as_array().unwrap(), "indicator")[0].clone();
-        assert!(indicator["pattern"]
-            .as_str()
-            .unwrap()
-            .contains("'http://evil.example/it\\'s\\\\x'"));
-    }
-
-    #[test]
-    fn a_file_sha256_is_matchable() {
-        let hash = "b".repeat(64);
-        let record = record_with(&format!("[indicators.file]\nsha256 = [\"{hash}\"]\n"));
-        let b = bundle(&[record]);
-        let indicator = of_type(b["objects"].as_array().unwrap(), "indicator")[0].clone();
-        let pattern = indicator["pattern"].as_str().unwrap();
-        assert_eq!(pattern, format!("[file:hashes.'SHA-256' = '{hash}']"));
-    }
-
-    #[test]
-    fn optional_properties_appear_only_when_present() {
-        let bare = record_with("[indicators.network]\nip = [\"203.0.113[.]7\"]\n");
-        let b = bundle(&[bare]);
-        let indicator = of_type(b["objects"].as_array().unwrap(), "indicator")[0].clone();
-        assert!(indicator.get("x_mti_ports").is_none());
-    }
-
-    #[test]
     fn every_object_has_the_common_stix_properties() {
-        let record = record_with("[indicators.network]\nip = [\"203.0.113[.]7\"]\n");
+        let record = record_with(&format!("[indicators.file]\nsha256 = [\"{}\"]\n", hash()));
         let b = bundle(&[record]);
         for object in b["objects"].as_array().unwrap() {
             for key in COMMON {
@@ -380,9 +329,10 @@ mod tests {
 
     #[test]
     fn rendering_twice_gives_the_same_bytes() {
-        let records = [record_with(
-            "[indicators.network]\nip = [\"203.0.113[.]7\"]\n",
-        )];
+        let records = [record_with(&format!(
+            "[indicators.file]\nsha256 = [\"{}\"]\n",
+            hash()
+        ))];
         assert_eq!(
             render(&records, &taxonomy()).unwrap(),
             render(&records, &taxonomy()).unwrap()
@@ -397,7 +347,7 @@ mod tests {
             1,
         );
         let tax = Taxonomy::parse(&text).unwrap();
-        let record = record_with("[indicators.network]\nip = [\"203.0.113[.]7\"]\n");
+        let record = record_with(&format!("[indicators.file]\nsha256 = [\"{}\"]\n", hash()));
         let err = render(&[record], &tax).unwrap_err();
         assert!(err.contains("AML.T9999"));
         assert!(err.contains("not in the pinned list"));
@@ -415,16 +365,10 @@ mod tests {
     }
 
     #[test]
-    fn refang_and_literal_handle_each_form() {
-        assert_eq!(refang("hxxp://a[.]b/c"), "http://a.b/c");
-        assert_eq!(refang("hxxps://a[.]b"), "https://a.b");
-        assert_eq!(refang("a[.]b"), "a.b");
-        assert_eq!(refang("plain"), "plain");
-        assert_eq!(literal("a'b\\c"), "'a\\'b\\\\c'");
-    }
-
-    #[test]
-    fn an_indicator_with_no_values_has_no_pattern() {
+    fn an_indicator_with_no_file_hash_has_no_pattern() {
         assert!(pattern(&Indicators::default()).is_none());
+        let network = record_with("[indicators.network]\nport = [80]\n");
+        assert!(network.indicators.is_some());
+        assert!(pattern(network.indicators.as_ref().unwrap()).is_none());
     }
 }
