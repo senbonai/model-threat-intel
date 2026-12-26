@@ -13879,13 +13879,13 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-TEMPLATE-EXEC"
       ],
       "confidence": "B",
       "date": "2026-10-27",
       "date_precision": "day",
       "disclosed": "2026-10-27",
-      "disputed": false,
+      "disputed": true,
       "id": "2026-10-27-security-finder-flax-rce-poc",
       "indicators": null,
       "kind": "malicious-model",
@@ -13912,7 +13912,7 @@
           "revision": ""
         }
       ],
-      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
+      "summary": "> Warning: this review is disputed. One reviewer read the file as plain msgpack, but its format is GGUF. A GGUF model file whose chat template contains the attribute chain used to escape a Jinja2 sandbox. The template runs code only if a loader renders it with an unsandboxed Jinja2 environment. Exploitability is not confirmed.",
       "title": "Research proof of concept on Hugging Face: security-finder/flax-rce-poc"
     },
     {

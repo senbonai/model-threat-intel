@@ -5,7 +5,7 @@ title = "Research proof of concept on Hugging Face: security-finder/flax-rce-poc
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-EXEC-DESERIALISE"]
+category = ["MT-TEMPLATE-EXEC"]
 layer = "file"
 severity = "critical"
 confidence = "B"
@@ -13,7 +13,7 @@ real_harm = "none-known"
 poc = true
 status = "live"
 status_checked = 2026-12-26
-disputed = false
+disputed = true
 
 [[subjects]]
 hub = "huggingface"
@@ -29,7 +29,9 @@ primary = true
 +++
 
 ## Summary
-A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.
+> Warning: this review is disputed. One reviewer read the file as plain msgpack, but its format is GGUF.
+
+A GGUF model file whose chat template contains the attribute chain used to escape a Jinja2 sandbox. The template runs code only if a loader renders it with an unsandboxed Jinja2 environment. Exploitability is not confirmed.
 
 ## Sources
 
@@ -38,3 +40,5 @@ A model file that runs code when it is loaded, through a serialised Python objec
 ## Corrections
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
+
+Corrected on 2026-12-26 (Q-1073 and Q-1080): the description as a serialised Flax model is wrong, and the earlier file review note above is superseded. The file poc_flax.msgpack is a 297 byte GGUF file with no tensors and three metadata keys. Its chat template carries the attribute chain of a Jinja2 sandbox escape. The category changes from MT-EXEC-DESERIALISE to MT-TEMPLATE-EXEC, because the risk sits in the template and not in a serialised object. The record is marked disputed: one reviewer read the file as plain msgpack and missed the GGUF format, while a second reviewer read the GGUF structure. The template was not rendered, so exploitability is not confirmed.
