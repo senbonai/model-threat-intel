@@ -10,6 +10,7 @@ use std::fs;
 use std::ops::Range;
 use std::path::{Path, PathBuf};
 
+use serde::Serialize;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
@@ -153,7 +154,7 @@ impl Tally {
     }
 
     /// The stats file: the counts by each axis.
-    fn stats_json(&self) -> String {
+    fn stats_json(&self) -> Result<String, String> {
         pretty(&json!({
             "count": self.count,
             "proofs_of_concept": self.proofs,
@@ -368,14 +369,14 @@ impl<'a> Generator<'a> {
     pub fn finish(mut self) -> Result<(), String> {
         self.flush()?;
         let newest = self.last.as_ref().map(|(date, _)| *date);
-        let index_text = index(self.total.count, self.partitions);
+        let index_text = index(self.total.count, self.partitions)?;
         self.sink.emit("dist/index.json", index_text)?;
         for (path, chart) in charts::render(&self.part_counts) {
             self.sink.emit(&path, chart)?;
         }
         let recent_text = recent(&self.window, newest, self.total.issued);
         self.sink.emit("dist/feed-recent.json", recent_text)?;
-        self.sink.emit("dist/stats.json", self.total.stats_json())?;
+        self.sink.emit("dist/stats.json", self.total.stats_json()?)?;
         self.sink
             .emit("dist/sources.txt", sources_text(&self.sources))?;
         let withdrawn_records: Vec<&Record> = self.withdrawn.iter().collect();
@@ -510,7 +511,7 @@ fn feed_lines(records: &[&Record]) -> String {
     text
 }
 
-fn index(total: usize, mut partitions: Vec<Partition>) -> String {
+fn index(total: usize, mut partitions: Vec<Partition>) -> Result<String, String> {
     partitions.sort_by(|a, b| a.file.cmp(&b.file));
     let listed: Vec<Value> = partitions
         .iter()
@@ -586,10 +587,12 @@ fn recent(window: &VecDeque<RecentEntry>, newest: Option<Date>, issued: Option<D
     format!("{open},\"records\":[\n{}\n]}}\n", items.join(",\n"))
 }
 
-fn pretty(value: &Value) -> String {
-    let mut text = serde_json::to_string_pretty(value).unwrap_or_default();
+/// A value as indented JSON with a final newline, or the reason it cannot be written.
+fn pretty<T: Serialize>(value: &T) -> Result<String, String> {
+    let mut text = serde_json::to_string_pretty(value)
+        .map_err(|e| format!("cannot write the generated JSON: {e}"))?;
     text.push('\n');
-    text
+    Ok(text)
 }
 
 fn record_json(r: &Record) -> Value {
@@ -1113,6 +1116,15 @@ mod tests {
         assert!(!dir.join("dist/charts/withdrawn-light.svg").exists());
         assert!(check_stale(&dir, &fewer).is_empty());
         fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn json_that_cannot_be_written_is_an_error_with_its_reason() {
+        let unwritable = BTreeMap::from([(vec![1u8], 1u8)]);
+        let error = pretty(&unwritable).unwrap_err();
+        assert!(error.starts_with("cannot write the generated JSON: "), "{error}");
+        assert!(error.contains("key must be a string"), "{error}");
+        assert_eq!(pretty(&[1u8]).unwrap(), "[\n  1\n]\n");
     }
 
     #[test]
