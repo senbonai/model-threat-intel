@@ -25,7 +25,16 @@ use crate::Problem;
 
 pub const BEGIN_MARKER: &str = "<!-- BEGIN:generated -->";
 pub const END_MARKER: &str = "<!-- END:generated -->";
-const NEWEST: usize = 20;
+#[cfg(test)]
+fn taxonomy() -> Taxonomy {
+    Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
+}
+
+#[cfg(test)]
+fn today() -> Date {
+    Date::parse("2026-12-26").unwrap()
+}
+
 const CSV_HEADER: &str = "id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources";
 
 /// The number of days, counted back from the newest record, that `dist/feed-recent.json` holds.
@@ -89,8 +98,6 @@ pub struct Tally {
     by_kind: BTreeMap<String, usize>,
     /// Every listed category, so a record that lists one twice counts twice, as the stats file always has.
     by_category: BTreeMap<String, usize>,
-    /// The records that list each category, once per record.
-    in_category: BTreeMap<String, usize>,
     by_layer: BTreeMap<String, usize>,
     by_severity: BTreeMap<String, usize>,
     by_confidence: BTreeMap<String, usize>,
@@ -122,12 +129,6 @@ impl Tally {
         for category in &r.categories {
             bump(&mut self.by_category, category);
         }
-        let mut distinct: Vec<&String> = r.categories.iter().collect();
-        distinct.sort();
-        distinct.dedup();
-        for category in distinct {
-            bump(&mut self.in_category, category);
-        }
         bump(&mut self.by_layer, &r.layer);
         bump(&mut self.by_severity, &r.severity);
         bump(&mut self.by_confidence, &r.confidence);
@@ -143,7 +144,6 @@ impl Tally {
         self.proofs += other.proofs;
         add_counts(&mut self.by_kind, other.by_kind);
         add_counts(&mut self.by_category, other.by_category);
-        add_counts(&mut self.in_category, other.in_category);
         add_counts(&mut self.by_layer, other.by_layer);
         add_counts(&mut self.by_severity, other.by_severity);
         add_counts(&mut self.by_confidence, other.by_confidence);
@@ -243,7 +243,6 @@ impl Partition {
 
 /// Builds the generated files from records given in date then id order, one month at a time.
 pub struct Generator<'a> {
-    taxonomy: &'a Taxonomy,
     readme: &'a str,
     sink: &'a mut dyn Sink,
     /// The month being collected, and its records.
@@ -260,15 +259,14 @@ pub struct Generator<'a> {
     limit: usize,
     /// The withdrawn records, oldest first, for the withdrawn records page.
     withdrawn: Vec<Record>,
-    /// The last [`NEWEST`] records, oldest first.
-    newest: VecDeque<Record>,
+    /// The day the calendars are drawn for. The build passes it in, so the output is repeatable.
+    today: Date,
     last: Option<(Date, String)>,
 }
 
 impl<'a> Generator<'a> {
-    pub fn new(taxonomy: &'a Taxonomy, readme: &'a str, sink: &'a mut dyn Sink) -> Self {
+    pub fn new(readme: &'a str, sink: &'a mut dyn Sink, today: Date) -> Self {
         Generator {
-            taxonomy,
             readme,
             sink,
             week: None,
@@ -280,7 +278,7 @@ impl<'a> Generator<'a> {
             withdrawn: Vec::new(),
             part_counts: Vec::new(),
             limit: MAX_GENERATED_BYTES,
-            newest: VecDeque::new(),
+            today,
             last: None,
         }
     }
@@ -352,10 +350,6 @@ impl<'a> Generator<'a> {
                 self.withdrawn.push(r.clone());
             }
             let cutoff = r.date.minus_days(RECENT_DAYS - 1);
-            self.newest.push_back(r.clone());
-            if self.newest.len() > NEWEST {
-                self.newest.pop_front();
-            }
             self.window.push_back(RecentEntry::of(&r));
             while self.window.front().is_some_and(|old| old.date < cutoff) {
                 self.window.pop_front();
@@ -374,6 +368,12 @@ impl<'a> Generator<'a> {
         for (path, chart) in charts::render(&self.part_counts) {
             self.sink.emit(&path, chart)?;
         }
+        for (path, svg) in charts::calendars(&self.part_counts, self.today)? {
+            self.sink.emit(&path, svg)?;
+        }
+        for (path, json) in charts::headline_files(&self.part_counts, self.today) {
+            self.sink.emit(&path, json)?;
+        }
         let recent_text = recent(&self.window, newest, self.total.issued);
         self.sink.emit("dist/feed-recent.json", recent_text)?;
         self.sink
@@ -383,15 +383,12 @@ impl<'a> Generator<'a> {
         let withdrawn_records: Vec<&Record> = self.withdrawn.iter().collect();
         self.sink
             .emit("docs/withdrawn.md", withdrawn(&withdrawn_records)?)?;
-        let newest_records: Vec<&Record> = self.newest.iter().collect();
-        let shown = charts::shown(&self.part_counts);
-        let readme_text = readme_section(
-            self.readme,
-            &self.total,
-            &newest_records,
-            self.taxonomy,
-            &shown,
-        )?;
+        let current = self.today.year();
+        let earlier: Vec<i32> = charts::calendar_years(&self.part_counts, self.today)
+            .into_iter()
+            .filter(|year| *year != current)
+            .collect();
+        let readme_text = readme_section(self.readme, current, &earlier)?;
         self.sink.emit("README.md", readme_text)
     }
 }
@@ -411,8 +408,9 @@ pub fn stream_archive(
     taxonomy: &Taxonomy,
     readme: &str,
     sink: &mut dyn Sink,
+    today: Date,
 ) -> Result<Streamed, String> {
-    let mut generator = Generator::new(taxonomy, readme, sink);
+    let mut generator = Generator::new(readme, sink, today);
     let mut count = 0usize;
     let mut failure: Option<String> = None;
     let problems = validate::for_each(&FsRecords::new(root), taxonomy, &mut |record| {
@@ -437,17 +435,17 @@ pub fn stream_archive(
 ///
 /// The records are split by month: each month gets one JSON Lines file and one
 /// CSV file, `dist/index.json` lists each of them with its row count and sha256,
-/// and `dist/feed-recent.json` holds the last [`RECENT_DAYS`] days. Nothing here
-/// reads the clock, so the same records always give the same bytes.
+/// and `dist/feed-recent.json` holds the last [`RECENT_DAYS`] days. The day
+/// comes in as `today`, so the same records and day always give the same bytes.
 pub fn render(
     records: &[Record],
-    taxonomy: &Taxonomy,
     readme: &str,
+    today: Date,
 ) -> Result<BTreeMap<String, String>, String> {
     let mut sorted: Vec<&Record> = records.iter().collect();
     sorted.sort_by(|a, b| (a.date, &a.id).cmp(&(b.date, &b.id)));
     let mut sink = MemorySink::default();
-    let mut generator = Generator::new(taxonomy, readme, &mut sink);
+    let mut generator = Generator::new(readme, &mut sink, today);
     for record in sorted {
         generator.push(record.clone())?;
     }
@@ -721,13 +719,7 @@ fn sources_text(urls: &BTreeSet<String>) -> String {
 }
 
 /// Replaces the text between the generated markers in the README.
-fn readme_section(
-    readme: &str,
-    total: &Tally,
-    newest: &[&Record],
-    taxonomy: &Taxonomy,
-    shown: &[&str],
-) -> Result<String, String> {
+fn readme_section(readme: &str, current: i32, earlier: &[i32]) -> Result<String, String> {
     let start = readme
         .find(BEGIN_MARKER)
         .ok_or("README.md has no BEGIN:generated marker")?;
@@ -737,7 +729,7 @@ fn readme_section(
     if end < start {
         return Err("README.md has its END:generated marker before its BEGIN marker".into());
     }
-    let generated = generated_text(total, newest, taxonomy, shown);
+    let generated = generated_text(current, earlier);
     Ok(format!(
         "{}{BEGIN_MARKER}\n{generated}{}",
         &readme[..start],
@@ -745,90 +737,26 @@ fn readme_section(
     ))
 }
 
-fn generated_text(
-    total: &Tally,
-    newest: &[&Record],
-    taxonomy: &Taxonomy,
-    shown: &[&str],
-) -> String {
-    let harm = total.by_real_harm.get("confirmed").copied().unwrap_or(0);
-    let mut out = String::new();
-    out.push_str("Generated by `mti build`. Do not edit this section by hand.\n\n");
+/// The calendar block: the current year's calendar, and a row of links to the earlier years,
+/// newest first.
+fn generated_text(current: i32, earlier: &[i32]) -> String {
+    let mut out =
+        String::from("<!-- Generated by `mti build`. Do not edit this section by hand. -->\n\n");
     out.push_str(&format!(
-        "**Records:** {}. **Proofs of concept:** {}. **Confirmed harm:** {harm}.\n\n",
-        total.count, total.proofs
+        "<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"dist/charts/calendar-{current}-dark.svg\">\n  <img alt=\"Records added each day in {current}\" src=\"dist/charts/calendar-{current}-light.svg\">\n</picture>\n\n"
     ));
-    if !shown.is_empty() {
-        out.push_str("### Charts\n\n");
+    out.push_str(&format!(
+        "Records added each day in {current}. Darker squares hold more records.\n\n"
+    ));
+    let mut links = vec![format!(
+        "**[{current}](dist/charts/calendar-{current}-light.svg)**"
+    )];
+    for year in earlier.iter().rev() {
+        links.push(format!("[{year}](dist/charts/calendar-{year}-light.svg)"));
     }
-    for (name, alt) in CHARTS.iter().filter(|(name, _)| shown.contains(name)) {
-        out.push_str(&format!(
-            "<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"dist/charts/{name}-dark.svg\">\n  <img alt=\"{alt}\" src=\"dist/charts/{name}-light.svg\">\n</picture>\n\n"
-        ));
-    }
-    out.push_str("### Newest records\n\n");
-    out.push_str("| Date | Record | Kind | Categories | Status |\n|---|---|---|---|---|\n");
-    for r in newest.iter().rev() {
-        let link = format!("records/{}/{}.md", r.date.month_folder(), r.id);
-        out.push_str(&format!(
-            "| {} | [{}]({}) | {} | {} | {} |\n",
-            r.date,
-            table_text(&r.title),
-            link,
-            r.kind,
-            r.categories.join(", "),
-            r.status
-        ));
-    }
-    out.push_str("\n### Categories\n\n");
-    out.push_str("| Id | Meaning | Layer | Automation | Severity | Records | Vendor names |\n|---|---|---|---|---|---|---|\n");
-    for category in taxonomy.all() {
-        let count = total.in_category.get(&category.id).copied().unwrap_or(0);
-        out.push_str(&format!(
-            "| {} | {} | {} | {} | {} | {} | {} |\n",
-            category.id,
-            table_text(&category.meaning),
-            category.layer,
-            category.automation,
-            category.severity,
-            count,
-            vendor_text(category)
-        ));
-    }
-    out.push('\n');
+    out.push_str(&links.join(" · "));
+    out.push_str("\n\n");
     out
-}
-
-/// The README charts, as `(file name, alt text)`, in the order the README shows them.
-const CHARTS: [(&str, &str); 6] = [
-    ("records-by-month", "Records by month"),
-    ("categories", "Records by category"),
-    ("reported-by-us", "Reported by Senbonzakura"),
-    ("still-up", "Still up"),
-    ("time-to-report", "Time to report"),
-    ("withdrawn", "Withdrawn records"),
-];
-
-fn vendor_text(category: &crate::taxonomy::Category) -> String {
-    let labels = [
-        ("jfrog", "JFrog"),
-        ("modelscan", "ModelScan"),
-        ("protectai", "Protect AI"),
-        ("others", "Others"),
-    ];
-    let mut parts = Vec::new();
-    for (key, label) in labels {
-        if let Some(names) = category.vendors.get(key) {
-            if !names.is_empty() {
-                parts.push(format!("{label}: {}", names.join(", ")));
-            }
-        }
-    }
-    if parts.is_empty() {
-        "none listed".to_string()
-    } else {
-        table_text(&parts.join("; "))
-    }
 }
 
 fn table_text(text: &str) -> String {
@@ -992,10 +920,6 @@ mod tests {
     use crate::date::Date;
     use crate::record::{self, tests::GOOD};
 
-    fn taxonomy() -> Taxonomy {
-        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
-    }
-
     fn sample() -> Vec<Record> {
         let mut older = record::parse(GOOD).unwrap();
         older.id = "2026-11-20-older".into();
@@ -1010,18 +934,20 @@ mod tests {
 
     #[test]
     fn renders_every_file_in_a_fixed_order() {
-        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let files = render(&sample(), README, today()).unwrap();
         let keys: Vec<&String> = files.keys().collect();
         assert_eq!(
             keys,
             vec![
                 "README.md",
-                "dist/charts/categories-dark.svg",
-                "dist/charts/categories-light.svg",
-                "dist/charts/records-by-month-dark.svg",
-                "dist/charts/records-by-month-light.svg",
-                "dist/charts/still-up-dark.svg",
-                "dist/charts/still-up-light.svg",
+                "dist/badges/added-this-week.json",
+                "dist/badges/live-threats.json",
+                "dist/badges/records.json",
+                "dist/badges/updated.json",
+                "dist/charts/calendar-2026-dark.svg",
+                "dist/charts/calendar-2026-light.svg",
+                "dist/charts/stats-dark.svg",
+                "dist/charts/stats-light.svg",
                 "dist/csv/2026-W47.csv",
                 "dist/csv/2026-W48.csv",
                 "dist/feed-recent.json",
@@ -1037,7 +963,7 @@ mod tests {
 
     #[test]
     fn feed_partitions_carry_their_counts_and_csv_partitions_do_not() {
-        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let files = render(&sample(), README, today()).unwrap();
         let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
         let partitions = index["partitions"].as_array().unwrap();
         let find = |file: &str| partitions.iter().find(|p| p["file"] == file).unwrap();
@@ -1060,63 +986,11 @@ mod tests {
             day: Date::parse("2026-12-01").unwrap(),
             text: "2026-12-01T00:00:00Z".into(),
         });
-        let err = render(&records, &taxonomy(), README).unwrap_err();
+        let err = render(&records, README, today()).unwrap_err();
         assert!(
             err.contains("before its first_seen day 2026-12-01"),
             "{err}"
         );
-    }
-
-    #[test]
-    fn the_readme_shows_each_chart_with_data_in_both_themes() {
-        let files = render(&sample(), &taxonomy(), README).unwrap();
-        let readme = &files["README.md"];
-        assert!(readme.contains("### Charts"));
-        assert_eq!(readme.matches("<picture>").count(), 3);
-        assert!(readme.contains("srcset=\"dist/charts/records-by-month-dark.svg\""));
-        assert!(readme.contains("src=\"dist/charts/still-up-light.svg\""));
-        for absent in ["reported-by-us", "time-to-report", "withdrawn"] {
-            assert!(!readme.contains(absent), "{absent}");
-        }
-    }
-
-    /// The sample with a first sighting and a withdrawal, so every chart has a value.
-    fn sample_with_every_chart() -> Vec<Record> {
-        let mut records = sample();
-        for source in &mut records[0].sources {
-            source.publisher = crate::evidence::FIRST_PARTY.into();
-        }
-        records[0].first_seen = Some(crate::record::FirstSeen {
-            day: Date::parse("2026-11-27").unwrap(),
-            text: "2026-11-27T00:00:00Z".into(),
-        });
-        records[1].withdrawn = true;
-        records[1].withdrawn_on = Some(Date::parse("2026-12-01").unwrap());
-        records
-    }
-
-    #[test]
-    fn a_chart_appears_once_it_has_data() {
-        let files = render(&sample_with_every_chart(), &taxonomy(), README).unwrap();
-        assert_eq!(files["README.md"].matches("<picture>").count(), 6);
-        for name in ["reported-by-us", "time-to-report", "withdrawn"] {
-            assert!(files.contains_key(&format!("dist/charts/{name}-light.svg")));
-            assert!(files["README.md"].contains(&format!("dist/charts/{name}-dark.svg")));
-        }
-    }
-
-    #[test]
-    fn a_chart_that_loses_its_data_is_removed() {
-        let dir = std::env::temp_dir().join("mti-build-chart-stale");
-        let _ = fs::remove_dir_all(&dir);
-        let full = render(&sample_with_every_chart(), &taxonomy(), README).unwrap();
-        write_archive(&dir, &full).unwrap();
-        let fewer = render(&sample(), &taxonomy(), README).unwrap();
-        assert_eq!(check_stale(&dir, &fewer).len(), 6);
-        assert_eq!(write_archive(&dir, &fewer).unwrap().1, 6);
-        assert!(!dir.join("dist/charts/withdrawn-light.svg").exists());
-        assert!(check_stale(&dir, &fewer).is_empty());
-        fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
@@ -1132,30 +1006,23 @@ mod tests {
     }
 
     #[test]
-    fn an_empty_archive_has_no_charts_heading() {
-        let files = render(&[], &taxonomy(), README).unwrap();
-        assert!(!files["README.md"].contains("### Charts"));
-        assert!(!files.keys().any(|path| path.starts_with("dist/charts/")));
-    }
-
-    #[test]
     fn a_hand_edited_chart_fails_the_check() {
         let dir = std::env::temp_dir().join("mti-build-chart-check");
         let _ = fs::remove_dir_all(&dir);
-        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let files = render(&sample(), README, today()).unwrap();
         write(&dir, &files).unwrap();
         assert!(check(&dir, &files).is_empty());
-        let chart = dir.join("dist/charts/still-up-dark.svg");
+        let chart = dir.join("dist/charts/calendar-2026-dark.svg");
         fs::write(&chart, "<svg/>\n").unwrap();
         let problems = check(&dir, &files);
         assert_eq!(problems.len(), 1);
-        assert!(problems[0].path.ends_with("still-up-dark.svg"));
+        assert!(problems[0].path.ends_with("calendar-2026-dark.svg"));
         assert!(problems[0].reason.contains("out of date"));
     }
 
     #[test]
     fn withdrawn_page_says_so_when_nothing_is_withdrawn() {
-        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let files = render(&sample(), README, today()).unwrap();
         assert!(files["docs/withdrawn.md"].starts_with("# Withdrawn records\n"));
         assert!(files["docs/withdrawn.md"].contains("No records have been withdrawn."));
     }
@@ -1173,7 +1040,7 @@ mod tests {
         let mut kept = record::parse(GOOD).unwrap();
         kept.id = "2026-11-19-kept".into();
         kept.date = Date::parse("2026-11-19").unwrap();
-        let files = render(&[older, newer, kept], &taxonomy(), README).unwrap();
+        let files = render(&[older, newer, kept], README, today()).unwrap();
         let page = &files["docs/withdrawn.md"];
         assert!(!page.contains("No records have been withdrawn."));
         assert!(!page.contains("2026-11-19-kept"));
@@ -1191,7 +1058,7 @@ mod tests {
     fn a_withdrawn_record_without_a_date_is_refused() {
         let mut broken = record::parse(GOOD).unwrap();
         broken.withdrawn = true;
-        let error = render(&[broken], &taxonomy(), README).unwrap_err();
+        let error = render(&[broken], README, today()).unwrap_err();
         assert!(error.contains("2026-11-27-example"));
         assert!(error.contains("withdrawn_on"));
     }
@@ -1200,14 +1067,14 @@ mod tests {
     fn output_does_not_depend_on_input_order() {
         let mut reversed = sample();
         reversed.reverse();
-        let a = render(&sample(), &taxonomy(), README).unwrap();
-        let b = render(&reversed, &taxonomy(), README).unwrap();
+        let a = render(&sample(), README, today()).unwrap();
+        let b = render(&reversed, README, today()).unwrap();
         assert_eq!(a, b);
     }
 
     #[test]
     fn feed_lists_records_and_the_vendor_names() {
-        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let files = render(&sample(), README, today()).unwrap();
         let feed: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(feed["count"], 2);
         assert_eq!(feed["licence"], "CC-BY-4.0");
@@ -1235,7 +1102,7 @@ mod tests {
             },
             ..Default::default()
         });
-        let files = render(&records, &taxonomy(), README).unwrap();
+        let files = render(&records, README, today()).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(recent["schema_version"], 4);
         let lines: Vec<Value> = ["dist/feed/2026-W47.jsonl", "dist/feed/2026-W48.jsonl"]
@@ -1255,7 +1122,7 @@ mod tests {
 
     #[test]
     fn an_empty_archive_has_no_issue_date() {
-        let files = render(&[], &taxonomy(), README).unwrap();
+        let files = render(&[], README, today()).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(recent["count"], 0);
         assert!(recent["issued"].is_null());
@@ -1267,7 +1134,7 @@ mod tests {
 
     #[test]
     fn stats_count_each_axis() {
-        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let files = render(&sample(), README, today()).unwrap();
         let stats: Value = serde_json::from_str(&files["dist/stats.json"]).unwrap();
         assert_eq!(stats["count"], 2);
         assert_eq!(stats["proofs_of_concept"], 2);
@@ -1286,42 +1153,36 @@ mod tests {
         assert_eq!(csv_cell("@x"), "\"'@x\"");
         assert_eq!(csv_cell("\tx"), "\"'\tx\"");
         assert_eq!(csv_cell("\rx"), "\"'\rx\"");
-        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let files = render(&sample(), README, today()).unwrap();
         assert!(files["dist/csv/2026-W48.csv"].starts_with(CSV_HEADER));
         assert_eq!(files["dist/csv/2026-W48.csv"].lines().count(), 2);
     }
 
     #[test]
     fn sources_are_unique_and_sorted() {
-        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let files = render(&sample(), README, today()).unwrap();
         assert_eq!(files["dist/sources.txt"], "https://example.org/report\n");
     }
 
     #[test]
     fn the_readme_section_is_replaced_and_the_rest_kept() {
-        let files = render(&sample(), &taxonomy(), README).unwrap();
+        let files = render(&sample(), README, today()).unwrap();
         let readme = &files["README.md"];
         assert!(readme.starts_with("# Title\n\nIntro.\n\n<!-- BEGIN:generated -->\n"));
-        assert!(readme.contains("**Records:** 2."));
-        assert!(
-            readme.contains("| 2026-11-27 | [An example](records/2026-11/2026-11-27-example.md)")
-        );
-        assert!(readme.contains("MT-EXEC-DESERIALISE"));
+        assert!(readme.contains("dist/charts/calendar-2026-dark.svg"));
         assert!(readme.ends_with("<!-- END:generated -->\n\nFooter.\n"));
         assert!(!readme.contains("\nold\n"));
     }
 
     #[test]
     fn a_readme_without_markers_is_refused() {
-        assert!(render(&[], &taxonomy(), "no markers")
+        assert!(render(&[], "no markers", today())
             .unwrap_err()
             .contains("BEGIN"));
         let no_end = "<!-- BEGIN:generated -->\n";
-        assert!(render(&[], &taxonomy(), no_end)
-            .unwrap_err()
-            .contains("END"));
+        assert!(render(&[], no_end, today()).unwrap_err().contains("END"));
         let reversed = "<!-- END:generated -->\n<!-- BEGIN:generated -->\n";
-        assert!(render(&[], &taxonomy(), reversed)
+        assert!(render(&[], reversed, today())
             .unwrap_err()
             .contains("before its BEGIN"));
     }
@@ -1329,16 +1190,6 @@ mod tests {
     #[test]
     fn table_text_escapes_pipes_and_newlines() {
         assert_eq!(table_text("a|b\nc"), "a\\|b c");
-    }
-
-    #[test]
-    fn a_category_with_no_vendor_names_says_so() {
-        let mut category = taxonomy().get("MT-LOADER-CODE").unwrap().clone();
-        category.vendors.clear();
-        assert_eq!(vendor_text(&category), "none listed");
-        let mut empty_lists = taxonomy().get("MT-LOADER-CODE").unwrap().clone();
-        empty_lists.vendors.insert("jfrog".into(), vec![]);
-        assert_eq!(vendor_text(&empty_lists), "none listed");
     }
 
     #[test]
@@ -1373,8 +1224,8 @@ mod tests {
         let dir = std::env::temp_dir().join("mti-build-write-unit");
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
-        let files = render(&sample(), &taxonomy(), README).unwrap();
-        assert_eq!(write(&dir, &files).unwrap(), 16);
+        let files = render(&sample(), README, today()).unwrap();
+        assert_eq!(write(&dir, &files).unwrap(), 18);
         assert!(check(&dir, &files).is_empty());
         assert!(!dir.join("dist/index.json.tmp").exists());
         assert_eq!(write(&dir, &files).unwrap(), 0);
@@ -1413,10 +1264,6 @@ mod partition_tests {
 
     const README: &str = "# Title\n\n<!-- BEGIN:generated -->\n<!-- END:generated -->\n";
 
-    fn taxonomy() -> Taxonomy {
-        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
-    }
-
     fn dated(id: &str, date: &str) -> Record {
         let mut record = record::parse(GOOD).unwrap();
         record.id = id.into();
@@ -1446,7 +1293,7 @@ mod partition_tests {
             dated("2026-10-05-a", "2026-10-05"),
             dated("2026-11-27-b", "2026-11-27"),
         ];
-        let files = render(&records, &taxonomy(), README).unwrap();
+        let files = render(&records, README, today()).unwrap();
         assert_eq!(files["dist/feed/2026-W41.jsonl"].lines().count(), 1);
         assert_eq!(files["dist/csv/2026-W41.csv"].lines().count(), 2);
         assert!(files["dist/feed/2026-W41.jsonl"].contains("\"id\":\"2026-10-05-a\""));
@@ -1483,7 +1330,7 @@ mod partition_tests {
             dated("2026-10-31-a", "2026-10-31"),
             dated("2026-11-01-b", "2026-11-01"),
         ];
-        let files = render(&records, &taxonomy(), README).unwrap();
+        let files = render(&records, README, today()).unwrap();
         assert_eq!(files["dist/feed/2026-W44.jsonl"].lines().count(), 2);
         let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
         let feed = &index["partitions"][1];
@@ -1491,11 +1338,6 @@ mod partition_tests {
         assert_eq!(feed["rows"], 2);
         assert_eq!(feed["counts"]["months"]["2026-10"]["rows"], 1);
         assert_eq!(feed["counts"]["months"]["2026-11"]["rows"], 1);
-        let svg = &files["dist/charts/records-by-month-light.svg"];
-        assert!(
-            svg.contains(">2026-10<") && svg.contains(">2026-11<"),
-            "{svg}"
-        );
     }
 
     #[test]
@@ -1505,7 +1347,7 @@ mod partition_tests {
             dated("2026-08-30-edge", "2026-08-30"),
             dated("2026-11-27-newest", "2026-11-27"),
         ];
-        let files = render(&records, &taxonomy(), README).unwrap();
+        let files = render(&records, README, today()).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(recent["window_days"], RECENT_DAYS);
         assert_eq!(recent["newest"], "2026-11-27");
@@ -1516,7 +1358,7 @@ mod partition_tests {
     #[test]
     fn a_partition_no_record_produces_is_reported_and_removed() {
         let dir = scratch("stale");
-        let files = render(&[dated("2026-11-27-a", "2026-11-27")], &taxonomy(), README).unwrap();
+        let files = render(&[dated("2026-11-27-a", "2026-11-27")], README, today()).unwrap();
         write(&dir, &files).unwrap();
         fs::write(dir.join("dist/feed/2030-01.jsonl"), "stray\n").unwrap();
         let stale = check_stale(&dir, &files);
@@ -1532,8 +1374,8 @@ mod partition_tests {
     #[test]
     fn write_archive_counts_what_it_wrote_and_what_it_removed() {
         let dir = scratch("archive");
-        let files = render(&[dated("2026-11-27-a", "2026-11-27")], &taxonomy(), README).unwrap();
-        assert_eq!(write_archive(&dir, &files).unwrap(), (14, 0));
+        let files = render(&[dated("2026-11-27-a", "2026-11-27")], README, today()).unwrap();
+        assert_eq!(write_archive(&dir, &files).unwrap(), (16, 0));
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 0));
         fs::write(dir.join("dist/csv/2030-01.csv"), "stray\n").unwrap();
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 1));
@@ -1718,10 +1560,6 @@ mod staging_tests {
 
     const README: &str = "# Title\n\n<!-- BEGIN:generated -->\n<!-- END:generated -->\n";
 
-    fn taxonomy() -> Taxonomy {
-        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
-    }
-
     fn dated(id: &str, date: &str) -> Record {
         let mut record = record::parse(GOOD).unwrap();
         record.id = id.into();
@@ -1745,9 +1583,8 @@ mod staging_tests {
 
     #[test]
     fn the_generator_refuses_a_record_out_of_date_order() {
-        let taxonomy = taxonomy();
         let mut sink = MemorySink::default();
-        let mut generator = Generator::new(&taxonomy, README, &mut sink);
+        let mut generator = Generator::new(README, &mut sink, today());
         generator.push(dated("2026-11-20-b", "2026-11-20")).unwrap();
         let reason = generator
             .push(dated("2026-11-19-a", "2026-11-19"))
@@ -1757,9 +1594,8 @@ mod staging_tests {
 
     #[test]
     fn the_generator_refuses_a_record_out_of_id_order_on_the_same_day() {
-        let taxonomy = taxonomy();
         let mut sink = MemorySink::default();
-        let mut generator = Generator::new(&taxonomy, README, &mut sink);
+        let mut generator = Generator::new(README, &mut sink, today());
         generator.push(dated("2026-11-20-b", "2026-11-20")).unwrap();
         let reason = generator
             .push(dated("2026-11-20-a", "2026-11-20"))
@@ -1799,7 +1635,7 @@ mod staging_tests {
         let dir = scratch("missing-archive");
         let missing = dir.join("no-such-archive");
         let mut sink = MemorySink::default();
-        let reason = stream_archive(&missing, &taxonomy(), README, &mut sink).unwrap_err();
+        let reason = stream_archive(&missing, &taxonomy(), README, &mut sink, today()).unwrap_err();
         assert!(!reason.is_empty());
         fs::remove_dir_all(&dir).unwrap();
     }
@@ -1825,7 +1661,7 @@ mod staging_tests {
         write_record(&root, "2026-10-02-c", "2026-10-02");
         let taxonomy = taxonomy();
         let mut sink = MemorySink::default();
-        let streamed = stream_archive(&root, &taxonomy, README, &mut sink).unwrap();
+        let streamed = stream_archive(&root, &taxonomy, README, &mut sink, today()).unwrap();
         assert_eq!(streamed.count, 3);
         assert!(streamed.problems.is_empty(), "{:?}", streamed.problems);
         let sorted = vec![
@@ -1833,7 +1669,7 @@ mod staging_tests {
             record::parse(&text_for("2026-11-20-b", "2026-11-20")).unwrap(),
             record::parse(&text_for("2026-11-27-a", "2026-11-27")).unwrap(),
         ];
-        let rendered = render(&sorted, &taxonomy, README).unwrap();
+        let rendered = render(&sorted, README, today()).unwrap();
         assert_eq!(sink.0, rendered);
         fs::remove_dir_all(&root).unwrap();
     }
@@ -1844,7 +1680,7 @@ mod staging_tests {
         write_record(&root, "2026-11-20-b", "2026-11-20");
         put(&root, "records/2026-11/2026-11-21-bad.md", "not a record\n");
         let mut sink = MemorySink::default();
-        let streamed = stream_archive(&root, &taxonomy(), README, &mut sink).unwrap();
+        let streamed = stream_archive(&root, &taxonomy(), README, &mut sink, today()).unwrap();
         assert!(!streamed.problems.is_empty());
         assert!(sink.0.is_empty(), "nothing is emitted for a broken archive");
         fs::remove_dir_all(&root).unwrap();
@@ -1992,10 +1828,6 @@ mod part_tests {
 
     const README: &str = "# Title\n\n<!-- BEGIN:generated -->\n<!-- END:generated -->\n";
 
-    fn taxonomy() -> Taxonomy {
-        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
-    }
-
     fn dated(id: &str, date: &str) -> Record {
         let mut record = record::parse(GOOD).unwrap();
         record.id = id.into();
@@ -2020,9 +1852,8 @@ mod part_tests {
             dated("2026-10-07-c", "2026-10-07"),
         ];
         let limit = two_per_part(&records[0]);
-        let taxonomy = taxonomy();
         let mut sink = MemorySink::default();
-        let mut generator = Generator::new(&taxonomy, README, &mut sink).with_limit(limit);
+        let mut generator = Generator::new(README, &mut sink, today()).with_limit(limit);
         for record in records.clone() {
             generator.push(record).unwrap();
         }
@@ -2068,9 +1899,8 @@ mod part_tests {
     #[test]
     fn a_record_that_alone_passes_the_limit_is_refused() {
         let record = dated("2026-10-05-a", "2026-10-05");
-        let taxonomy = taxonomy();
         let mut sink = MemorySink::default();
-        let mut generator = Generator::new(&taxonomy, README, &mut sink).with_limit(10);
+        let mut generator = Generator::new(README, &mut sink, today()).with_limit(10);
         let reason = generator
             .push(record)
             .and_then(|()| generator.finish())

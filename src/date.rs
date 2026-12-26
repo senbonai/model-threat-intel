@@ -70,6 +70,21 @@ impl Date {
         (thursday.year, week as u32)
     }
 
+    /// The year of the day.
+    pub fn year(&self) -> i32 {
+        self.year
+    }
+
+    /// The month of the day, from 1 to 12.
+    pub fn month(&self) -> u8 {
+        self.month
+    }
+
+    /// The day of the month, from 1 to 31.
+    pub fn day(&self) -> u8 {
+        self.day
+    }
+
     /// Days since 1970-01-01 (proleptic Gregorian, negative before it).
     pub fn days_since_epoch(&self) -> i64 {
         let y = i64::from(self.year) - i64::from(self.month <= 2);

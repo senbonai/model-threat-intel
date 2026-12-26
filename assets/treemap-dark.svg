@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Treemap of the twelve categories by record count. MT-EXEC-DESERIALISE 417. MT-GRAPH-BACKDOOR 41. MT-LAYER-CODE 14. MT-LOADER-CODE 10. MT-EVASION-MALFORMED 8. MT-TEMPLATE-INJECT 8. MT-RUNNER-EXEC 7. Five smaller categories hold 8 records between them.">
+<g stroke="#1B181E" stroke-width="3">
+<rect x="0" y="0" width="715" height="330" fill="#6A3AA6"/>
+<rect x="715" y="0" width="165" height="141" fill="#9574B6"/>
+<rect x="715" y="141" width="96" height="83" fill="#B797D6"/>
+<rect x="811" y="141" width="69" height="83" fill="#DCCFEA"/>
+<rect x="715" y="224" width="82" height="55" fill="#C9B6E2"/>
+<rect x="797" y="224" width="83" height="55" fill="#E4D9F2"/>
+<rect x="715" y="279" width="77" height="51" fill="#8864AE"/>
+<rect x="792" y="279" width="88" height="51" fill="#F3EAF9"/>
+</g>
+<text x="24" y="40" font-size="16" font-weight="700" letter-spacing="1" fill="#F2F0F5">MT-EXEC-DESERIALISE</text>
+<text x="20" y="236" font-size="150" font-weight="800" fill="#FFFFFF">417</text>
+<text x="24" y="270" font-size="16" fill="#F2F0F5">records, code runs when a model file loads</text>
+<text x="729" y="28" font-size="11" font-weight="700" fill="#1B181E">MT-GRAPH-BACKDOOR</text>
+<text x="729" y="118" font-size="64" font-weight="800" fill="#1B181E">41</text>
+<text x="725" y="165" font-size="10" font-weight="700" fill="#1B181E">LAYER-CODE</text>
+<text x="725" y="207" font-size="30" font-weight="800" fill="#1B181E">14</text>
+<text x="821" y="165" font-size="10" font-weight="700" fill="#1B181E">LOADER</text>
+<text x="821" y="207" font-size="30" font-weight="800" fill="#1B181E">10</text>
+<text x="725" y="240" font-size="10" font-weight="700" fill="#1B181E">EVASION</text>
+<text x="725" y="272" font-size="22" font-weight="800" fill="#1B181E">8</text>
+<text x="807" y="240" font-size="10" font-weight="700" fill="#1B181E">TEMPLATE</text>
+<text x="807" y="252" font-size="10" font-weight="700" fill="#1B181E">INJECT</text>
+<text x="807" y="272" font-size="22" font-weight="800" fill="#1B181E">8</text>
+<text x="725" y="294" font-size="10" font-weight="700" fill="#FFFFFF">RUNNER</text>
+<text x="725" y="306" font-size="10" font-weight="700" fill="#FFFFFF">EXEC</text>
+<text x="725" y="323" font-size="20" font-weight="800" fill="#FFFFFF">7</text>
+<text x="802" y="294" font-size="10" font-weight="700" fill="#3A1F52">5 SMALLER</text>
+<text x="802" y="323" font-size="20" font-weight="800" fill="#3A1F52">8</text>
+</svg>

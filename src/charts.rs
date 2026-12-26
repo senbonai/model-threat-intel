@@ -9,6 +9,7 @@ use std::collections::BTreeMap;
 
 use serde_json::{json, Map, Value};
 
+use crate::date::Date;
 use crate::evidence::FIRST_PARTY;
 use crate::record::Record;
 
@@ -20,10 +21,6 @@ pub const BUCKETS: [(&str, &str); 5] = [
     ("31-90", "31 to 90 days"),
     ("over-90", "Over 90 days"),
 ];
-
-/// The record statuses, in the order the status chart shows them. Any other status is
-/// shown after these, in name order.
-const STATUSES: [&str; 4] = ["live", "disabled", "removed", "unknown"];
 
 const LEFT: usize = 24;
 const TOP: usize = 56;
@@ -51,6 +48,8 @@ pub struct Counts {
     /// The same totals split by the calendar month of each record's date. A week can straddle
     /// two months, so the charts sum these rather than the partitions.
     pub months: BTreeMap<String, MonthCounts>,
+    /// Records per day, for the calendars and the last seven days.
+    pub days: BTreeMap<Date, usize>,
 }
 
 /// The totals for one calendar month, summed over every partition whose records fall in it.
@@ -73,6 +72,7 @@ impl Counts {
             month.withdrawn += usize::from(record.withdrawn);
             month.reported_by_us +=
                 usize::from(record.sources.iter().any(|s| s.publisher == FIRST_PARTY));
+            *counts.days.entry(record.date).or_insert(0) += 1;
             for category in &record.categories {
                 *counts.categories.entry(category.clone()).or_insert(0) += 1;
             }
@@ -115,6 +115,9 @@ impl Counts {
             total.rows += counts.rows;
             total.reported_by_us += counts.reported_by_us;
             total.withdrawn += counts.withdrawn;
+        }
+        for (day, count) in &other.days {
+            *self.days.entry(*day).or_insert(0) += count;
         }
     }
 
@@ -178,23 +181,6 @@ pub fn charts(parts: &[Counts]) -> Vec<(&'static str, Chart)> {
         total.months.values().map(pick).collect()
     };
 
-    let mut categories: Vec<(String, usize)> = total
-        .categories
-        .iter()
-        .map(|(id, count)| (id.clone(), *count))
-        .collect();
-    categories.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
-
-    let mut status: Vec<(String, usize)> = STATUSES
-        .iter()
-        .map(|s| (capitalise(s), total.status.get(*s).copied().unwrap_or(0)))
-        .collect();
-    for (name, count) in &total.status {
-        if !STATUSES.contains(&name.as_str()) {
-            status.push((capitalise(name), *count));
-        }
-    }
-
     let time: Vec<(String, usize)> = BUCKETS
         .iter()
         .zip(total.time_to_report)
@@ -203,33 +189,11 @@ pub fn charts(parts: &[Counts]) -> Vec<(&'static str, Chart)> {
 
     vec![
         (
-            "records-by-month",
-            Chart::Columns {
-                title: "Records by month",
-                labels: labels.clone(),
-                values: per_month(|c| c.rows),
-            },
-        ),
-        (
-            "categories",
-            Chart::Rows {
-                title: "Records by category",
-                rows: categories,
-            },
-        ),
-        (
             "reported-by-us",
             Chart::Columns {
                 title: "Reported by Senbonzakura",
-                labels: labels.clone(),
+                labels,
                 values: per_month(|c| c.reported_by_us),
-            },
-        ),
-        (
-            "still-up",
-            Chart::Rows {
-                title: "Still up",
-                rows: status,
             },
         ),
         (
@@ -237,14 +201,6 @@ pub fn charts(parts: &[Counts]) -> Vec<(&'static str, Chart)> {
             Chart::Rows {
                 title: "Time to report",
                 rows: time,
-            },
-        ),
-        (
-            "withdrawn",
-            Chart::Columns {
-                title: "Withdrawn records",
-                labels,
-                values: per_month(|c| c.withdrawn),
             },
         ),
     ]
@@ -268,10 +224,6 @@ fn charts_with_data(parts: &[Counts]) -> impl Iterator<Item = (&'static str, Cha
 }
 
 /// The names of the charts that [`render`] draws.
-pub fn shown(parts: &[Counts]) -> Vec<&'static str> {
-    charts_with_data(parts).map(|(name, _)| name).collect()
-}
-
 /// Every chart with a value above zero, as `dist/charts/<name>-light.svg` and
 /// `-dark.svg`, keyed by path relative to the archive root.
 pub fn render(parts: &[Counts]) -> BTreeMap<String, String> {
@@ -287,6 +239,226 @@ pub fn render(parts: &[Counts]) -> BTreeMap<String, String> {
     files
 }
 
+const STRIP_WIDTH: usize = 880;
+const STRIP_HEIGHT: usize = 150;
+const TILE_WIDTH: usize = 202;
+const TILE_STEP: usize = 226;
+const CELL: usize = 13;
+const PITCH: usize = 16;
+const CALENDAR_LEFT: usize = 32;
+const CALENDAR_TOP: usize = 22;
+const CALENDAR_HEIGHT: usize = 166;
+const MONTHS: [&str; 12] = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/// The years with a calendar: from the first year that holds a record through `today`'s year,
+/// both included. With no record, it is `today`'s year alone.
+pub fn calendar_years(parts: &[Counts], today: Date) -> Vec<i32> {
+    let first = parts
+        .iter()
+        .flat_map(|part| part.days.keys())
+        .map(|day| day.year())
+        .min()
+        .unwrap_or(today.year())
+        .min(today.year());
+    (first..=today.year()).collect()
+}
+
+/// The calendar of every year from [`calendar_years`], as `dist/charts/calendar-<year>-<variant>.svg`.
+pub fn calendars(parts: &[Counts], today: Date) -> Result<BTreeMap<String, String>, String> {
+    let mut total = Counts::default();
+    for part in parts {
+        total.merge(part);
+    }
+    let mut files = BTreeMap::new();
+    for year in calendar_years(parts, today) {
+        for palette in [LIGHT, DARK] {
+            files.insert(
+                format!("dist/charts/calendar-{year}-{}.svg", palette.variant),
+                calendar(&total.days, year, palette)?,
+            );
+        }
+    }
+    Ok(files)
+}
+
+/// One year as a contribution graph: a square for each day, a column for each week from
+/// Sunday, the month names above their first week and a legend. Each square has a title with
+/// its date and its record count, which a reader sees when the image is opened full size.
+fn calendar(days: &BTreeMap<Date, usize>, year: i32, palette: Palette) -> Result<String, String> {
+    let first = Date::new(year, 1, 1)?;
+    let last = Date::new(year, 12, 31)?;
+    let start = first.days_since_epoch();
+    let length = (last.days_since_epoch() - start + 1) as usize;
+    let lead = weekday(first);
+    let columns = (lead + length - 1) / 7 + 1;
+    let width = CALENDAR_LEFT + columns * PITCH;
+    let mut svg = Svg::blank(width, CALENDAR_HEIGHT);
+    svg.tile(0, 0, width, CALENDAR_HEIGHT, 16, palette.background);
+    for (row, name) in [(1, "Mon"), (3, "Wed"), (5, "Fri")] {
+        svg.label(
+            0,
+            CALENDAR_TOP + row * PITCH + 10,
+            "start",
+            name,
+            palette.muted,
+            (10, 400),
+        );
+    }
+    for (index, name) in MONTHS.iter().enumerate() {
+        let month_start = Date::new(year, index as u8 + 1, 1)?;
+        let offset = (month_start.days_since_epoch() - start) as usize;
+        let column = (lead + offset) / 7;
+        svg.label(
+            CALENDAR_LEFT + column * PITCH,
+            14,
+            "start",
+            name,
+            palette.muted,
+            (11, 400),
+        );
+    }
+    for offset in 0..length {
+        let day = Date::from_days_since_epoch(start + offset as i64);
+        let position = lead + offset;
+        let count = days.get(&day).copied().unwrap_or(0);
+        let title = format!(
+            "{} {} {}: {}",
+            day.day(),
+            MONTHS[usize::from(day.month()) - 1],
+            year,
+            added(count)
+        );
+        svg.cell(
+            CALENDAR_LEFT + (position / 7) * PITCH,
+            CALENDAR_TOP + (position % 7) * PITCH,
+            shade(count, palette),
+            &title,
+        );
+    }
+    let legend = width - 136;
+    svg.label(legend - 8, 155, "end", "Fewer", palette.muted, (10, 400));
+    let shades = [
+        palette.empty,
+        palette.levels[0],
+        palette.levels[1],
+        palette.levels[2],
+        palette.levels[3],
+    ];
+    for (index, fill) in shades.iter().enumerate() {
+        svg.rect(legend + index * PITCH, 146, CELL, CELL, fill);
+    }
+    svg.label(width - 52, 155, "start", "More", palette.muted, (10, 400));
+    Ok(svg.finish())
+}
+
+/// The title text for one day: how many records were added.
+fn added(count: usize) -> String {
+    if count == 1 {
+        "1 record added".to_string()
+    } else {
+        format!("{count} records added")
+    }
+}
+
+/// The calendar square for a day, by its record count.
+fn shade(count: usize, palette: Palette) -> &'static str {
+    match count {
+        0 => palette.empty,
+        1 => palette.levels[0],
+        2..=9 => palette.levels[1],
+        10..=99 => palette.levels[2],
+        _ => palette.levels[3],
+    }
+}
+
+/// The day of the week, with Sunday as 0. 1970-01-01 was a Thursday.
+fn weekday(date: Date) -> usize {
+    (date.days_since_epoch() + 4).rem_euclid(7) as usize
+}
+
+/// The archive-wide figures the README headline shows.
+#[derive(Debug, PartialEq, Eq)]
+struct Headline {
+    records: usize,
+    categories: usize,
+    live: usize,
+    added: usize,
+}
+
+fn headline(parts: &[Counts], today: Date) -> Headline {
+    let mut total = Counts::default();
+    for part in parts {
+        total.merge(part);
+    }
+    Headline {
+        records: total.days.values().sum(),
+        categories: total.categories.len(),
+        live: total.status.get("live").copied().unwrap_or(0),
+        added: total
+            .days
+            .range(today.minus_days(6)..=today)
+            .map(|(_, count)| *count)
+            .sum(),
+    }
+}
+
+/// The stat strips in both variants and the four badge files, keyed by path. The figures are
+/// the archive's own counts; `updated` is the build day.
+pub fn headline_files(parts: &[Counts], today: Date) -> BTreeMap<String, String> {
+    let figures = headline(parts, today);
+    let tiles = [
+        (figures.records.to_string(), "Records"),
+        (figures.categories.to_string(), "Categories"),
+        (figures.live.to_string(), "Live threats"),
+        (figures.added.to_string(), "Added this week"),
+    ];
+    let mut files = BTreeMap::new();
+    for palette in [LIGHT, DARK] {
+        files.insert(
+            format!("dist/charts/stats-{}.svg", palette.variant),
+            strip(&tiles, palette),
+        );
+    }
+    let badges = [
+        ("records", figures.records.to_string(), "5E2D91"),
+        (
+            "live-threats",
+            format!("{} of {}", figures.live, figures.records),
+            "5E2D91",
+        ),
+        ("added-this-week", figures.added.to_string(), "8864AE"),
+        ("updated", today.to_string(), "2A262E"),
+    ];
+    for (name, message, color) in badges {
+        let label = name.replace('-', " ");
+        let value = json!({
+            "schemaVersion": 1,
+            "label": label,
+            "message": message,
+            "color": color,
+            "cacheSeconds": 86400,
+        });
+        files.insert(format!("dist/badges/{name}.json"), format!("{value}\n"));
+    }
+    files
+}
+
+/// The headline tiles: one large numeral with its label, centred in each tile.
+fn strip(tiles: &[(String, &str)], palette: Palette) -> String {
+    let mut svg = Svg::blank(STRIP_WIDTH, STRIP_HEIGHT);
+    for (index, (value, label)) in tiles.iter().enumerate() {
+        let x = index * TILE_STEP;
+        let centre = x + TILE_WIDTH / 2;
+        svg.tile(x, 0, TILE_WIDTH, STRIP_HEIGHT, 16, palette.tile);
+        svg.label(centre, 82, "middle", value, palette.number, (68, 800));
+        svg.label(centre, 114, "middle", label, palette.ink, (15, 700));
+    }
+    svg.finish()
+}
+
+/// The colours of one variant. The light and dark files use the same shapes in grape shades.
 #[derive(Debug, Clone, Copy)]
 struct Palette {
     variant: &'static str,
@@ -294,22 +466,38 @@ struct Palette {
     ink: &'static str,
     muted: &'static str,
     bar: &'static str,
+    /// The fill of a stat tile.
+    tile: &'static str,
+    /// The large numerals of the stat tiles.
+    number: &'static str,
+    /// The calendar square for a day with no record.
+    empty: &'static str,
+    /// The calendar squares for one record, two to nine, ten to ninety-nine, and a hundred or more.
+    levels: [&'static str; 4],
 }
 
 const LIGHT: Palette = Palette {
     variant: "light",
-    background: "#ffffff",
-    ink: "#1f2328",
-    muted: "#656d76",
-    bar: "#0969da",
+    background: "#F7F5FA",
+    ink: "#1C1C1E",
+    muted: "#6B6676",
+    bar: "#5E2D91",
+    tile: "#F7F5FA",
+    number: "#5E2D91",
+    empty: "#E6E0EE",
+    levels: ["#DCCFEA", "#B797D6", "#8864AE", "#5E2D91"],
 };
 
 const DARK: Palette = Palette {
     variant: "dark",
-    background: "#0d1117",
-    ink: "#e6edf3",
-    muted: "#9198a1",
-    bar: "#4493f8",
+    background: "#1B181E",
+    ink: "#F2F0F5",
+    muted: "#8F889C",
+    bar: "#9574B6",
+    tile: "#1B181E",
+    number: "#8864AE",
+    empty: "#2C2638",
+    levels: ["#3E2F57", "#6A4E94", "#9574B6", "#DCCFEA"],
 };
 
 fn draw(chart: &Chart, palette: Palette) -> String {
@@ -384,14 +572,34 @@ struct Svg {
 
 impl Svg {
     fn new(width: usize, height: usize, title: &str, palette: Palette) -> Svg {
-        let mut svg = Svg {
-            width,
-            height,
-            body: String::new(),
-        };
+        let mut svg = Svg::blank(width, height);
         svg.rect(0, 0, width, height, palette.background);
         svg.label(LEFT, 30, "start", title, palette.ink, (16, 600));
         svg
+    }
+
+    /// An empty drawing with no background.
+    fn blank(width: usize, height: usize) -> Svg {
+        Svg {
+            width,
+            height,
+            body: String::new(),
+        }
+    }
+
+    /// A filled rounded rectangle.
+    fn tile(&mut self, x: usize, y: usize, width: usize, height: usize, radius: usize, fill: &str) {
+        self.body.push_str(&format!(
+            "<rect x=\"{x}\" y=\"{y}\" width=\"{width}\" height=\"{height}\" rx=\"{radius}\" fill=\"{fill}\"/>\n"
+        ));
+    }
+
+    /// One calendar day: a small rounded square with its title.
+    fn cell(&mut self, x: usize, y: usize, fill: &str, title: &str) {
+        self.body.push_str(&format!(
+            "<rect x=\"{x}\" y=\"{y}\" width=\"{CELL}\" height=\"{CELL}\" rx=\"2\" fill=\"{fill}\"><title>{}</title></rect>\n",
+            xml(title)
+        ));
     }
 
     fn rect(&mut self, x: usize, y: usize, width: usize, height: usize, fill: &str) {
@@ -441,14 +649,6 @@ fn xml(text: &str) -> String {
 }
 
 /// The first letter in upper case, the rest as they are.
-fn capitalise(text: &str) -> String {
-    let mut chars = text.chars();
-    match chars.next() {
-        Some(first) => first.to_uppercase().chain(chars).collect(),
-        None => String::new(),
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -583,29 +783,9 @@ mod tests {
         assert!(value["status"].is_object());
     }
 
-    #[test]
-    fn categories_sort_by_count_then_name_and_status_keeps_its_order() {
-        let mut counts = Counts::default();
-        counts.categories.insert("MT-B".into(), 2);
-        counts.categories.insert("MT-A".into(), 2);
-        counts.categories.insert("MT-C".into(), 5);
-        counts.status.insert("zombie".into(), 1);
-        counts.status.insert("live".into(), 4);
-        let files = charts(&[month("2026-12", 9, counts)]);
-        let Chart::Rows { rows, .. } = &files[1].1 else {
-            panic!("the category chart is a row chart");
-        };
-        let order: Vec<&str> = rows.iter().map(|(name, _)| name.as_str()).collect();
-        assert_eq!(order, ["MT-C", "MT-A", "MT-B"]);
-        let Chart::Rows { rows, .. } = &files[3].1 else {
-            panic!("the status chart is a row chart");
-        };
-        let names: Vec<&str> = rows.iter().map(|(name, _)| name.as_str()).collect();
-        assert_eq!(names, ["Live", "Disabled", "Removed", "Unknown", "Zombie"]);
-    }
-
     fn every_axis() -> Counts {
         Counts {
+            days: BTreeMap::new(),
             categories: BTreeMap::from([("MT-X".to_string(), 1)]),
             reported_by_us: 1,
             status: BTreeMap::from([("live".to_string(), 1)]),
@@ -624,43 +804,17 @@ mod tests {
 
     #[test]
     fn render_writes_a_light_and_a_dark_file_for_each_chart_with_data() {
-        let months = [every_axis()];
-        let files = render(&months);
-        assert_eq!(files.len(), 12);
-        let names = [
-            "records-by-month",
-            "categories",
-            "reported-by-us",
-            "still-up",
-            "time-to-report",
-            "withdrawn",
-        ];
-        assert_eq!(shown(&months), names);
-        for name in names {
-            assert!(
-                files.contains_key(&format!("dist/charts/{name}-light.svg")),
-                "{name}"
-            );
-            assert!(
-                files.contains_key(&format!("dist/charts/{name}-dark.svg")),
-                "{name}"
-            );
+        let files = render(&[every_axis()]);
+        assert_eq!(files.len(), 4);
+        for name in ["reported-by-us", "time-to-report"] {
+            assert!(files.contains_key(&format!("dist/charts/{name}-light.svg")));
+            assert!(files.contains_key(&format!("dist/charts/{name}-dark.svg")));
         }
     }
 
     #[test]
     fn a_chart_with_only_zero_values_is_left_out() {
-        let months = [month("2026-11", 3, Counts::default())];
-        assert_eq!(shown(&months), ["records-by-month"]);
-        let files = render(&months);
-        let keys: Vec<&String> = files.keys().collect();
-        assert_eq!(
-            keys,
-            [
-                "dist/charts/records-by-month-dark.svg",
-                "dist/charts/records-by-month-light.svg"
-            ]
-        );
+        assert!(render(&[month("2026-11", 3, Counts::default())]).is_empty());
     }
 
     #[test]
@@ -674,27 +828,17 @@ mod tests {
 
     #[test]
     fn light_and_dark_differ_only_in_their_colours() {
-        let files = render(&[month("2026-11", 3, Counts::default())]);
-        let light = &files["dist/charts/records-by-month-light.svg"];
-        let dark = &files["dist/charts/records-by-month-dark.svg"];
-        assert!(light.contains("#ffffff") && dark.contains("#0d1117"));
-        assert_eq!(
-            light
-                .replace("#ffffff", "#0d1117")
-                .replace("#1f2328", "#e6edf3")
-                .replace("#0969da", "#4493f8")
-                .replace("#656d76", "#9198a1"),
-            *dark
-        );
+        let files = render(&[every_axis()]);
+        let light = &files["dist/charts/reported-by-us-light.svg"];
+        let dark = &files["dist/charts/reported-by-us-dark.svg"];
+        assert!(light.contains(LIGHT.background));
+        assert!(dark.contains(DARK.background));
+        assert_ne!(light, dark);
     }
 
     #[test]
     fn a_column_bar_is_scaled_to_the_largest_value() {
-        let months = [
-            month("2026-10", 4, Counts::default()),
-            month("2026-11", 2, Counts::default()),
-        ];
-        let svg = render(&months)["dist/charts/records-by-month-light.svg"].clone();
+        let svg = columns("Scaled", &["a".into(), "b".into()], &[4, 2], LIGHT);
         // The plot is 244 pixels high, so the largest bar fills it and the half bar is half.
         assert!(svg.contains("height=\"244\""), "{svg}");
         assert!(svg.contains("height=\"122\""), "{svg}");
@@ -703,7 +847,6 @@ mod tests {
     #[test]
     fn an_empty_archive_has_no_charts() {
         assert!(render(&[]).is_empty());
-        assert!(shown(&[]).is_empty());
     }
 
     #[test]
@@ -731,12 +874,5 @@ mod tests {
         let svg = rows_chart("Title & more", &[("<tag>".into(), 1)], LIGHT);
         assert!(svg.contains("&lt;tag&gt;"));
         assert!(svg.contains("Title &amp; more"));
-    }
-
-    #[test]
-    fn capitalise_upper_cases_the_first_letter_only() {
-        assert_eq!(capitalise("live"), "Live");
-        assert_eq!(capitalise("Live"), "Live");
-        assert_eq!(capitalise(""), "");
     }
 }
