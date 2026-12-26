@@ -43,9 +43,9 @@
     "medium": 1
   },
   "by_status": {
-    "disabled": 1,
-    "live": 4,
-    "unknown": 506
+    "live": 504,
+    "removed": 3,
+    "unknown": 4
   },
   "count": 511,
   "proofs_of_concept": 496
