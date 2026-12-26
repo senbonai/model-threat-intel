@@ -82,7 +82,7 @@ jobs:
           git config user.name "model-threat-intel collector"
           git config user.email "collector@users.noreply.github.com"
           git checkout -b "$branch"
-          git add records dist README.md
+          git add records dist README.md docs/withdrawn.md
           git commit -m "Collect candidate records for $(date -u +%F)" -m "The collector found public advisories and feed posts that the archive does not hold yet. Each one is written as a record that cites its sources, so a person can check it against the primary source. Records the merge policy holds carry a ticket in the pull request."
           git push origin "$branch"
           body="$RUNNER_TEMP/pr-body.md"
@@ -173,7 +173,7 @@ jobs:
           git config user.name "model-threat-intel collector"
           git config user.email "collector@users.noreply.github.com"
           git checkout -b "$branch"
-          git add records dist README.md
+          git add records dist README.md docs/withdrawn.md
           git commit -m "Recheck record sources and model repositories" -m "A daily check of one bucket of records, so that each record is checked about once a week, that each cited source still resolves and that each Hugging Face repository still exists. A repository that answers 404 is marked removed; a repository that needs a read token to answer is left as it was."
           git push origin "$branch"
           body="$RUNNER_TEMP/recheck-body.md"
