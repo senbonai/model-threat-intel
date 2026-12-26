@@ -11,6 +11,6 @@
 <rect x="220" y="112" width="2" height="16" fill="#4493f8"/>
 <text x="228" y="125" text-anchor="start" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">3</text>
 <text x="24" y="151" text-anchor="start" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">Unknown</text>
-<rect x="220" y="138" width="2" height="16" fill="#4493f8"/>
-<text x="228" y="151" text-anchor="start" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">4</text>
+<rect x="220" y="138" width="26" height="16" fill="#4493f8"/>
+<text x="252" y="151" text-anchor="start" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">36</text>
 </svg>

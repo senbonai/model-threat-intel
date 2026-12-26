@@ -1,5 +1,5 @@
 {
-  "count": 511,
+  "count": 543,
   "partitions": [
     {
       "file": "csv/2024-W09.csv",
@@ -51,14 +51,14 @@
     },
     {
       "file": "csv/2026-W51.csv",
-      "rows": 1,
-      "sha256": "7fb8505a18221e6673ac847221fd12b33ddf69e1535bf15956ffedfaec9eec45",
+      "rows": 2,
+      "sha256": "ca2b690914de6984fb1adaee6a84fc68ab047a39eaea948100199011851bc8e0",
       "week": "2026-W51"
     },
     {
       "file": "csv/2026-W52.csv",
-      "rows": 1,
-      "sha256": "7e1285c23a8d1dabb80a90ef905663d6dd59ba72179ff6f51a4d73fb097eafba",
+      "rows": 32,
+      "sha256": "e0dae18827eb374e8bee42e82ceff969f474701ecd77e485e246ae337d1c3658",
       "week": "2026-W52"
     },
     {
@@ -317,18 +317,19 @@
     {
       "counts": {
         "categories": {
-          "MT-RUNNER-MEMORY": 1
+          "MT-RUNNER-MEMORY": 1,
+          "MT-TOOL-MALICIOUS": 1
         },
         "months": {
           "2026-12": {
             "reported_by_us": 0,
-            "rows": 1,
+            "rows": 2,
             "withdrawn": 0
           }
         },
         "reported_by_us": 0,
         "status": {
-          "unknown": 1
+          "unknown": 2
         },
         "time_to_report": {
           "0": 0,
@@ -340,25 +341,26 @@
         "withdrawn": 0
       },
       "file": "feed/2026-W51.jsonl",
-      "rows": 1,
-      "sha256": "ea965088804c74d93b74022d25a697afda9fb725bfd67086d1a9da793b3b5515",
+      "rows": 2,
+      "sha256": "b15df717829c26cf5e384a43d2bfab88c72b19f337fd6123714273092295b62a",
       "week": "2026-W51"
     },
     {
       "counts": {
         "categories": {
-          "MT-RUNNER-MEMORY": 1
+          "MT-RUNNER-MEMORY": 1,
+          "MT-TOOL-MALICIOUS": 31
         },
         "months": {
           "2026-12": {
             "reported_by_us": 0,
-            "rows": 1,
+            "rows": 32,
             "withdrawn": 0
           }
         },
         "reported_by_us": 0,
         "status": {
-          "unknown": 1
+          "unknown": 32
         },
         "time_to_report": {
           "0": 0,
@@ -370,8 +372,8 @@
         "withdrawn": 0
       },
       "file": "feed/2026-W52.jsonl",
-      "rows": 1,
-      "sha256": "e6cbf08f57d0eebcb55c00bb11c88d27f1ed26d669a21b022947afe40894cdab",
+      "rows": 32,
+      "sha256": "308737db37d4dc75bb8f77cc3547a05b888dfeb98f760a0ae301d633cd74f5f7",
       "week": "2026-W52"
     }
   ],
