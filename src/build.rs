@@ -3,9 +3,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use serde_json::{json, Map, Value};
+use sha2::{Digest, Sha256};
 
 use crate::indicators::Indicators;
 use crate::record::Record;
@@ -17,7 +18,15 @@ pub const END_MARKER: &str = "<!-- END:generated -->";
 const NEWEST: usize = 20;
 const CSV_HEADER: &str = "id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources";
 
+/// The newest records kept in `dist/feed-recent.json`, counted in days back from the newest record's date.
+pub const RECENT_DAYS: i64 = 90;
+
 /// Every generated file, keyed by its path relative to the archive root.
+///
+/// The records are split by month: each month gets one JSON Lines file and one
+/// CSV file, `dist/index.json` lists each of them with its row count and sha256,
+/// and `dist/feed-recent.json` holds the last [`RECENT_DAYS`] days. Nothing here
+/// reads the clock, so the same records always give the same bytes.
 pub fn render(
     records: &[Record],
     taxonomy: &Taxonomy,
@@ -26,8 +35,31 @@ pub fn render(
     let mut sorted: Vec<&Record> = records.iter().collect();
     sorted.sort_by(|a, b| (a.date, &a.id).cmp(&(b.date, &b.id)));
     let mut files = BTreeMap::new();
-    files.insert("dist/feed.json".to_string(), feed(&sorted, taxonomy));
-    files.insert("dist/records.csv".to_string(), csv(&sorted));
+    let mut partitions = Vec::new();
+    for (month, group) in months(&sorted) {
+        let feed_text = feed_lines(&group);
+        let csv_text = csv(&group);
+        partitions.push(Partition::new(
+            &format!("feed/{month}.jsonl"),
+            group.len(),
+            &feed_text,
+        ));
+        partitions.push(Partition::new(
+            &format!("csv/{month}.csv"),
+            group.len(),
+            &csv_text,
+        ));
+        files.insert(format!("dist/feed/{month}.jsonl"), feed_text);
+        files.insert(format!("dist/csv/{month}.csv"), csv_text);
+    }
+    files.insert(
+        "dist/index.json".to_string(),
+        index(records.len(), partitions),
+    );
+    files.insert(
+        "dist/feed-recent.json".to_string(),
+        recent(&sorted, taxonomy),
+    );
     files.insert("dist/stats.json".to_string(), stats(&sorted));
     files.insert("dist/sources.txt".to_string(), sources(&sorted));
     files.insert("docs/withdrawn.md".to_string(), withdrawn(&sorted)?);
@@ -71,7 +103,70 @@ fn withdrawn(records: &[&Record]) -> Result<String, String> {
     Ok(out)
 }
 
-fn feed(records: &[&Record], taxonomy: &Taxonomy) -> String {
+/// One generated partition, as listed in `dist/index.json`.
+struct Partition {
+    file: String,
+    rows: usize,
+    sha256: String,
+}
+
+impl Partition {
+    fn new(file: &str, rows: usize, text: &str) -> Self {
+        Partition {
+            file: file.to_string(),
+            rows,
+            sha256: sha256_hex(text),
+        }
+    }
+}
+
+/// Groups records by month folder. `sorted` must already be in date order, so each
+/// month is one run of records and the months come out in order.
+fn months<'a>(sorted: &[&'a Record]) -> Vec<(String, Vec<&'a Record>)> {
+    let mut out: Vec<(String, Vec<&'a Record>)> = Vec::new();
+    for record in sorted {
+        let month = record.date.month_folder();
+        match out.last_mut() {
+            Some((last, group)) if *last == month => group.push(record),
+            _ => out.push((month, vec![record])),
+        }
+    }
+    out
+}
+
+/// One JSON object per line, in the order given.
+fn feed_lines(records: &[&Record]) -> String {
+    let mut text = String::new();
+    for record in records {
+        text.push_str(&record_json(record).to_string());
+        text.push('\n');
+    }
+    text
+}
+
+/// The lowercase hex sha256 of a text file's bytes.
+fn sha256_hex(text: &str) -> String {
+    Sha256::digest(text.as_bytes())
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
+fn index(total: usize, mut partitions: Vec<Partition>) -> String {
+    partitions.sort_by(|a, b| a.file.cmp(&b.file));
+    let listed: Vec<Value> = partitions
+        .iter()
+        .map(|p| json!({"file": p.file, "rows": p.rows, "sha256": p.sha256}))
+        .collect();
+    pretty(&json!({
+        "schema_version": crate::record::SCHEMA_VERSION,
+        "count": total,
+        "partitions": listed,
+    }))
+}
+
+/// The category list, with the vendor names each category is known by.
+fn categories_json(taxonomy: &Taxonomy) -> Map<String, Value> {
     let mut categories = Map::new();
     for category in taxonomy.all() {
         categories.insert(
@@ -88,21 +183,42 @@ fn feed(records: &[&Record], taxonomy: &Taxonomy) -> String {
             }),
         );
     }
-    let issued = records
+    categories
+}
+
+/// The records dated within [`RECENT_DAYS`] of the newest record, and the category list.
+fn recent(sorted: &[&Record], taxonomy: &Taxonomy) -> String {
+    let newest = sorted.last().map(|r| r.date);
+    let issued = sorted
         .iter()
         .map(|r| r.status_checked)
         .max()
         .map(|d| d.to_string());
-    let items: Vec<Value> = records.iter().map(|r| record_json(r)).collect();
-    let feed = json!({
+    let window: Vec<Value> = match newest {
+        Some(newest) => {
+            let from = newest.minus_days(RECENT_DAYS - 1);
+            sorted
+                .iter()
+                .filter(|r| r.date >= from)
+                .map(|r| record_json(r))
+                .collect()
+        }
+        None => Vec::new(),
+    };
+    pretty(&json!({
         "schema_version": crate::record::SCHEMA_VERSION,
         "licence": "CC-BY-4.0",
-        "count": records.len(),
+        "window_days": RECENT_DAYS,
+        "newest": newest.map(|d| d.to_string()),
+        "count": window.len(),
         "issued": issued,
-        "categories": categories,
-        "records": items,
-    });
-    let mut text = serde_json::to_string_pretty(&feed).unwrap_or_default();
+        "categories": categories_json(taxonomy),
+        "records": window,
+    }))
+}
+
+fn pretty(value: &Value) -> String {
+    let mut text = serde_json::to_string_pretty(value).unwrap_or_default();
     text.push('\n');
     text
 }
@@ -360,7 +476,12 @@ fn table_text(text: &str) -> String {
     text.replace('|', "\\|").replace('\n', " ")
 }
 
-/// Reports every generated file that is missing or differs from the disk.
+/// The folders that hold one file per month. Only generated files belong in them,
+/// so a file the records no longer produce is removed.
+const PARTITION_FOLDERS: [&str; 2] = ["dist/feed", "dist/csv"];
+
+/// Reports every generated file that is missing or differs from the disk, and every
+/// partition file the records no longer produce.
 pub fn check(root: &Path, files: &BTreeMap<String, String>) -> Vec<Problem> {
     let mut problems = Vec::new();
     for (relative, expected) in files {
@@ -387,18 +508,81 @@ fn problem(path: &Path, reason: &str) -> Problem {
     }
 }
 
-/// Writes every file through a temporary name, so a crash never leaves a half
-/// written output in place.
+/// Reports every partition file the records no longer produce. Only `mti build` owns the
+/// partition folders, so this is checked by the build and not by `check`.
+pub fn check_stale(root: &Path, files: &BTreeMap<String, String>) -> Vec<Problem> {
+    match stale_paths(root, files) {
+        Ok(stale) => stale
+            .iter()
+            .map(|path| problem(path, "is not produced by the records; run mti build"))
+            .collect(),
+        Err(found) => vec![found],
+    }
+}
+
+/// Writes the whole archive's generated files: removes the partition files the records no
+/// longer produce, then writes what changed. Returns how many files were written and removed.
+pub fn write_archive(
+    root: &Path,
+    files: &BTreeMap<String, String>,
+) -> Result<(usize, usize), String> {
+    let removed = remove_stale(root, files)?;
+    let written = write(root, files)?;
+    Ok((written, removed))
+}
+
+/// Removes every partition file the records no longer produce, and returns how many.
+pub fn remove_stale(root: &Path, files: &BTreeMap<String, String>) -> Result<usize, String> {
+    let stale = stale_paths(root, files)
+        .map_err(|found| format!("{}: {}", found.path.display(), found.reason))?;
+    for path in &stale {
+        fs::remove_file(path).map_err(|e| format!("cannot remove {}: {e}", path.display()))?;
+    }
+    Ok(stale.len())
+}
+
+/// The files in the partition folders that `files` does not name.
+fn stale_paths(root: &Path, files: &BTreeMap<String, String>) -> Result<Vec<PathBuf>, Problem> {
+    let mut stale = Vec::new();
+    for folder in PARTITION_FOLDERS {
+        let dir = root.join(folder);
+        let entries = match fs::read_dir(&dir) {
+            Ok(entries) => entries,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(e) => return Err(problem(&dir, &format!("cannot be listed: {e}"))),
+        };
+        for entry in entries {
+            let entry = entry.map_err(|e| problem(&dir, &format!("cannot be listed: {e}")))?;
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if !files.contains_key(&format!("{folder}/{name}")) {
+                stale.push(entry.path());
+            }
+        }
+    }
+    Ok(stale)
+}
+
+/// Writes every file that differs from the disk, through a temporary name, so a crash
+/// never leaves a half written output in place. A file already holding the right bytes
+/// is left alone, so an unchanged month is not rewritten. Returns how many files were written.
 pub fn write(root: &Path, files: &BTreeMap<String, String>) -> Result<usize, String> {
+    let mut written = 0;
     for (relative, content) in files {
         let path = root.join(relative);
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)
                 .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
         }
+        match fs::read(&path) {
+            Ok(bytes) if bytes == content.as_bytes() => continue,
+            Ok(_) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(format!("cannot read {}: {e}", path.display())),
+        }
         write_one(&path, content)?;
+        written += 1;
     }
-    Ok(files.len())
+    Ok(written)
 }
 
 fn write_one(path: &Path, content: &str) -> Result<(), String> {
@@ -447,8 +631,10 @@ mod tests {
             keys,
             vec![
                 "README.md",
-                "dist/feed.json",
-                "dist/records.csv",
+                "dist/csv/2026-11.csv",
+                "dist/feed-recent.json",
+                "dist/feed/2026-11.jsonl",
+                "dist/index.json",
                 "dist/sources.txt",
                 "dist/stats.json",
                 "docs/withdrawn.md"
@@ -511,7 +697,7 @@ mod tests {
     #[test]
     fn feed_lists_records_and_the_vendor_names() {
         let files = render(&sample(), &taxonomy(), README).unwrap();
-        let feed: Value = serde_json::from_str(&files["dist/feed.json"]).unwrap();
+        let feed: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(feed["count"], 2);
         assert_eq!(feed["licence"], "CC-BY-4.0");
         assert_eq!(feed["issued"], "2026-11-27");
@@ -539,24 +725,31 @@ mod tests {
             ..Default::default()
         });
         let files = render(&records, &taxonomy(), README).unwrap();
-        let feed: Value = serde_json::from_str(&files["dist/feed.json"]).unwrap();
-        assert_eq!(feed["schema_version"], 3);
-        let with = &feed["records"][1];
+        let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
+        assert_eq!(recent["schema_version"], 3);
+        let lines: Vec<Value> = files["dist/feed/2026-11.jsonl"]
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect();
+        let with = &lines[1];
         assert_eq!(with["schema_version"], 2);
         assert_eq!(with["indicators"]["network"]["ip"][0], "203.0.113[.]7");
         assert_eq!(with["indicators"]["network"]["port"][0], 443);
         assert_eq!(with["indicators"]["file"]["sha256"], json!([]));
         assert!(with["indicators"].get("account").is_none());
-        assert_eq!(feed["records"][0]["schema_version"], 1);
-        assert!(feed["records"][0]["indicators"].is_null());
+        assert_eq!(lines[0]["schema_version"], 1);
+        assert!(lines[0]["indicators"].is_null());
     }
 
     #[test]
     fn an_empty_archive_has_no_issue_date() {
         let files = render(&[], &taxonomy(), README).unwrap();
-        let feed: Value = serde_json::from_str(&files["dist/feed.json"]).unwrap();
-        assert_eq!(feed["count"], 0);
-        assert!(feed["issued"].is_null());
+        let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
+        assert_eq!(recent["count"], 0);
+        assert!(recent["issued"].is_null());
+        assert!(recent["newest"].is_null());
+        let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
+        assert_eq!(index["partitions"], json!([]));
         assert_eq!(files["dist/sources.txt"], "");
     }
 
@@ -582,8 +775,8 @@ mod tests {
         assert_eq!(csv_cell("\tx"), "\"'\tx\"");
         assert_eq!(csv_cell("\rx"), "\"'\rx\"");
         let files = render(&sample(), &taxonomy(), README).unwrap();
-        assert!(files["dist/records.csv"].starts_with(CSV_HEADER));
-        assert_eq!(files["dist/records.csv"].lines().count(), 3);
+        assert!(files["dist/csv/2026-11.csv"].starts_with(CSV_HEADER));
+        assert_eq!(files["dist/csv/2026-11.csv"].lines().count(), 3);
     }
 
     #[test]
@@ -669,9 +862,10 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let files = render(&sample(), &taxonomy(), README).unwrap();
-        assert_eq!(write(&dir, &files).unwrap(), 6);
+        assert_eq!(write(&dir, &files).unwrap(), 8);
         assert!(check(&dir, &files).is_empty());
-        assert!(!dir.join("dist/feed.json.tmp").exists());
+        assert!(!dir.join("dist/index.json.tmp").exists());
+        assert_eq!(write(&dir, &files).unwrap(), 0);
         fs::remove_dir_all(&dir).unwrap();
     }
 
@@ -694,6 +888,155 @@ mod tests {
         let mut files = BTreeMap::new();
         files.insert("dist/x.json".to_string(), "{}".to_string());
         assert!(write(&dir, &files).unwrap_err().contains("cannot create"));
+        fs::remove_dir_all(&dir).unwrap();
+    }
+}
+
+/// Tests for the monthly partitions, the recent feed, and the removal of stale partition files.
+#[cfg(test)]
+mod partition_tests {
+    use super::*;
+    use crate::date::Date;
+    use crate::record::{self, tests::GOOD};
+
+    const README: &str = "# Title\n\n<!-- BEGIN:generated -->\n<!-- END:generated -->\n";
+
+    fn taxonomy() -> Taxonomy {
+        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
+    }
+
+    fn dated(id: &str, date: &str) -> Record {
+        let mut record = record::parse(GOOD).unwrap();
+        record.id = id.into();
+        record.date = Date::parse(date).unwrap();
+        record.disclosed = record.date;
+        record
+    }
+
+    fn scratch(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("mti-partition-{name}"));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn sha256_matches_the_published_test_vector() {
+        assert_eq!(
+            sha256_hex("abc"),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+    }
+
+    #[test]
+    fn each_month_has_its_own_partitions_and_the_index_lists_them_in_order() {
+        let records = vec![
+            dated("2026-10-05-a", "2026-10-05"),
+            dated("2026-11-27-b", "2026-11-27"),
+        ];
+        let files = render(&records, &taxonomy(), README).unwrap();
+        assert_eq!(files["dist/feed/2026-10.jsonl"].lines().count(), 1);
+        assert_eq!(files["dist/csv/2026-10.csv"].lines().count(), 2);
+        assert!(files["dist/feed/2026-10.jsonl"].contains("\"id\":\"2026-10-05-a\""));
+        let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
+        assert_eq!(index["count"], 2);
+        let listed: Vec<&str> = index["partitions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|p| p["file"].as_str().unwrap())
+            .collect();
+        assert_eq!(
+            listed,
+            [
+                "csv/2026-10.csv",
+                "csv/2026-11.csv",
+                "feed/2026-10.jsonl",
+                "feed/2026-11.jsonl"
+            ]
+        );
+        let feed_2026_10 = &index["partitions"][2];
+        assert_eq!(feed_2026_10["rows"], 1);
+        assert_eq!(
+            feed_2026_10["sha256"],
+            sha256_hex(&files["dist/feed/2026-10.jsonl"]).as_str()
+        );
+    }
+
+    #[test]
+    fn the_recent_feed_holds_the_ninety_days_up_to_the_newest_record() {
+        let records = vec![
+            dated("2026-08-29-before", "2026-08-29"),
+            dated("2026-08-30-edge", "2026-08-30"),
+            dated("2026-11-27-newest", "2026-11-27"),
+        ];
+        let files = render(&records, &taxonomy(), README).unwrap();
+        let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
+        assert_eq!(recent["window_days"], RECENT_DAYS);
+        assert_eq!(recent["newest"], "2026-11-27");
+        assert_eq!(recent["count"], 2);
+        assert_eq!(recent["records"][0]["id"], "2026-08-30-edge");
+    }
+
+    #[test]
+    fn a_partition_no_record_produces_is_reported_and_removed() {
+        let dir = scratch("stale");
+        let files = render(&[dated("2026-11-27-a", "2026-11-27")], &taxonomy(), README).unwrap();
+        write(&dir, &files).unwrap();
+        fs::write(dir.join("dist/feed/2030-01.jsonl"), "stray\n").unwrap();
+        let stale = check_stale(&dir, &files);
+        assert_eq!(stale.len(), 1);
+        assert!(stale[0].path.ends_with("2030-01.jsonl"));
+        assert!(stale[0].reason.contains("not produced by the records"));
+        assert_eq!(remove_stale(&dir, &files).unwrap(), 1);
+        assert!(check_stale(&dir, &files).is_empty());
+        assert!(!dir.join("dist/feed/2030-01.jsonl").exists());
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn write_archive_counts_what_it_wrote_and_what_it_removed() {
+        let dir = scratch("archive");
+        let files = render(&[dated("2026-11-27-a", "2026-11-27")], &taxonomy(), README).unwrap();
+        assert_eq!(write_archive(&dir, &files).unwrap(), (7, 0));
+        assert_eq!(write_archive(&dir, &files).unwrap(), (0, 0));
+        fs::write(dir.join("dist/csv/2030-01.csv"), "stray\n").unwrap();
+        assert_eq!(write_archive(&dir, &files).unwrap(), (0, 1));
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_partition_folder_that_is_a_file_is_reported_not_skipped() {
+        let dir = scratch("folder-is-file");
+        fs::create_dir_all(dir.join("dist")).unwrap();
+        fs::write(dir.join("dist/feed"), "not a folder").unwrap();
+        let files = BTreeMap::new();
+        let problems = check_stale(&dir, &files);
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].reason.contains("cannot be listed"));
+        assert!(remove_stale(&dir, &files)
+            .unwrap_err()
+            .contains("cannot be listed"));
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_stale_entry_that_cannot_be_removed_is_an_error() {
+        let dir = scratch("stale-dir");
+        fs::create_dir_all(dir.join("dist/feed/stray.jsonl")).unwrap();
+        let reason = remove_stale(&dir, &BTreeMap::new()).unwrap_err();
+        assert!(reason.starts_with("cannot remove "), "{reason}");
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_generated_file_that_cannot_be_read_stops_the_write() {
+        let dir = scratch("unreadable");
+        fs::create_dir_all(dir.join("dist/feed/2026-11.jsonl")).unwrap();
+        let mut files = BTreeMap::new();
+        files.insert("dist/feed/2026-11.jsonl".to_string(), "x\n".to_string());
+        let reason = write(&dir, &files).unwrap_err();
+        assert!(reason.starts_with("cannot read "), "{reason}");
         fs::remove_dir_all(&dir).unwrap();
     }
 }

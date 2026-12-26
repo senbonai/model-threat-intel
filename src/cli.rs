@@ -324,7 +324,8 @@ fn build_command(root: &Path, check: bool, out: &mut dyn Write, err: &mut dyn Wr
     };
     let rendered = started.elapsed().as_millis();
     if check {
-        let stale = build::check(root, &files);
+        let mut stale = build::check(root, &files);
+        stale.extend(build::check_stale(root, &files));
         if stale.is_empty() {
             return say(
                 out,
@@ -344,10 +345,12 @@ fn build_command(root: &Path, check: bool, out: &mut dyn Write, err: &mut dyn Wr
             1,
         );
     }
-    match build::write(root, &files) {
-        Ok(count) => say(
+    match build::write_archive(root, &files) {
+        Ok((written, removed)) => say(
             out,
-            &format!("Wrote {count} generated files (rendered in {rendered} ms)."),
+            &format!(
+                "Wrote {written} generated files and removed {removed} stale ones (rendered in {rendered} ms)."
+            ),
             0,
         ),
         Err(reason) => say(err, &format!("error: {reason}"), 1),
