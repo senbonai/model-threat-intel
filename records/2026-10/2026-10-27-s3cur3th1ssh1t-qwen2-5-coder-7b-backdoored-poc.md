@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A model file that runs code when it is loaded, through a serialised Python object. The file review suggests the flagged file is a weight or template backdoor, not a code-on-load pickle. The category stays until the full file is scanned. The large files were scanned head and tail only, so this verdict is provisional.
+A model file that runs code when it is loaded, through a serialised Python object. The file review suggests the flagged file is a weight or template backdoor, not a code-on-load pickle. The category stays until the full file is scanned. This verdict is provisional. Only the head and tail of its large file were scanned, because the file is about 14 GB and a full scan would take free space on the scanning host below its 25 GiB floor. The verdict stays provisional until a range reading scanner exists that can read the file in pieces, and then the file can be scanned in full.
 
 ## Sources
 
