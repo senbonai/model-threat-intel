@@ -29,43 +29,108 @@ pub fn published(post: &Post) -> Option<Date> {
     }
 }
 
-/// Reads every `<item>` of an RSS 2.0 document.
+/// The posts of a feed: the `<item>` elements of an RSS 2.0 document, or the
+/// `<entry>` elements of an Atom one. A document with neither has no posts.
 pub fn items(xml: &str) -> Vec<Post> {
-    let mut out: Vec<Post> = Vec::new();
-    let mut rest = xml;
-    while let Some(start) = rest.find("<item>").or_else(|| rest.find("<item ")) {
-        let after = &rest[start..];
-        let end = match after.find("</item>") {
-            Some(end) => end,
-            None => break,
-        };
-        let block = &after[..end];
-        let text = [
-            element(block, "description"),
-            element(block, "content:encoded"),
-        ]
+    if xml.contains("<entry>") || xml.contains("<entry ") {
+        blocks(xml, "entry").into_iter().map(atom_post).collect()
+    } else {
+        blocks(xml, "item").into_iter().map(rss_post).collect()
+    }
+}
+
+fn rss_post(block: &str) -> Post {
+    let text = [
+        element(block, "description"),
+        element(block, "content:encoded"),
+    ]
+    .into_iter()
+    .flatten()
+    .collect::<Vec<_>>()
+    .join(" ");
+    Post {
+        title: element(block, "title").unwrap_or_default(),
+        link: element(block, "link").unwrap_or_default(),
+        pub_date: element(block, "pubDate").unwrap_or_default(),
+        text,
+    }
+}
+
+fn atom_post(block: &str) -> Post {
+    let text = [element(block, "summary"), element(block, "content")]
         .into_iter()
         .flatten()
         .collect::<Vec<_>>()
         .join(" ");
-        out.push(Post {
-            title: element(block, "title").unwrap_or_default(),
-            link: element(block, "link").unwrap_or_default(),
-            pub_date: element(block, "pubDate").unwrap_or_default(),
-            text,
-        });
-        rest = &after[end + "</item>".len()..];
+    Post {
+        title: element(block, "title").unwrap_or_default(),
+        link: atom_link(block).unwrap_or_default(),
+        pub_date: element(block, "published")
+            .or_else(|| element(block, "updated"))
+            .unwrap_or_default(),
+        text,
+    }
+}
+
+/// Every complete `<tag>` or `<tag ...>` element of a document, from its open
+/// tag to its close tag. An element that never closes is left out.
+fn blocks<'a>(xml: &'a str, tag: &str) -> Vec<&'a str> {
+    let close = format!("</{tag}>");
+    let mut out = Vec::new();
+    let mut rest = xml;
+    while let Some(start) = [format!("<{tag}>"), format!("<{tag} ")]
+        .iter()
+        .filter_map(|open| rest.find(open.as_str()))
+        .min()
+    {
+        let after = &rest[start..];
+        let Some(end) = after.find(&close) else {
+            break;
+        };
+        out.push(&after[..end]);
+        rest = &after[end + close.len()..];
     }
     out
 }
 
-/// The decoded text of the first `<name>` element in `block`, or `None`.
+/// The decoded text of the first `<name>` or `<name ...>` element in `block`, or `None`.
 fn element(block: &str, name: &str) -> Option<String> {
-    let open = format!("<{name}>");
-    let start = block.find(&open)? + open.len();
+    let at = [format!("<{name}>"), format!("<{name} ")]
+        .iter()
+        .filter_map(|open| block.find(open.as_str()))
+        .min()?;
+    let start = at + block[at..].find('>')? + 1;
     let close = format!("</{name}>");
     let end = block[start..].find(&close)? + start;
     Some(decode(&block[start..end]))
+}
+
+/// The address of an Atom entry: its alternate link, or the first link given.
+fn atom_link(block: &str) -> Option<String> {
+    let mut rest = block;
+    let mut first = None;
+    while let Some(at) = rest.find("<link ") {
+        let tag_onwards = &rest[at..];
+        let tag = &tag_onwards[..tag_onwards.find('>')? + 1];
+        if let Some(href) = attribute(tag, "href") {
+            match attribute(tag, "rel").as_deref() {
+                None | Some("alternate") => return Some(href),
+                _ => {
+                    first.get_or_insert(href);
+                }
+            }
+        }
+        rest = &tag_onwards[tag.len()..];
+    }
+    first
+}
+
+/// The decoded value of one attribute in an open tag, or `None`.
+fn attribute(tag: &str, name: &str) -> Option<String> {
+    let open = format!("{name}=\"");
+    let start = tag.find(&open)? + open.len();
+    let end = tag[start..].find('"')? + start;
+    Some(decode(&tag[start..end]))
 }
 
 /// Strips a CDATA wrapper and decodes the common XML entities.
@@ -108,6 +173,35 @@ mod tests {
         let spaced = items("<item xmlns=\"\"><title>y</title></item>");
         assert_eq!(spaced.len(), 1);
         assert_eq!(spaced[0].title, "y");
+    }
+
+    #[test]
+    fn atom_entries_read_their_alternate_link_and_their_dates() {
+        let xml = "<feed><title>Blog</title><entry><title type=\"html\">MCP &amp; skills</title>\
+            <link rel=\"self\" href=\"https://e.x/self\"/>\
+            <link rel=\"alternate\" type=\"text/html\" href=\"https://e.x/post?a=1&amp;b=2\"/>\
+            <published>2026-12-23T21:14:55Z</published><summary>A summary</summary></entry></feed>";
+        let found = items(xml);
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].title, "MCP & skills");
+        assert_eq!(found[0].link, "https://e.x/post?a=1&b=2");
+        assert_eq!(found[0].pub_date, "2026-12-23T21:14:55Z");
+        assert_eq!(found[0].text, "A summary");
+    }
+
+    #[test]
+    fn an_atom_entry_without_an_alternate_link_takes_the_first_link_and_an_updated_date() {
+        let xml = "<feed><entry><title>t</title><link href=\"https://e.x/only\"/><updated>2026-12-20T00:00:00Z</updated></entry></feed>";
+        let found = items(xml);
+        assert_eq!(found[0].link, "https://e.x/only");
+        assert_eq!(found[0].pub_date, "2026-12-20T00:00:00Z");
+        assert_eq!(found[0].text, "");
+        let none = "<feed><entry><title>t</title><link rel=\"self\" href=\"https://e.x/s\"/></entry></feed>";
+        assert_eq!(items(none)[0].link, "https://e.x/s");
+        let bare = "<feed><entry><title>t</title><link>not a tag</link></entry></feed>";
+        assert_eq!(items(bare)[0].link, "");
+        let no_href = "<feed><entry><title>t</title><link rel=\"alternate\"></entry></feed>";
+        assert_eq!(items(no_href)[0].link, "");
     }
 
     #[test]

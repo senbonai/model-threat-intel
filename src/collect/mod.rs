@@ -203,6 +203,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         ossf::collect(fetch, OSSF_PAUSE, options.since),
         gated_feed::collect(gated_feed::SNYK, fetch, options.since),
         gated_feed::collect(gated_feed::UNIT42, fetch, options.since),
+        gated_feed::collect(gated_feed::SOCKET, fetch, options.since),
     ];
 
     let mut duplicates = 0usize;
@@ -596,6 +597,11 @@ mod tests {
                 gated_feed::UNIT42.url,
                 200,
                 include_str!("../../tests/fixtures/sources/unit42-feed.xml"),
+            ),
+            (
+                gated_feed::SOCKET.url,
+                200,
+                include_str!("../../tests/fixtures/sources/socket-feed.xml"),
             ),
             ("https://api.github.com/repos/mmaitre314/", 200, pick),
             ("https://api.github.com/repos/trailofbits/", 200, fick),

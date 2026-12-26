@@ -34,6 +34,13 @@ pub const UNIT42: Vendor = Vendor {
     publisher: "Unit 42",
 };
 
+pub const SOCKET: Vendor = Vendor {
+    id: "socket-feed",
+    name: "Socket blog",
+    url: "https://socket.dev/api/blog/feed.atom",
+    publisher: "Socket",
+};
+
 const CONTRACT: Contract = Contract {
     shape: "a syndication feed (RSS 2.0 or Atom) with items",
 };
@@ -193,5 +200,27 @@ mod tests {
         assert!(run.leads[0].starts_with("Unit 42 post (2026-12-23):"));
         let empty = Canned::new(vec![(UNIT42.url, 200, "<rss><channel></channel></rss>")]);
         assert!(collect(UNIT42, &empty, since()).quarantine.is_some());
+    }
+
+    const SOCKET_FEED: &str = include_str!("../../tests/fixtures/sources/socket-feed.xml");
+
+    #[test]
+    fn the_socket_atom_feed_reads_through_the_same_gate_under_its_own_name() {
+        let fetch = Canned::new(vec![(SOCKET.url, 200, SOCKET_FEED)]);
+        let run = collect(SOCKET, &fetch, since());
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert_eq!(run.fetched, 1);
+        assert_eq!(run.name, "Socket blog");
+        assert_eq!(run.skips.counts.get(Skips::NOT_AGENT_RELATED), Some(&1));
+        let mcp = SOCKET_FEED.replace("pyxcp Supply Chain Compromise", "MCP Server Compromise");
+        let lead = collect(
+            SOCKET,
+            &Canned::new(vec![(SOCKET.url, 200, mcp.as_str())]),
+            since(),
+        );
+        assert_eq!(lead.leads.len(), 1, "{:?}", lead.leads);
+        assert!(lead.leads[0].starts_with("Socket post ("));
+        let empty = Canned::new(vec![(SOCKET.url, 200, "<feed></feed>")]);
+        assert!(collect(SOCKET, &empty, since()).quarantine.is_some());
     }
 }
