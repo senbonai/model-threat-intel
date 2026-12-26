@@ -7,6 +7,7 @@ use std::path::Path;
 
 use serde_json::{json, Map, Value};
 
+use crate::indicators::Indicators;
 use crate::record::Record;
 use crate::taxonomy::Taxonomy;
 use crate::Problem;
@@ -59,7 +60,7 @@ fn feed(records: &[&Record], taxonomy: &Taxonomy) -> String {
         .map(|d| d.to_string());
     let items: Vec<Value> = records.iter().map(|r| record_json(r)).collect();
     let feed = json!({
-        "schema_version": 1,
+        "schema_version": crate::record::SCHEMA_VERSION,
         "licence": "CC-BY-4.0",
         "count": records.len(),
         "issued": issued,
@@ -96,6 +97,7 @@ fn record_json(r: &Record) -> Value {
         .collect();
     json!({
         "id": r.id,
+        "schema_version": r.schema_version,
         "kind": r.kind,
         "title": r.title,
         "date": r.date.to_string(),
@@ -114,6 +116,33 @@ fn record_json(r: &Record) -> Value {
         "subjects": subjects,
         "affected": affected,
         "sources": sources,
+        "indicators": r.indicators.as_ref().map(indicators_json),
+    })
+}
+
+/// Every indicator group, with the fields a record left out written as empty.
+/// A record without an indicators table gives `null`.
+fn indicators_json(i: &Indicators) -> Value {
+    json!({
+        "network": {
+            "ip": i.network.ip,
+            "domain": i.network.domain,
+            "url": i.network.url,
+            "port": i.network.port,
+        },
+        "file": {
+            "sha256": i.file.sha256,
+            "tlsh": i.file.tlsh,
+            "pickle_fingerprint": i.file.pickle_fingerprint,
+        },
+        "template": {
+            "sha256": i.template.sha256,
+            "constructs": i.template.constructs,
+        },
+        "account": {
+            "uploader": i.account.uploader,
+            "created": i.account.created.map(|d| d.to_string()),
+        },
     })
 }
 
@@ -422,6 +451,30 @@ mod tests {
             feed["categories"]["MT-EXEC-DESERIALISE"]["vendors"]["jfrog"][0],
             "PICKLE-MALCODE"
         );
+    }
+
+    #[test]
+    fn feed_exports_indicators_and_the_schema_version() {
+        let mut records = sample();
+        records[0].schema_version = 2;
+        records[0].indicators = Some(crate::indicators::Indicators {
+            network: crate::indicators::Network {
+                ip: vec!["203.0.113[.]7".into()],
+                port: vec![443],
+                ..Default::default()
+            },
+            ..Default::default()
+        });
+        let files = render(&records, &taxonomy(), README).unwrap();
+        let feed: Value = serde_json::from_str(&files["dist/feed.json"]).unwrap();
+        assert_eq!(feed["schema_version"], 2);
+        let with = &feed["records"][1];
+        assert_eq!(with["schema_version"], 2);
+        assert_eq!(with["indicators"]["network"]["ip"][0], "203.0.113[.]7");
+        assert_eq!(with["indicators"]["network"]["port"][0], 443);
+        assert_eq!(with["indicators"]["account"]["created"], Value::Null);
+        assert_eq!(feed["records"][0]["schema_version"], 1);
+        assert!(feed["records"][0]["indicators"].is_null());
     }
 
     #[test]

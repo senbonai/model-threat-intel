@@ -7,7 +7,8 @@ use std::path::{Path, PathBuf};
 
 use crate::date::Date;
 use crate::guard;
-use crate::record::{self, Record};
+use crate::indicators;
+use crate::record::{self, Record, SCHEMA_VERSION};
 use crate::taxonomy::{Taxonomy, KINDS, LAYERS, SEVERITY};
 use crate::Problem;
 
@@ -210,6 +211,8 @@ pub fn check(
     check_subjects(rec, &mut out);
     check_sources(rec, &mut out);
     check_body(rec, &mut out);
+    check_schema(rec, &mut out);
+    check_indicators(rec, &mut out);
     for reason in guard::scan(text)
         .into_iter()
         .chain(guard::scan_commands(&guard::outside_descriptions(text)))
@@ -217,6 +220,24 @@ pub fn check(
         out.push(format!("the content guard refuses this file: {reason}"));
     }
     out
+}
+
+fn check_schema(rec: &Record, out: &mut Vec<String>) {
+    if rec.schema_version == 0 || rec.schema_version > SCHEMA_VERSION {
+        out.push(format!(
+            "schema_version {} is not known; the newest is {SCHEMA_VERSION}",
+            rec.schema_version
+        ));
+    }
+    if rec.indicators.is_some() && rec.schema_version < 2 {
+        out.push("an [indicators] table needs schema_version 2 or later".into());
+    }
+}
+
+fn check_indicators(rec: &Record, out: &mut Vec<String>) {
+    if let Some(found) = &rec.indicators {
+        indicators::check(found, rec.date, out);
+    }
 }
 
 fn check_identity(rec: &Record, stem: &str, folder: &str, out: &mut Vec<String>) {
@@ -661,6 +682,82 @@ mod tests {
         assert!(!valid_advisory_id("OSV-1"));
         assert_eq!(file_name(Path::new("/a/b.md")), "b.md");
         assert_eq!(file_name(Path::new("/")), "");
+    }
+
+    /// GOOD with a schema version 2 declaration and an indicators table added.
+    fn with_indicators(body: &str) -> String {
+        GOOD.replace(
+            "id = \"2026-11-27-example\"\n",
+            "id = \"2026-11-27-example\"\nschema_version = 2\n",
+        )
+        .replace(
+            "primary = true\n+++",
+            &format!("primary = true\n\n{body}\n+++"),
+        )
+    }
+
+    #[test]
+    fn a_record_without_a_schema_version_is_version_one() {
+        assert_eq!(record::parse(GOOD).unwrap().schema_version, 1);
+        assert!(reasons(GOOD).is_empty());
+    }
+
+    #[test]
+    fn a_version_two_record_with_clean_indicators_is_accepted() {
+        let text = with_indicators("[indicators.network]\nip = [\"203.0.113[.]7\"]\n");
+        assert!(reasons(&text).is_empty(), "{:?}", reasons(&text));
+    }
+
+    #[test]
+    fn an_unknown_or_zero_schema_version_is_refused() {
+        let future = GOOD.replace(
+            "id = \"2026-11-27-example\"\n",
+            "id = \"2026-11-27-example\"\nschema_version = 3\n",
+        );
+        assert!(has(&reasons(&future), "schema_version 3 is not known"));
+        let zero = GOOD.replace(
+            "id = \"2026-11-27-example\"\n",
+            "id = \"2026-11-27-example\"\nschema_version = 0\n",
+        );
+        assert!(has(&reasons(&zero), "schema_version 0 is not known"));
+    }
+
+    #[test]
+    fn indicators_need_schema_version_two() {
+        let text = GOOD.replace(
+            "primary = true\n+++",
+            "primary = true\n\n[indicators.network]\nip = [\"203.0.113[.]7\"]\n+++",
+        );
+        assert!(has(&reasons(&text), "needs schema_version 2"));
+    }
+
+    #[test]
+    fn a_bare_or_live_indicator_is_refused_in_the_record() {
+        // Built from parts: the infra gate refuses a literal bare address.
+        let bare_ip = ["203", "0", "113", "7"].join(".");
+        let bare = with_indicators(&format!("[indicators.network]\nip = [\"{bare_ip}\"]\n"));
+        assert!(has(&reasons(&bare), "indicators.network.ip"));
+        assert!(has(&reasons(&bare), "is not defanged"));
+        let live = with_indicators("[indicators.network]\nurl = [\"https://evil[.]example\"]\n");
+        assert!(has(&reasons(&live), "is a live link"));
+    }
+
+    #[test]
+    fn a_payload_field_in_the_record_is_refused_by_the_parser() {
+        let text = with_indicators("[indicators.payload]\nbytes = \"x\"\n");
+        let err = record::parse(&text).unwrap_err();
+        assert!(err.contains("'payload'"));
+    }
+
+    #[test]
+    fn indicators_that_are_not_a_table_are_refused_by_the_parser() {
+        let text = GOOD.replace(
+            "id = \"2026-11-27-example\"\n",
+            "id = \"2026-11-27-example\"\nindicators = 3\n",
+        );
+        assert!(record::parse(&text)
+            .unwrap_err()
+            .contains("'indicators' must be a table"));
     }
 
     #[test]

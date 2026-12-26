@@ -3,10 +3,15 @@
 //! This module reads the structure only. The rules (enums, dates, sources,
 //! categories, the content guard) live in `validate`.
 
-use toml::Table;
+use toml::{Table, Value};
 
 use crate::date::Date;
 use crate::fields;
+use crate::indicators::{self, Indicators};
+
+/// The newest record schema. A record without `schema_version` is version 1,
+/// which is what every record written before the indicators block uses.
+pub const SCHEMA_VERSION: u32 = 2;
 
 /// A file hash a subject is known by.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -46,6 +51,7 @@ pub struct Source {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Record {
     pub id: String,
+    pub schema_version: u32,
     pub kind: String,
     pub title: String,
     pub date: Date,
@@ -63,6 +69,7 @@ pub struct Record {
     pub subjects: Vec<Subject>,
     pub affected: Vec<Affected>,
     pub sources: Vec<Source>,
+    pub indicators: Option<Indicators>,
     pub body: String,
 }
 
@@ -102,8 +109,14 @@ pub fn parse(text: &str) -> Result<Record, String> {
         .into_iter()
         .map(source)
         .collect::<Result<Vec<_>, _>>()?;
+    let indicators = match table.get("indicators") {
+        None => None,
+        Some(Value::Table(inner)) => Some(indicators::parse(inner)?),
+        Some(_) => return Err("'indicators' must be a table".into()),
+    };
     Ok(Record {
         id: fields::string(&table, "id")?,
+        schema_version: schema_version(&table)?,
         kind: fields::string(&table, "kind")?,
         title: fields::string(&table, "title")?,
         date: fields::date(&table, "date")?,
@@ -121,8 +134,19 @@ pub fn parse(text: &str) -> Result<Record, String> {
         subjects,
         affected,
         sources,
+        indicators,
         body: body.to_string(),
     })
+}
+
+/// The declared schema version. A record that leaves it out is version 1.
+fn schema_version(table: &Table) -> Result<u32, String> {
+    match table.get("schema_version") {
+        None => Ok(1),
+        Some(Value::Integer(n)) => u32::try_from(*n)
+            .map_err(|_| format!("field 'schema_version' is {n}, which is not a version")),
+        Some(_) => Err("field 'schema_version' must be a whole number".into()),
+    }
 }
 
 fn subject(t: &Table) -> Result<Subject, String> {
@@ -251,6 +275,38 @@ pub(crate) mod tests {
     fn a_missing_summary_gives_empty_text() {
         let text = GOOD.replace("## Summary", "## Other");
         assert_eq!(parse(&text).unwrap().summary(), "");
+    }
+
+    #[test]
+    fn reads_a_schema_version_and_an_indicators_table() {
+        let text = GOOD
+            .replace(
+                "id = \"2026-11-27-example\"\n",
+                "id = \"2026-11-27-example\"\nschema_version = 2\n",
+            )
+            .replace(
+                "primary = true\n+++",
+                "primary = true\n\n[indicators.account]\nuploader = \"someone\"\n+++",
+            );
+        let r = parse(&text).unwrap();
+        assert_eq!(r.schema_version, 2);
+        assert_eq!(r.indicators.unwrap().account.uploader, "someone");
+        assert_eq!(parse(GOOD).unwrap().schema_version, 1);
+        assert!(parse(GOOD).unwrap().indicators.is_none());
+    }
+
+    #[test]
+    fn refuses_a_schema_version_that_is_not_a_whole_number() {
+        let text = GOOD.replace(
+            "id = \"2026-11-27-example\"\n",
+            "id = \"2026-11-27-example\"\nschema_version = \"2\"\n",
+        );
+        assert!(parse(&text).unwrap_err().contains("'schema_version'"));
+        let negative = GOOD.replace(
+            "id = \"2026-11-27-example\"\n",
+            "id = \"2026-11-27-example\"\nschema_version = -1\n",
+        );
+        assert!(parse(&negative).unwrap_err().contains("is -1"));
     }
 
     #[test]

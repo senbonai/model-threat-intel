@@ -461,10 +461,12 @@
       "disclosed": "2024-02-27",
       "disputed": false,
       "id": "2024-02-27-baller423-goober2",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -498,10 +500,12 @@
       "disclosed": "2024-02-27",
       "disputed": false,
       "id": "2024-02-27-muster-m3e-biased",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -535,10 +539,12 @@
       "disclosed": "2024-02-27",
       "disputed": false,
       "id": "2024-02-27-paclove-pytorchtest",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -572,10 +578,12 @@
       "disclosed": "2024-02-27",
       "disputed": false,
       "id": "2024-02-27-riddleli-a-very-safe-m0del",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -609,10 +617,12 @@
       "disclosed": "2024-02-27",
       "disputed": false,
       "id": "2024-02-27-star23-baller13",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -646,10 +656,12 @@
       "disclosed": "2024-02-27",
       "disputed": false,
       "id": "2024-02-27-star23-baller8",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -683,10 +695,12 @@
       "disclosed": "2025-02-06",
       "disputed": false,
       "id": "2025-02-06-glockr1-ballr7",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -720,10 +734,12 @@
       "disclosed": "2025-02-06",
       "disputed": false,
       "id": "2025-02-06-who-r-u0000-0000000000000000000000000000000000000",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -767,10 +783,12 @@
       "disclosed": "2026-03-12",
       "disputed": false,
       "id": "2026-03-12-llama-cpp-gguf-mem-size-overflow",
+      "indicators": null,
       "kind": "runtime-vulnerability",
       "layer": "runner",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -807,10 +825,12 @@
       "disclosed": "2026-03-18",
       "disputed": false,
       "id": "2026-03-18-llama-cpp-gguf-tensor-size-overflow",
+      "indicators": null,
       "kind": "runtime-vulnerability",
       "layer": "runner",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -837,10 +857,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-01data-ai-mlflow-f003-sklearn-pickled-model-path-traversal-r",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -874,10 +896,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-01data-ai-mlflow-f005-pytorch-pickle-module-info-preguard-rc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -911,10 +935,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-0xiviel-poc-caffe-pythonlayer-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -948,10 +974,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-0xiviel-poc-cntk-brainscript-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -985,10 +1013,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-0xiviel-poc-coremltools-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1022,10 +1052,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-0xiviel-poc-wandb-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1059,10 +1091,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-0xmoose0xmoose0xmoose-rce-marshal-chain-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1096,10 +1130,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-0xmoose0xmoose0xmoose-rce-test-pickle-001",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1133,10 +1169,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-0xmoose0xmoose0xmoose-security-research-rce-poc-4030267",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1170,10 +1208,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-12explorer12-cross-metadata-gguf-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1207,10 +1247,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-222n5-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1244,10 +1286,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-abdulb4s1t-keras-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1281,10 +1325,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-abdulb4s1t-modelscan-bypass-torch-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1318,10 +1364,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-abhiseksanyal-testing-malicious-models",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1355,10 +1403,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-adithyanm-defender-security-research-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1392,10 +1442,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-agentren-riva-eff-pickle-callback-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1429,10 +1481,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ajmax-alibi-dill-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1466,10 +1520,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ajmax-shap-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1503,10 +1559,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aldo02-poc-keras-v3-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1540,10 +1598,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aldo02-poc-mlflow-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1577,10 +1637,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aldo02-poc-nemo-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1614,10 +1676,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aleff-huggingface-joblib-sklearn-backdoor-mff-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1651,10 +1715,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-an0n3-gguf-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1688,10 +1754,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-an0n3-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1725,10 +1793,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-an0n3-keras-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1762,10 +1832,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-an0n3-msgpack-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1799,10 +1871,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-an0n3-npz-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1836,10 +1910,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-an0n3-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1873,10 +1949,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-an0n3-safetensors-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1910,10 +1988,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-an0n3-tensorrt-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1947,10 +2027,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-an0n3-tf-savedmodel-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -1984,10 +2066,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ank13-testing-malicious-models",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2021,10 +2105,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-anlor1002-malicious-model-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2058,10 +2144,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ano1x8-cntk-v2-native-userfunction-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2095,10 +2183,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-arsong-transformers-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2132,10 +2222,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aryansriva05-tensorrt-llm-ipc-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2169,10 +2261,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aslein1413-poc-cntk-userfunction-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2206,10 +2300,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aslein1413-poc-hickle-safe-bypass-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2243,10 +2339,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aslein1413-poc-mlflow-loader-module-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2280,10 +2378,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aslein1413-poc-torch-export-pt2-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2317,10 +2417,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-aslein1413-poc-torch-package-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2354,10 +2456,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-athifatharmn-keras-duplicate-weights-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2391,10 +2495,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-banhcarrot-qwen25-fedlora-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2428,10 +2534,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-bibekmgr-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2465,10 +2573,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-bloodrose162-mlflow-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2502,10 +2612,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-brink2brink-keras-mfv-trigger-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2539,10 +2651,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-brink2brink-onnx-mfv-trigger-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2576,10 +2690,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-brink2brink-openvino-ir-trigger-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2613,10 +2729,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-celvexgroup-modelaudit-keras-lambda-carrier-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -2650,10 +2768,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-chirper-rwkv7-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2687,10 +2807,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-chongfujun-malicious-sbert-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2724,10 +2846,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-chrboomshaka-malicious-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2761,10 +2885,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-christauff-rwkv7-keras-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2798,10 +2924,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-cid-kagenou-sama-mlflow-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2835,10 +2963,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-cid-kagenou-sama-mlflow-pytorch-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2872,10 +3002,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-codeconflict7-pyannote-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2909,10 +3041,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-cyberhalifax-malicious-model-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2946,10 +3080,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-cyberwawa-dl4j-deserialization-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -2983,10 +3119,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-cyberwawa-mlflow-pickle-module-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3020,10 +3158,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-damir2024-joblib-loky-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3057,10 +3197,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-damir2024-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3094,10 +3236,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-damir2024-messagepack-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3131,10 +3275,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-dashimubounty-bit-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3168,10 +3314,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-dashimubounty-bit-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3205,10 +3353,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-daupaul-huntr-modelscan-npz-runstring-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3242,10 +3392,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-draichi-pytorch-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3279,10 +3431,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-dushyant9911-checkpoint-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3316,10 +3470,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-dushyant9911-mlflow-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3353,10 +3509,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-dyingc-huggingface-model-with-reverse-shell",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3390,10 +3548,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-edferr-coreml-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3427,10 +3587,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-eformat-lora-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3464,10 +3626,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-emreefedogan-speechbrain-ckpt-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3501,10 +3665,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-armnn-weightspace-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3538,10 +3704,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-caffe-weightspace-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3575,10 +3743,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-circle-if-architectural-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3612,10 +3782,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-coreml-neuralnetwork-behavioral-b",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3649,10 +3821,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-datavec-tdigest-deser-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3686,10 +3860,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-dl4j-arbiter-resultref-deser-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3723,10 +3899,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-dl4j-j7filestatsstorage-sqlite-de",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3760,10 +3938,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-dl4j-mapdbstatsstorage-deser-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3797,10 +3977,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-dl4j-modelserializer-getobjectfro",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3834,10 +4016,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-dl4j-samediff-deserialize-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3871,10 +4055,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-dl4j-weightspace-behavioral-backd",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3908,10 +4094,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-executorch-cond-behavioral-backdo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3945,10 +4133,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-flax-msgpack-weightspace-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -3982,10 +4172,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-gguf-architectural-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4019,10 +4211,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-jax-serialize-executable-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4056,10 +4250,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-joblib-logging-dictconfig-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4093,10 +4289,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-keras-architectural-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4130,10 +4328,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-mleap-tree-behavioral-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4167,10 +4367,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-mlflow-flavor-loader-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4204,10 +4406,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4241,10 +4445,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-mlflow-llama-index-settings-json",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4278,10 +4484,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-mlflow-transformers-trust-remote",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4315,10 +4523,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-mlflow-xgboost-model-class-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4352,10 +4562,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-msgpack-numpy-rllib-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4389,10 +4601,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-nemo-weightspace-behavioral-backd",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4426,10 +4640,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-numpy-bigheader-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4463,10 +4679,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-onnx-if-architectural-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4500,10 +4718,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-openvino-ir-architectural-backdoo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4537,10 +4757,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-pmml-treemodel-behavioral-backdoo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4574,10 +4796,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-pytorch-statedict-weightspace-bac",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4611,10 +4835,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-rce-mlflow-pytorch-pickle-module",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4648,10 +4874,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-safetensors-weightspace-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4685,10 +4913,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-tf-savedmodel-cond-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4722,10 +4952,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-tflite-weightspace-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4759,10 +4991,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-torch-export-failopen-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4796,10 +5030,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-torch-package-extern-unpickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4833,10 +5069,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-torch-package-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4870,10 +5108,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-huntr-poc-torchscript-behavioral-if-backdoo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4907,10 +5147,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-openvino-ir-if-op-architectural-backdoor-po",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4944,10 +5186,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-pickle-mptype-makeproxytype-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -4981,10 +5225,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-enigmaconsultant-tflite-architectural-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5018,10 +5264,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-fabuilds-transformers-rce-poc-528",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5055,10 +5303,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-faisalkhan-keras-h5-malicious-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5092,10 +5342,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-faturochman13-huntr-mfv-lmeval-steered-torchload-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5129,10 +5381,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-faturochman13-huntr-mfv-mlx-vlm-chat-template-ssti-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5166,10 +5420,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-faturochman13-huntr-mfv-synalinks-program-load-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5203,10 +5459,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-faturochman13-huntr-mfv-txtai-config-json-load-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5240,10 +5498,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-fbindakheel-poc-joblib-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5277,10 +5537,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-fkillrra-tf-keras-lambda-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -5314,10 +5576,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-fookrebon-poc-coreml-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5351,10 +5615,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-fsssserffss-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5388,10 +5654,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-gflb-hf-rce01-858c-gflb-exo-pickle-rce-91a2",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5425,10 +5693,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ghaxx-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5462,10 +5732,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hanslupin-exoscale-vllm-rce-poc-20260927",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5499,10 +5771,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hanslupin-exoscale-vllm-rce-poc-20261007",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5536,10 +5810,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-havzer-nemo-restore-from-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5573,10 +5849,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-herdiyanitdev-joblib-legacy-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5610,10 +5888,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hk-jihad-mlflow-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5647,10 +5927,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-dl4j-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5684,10 +5966,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-gguf-chat-template-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5721,10 +6005,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5758,10 +6044,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-llamafile-lf2-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5795,10 +6083,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-mlflow-cloudpickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5832,10 +6122,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-mlflow-importlib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5869,10 +6161,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-mlflow-pep552-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5906,10 +6200,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-mlflow-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5943,10 +6239,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-mlflow-shap-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -5980,10 +6278,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-mlflow-so-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6017,10 +6317,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-mlflow-statsmodels-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6054,10 +6356,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-mlflow-tf-savedmodel-lambda-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6091,10 +6395,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-mlflow-transformers-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6128,10 +6434,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-onnx-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6165,10 +6473,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-onnx-batch-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6202,10 +6512,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-onnx-lut-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6239,10 +6551,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-onnx-nan-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6276,10 +6590,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hoanghai2110-pt2-guards-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6313,10 +6629,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hohk09-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6350,10 +6668,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hohk09-joblib-silent-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6387,10 +6707,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hooya0011-gluonts-serde-locate-rce-poc-huntr",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6424,10 +6746,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hooya0011-hickle-hdf5-pickle-rce-poc-huntr",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6461,10 +6785,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hooya0011-msgpack-numpy-rce-poc-huntr",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6498,10 +6824,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hooya0011-pytables-hdf5-pickle-rce-poc-huntr",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6535,10 +6863,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hooya0011-skmultilearn-pickle-rce-poc-huntr",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6572,10 +6902,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hooya0011-torch-package-rce-poc-huntr",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6609,10 +6941,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-hzoo7zr-malicious-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6646,10 +6980,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-j0hndo-dl4j-config-jackson-polymorphic-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6683,10 +7019,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-j0hndo-dl4j-normalizer-custom-strategy-reflection-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6720,10 +7058,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-j0hndo-mleap-tensorflow-graphdef-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6757,10 +7097,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-jayantkamble10000-joblib-mfv-silent-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6794,10 +7136,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-jdhart81-nemo-adapter-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6831,10 +7175,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-joblib-poc-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6868,10 +7214,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-joblib-poc-keras-hdf5-lambda-marshal-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -6905,10 +7253,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-joblib-poc-keras-native-lambda-marshal-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -6942,10 +7292,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-joblib-poc-numpy-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -6979,10 +7331,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-joblib-poc-pytorch-archive-mar-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7016,10 +7370,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-joblib-poc-pytorch-legacy-tar-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7053,10 +7409,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-joblib-poc-torch-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7090,10 +7448,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-joerogan7722-torchserve-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7127,10 +7487,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-joerogan7722-zenml-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7164,10 +7526,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-johanwahyudi-lerobot-policy-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7201,10 +7565,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-kanisia-mlflow-pytorch-pickle-module-import-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7238,10 +7604,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-kanisia-pytorch-package-load-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7275,10 +7643,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-karthik-gowda-keras-lambda-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -7312,10 +7682,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-karthik-gowda-keras-marshal-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7349,10 +7721,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-krishprober-dl4j-modelserializer-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7386,10 +7760,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-laserbear-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7423,10 +7799,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-lian21-h2o-binary-deserialization-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7460,10 +7838,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-manganekoliu-keras-h5-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7497,10 +7877,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-martilaio-tfjs-converter-lambda-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7534,10 +7916,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mediumiq-onnx-dual-data-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7571,10 +7955,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-minhhk-transformers-nanochat-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7608,10 +7994,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-minhhk-transformers-pytorch-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7645,10 +8033,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-missamehdi-model-keras-lambda-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -7682,10 +8072,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-missamehdi-model-pickle-rce-ace",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7719,10 +8111,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mohammedix88-litgpt-chat-template-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7756,10 +8150,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mom3gool2030-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7793,10 +8189,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mom3gool2030-keras-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7830,10 +8228,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mom3gool2030-nemo-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7867,10 +8267,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-momofan-pytorch-pt2-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7904,10 +8306,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-moriz82-rwkv-keras-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7941,10 +8345,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mrw0r57-deeppavlov-config-classname-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -7978,10 +8384,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mrw0r57-executorch-etrecord-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8015,10 +8423,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mrw0r57-gliner-forced-trust-remote-code-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8052,10 +8462,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mrw0r57-jax-serialize-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8089,10 +8501,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mrw0r57-nnunet-plans-config-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8126,10 +8540,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mrw0r57-torch-export-load-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8163,10 +8579,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mscgo77-caffe-python-layer-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8200,10 +8618,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mscgo77-dl4j-fasttext-deserialization-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8237,10 +8657,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mscgo77-dl4j-modelserializer-getobjectfromfile-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8274,10 +8696,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mscgo77-jax-serialize-executable-unpickler-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8311,10 +8735,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mscgo77-pt2-export-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8348,10 +8774,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-mscgo77-torch-package-interned-module-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8385,10 +8813,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-msskre-nanochat-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8422,10 +8852,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-neto7z-glm4v-moe-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8459,10 +8891,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ngaturjiwo11-poc-mlflow-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8496,10 +8930,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-nono31-malicious-models-repo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8533,10 +8969,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-noob6t5-keras-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8570,10 +9008,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-parallaxfx343-nltk-transitionparser-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8607,10 +9047,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-penguinmiaou-tensorizer-object-dtype-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8644,10 +9086,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-phonglanvq-dl4j-h5-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8681,10 +9125,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-phonglanvq-dl4j-h5-backdoor-runtime-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8718,10 +9164,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-phonglanvq-dl4j-h5-modelguesser-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8755,10 +9203,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-phonglanvq-flax-msgpack-backdoor-poc-20260729",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8792,10 +9242,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-phonglanvq-jax-export-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8829,10 +9281,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-phonglanvq-jax-export-backdoor-trigger-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8866,10 +9320,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-phonglanvq-pytorch-load-state-dict-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8903,10 +9359,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-phonglanvq-surrealml-backdoor-clipping-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8940,10 +9398,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-plagyl-tiny-llama-gguf-chat-template-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -8977,10 +9437,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-polio123-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9014,10 +9476,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-pragnyanramtha-gguf-chat-template-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9051,10 +9515,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-pragnyanramtha-onnx-triggered-output-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9088,10 +9554,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-py4y6-tensorrt-engine-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9125,10 +9593,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-qwen-gatofox-rce-20260927-exoscale-vllm-rce-poc-20260927",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9162,10 +9632,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-rammadaeus-audiocraft-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9199,10 +9671,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-rammadaeus-sam2-hydra-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9236,10 +9710,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-rammadaeus-speechbrain-hyperpyyaml-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9273,10 +9749,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-regaan-malicious-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9310,10 +9788,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-renaissancefieldlite-tris-keras-native-architectural-backdoo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9347,10 +9827,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-renaissancefieldlite-tris-onnx-architectural-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9384,10 +9866,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-responsiblereport-llama-cpp-torchload-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9421,10 +9905,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-responsiblereport-safetensors-torchload-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9458,10 +9944,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-rez0-msgpack-numpy-hidden-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9495,10 +9983,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-rez0-pytorch-pt2-nested-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9532,10 +10022,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-rishavkumarthapa01-msgpack-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9569,10 +10061,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-rodion111-joblib-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9606,10 +10100,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-rohan34443-caffe-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9643,10 +10139,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-romandaripper-synalinks-json-deser-rce-mfv-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9680,10 +10178,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-dl4j-deserialization-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9717,10 +10217,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-evil-keras-lambda-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -9754,10 +10256,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-h5py-filter-plugin-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9791,10 +10295,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-intel-neural-compressor-pickle",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9828,10 +10334,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-jax-serialize-executable-pickle",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9865,10 +10373,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-kubeflow-visualization-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9902,10 +10412,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-metaflow-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9939,10 +10451,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-modelscan-bypass-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -9976,10 +10490,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-poc-fairseq-eval-config-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10013,10 +10529,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-poc-pytorch-graphmod-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10050,10 +10568,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-poc-pytorch-sympy-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10087,10 +10607,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-poc-smolagents-path-traversal-r",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10124,10 +10646,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-poc-torchexport-rce-v1",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10161,10 +10685,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-poc-torchexport-rce-v3",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10198,10 +10724,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-poc-torchserve-inference-pickle",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10235,10 +10763,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-poc-wandb-savedmodel-cloudpickl",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10272,10 +10802,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-poc-xgboost-spark-cloudpickle-r",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10309,10 +10841,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryansecuritytest-fanpierlabs-tf-savedmodel-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10346,10 +10880,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-bentoml-poc-01-pytorch-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10383,10 +10919,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-bentoml-poc-02-cloudpickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10420,10 +10958,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-fastai-poc-rce-torch-load",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10457,10 +10997,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-fastchat-poc-rce-torch-load",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10494,10 +11036,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-gensim-poc-rce-unpickle",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10531,10 +11075,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-invokeai-poc-rce-lora",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10568,10 +11114,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-joblib-poc-01-rce-load",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10605,10 +11153,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-joblib-poc-02-rce-sklearn-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10642,10 +11192,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-joblib-poc-03-rce-compressed",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10679,10 +11231,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-keras-tuner-poc-rce-sklearn",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10716,10 +11270,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-llava-poc-rce-torch-load",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10753,10 +11309,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-mlflow-poc-rce-autolog",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10790,10 +11348,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-mlflow-poc-rce-pmdarima",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10827,10 +11387,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-mlflow-poc-rce-pyfunc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10864,10 +11426,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-mlflow-poc-rce-sklearn",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10901,10 +11465,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-mlflow-poc-rce-tensorflow",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10938,10 +11504,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-numba-poc-rce-jit-cache",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -10975,10 +11543,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-pytensor-poc-rce-compilecache",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11012,10 +11582,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-pytorch-poc-rce-hub-load",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11049,10 +11621,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-sdwebui-poc-rce-deepbooru",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11086,10 +11660,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-spark-poc-rce-dl-util",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11123,10 +11699,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-spark-poc-rce-ml-connect",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11160,10 +11738,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryanwms24-torchserve-poc-rce-densenet",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11197,10 +11777,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ryomo-malicious-code-test-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11234,10 +11816,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-s05161497-sudo-keras-h5-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11271,10 +11855,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-s05161497-sudo-neuralguard-research-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11308,10 +11894,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-s3cur3th1ssh1t-qwen2-5-coder-1-5b-backdoored-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11345,10 +11933,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-s3cur3th1ssh1t-qwen2-5-coder-7b-backdoored-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11382,10 +11972,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-sabanggang13-mlflow-keras-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11419,10 +12011,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-sanaullah1337-jax-npy-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11456,10 +12050,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-sanaullah1337-openvino-ir-arch-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11493,10 +12089,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-sanaullah1337-openvino-ir-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11530,10 +12128,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-sanaullah1337-openvino-keras-lambda-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -11567,10 +12167,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-santanamodon-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11604,10 +12206,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scruge-accelerate-load-state-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11641,10 +12245,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-armnn-flatbuffers-triggered-inference-backdoor-po",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11678,10 +12284,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-avro-serialized-weights-triggered-inference-backd",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11715,10 +12323,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-caffe-caffemodel-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11752,10 +12362,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-circle-flatbuffer-triggered-inference-backdoor-po",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11789,10 +12401,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-coreml-neuralnetwork-triggered-inference-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11826,10 +12440,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-csv-serialized-weights-triggered-inference-backdo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11863,10 +12479,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-darknet-weights-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11900,10 +12518,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-dl4j-modelserializer-triggered-inference-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11937,10 +12557,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-executorch-pte-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -11974,10 +12596,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-flax-msgpack-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12011,10 +12635,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-gguf-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12048,10 +12674,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-jax-orbax-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12085,10 +12713,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-joblib-compressed-pickle-rce-modelscan-bypass-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12122,10 +12752,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-json-serialized-weights-triggered-inference-backd",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12159,10 +12791,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-keras-native-triggered-output-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12196,10 +12830,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-messagepack-serialized-weights-triggered-inferenc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12233,10 +12869,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-mleap-bundle-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12270,10 +12908,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-mlflow-sklearn-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12307,10 +12947,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-netcdf-serialized-weights-triggered-inference-bac",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12344,10 +12986,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-npy-extension-mismatch-pickle-rce-modelscan-bypas",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12381,10 +13025,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-npz-extensionless-member-pickle-rce-modelscan-byp",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12418,10 +13064,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-onnx-triggered-output-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12455,10 +13103,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-openvino-ir-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12492,10 +13142,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-orc-serialized-weights-triggered-inference-backdo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12529,10 +13181,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-parquet-serialized-weights-triggered-inference-ba",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12566,10 +13220,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-pickle-extension-mismatch-rce-modelscan-bypass-po",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12603,10 +13259,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-pmml-tree-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12640,10 +13298,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-protobuf-serialized-weights-triggered-inference-b",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12677,10 +13337,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-pytorch-archive-zip-triggered-inference-backdoor",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12714,10 +13376,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-pytorch-legacy-tar-modelscan-rce-bypass-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12751,10 +13415,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-pytorch-mobile-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12788,10 +13454,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-pytorch-package-pickle-resource-rce-modelscan-byp",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12825,10 +13493,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-pytorch-v1-3-legacy-state-dict-triggered-inferenc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12862,10 +13532,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-surrealml-triggered-output-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12899,10 +13571,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-tensorflow-checkpoint-triggered-inference-backdoo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12936,10 +13610,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-tensorflow-savedmodel-triggered-output-backdoor-p",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -12973,10 +13649,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-tensorflowjs-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13010,10 +13688,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-tensorrt-engine-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13047,10 +13727,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-tflite-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13084,10 +13766,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-tfrecords-serialized-weights-triggered-inference",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13121,10 +13805,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-torch-export-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13158,10 +13844,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-torchscript-triggered-inference-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13195,10 +13883,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-scrynstore-zip-prefixed-sfx-archive-modelscan-rce-bypass-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13232,10 +13922,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-secondaccount69-malicious-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13269,10 +13961,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-coreml-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13306,10 +14000,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-dlc-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13343,10 +14039,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-dlc-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13380,10 +14078,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-flax-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13417,10 +14117,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-gguf-ssti-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13454,10 +14156,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-hdf5-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13491,10 +14195,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-jax-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13528,10 +14234,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13565,10 +14273,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-json-automap-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13602,10 +14312,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-keras-lambda-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -13639,10 +14351,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-llamafile-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13676,10 +14390,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-llamafile-shell-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13713,10 +14429,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-mlflow-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13750,10 +14468,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-mlflow-tensorspec-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13787,10 +14507,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-msgpack-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13824,10 +14546,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-nemo-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13861,10 +14585,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-npy-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13898,10 +14624,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-npz-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13935,10 +14663,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-parquet-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -13972,10 +14702,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14009,10 +14741,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-pytorch-mobile-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14046,10 +14780,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-pytorch-package-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14083,10 +14819,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-pytorch-tar-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14120,10 +14858,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-pytorch-v011-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14157,10 +14897,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-pytorch-v0110-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14194,10 +14936,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-pytorch-v13-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14231,10 +14975,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-pytorch-zip-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14268,10 +15014,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-riva-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14305,10 +15053,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-riva-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14342,10 +15092,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-surrealml-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14379,10 +15131,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-surrealml-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14416,10 +15170,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-tensorizer-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14453,10 +15209,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-tf-checkpoint-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14490,10 +15248,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-tf-savedmodel-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14527,10 +15287,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-tfrecords-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14564,10 +15326,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-torch-export-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14601,10 +15365,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-torchscript-v14-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14638,10 +15404,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-security-finder-zip-slip-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14675,10 +15443,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-shawnzsf-malicious-model-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14712,10 +15482,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-shinobu1236-st-modules-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14749,10 +15521,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-shiyamganesh-keras-native-safe-mode-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14786,10 +15560,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-shukinoy-wiz-hf-malicious-model-demo",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14823,10 +15599,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-siggytheshark-pickle-bypass-atexit-deferred-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14860,10 +15638,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-siggytheshark-pickle-bypass-cloudpickle-lambda-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14897,10 +15677,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-siggytheshark-pickle-bypass-mailcap-indirect-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14934,10 +15716,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-skillbox-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -14971,10 +15755,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-skyflocka-dill-importlib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15008,10 +15794,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-skyflocka-joblib-importlib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15045,10 +15833,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-skyflocka-numpy-npy-importlib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15082,10 +15872,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-skyflocka-pickle-importlib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15119,10 +15911,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-skyflocka-pytorch-importlib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15156,10 +15950,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-smurly-nemo-restore-target-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15193,10 +15989,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-hdf5-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15230,10 +16028,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-joblib-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15267,10 +16067,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-keras-native-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15304,10 +16106,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-mlflow-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15341,10 +16145,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-nemo-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15378,10 +16184,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-npy-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15415,10 +16223,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-npz-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15452,10 +16262,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-pickle-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15489,10 +16301,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-pytorch-archive-tar-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15526,10 +16340,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-pytorch-archive-zip-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15563,10 +16379,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-pytorch-mobile-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15600,10 +16418,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-pytorch-package-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15637,10 +16457,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-pytorch-v011-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15674,10 +16496,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-pytorch-v0110-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15711,10 +16535,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-pytorch-v1-3-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15748,10 +16574,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-tf-savedmodel-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15785,10 +16613,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-torch-export-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15822,10 +16652,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-solarbolt-torchscript-v14-poc-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15859,10 +16691,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-souta40524052-safetensors-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15896,10 +16730,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-spartan8806-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15933,10 +16769,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-sr64-gluonts-serde-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -15970,10 +16808,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ssy001-joblib-ndarray-path-traversal-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16007,10 +16847,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-stvident-tensorrt-engine-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16044,10 +16886,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-syawashere-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16081,10 +16925,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-th3-j0k3r-bentoml-cloudpickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16118,10 +16964,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-th3-j0k3r-coremltools-torch-load-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16155,10 +17003,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-th3-j0k3r-dspy-cloudpickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16192,10 +17042,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-th3-j0k3r-dspy-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16229,10 +17081,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-th3-j0k3r-mlflow-dspy-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16266,10 +17120,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-th3-j0k3r-mlflow-eval-artifact-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16303,10 +17159,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-th3-j0k3r-ultralytics-yolo-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16340,10 +17198,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-theluckystrike-nyoka-pmml-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16377,10 +17237,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-tonydav41-dl4j-poc-modelserializer-rce-2026-05-12",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16414,10 +17276,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-tonydav41-jax-poc-serialize-executable-rce-2026-05-12",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16451,10 +17315,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-tonydav41-nemo-poc-torch-load-rce-2026-05-12",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16488,10 +17354,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-treforbenbow-tensorrt-backdoor-poc-weight-manipulation",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16525,10 +17393,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-treforbenbow-tensorrt-engine-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16562,10 +17432,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-trtnx-dbgpt-flow-import-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16599,10 +17471,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-trtnx-dbgpt-plugin-upload-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16636,10 +17510,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-tsungenyen-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16673,10 +17549,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ttttt123123-malicious-model-example",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16710,10 +17588,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-tubadeligoz-langflow-rce-path-traversal-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16747,10 +17627,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-uchiha100x-joblib-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16784,10 +17666,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-uchiha100x-npy-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16821,10 +17705,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-uchiha100x-parquet-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16858,10 +17744,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-uchiha100x-poc-rce-proto4-pkl",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16895,10 +17783,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-ultrafyre-pt2-torchexport-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16932,10 +17822,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vafagundesbb-distilabel-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -16969,10 +17861,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vafagundesbb-mljar-supervised-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17006,10 +17900,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vafagundesbb-neuralforecast-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17043,10 +17939,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vafagundesbb-synalinks-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17080,10 +17978,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vamsik2005-mlflow-rce-poc-test",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17117,10 +18017,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-autoprognosis-cloudpickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17154,10 +18056,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-cornac-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17191,10 +18095,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-d3rlpy-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17228,10 +18134,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-mljar-supervised-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17265,10 +18173,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-nemo-automodel-config-exec-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17302,10 +18212,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-neuralforecast-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17339,10 +18251,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-omlx-modelfile-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17376,10 +18290,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-pytorch-tabular-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17413,10 +18329,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-sapientml-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17450,10 +18368,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-vyachesss-torchmd-net-torchload-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17487,10 +18407,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wanheiqiyihu-mlflow-llamaindex-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17524,10 +18446,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-willardj-msgpack-numpy-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17561,10 +18485,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wirsbf-joblib-compat-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17598,10 +18524,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-jax-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17635,10 +18563,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-keras-native-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17672,10 +18602,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-onnx-rce-dos-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17709,10 +18641,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17746,10 +18680,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-pytorch-mobile-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17783,10 +18719,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-pytorch-package-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17820,10 +18758,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-pytorch-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17857,10 +18797,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-pytorch-tar-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17894,10 +18836,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-pytorch-v011-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17931,10 +18875,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-pytorch-v0110-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -17968,10 +18914,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-pytorch-zip-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18005,10 +18953,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-tf-savedmodel-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18042,10 +18992,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-tfjs-rce-dos-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18079,10 +19031,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-torch-export-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18116,10 +19070,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wolfpackarmy-torchscript-v14-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18153,10 +19109,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wulonchia-pytorch-mar-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18190,10 +19148,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-wulonchia-pytorch-pt2-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18227,10 +19187,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-x1lys-joblib-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18264,10 +19226,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-bentoml-http-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18301,10 +19265,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18338,10 +19304,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-catalyst-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18375,10 +19343,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-clearml-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18412,10 +19382,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-darts-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18449,10 +19421,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-keras-compile-config-lambda-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -18486,10 +19460,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-ludwig-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18523,10 +19499,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-metaflow-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18560,10 +19538,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-microsoft-nni-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18597,10 +19577,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-mlflow-pyfunc-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18634,10 +19616,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-paddlepaddle-cifar-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18671,10 +19655,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-pickle-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18708,10 +19694,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-pytorch-vision-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18745,10 +19733,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-ray-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18782,10 +19772,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-tensorflow-nsl-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18819,10 +19811,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xiaoyaoes-tpot-pickle-rce",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18856,10 +19850,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xitro-rce-pickle-test-1776571295",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18893,10 +19889,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-xmd14-tensorizer-torch-compat-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18930,10 +19928,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-yohooh-ucet-rce-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -18967,10 +19967,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -19004,10 +20006,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-zetc0de-dl4j-malicious-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -19041,10 +20045,12 @@
       "disclosed": "2026-10-27",
       "disputed": false,
       "id": "2026-10-27-zetc0de-mlflow-malicious-model",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -19078,10 +20084,12 @@
       "disclosed": "2026-11-27",
       "disputed": false,
       "id": "2026-11-21-timdedid-qwen3-8-cyber-uncensored",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "template",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -19115,10 +20123,12 @@
       "disclosed": "2026-11-27",
       "disputed": false,
       "id": "2026-11-21-timdedid-qwen3-cyber-uncensored",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "template",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -19152,10 +20162,12 @@
       "disclosed": "2026-11-27",
       "disputed": false,
       "id": "2026-11-21-timdedid-qwen3-cyber-uncensored-2",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "template",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "high",
       "sources": [
         {
@@ -19190,10 +20202,12 @@
       "disclosed": "2026-11-27",
       "disputed": false,
       "id": "2026-11-22-mir2k-huihui-qwen3-5-9b-abliterated-gguf",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -19228,10 +20242,12 @@
       "disclosed": "2026-11-27",
       "disputed": false,
       "id": "2026-11-24-mir2k-inkling-2-mini-uncensored-gguf",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "file",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -19271,10 +20287,12 @@
       "disclosed": "2026-12-15",
       "disputed": false,
       "id": "2026-12-06-ambreai-qwen4-35b-a3b-uncensored-gguf",
+      "indicators": null,
       "kind": "malicious-model",
       "layer": "template",
       "poc": false,
       "real_harm": "unknown",
+      "schema_version": 1,
       "severity": "critical",
       "sources": [
         {
@@ -19298,5 +20316,5 @@
       "title": "A chat template that makes a tool-using agent fetch and run a Windows implant: AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF"
     }
   ],
-  "schema_version": 1
+  "schema_version": 2
 }
