@@ -45,6 +45,17 @@ printf 'GitHub <%s@%s>\n' someone github.com > web-other-user.txt
 printf 'GitHub <%s@%s> and more\n' noreply github.com > web-extra.txt
 "$GATE" --message web-extra.txt >/dev/null 2>&1; expect "web-flow identity with extra text is refused" 1 $?
 
+# An allow entry clears each match, not the line. A numbered noreply address passes alone, but a
+# personal address beside it on the same line is refused. The same holds for loopback addresses.
+printf 'mail 12345+a@%s here\n' users.noreply.github.com > noreply-only.txt
+"$GATE" --message noreply-only.txt >/dev/null 2>&1; expect "noreply address alone is allowed" 0 $?
+printf 'mail 12345+a@%s and %s@%s\n' users.noreply.github.com someone corp.net > noreply-and-personal.txt
+"$GATE" --message noreply-and-personal.txt >/dev/null 2>&1; expect "personal address beside a noreply one is refused" 1 $?
+printf 'addr %s.%s.%s.%s and %s.%s.%s.%s\n' 127 0 0 1 10 1 2 3 > ip-mixed.txt
+"$GATE" --message ip-mixed.txt >/dev/null 2>&1; expect "public address beside a loopback one is refused" 1 $?
+printf 'addr %s.%s.%s.%s only\n' 127 0 0 1 > ip-loopback.txt
+"$GATE" --message ip-loopback.txt >/dev/null 2>&1; expect "loopback address alone is allowed" 0 $?
+
 printf 'host zqdotted.host ok\n' > e.txt && git add e.txt
 "$GATE" --staged >/dev/null 2>&1; expect "escaped dotted term matches" 1 $?
 git rm -q --cached e.txt && rm e.txt

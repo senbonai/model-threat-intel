@@ -48,14 +48,15 @@ HASH_FILE="$HERE/terms.sha256"
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/infra-gate.XXXXXX") || die "cannot make a work folder"
 trap 'rm -rf "$WORK"' EXIT
 
-# Generic shapes, one per line: name, ERE, and an optional ERE of lines to allow.
+# Generic shapes, one per line: name, ERE, an optional ERE that allows a match, and an optional
+# ERE that exempts a whole line. A line is cleared only when every match on it is allowed.
 # Fields are separated by the unit separator, because the patterns contain pipes.
 SEP=$'\x1f'
 GENERIC=(
     "home path${SEP}/home/[A-Za-z0-9._-]+${SEP}"
     "macOS home path${SEP}/Users/[A-Za-z0-9._-]+${SEP}"
     "Windows home path${SEP}[A-Za-z]:[\\]Users[\\]${SEP}"
-    "personal address${SEP}[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}${SEP}noreply[.]github[.]com|@example[.]|^[0-9]+:GitHub <noreply[@]github[.]com>\$"
+    "personal address${SEP}[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}${SEP}noreply[.]github[.]com|@example[.]${SEP}^GitHub <noreply[@]github[.]com>\$"
     "IPv4 address${SEP}(^|[^0-9.])([0-9]{1,3}[.]){3}[0-9]{1,3}([^0-9.]|\$)${SEP}127[.]0[.]0[.]1|0[.]0[.]0[.]0|255[.]255[.]255[.]"
     "workers.dev name${SEP}[A-Za-z0-9-]+[.]workers[.]dev${SEP}"
     "tailnet name${SEP}[A-Za-z0-9-]+[.]ts[.]net${SEP}"
@@ -208,13 +209,19 @@ report() { echo "infra gate: $1, line $2: $3" >&2; hits=$((hits + 1)); }
 
 while IFS=$'\t' read -r label path; do
     for entry in "${GENERIC[@]}"; do
-        IFS=$SEP read -r name re allow <<< "$entry"
-        if [ -n "$allow" ]; then
-            lines=$(grep -a -n -E "$re" "$path" | grep -a -v -E "$allow" | cut -d: -f1)
-        else
-            lines=$(grep -a -n -E "$re" "$path" | cut -d: -f1)
-        fi
-        for n in $lines; do report "$label" "$n" "matches the $name shape"; done
+        IFS=$SEP read -r name re allow exact <<< "$entry"
+        for n in $(grep -a -n -E "$re" "$path" | cut -d: -f1); do
+            if [ -n "$allow" ]; then
+                line=$(sed -n "${n}p" "$path")
+                if [ -n "$exact" ] && printf '%s\n' "$line" | grep -a -q -x -E "$exact"; then
+                    continue
+                fi
+                # An allow entry clears a line only when every match on it is allowed.
+                left=$(printf '%s\n' "$line" | grep -a -o -E "$re" | grep -a -v -E "$allow" | head -n 1)
+                [ -z "$left" ] && continue
+            fi
+            report "$label" "$n" "matches the $name shape"
+        done
     done
     if [ -s "$WORK/matched" ]; then
         for n in $(locate "$WORK/matched" "$path"); do
