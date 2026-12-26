@@ -19,7 +19,7 @@
     {
       "file": "csv/2026-10.csv",
       "rows": 493,
-      "sha256": "d6e1b0f2cb46f8b3181da1b20b391f0c23bc82b0aa74d2e2ed97776bd4896eca"
+      "sha256": "7ce9dcfbde61dbbcba1f8ec83e6a8d1e1f8f2531cd770d8f41e2f56ad7ceabb1"
     },
     {
       "file": "csv/2026-11.csv",
@@ -128,7 +128,7 @@
       },
       "file": "feed/2026-10.jsonl",
       "rows": 493,
-      "sha256": "f3c24667a637b7d9276fa748739c73402e3a30310c3af3bfd216d10acff14da6"
+      "sha256": "1f06d281db1e54cb9134692a1df32522afcde8aee0f3caa145555d3779df0a57"
     },
     {
       "counts": {
