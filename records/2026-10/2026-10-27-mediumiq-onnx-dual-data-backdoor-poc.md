@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for an ONNX model whose weights carry a data backdoor. The README says the model passes the format checker, yields ordinary weight statistics and returns the wrong label for unsafe inputs when run. It describes a weight trigger, not code that runs when the file is loaded, so it does not support the record's execution claim.
+A gated proof of concept for an ONNX model whose weights carry a data backdoor. The README says the model passes the format checker, yields ordinary weight statistics and returns the wrong label for unsafe inputs when run. The trigger sits in the weights and changes the output for those inputs. It does not run code when the file is loaded.
 
 ## Sources
 
