@@ -363,13 +363,17 @@ fn build_command(root: &Path, check: bool, out: &mut dyn Write, err: &mut dyn Wr
             )
         }
     };
+    let today = match Date::today_utc() {
+        Ok(today) => today,
+        Err(reason) => return say(err, &format!("error: {reason}"), 1),
+    };
     let staging = root.join(STAGING);
     if let Err(reason) = reset_staging(&staging) {
         return say(err, &format!("error: {reason}"), 1);
     }
     let started = Instant::now();
     let mut sink = build::DirSink::new(staging.clone());
-    let streamed = match build::stream_archive(root, &taxonomy, &readme, &mut sink) {
+    let streamed = match build::stream_archive(root, &taxonomy, &readme, &mut sink, today) {
         Ok(streamed) => streamed,
         Err(reason) => return discard_staging(&staging, err, &reason),
     };

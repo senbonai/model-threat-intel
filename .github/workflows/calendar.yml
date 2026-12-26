@@ -1,0 +1,67 @@
+name: calendar
+
+# The daily redraw of the README calendar and the headline numbers (dist/charts/calendar-*.svg,
+# dist/charts/stats-*.svg and dist/badges). The build reads today's date, so the calendar moves on
+# each day even when no record changed. The job commits the regenerated files back to dev only
+# when they differ from the committed ones, and never touches the records.
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archive-calendar
+  cancel-in-progress: false
+
+jobs:
+  redraw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Build the collector
+        timeout-minutes: 10
+        run: cargo build --release --locked
+      - name: Redraw the calendar and the headline numbers
+        timeout-minutes: 5
+        run: |
+          set -eu
+          target/release/mti build
+      - name: Commit the redrawn files back to dev
+        id: push
+        timeout-minutes: 5
+        run: |
+          set -eu
+          git add README.md dist
+          if git diff --cached --quiet -- README.md dist; then
+            echo "The calendar did not change."
+            exit 0
+          fi
+          git config user.name "model-threat-intel collector"
+          git config user.email "collector@users.noreply.github.com"
+          git commit -m "Redraw the calendar for $(date -u +%F)" -m "The calendar and the headline numbers are drawn for the current day, so they change each day even when no record does. The records themselves are unchanged by this commit."
+          git push origin HEAD:dev
+      - name: Keep what an unfinished run wrote
+        id: keep
+        if: >-
+          (failure() || cancelled()) && steps.push.outcome != 'success'
+        timeout-minutes: 3
+        run: >-
+          tools/collect/keep-work.sh "$RUNNER_TEMP/unfinished" origin/dev
+      - name: Upload what an unfinished run wrote
+        if: always() && steps.keep.outputs.kept == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unfinished-calendar
+          path: ${{ runner.temp }}/unfinished
+          if-no-files-found: error
+          retention-days: 90
