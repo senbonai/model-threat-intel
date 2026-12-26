@@ -13893,7 +13893,7 @@
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
-      "severity": "critical",
+      "severity": "high",
       "sources": [
         {
           "primary": true,
