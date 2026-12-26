@@ -12,6 +12,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "critical"
+mitre_techniques = ["AML.T0011.000", "AML.T0010.003"]
 [category.vendors]
 jfrog = ["PICKLE-MALCODE", "PYTORCH-MALCODE"]
 modelscan = ["PickleUnsafeOpScan", "PyTorchUnsafeOpScan", "NumpyUnsafeOpScan"]
@@ -25,6 +26,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "critical"
+mitre_techniques = ["AML.T0011.000", "AML.T0010.003"]
 [category.vendors]
 jfrog = ["PICKLE-GETATTR", "PYTORCH-GETATTR"]
 modelscan = ["builtins.getattr", "operator.attrgetter"]
@@ -38,6 +40,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "high"
+mitre_techniques = ["AML.T0011.000"]
 [category.vendors]
 jfrog = []
 modelscan = ["webbrowser", "httplib", "requests", "aiohttp"]
@@ -51,6 +54,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "high"
+mitre_techniques = []
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -64,6 +68,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "high"
+mitre_techniques = ["AML.T0011.000"]
 [category.vendors]
 jfrog = ["KERAS-LAMBDA", "H5-LAMBDA", "TFLOW-LAMBDA"]
 modelscan = ["H5LambdaDetectScan", "KerasLambdaDetectScan", "SavedModelLambdaDetectScan"]
@@ -77,6 +82,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "high"
+mitre_techniques = ["AML.T0011.000"]
 [category.vendors]
 jfrog = ["KERAS-CUSTOM"]
 modelscan = []
@@ -90,6 +96,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "high"
+mitre_techniques = ["AML.T0011.000"]
 [category.vendors]
 jfrog = ["TFLOW-MALOPS"]
 modelscan = ["SavedModelTensorflowOpScan"]
@@ -103,6 +110,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "high"
+mitre_techniques = []
 [category.vendors]
 jfrog = ["ZIPSLIP"]
 modelscan = []
@@ -117,6 +125,7 @@ kinds = ["malicious-model"]
 automation = "static"
 severity = "critical"
 severity_note = "Critical when the hidden bytes are executable, medium otherwise"
+mitre_techniques = ["AML.T0018.002"]
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -130,6 +139,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "low"
+mitre_techniques = []
 [category.vendors]
 jfrog = ["NOAUTOLOAD-SUSCODE"]
 modelscan = []
@@ -143,6 +153,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "medium"
+mitre_techniques = ["AML.T0029"]
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -156,6 +167,7 @@ layer = "weights"
 kinds = ["malicious-model"]
 automation = "heuristic"
 severity = "high"
+mitre_techniques = ["AML.T0018.001", "AML.T0018.000"]
 [category.vendors]
 jfrog = ["ONNX-BACKDOOR"]
 modelscan = []
@@ -169,6 +181,7 @@ layer = "template"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "critical"
+mitre_techniques = ["AML.T0011.000", "AML.T0058"]
 [category.vendors]
 jfrog = ["GGUF-SSTI"]
 modelscan = []
@@ -182,6 +195,7 @@ layer = "template"
 kinds = ["malicious-model"]
 automation = "heuristic"
 severity = "high"
+mitre_techniques = ["AML.T0058", "AML.T0018.000"]
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -195,6 +209,7 @@ layer = "other"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "high"
+mitre_techniques = ["AML.T0010.001", "AML.T0011.000"]
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -208,6 +223,7 @@ layer = "runner"
 kinds = ["runtime-vulnerability"]
 automation = "intel"
 severity = "high"
+mitre_techniques = ["AML.T0011.000"]
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -221,6 +237,7 @@ layer = "runner"
 kinds = ["runtime-vulnerability"]
 automation = "intel"
 severity = "critical"
+mitre_techniques = ["AML.T0049"]
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -234,6 +251,7 @@ layer = "runner"
 kinds = ["runtime-vulnerability"]
 automation = "intel"
 severity = "critical"
+mitre_techniques = ["AML.T0010.001"]
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -247,6 +265,7 @@ layer = "runner"
 kinds = ["runtime-vulnerability"]
 automation = "intel"
 severity = "high"
+mitre_techniques = []
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -260,6 +279,7 @@ layer = "other"
 kinds = ["supply-chain-incident"]
 automation = "intel"
 severity = "critical"
+mitre_techniques = ["AML.T0010.001", "AML.T0010.003"]
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -273,6 +293,7 @@ layer = "other"
 kinds = ["supply-chain-incident"]
 automation = "heuristic"
 severity = "high"
+mitre_techniques = ["AML.T0011.001", "AML.T0074"]
 [category.vendors]
 jfrog = []
 modelscan = []
@@ -286,6 +307,7 @@ layer = "other"
 kinds = ["supply-chain-incident"]
 automation = "intel"
 severity = "high"
+mitre_techniques = ["AML.T0073"]
 [category.vendors]
 jfrog = []
 modelscan = []

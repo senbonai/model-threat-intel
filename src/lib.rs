@@ -11,6 +11,7 @@ pub mod date;
 pub mod fields;
 pub mod guard;
 pub mod indicators;
+pub mod mitre;
 pub mod record;
 pub mod seed;
 pub mod taxonomy;

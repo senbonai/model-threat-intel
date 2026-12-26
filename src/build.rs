@@ -50,6 +50,7 @@ fn feed(records: &[&Record], taxonomy: &Taxonomy) -> String {
                 "severity": category.severity,
                 "severity_note": category.severity_note,
                 "vendors": category.vendors,
+                "mitre_techniques": category.mitre_techniques,
             }),
         );
     }
@@ -447,6 +448,10 @@ mod tests {
         assert_eq!(feed["licence"], "CC-BY-4.0");
         assert_eq!(feed["issued"], "2026-11-27");
         assert_eq!(feed["records"][0]["id"], "2026-11-20-older");
+        assert_eq!(
+            feed["categories"]["MT-EXEC-DESERIALISE"]["mitre_techniques"][0],
+            "AML.T0011.000"
+        );
         assert_eq!(
             feed["categories"]["MT-EXEC-DESERIALISE"]["vendors"]["jfrog"][0],
             "PICKLE-MALCODE"

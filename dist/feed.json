@@ -7,6 +7,7 @@
       ],
       "layer": "file",
       "meaning": "An archive entry name that escapes the extraction folder",
+      "mitre_techniques": [],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -25,6 +26,9 @@
       ],
       "layer": "file",
       "meaning": "Custom layers, objects or operators that call functions outside the framework",
+      "mitre_techniques": [
+        "AML.T0011.000"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -46,6 +50,9 @@
       ],
       "layer": "file",
       "meaning": "A program or data hidden beyond the format: trailing bytes, overlays, unused regions",
+      "mitre_techniques": [
+        "AML.T0018.002"
+      ],
       "severity": "critical",
       "severity_note": "Critical when the hidden bytes are executable, medium otherwise",
       "vendors": {
@@ -67,6 +74,7 @@
       ],
       "layer": "file",
       "meaning": "A deliberately broken, oddly compressed or scanner disabling stream, built to stop scanners early",
+      "mitre_techniques": [],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -86,6 +94,10 @@
       ],
       "layer": "file",
       "meaning": "Code runs on load through a serialised object (pickle, PyTorch, joblib, NumPy object arrays, dill)",
+      "mitre_techniques": [
+        "AML.T0011.000",
+        "AML.T0010.003"
+      ],
       "severity": "critical",
       "severity_note": "",
       "vendors": {
@@ -117,6 +129,10 @@
       ],
       "layer": "file",
       "meaning": "The same, reached through an indirect call (getattr, attrgetter, methodcaller) so a name list misses it",
+      "mitre_techniques": [
+        "AML.T0011.000",
+        "AML.T0010.003"
+      ],
       "severity": "critical",
       "severity_note": "",
       "vendors": {
@@ -141,6 +157,9 @@
       ],
       "layer": "file",
       "meaning": "A serialised object imports network modules (requests, socket, webbrowser)",
+      "mitre_techniques": [
+        "AML.T0011.000"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -164,6 +183,10 @@
       ],
       "layer": "weights",
       "meaning": "A graph path that changes outputs on a trigger (architectural backdoor)",
+      "mitre_techniques": [
+        "AML.T0018.001",
+        "AML.T0018.000"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -185,6 +208,9 @@
       ],
       "layer": "file",
       "meaning": "Graph ops with file system, process or Python access (ReadFile, WriteFile, PyFunc)",
+      "mitre_techniques": [
+        "AML.T0011.000"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -205,6 +231,9 @@
       ],
       "layer": "file",
       "meaning": "A framework layer that carries code (Keras, H5 and SavedModel Lambda)",
+      "mitre_techniques": [
+        "AML.T0011.000"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -233,6 +262,10 @@
       ],
       "layer": "other",
       "meaning": "Repository code the loader runs (remote code, dataset scripts)",
+      "mitre_techniques": [
+        "AML.T0010.001",
+        "AML.T0011.000"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -249,6 +282,9 @@
       ],
       "layer": "file",
       "meaning": "A file built to exhaust memory or disk on load (expansion, decompression bombs, absurd declared sizes)",
+      "mitre_techniques": [
+        "AML.T0029"
+      ],
       "severity": "medium",
       "severity_note": "",
       "vendors": {
@@ -267,6 +303,9 @@
       ],
       "layer": "runner",
       "meaning": "A runner runs attacker code (template rendering, parsing, API)",
+      "mitre_techniques": [
+        "AML.T0049"
+      ],
       "severity": "critical",
       "severity_note": "",
       "vendors": {
@@ -285,6 +324,7 @@
       ],
       "layer": "runner",
       "meaning": "A runner exposed to the network without a login by default or by a common setting",
+      "mitre_techniques": [],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -303,6 +343,9 @@
       ],
       "layer": "runner",
       "meaning": "A runner reads or leaks memory through a crafted file or request",
+      "mitre_techniques": [
+        "AML.T0011.000"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -321,6 +364,9 @@
       ],
       "layer": "runner",
       "meaning": "A runner's updater or installer trusts what it shouldn't",
+      "mitre_techniques": [
+        "AML.T0010.001"
+      ],
       "severity": "critical",
       "severity_note": "",
       "vendors": {
@@ -339,6 +385,10 @@
       ],
       "layer": "other",
       "meaning": "A genuine package or repo released with malicious content (account or token compromise)",
+      "mitre_techniques": [
+        "AML.T0010.001",
+        "AML.T0010.003"
+      ],
       "severity": "critical",
       "severity_note": "",
       "vendors": {
@@ -358,6 +408,9 @@
       ],
       "layer": "other",
       "meaning": "A deleted account's name taken over and reused",
+      "mitre_techniques": [
+        "AML.T0073"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -376,6 +429,10 @@
       ],
       "layer": "other",
       "meaning": "A look alike name of a real model, org or package",
+      "mitre_techniques": [
+        "AML.T0011.001",
+        "AML.T0074"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {
@@ -394,6 +451,7 @@
       ],
       "layer": "file",
       "meaning": "Code or commands as text in a format that doesn't run code (safetensors metadata, GGUF strings, configs)",
+      "mitre_techniques": [],
       "severity": "low",
       "severity_note": "",
       "vendors": {
@@ -412,6 +470,10 @@
       ],
       "layer": "template",
       "meaning": "A chat template that escapes its sandbox to run code (SSTI)",
+      "mitre_techniques": [
+        "AML.T0011.000",
+        "AML.T0058"
+      ],
       "severity": "critical",
       "severity_note": "",
       "vendors": {
@@ -433,6 +495,10 @@
       ],
       "layer": "template",
       "meaning": "A chat template that injects hidden instructions, triggers or commands without running code",
+      "mitre_techniques": [
+        "AML.T0058",
+        "AML.T0018.000"
+      ],
       "severity": "high",
       "severity_note": "",
       "vendors": {

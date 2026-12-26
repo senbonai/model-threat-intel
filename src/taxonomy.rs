@@ -7,6 +7,7 @@ use std::path::Path;
 use toml::{Table, Value};
 
 use crate::fields;
+use crate::mitre;
 
 pub const LAYERS: [&str; 5] = ["file", "template", "runner", "weights", "other"];
 pub const KINDS: [&str; 3] = [
@@ -28,6 +29,8 @@ pub struct Category {
     pub automation: String,
     pub severity: String,
     pub severity_note: String,
+    /// The MITRE technique ids this category maps to. Empty when no technique fits.
+    pub mitre_techniques: Vec<String>,
     pub vendors: BTreeMap<String, Vec<String>>,
 }
 
@@ -111,6 +114,7 @@ fn parse_category(row: &Table) -> Result<Category, String> {
         }
     }
     let severity_note = fields::optional_string(row, "severity_note")?;
+    let mitre_techniques = parse_mitre_techniques(row, &id)?;
     let vendors = parse_vendors(row, &id)?;
     Ok(Category {
         id,
@@ -120,8 +124,27 @@ fn parse_category(row: &Table) -> Result<Category, String> {
         automation,
         severity,
         severity_note,
+        mitre_techniques,
         vendors,
     })
+}
+
+/// The MITRE ids of a category. The key is required; an empty list says no technique fits.
+fn parse_mitre_techniques(row: &Table, id: &str) -> Result<Vec<String>, String> {
+    if !row.contains_key("mitre_techniques") {
+        return Err(format!(
+            "{id} has no mitre_techniques list; write mitre_techniques = [] when no technique fits"
+        ));
+    }
+    let ids = fields::strings(row, "mitre_techniques")?;
+    for technique in &ids {
+        if !mitre::valid_id(technique) {
+            return Err(format!(
+                "{id} maps to '{technique}', which is not an MITRE technique id"
+            ));
+        }
+    }
+    Ok(ids)
 }
 
 fn one_of(row: &Table, key: &str, allowed: &[&str], id: &str) -> Result<String, String> {
@@ -173,6 +196,7 @@ layer = "file"
 kinds = ["malicious-model"]
 automation = "static"
 severity = "high"
+mitre_techniques = []
 [category.vendors]
 jfrog = ["TEST-1"]
 "#;
@@ -189,6 +213,7 @@ jfrog = ["TEST-1"]
         let c = t.get("MT-TEST-ONE").unwrap();
         assert_eq!(c.vendors["jfrog"], vec!["TEST-1".to_string()]);
         assert_eq!(c.severity_note, "");
+        assert!(c.mitre_techniques.is_empty());
         assert_eq!(t.all().count(), 1);
     }
 
@@ -248,10 +273,40 @@ jfrog = ["TEST-1"]
 
     #[test]
     fn rejects_duplicate_ids_and_a_missing_file() {
-        let doubled = format!("{ONE}\n[[category]]\nid = \"MT-TEST-ONE\"\nmeaning = \"b\"\nlayer = \"file\"\nkinds = [\"malicious-model\"]\nautomation = \"static\"\nseverity = \"low\"\n");
+        let doubled = format!("{ONE}\n[[category]]\nid = \"MT-TEST-ONE\"\nmeaning = \"b\"\nlayer = \"file\"\nkinds = [\"malicious-model\"]\nautomation = \"static\"\nseverity = \"low\"\nmitre_techniques = []\n");
         assert!(Taxonomy::parse(&doubled).unwrap_err().contains("twice"));
         let missing = Path::new("/nonexistent/mti-test/categories.toml");
         assert!(Taxonomy::load(missing).unwrap_err().contains("cannot read"));
+    }
+
+    #[test]
+    fn reads_and_checks_the_mitre_list() {
+        let mapped = with((
+            "mitre_techniques = []",
+            "mitre_techniques = [\"AML.T0011.000\"]",
+        ));
+        assert_eq!(
+            Taxonomy::parse(&mapped)
+                .unwrap()
+                .get("MT-TEST-ONE")
+                .unwrap()
+                .mitre_techniques,
+            vec!["AML.T0011.000".to_string()]
+        );
+        assert!(Taxonomy::parse(&with(("mitre_techniques = []", "")))
+            .unwrap_err()
+            .contains("no mitre_techniques list"));
+        assert!(Taxonomy::parse(&with((
+            "mitre_techniques = []",
+            "mitre_techniques = [\"T1\"]"
+        )))
+        .unwrap_err()
+        .contains("not an MITRE technique id"));
+        assert!(Taxonomy::parse(&with((
+            "mitre_techniques = []",
+            "mitre_techniques = \"AML.T0011.000\""
+        )))
+        .is_err());
     }
 
     #[test]
