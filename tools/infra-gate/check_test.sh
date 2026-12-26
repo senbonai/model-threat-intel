@@ -34,6 +34,17 @@ printf 'mail %s@%s here\n' someone corp.net > d.txt && git add d.txt
 "$GATE" --staged >/dev/null 2>&1; expect "personal address is refused" 1 $?
 git rm -q --cached d.txt && rm d.txt
 
+# GitHub's web-flow committer identity is exempt, as the whole line only. Lookalikes are refused.
+# The addresses are built from parts so that this file holds no personal-looking address.
+printf 'GitHub <%s@%s>\n' noreply github.com > web-ok.txt
+"$GATE" --message web-ok.txt >/dev/null 2>&1; expect "web-flow committer identity is allowed" 0 $?
+printf 'GitHub <%s@%s>\n' noreply github.org > web-other-domain.txt
+"$GATE" --message web-other-domain.txt >/dev/null 2>&1; expect "web-flow lookalike on another domain is refused" 1 $?
+printf 'GitHub <%s@%s>\n' someone github.com > web-other-user.txt
+"$GATE" --message web-other-user.txt >/dev/null 2>&1; expect "personal address at the web domain is refused" 1 $?
+printf 'GitHub <%s@%s> and more\n' noreply github.com > web-extra.txt
+"$GATE" --message web-extra.txt >/dev/null 2>&1; expect "web-flow identity with extra text is refused" 1 $?
+
 printf 'host zqdotted.host ok\n' > e.txt && git add e.txt
 "$GATE" --staged >/dev/null 2>&1; expect "escaped dotted term matches" 1 $?
 git rm -q --cached e.txt && rm e.txt
