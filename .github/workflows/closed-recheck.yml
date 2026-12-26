@@ -1,9 +1,10 @@
 name: closed-recheck
 
 # The daily status checks of the closed Hugging Face repositories (docs/collector.md, "Closed
-# repositories"). The job reads each repository's status, commits the sorted state file and the
-# opened list back to dev, and never runs a scan: a repository found open waits in the opened list
-# for the scanner. It needs the HF_TOKEN secret; the run stops with an error without it.
+# repositories"). The job reads each repository's status, opens one issue per reopened repository,
+# commits the sorted state file and the opened list back to dev, and never runs a scan: a repository
+# found open waits in the opened list for the scanner. It needs the HF_TOKEN secret; the run stops
+# with an error without it.
 
 on:
   schedule:
@@ -23,6 +24,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      issues: write
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
@@ -36,6 +38,12 @@ jobs:
         run: |
           set -eu
           target/release/mti recheck-closed --state state/closed.json --opened state/opened.json
+      - name: Open one issue per reopened repository
+        # Runs before the state is committed, so a failure here leaves the state unchanged and the
+        # next day's run tries again. The script skips any repository that already has its issue.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: tools/closed-recheck/open-issues.sh state/opened.json
       - name: Commit the state back to dev
         run: |
           set -eu

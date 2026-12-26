@@ -88,9 +88,10 @@ and the workflow then fails loudly after the records from the other sources are 
 Some Hugging Face repositories cannot be tested while they stay closed: gated ones, disabled
 ones, and ones that refuse the request with 401. The sandbox audit lists them in its tickets.
 `mti recheck-closed` watches them on a schedule of their own, and a repository that opens is
-handed to a scan step. A daily job in `.github/workflows/closed-recheck.yml` runs it, commits the
-state file and the opened list back to `dev`, and never runs a scan. That job needs the `HF_TOKEN`
-secret. The systemd user units in `deploy/systemd/` are the earlier home of the same run; the
+handed to a scan step. A daily job in `.github/workflows/closed-recheck.yml` runs it, opens one
+issue for each reopened repository, commits the state file and the opened list back to `dev`, and
+never runs a scan. A repository that already has its issue gets no second one. That job needs the
+`HF_TOKEN` secret. The systemd user units in `deploy/systemd/` are the earlier home of the same run; the
 repository does not install them.
 
 ### The state file
