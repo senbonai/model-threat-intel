@@ -89,6 +89,29 @@ pub struct Unit<K> {
 pub enum Outcome {
     Candidate(Box<Candidate>),
     Lead(String),
+    /// The source withdrew an advisory that an existing record may hold.
+    Withdrawal(Withdrawal),
+}
+
+/// A withdrawn advisory. The collector mirrors it into the Corrections of any
+/// existing record that names it; the record is kept, never deleted.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Withdrawal {
+    pub advisory_id: String,
+    pub withdrawn_on: Date,
+    /// The publisher, as the correction names it.
+    pub publisher: &'static str,
+}
+
+/// The words that make a package, advisory or post about an agent, a skill or a
+/// model. One list for every source that reads package names or summaries, so
+/// the rule is the same everywhere.
+pub const AGENT_GATE: [&str; 6] = ["skill", "mcp", "agent", "model", "gguf", "pickle"];
+
+/// Whether a text contains one of the `AGENT_GATE` words, ignoring case.
+pub fn passes_agent_gate(text: &str) -> bool {
+    let lower = text.to_ascii_lowercase();
+    AGENT_GATE.iter().any(|word| lower.contains(word))
 }
 
 impl Outcome {
@@ -141,6 +164,7 @@ pub fn run_source<S: Source>(source: &S, web: &dyn Fetch, since: Date) -> Source
     let mut run = SourceRun::new(source.name());
     let mut found = Vec::new();
     let mut leads = Vec::new();
+    let mut withdrawals = Vec::new();
     let mut seen = 0usize;
     let mut drifted = 0usize;
     let mut first_item_drift: Option<Drift> = None;
@@ -168,6 +192,7 @@ pub fn run_source<S: Source>(source: &S, web: &dyn Fetch, since: Date) -> Source
                 Ok(item) => match source.normalise(&item, since) {
                     Ok(Outcome::Candidate(c)) => found.push(*c),
                     Ok(Outcome::Lead(text)) => leads.push(text),
+                    Ok(Outcome::Withdrawal(w)) => withdrawals.push(w),
                     Err(reason) => run.skips.add(reason),
                 },
                 Err(drift) => {
@@ -196,6 +221,7 @@ pub fn run_source<S: Source>(source: &S, web: &dyn Fetch, since: Date) -> Source
         None => {
             run.found = found;
             run.leads = leads;
+            run.withdrawals = withdrawals;
         }
     }
     run
@@ -388,5 +414,13 @@ mod tests {
         assert_eq!(Probe.pull(&fetch, &get).unwrap(), "{}");
         let status = Canned::new(vec![("https://probe.example/", 500, "boom")]);
         assert!(Probe.pull(&status, &get).unwrap_err().contains("HTTP 500"));
+    }
+
+    #[test]
+    fn the_agent_gate_matches_its_words_in_any_case() {
+        assert!(passes_agent_gate("A Malicious MCP server"));
+        assert!(passes_agent_gate("GGUF loader"));
+        assert!(passes_agent_gate("Skills marketplace"));
+        assert!(!passes_agent_gate("Tidy formatter for CSS"));
     }
 }

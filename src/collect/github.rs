@@ -10,7 +10,9 @@ use super::candidate::{
     Candidate, RUNTIME,
 };
 use super::fetch::Fetch;
-use super::source::{self, run_source, Contract, Drift, Outcome, Unit};
+use super::source::{
+    self, passes_agent_gate, run_source, Contract, Drift, Outcome, Unit, Withdrawal,
+};
 use super::{Skips, SourceRun};
 use crate::date::Date;
 use crate::record::{Affected, Source};
@@ -24,6 +26,8 @@ const API: &str = "https://api.github.com";
 pub enum Scope {
     Repo(&'static str, &'static str),
     Package(&'static str, &'static str),
+    /// Malware advisories for one ecosystem (`npm` or `pip`), filtered to agent, skill, model and MCP names.
+    Malware(&'static str),
 }
 
 /// The projects and packages the collector watches.
@@ -37,6 +41,8 @@ pub const SCOPES: &[Scope] = &[
     Scope::Package("pip", "gguf"),
     Scope::Package("pip", "safetensors"),
     Scope::Package("go", "github.com/ollama/ollama"),
+    Scope::Malware("npm"),
+    Scope::Malware("pip"),
 ];
 
 impl Scope {
@@ -50,6 +56,9 @@ impl Scope {
             Scope::Package(ecosystem, name) => {
                 format!("{API}/advisories?ecosystem={ecosystem}&affects={name}&per_page=100")
             }
+            Scope::Malware(ecosystem) => {
+                format!("{API}/advisories?type=malware&ecosystem={ecosystem}&per_page=100")
+            }
         }
     }
 
@@ -57,6 +66,7 @@ impl Scope {
         match self {
             Scope::Repo(owner, repo) => format!("repository {owner}/{repo}"),
             Scope::Package(ecosystem, name) => format!("{ecosystem} package {name}"),
+            Scope::Malware(ecosystem) => format!("{ecosystem} malware advisories"),
         }
     }
 }
@@ -150,8 +160,58 @@ impl source::Source for GitHub<'_> {
     }
 
     fn normalise(&self, item: &Self::Typed, since: Date) -> Result<Outcome, &'static str> {
-        candidate(&item.1, item.0, since).map(Outcome::candidate)
+        let (scope, advisory) = item;
+        if let Some(withdrawn) = &advisory.withdrawn_at {
+            let withdrawn_on = withdrawn
+                .get(..10)
+                .and_then(|day| Date::parse(day).ok())
+                .ok_or(Skips::NO_DATE)?;
+            return Ok(Outcome::Withdrawal(Withdrawal {
+                advisory_id: advisory.ghsa_id.clone(),
+                withdrawn_on,
+                publisher: "GitHub Security Advisories",
+            }));
+        }
+        match scope {
+            Scope::Malware(ecosystem) => malware_lead(advisory, ecosystem, since),
+            _ => candidate(advisory, *scope, since).map(Outcome::candidate),
+        }
     }
+}
+
+/// A malware advisory about an agent, skill, model or MCP package. A package
+/// that was malicious from the start has no category in the taxonomy yet, so
+/// it is a lead for a person, as scanner releases are, and no record is written.
+fn malware_lead(
+    advisory: &Advisory,
+    ecosystem: &str,
+    since: Date,
+) -> Result<Outcome, &'static str> {
+    let published = advisory
+        .published_at
+        .as_deref()
+        .and_then(|t| Date::parse(t.get(..10)?).ok())
+        .ok_or(Skips::NO_DATE)?;
+    if published < since {
+        return Err(Skips::OLDER);
+    }
+    let packages: Vec<&str> = advisory
+        .vulnerabilities
+        .iter()
+        .flatten()
+        .filter_map(|v| v.package.as_ref().map(|p| p.name.as_str()))
+        .collect();
+    let about_agents =
+        packages.iter().any(|name| passes_agent_gate(name)) || passes_agent_gate(&advisory.summary);
+    if !about_agents {
+        return Err(Skips::NOT_AGENT_RELATED);
+    }
+    Ok(Outcome::Lead(format!(
+        "{ecosystem} malware advisory {} ({published}) names {}, no category yet: {}",
+        advisory.ghsa_id,
+        packages.join(", "),
+        advisory.html_url
+    )))
 }
 
 /// Reads every scope. A failing scope is recorded and the others still run.
@@ -283,6 +343,7 @@ fn scope_name(scope: Scope) -> String {
     match scope {
         Scope::Repo(_, repo) => repo.to_string(),
         Scope::Package(_, name) => name.to_string(),
+        Scope::Malware(ecosystem) => ecosystem.to_string(),
     }
 }
 
@@ -344,6 +405,16 @@ mod tests {
                 "https://api.github.com/advisories?ecosystem=go&affects=github.com/ollama/ollama",
                 200,
                 OLLAMA_GO,
+            ),
+            (
+                "https://api.github.com/advisories?type=malware&ecosystem=npm",
+                200,
+                "[]",
+            ),
+            (
+                "https://api.github.com/advisories?type=malware&ecosystem=pip",
+                200,
+                "[]",
             ),
         ])
     }
@@ -607,5 +678,87 @@ mod tests {
         assert_eq!(quarantine.field, "ghsa_id");
         let sent = &fetch.requests.borrow()[0].1;
         assert!(sent.iter().any(|h| h == "Authorization"));
+    }
+
+    const MALWARE: &str = include_str!("../../tests/fixtures/sources/gh-ghsa-malware.json");
+
+    fn malware_fetch(malware: &str) -> Canned {
+        Canned::new(vec![
+            (
+                "https://api.github.com/advisories?type=malware&ecosystem=npm",
+                200,
+                malware,
+            ),
+            (
+                "https://api.github.com/advisories?type=malware&ecosystem=pip",
+                200,
+                "[]",
+            ),
+            ("https://api.github.com/", 200, "[]"),
+        ])
+    }
+
+    #[test]
+    fn malware_advisories_without_an_agent_word_are_refused_by_the_gate() {
+        let run = collect(&malware_fetch(MALWARE), None, since());
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert!(run.leads.is_empty());
+        assert_eq!(run.skips.counts.get(Skips::NOT_AGENT_RELATED), Some(&2));
+    }
+
+    #[test]
+    fn a_malware_advisory_naming_an_mcp_package_is_a_lead_with_no_category() {
+        let mcp = MALWARE.replace("/taffy-ver", "/mcp-server");
+        let run = collect(&malware_fetch(&mcp), None, since());
+        assert_eq!(run.leads.len(), 1, "{:?}", run.leads);
+        assert!(run.leads[0].starts_with("npm malware advisory GHSA-m72c-vwr4-86vf"));
+        assert!(run.leads[0].contains("/mcp-server") && run.leads[0].contains("no category yet"));
+        assert!(run.found.is_empty());
+    }
+
+    #[test]
+    fn a_malware_advisory_outside_the_window_or_without_a_date_is_refused() {
+        let undated = MALWARE.replacen(
+            "\"published_at\": \"2026-12-25T15:30:25Z\"",
+            "\"published_at\": null",
+            1,
+        );
+        let run = collect(&malware_fetch(&undated), None, since());
+        assert_eq!(run.skips.counts.get(Skips::NO_DATE), Some(&1));
+        let late = collect(
+            &malware_fetch(MALWARE),
+            None,
+            Date::parse("2027-01-01").unwrap(),
+        );
+        assert_eq!(late.skips.counts.get(Skips::OLDER), Some(&2));
+    }
+
+    #[test]
+    fn a_withdrawn_advisory_becomes_a_withdrawal_for_its_records() {
+        let withdrawn = MALWARE.replacen(
+            "\"withdrawn_at\": null",
+            "\"withdrawn_at\": \"2026-12-26T01:00:00Z\"",
+            1,
+        );
+        let run = collect(&malware_fetch(&withdrawn), None, since());
+        assert_eq!(run.withdrawals.len(), 1, "{:?}", run.withdrawals);
+        assert_eq!(run.withdrawals[0].advisory_id, "GHSA-jp4g-3w4m-px43");
+        assert_eq!(run.withdrawals[0].withdrawn_on.to_string(), "2026-12-26");
+        assert_eq!(
+            run.withdrawals[0],
+            Withdrawal {
+                advisory_id: "GHSA-jp4g-3w4m-px43".into(),
+                withdrawn_on: Date::parse("2026-12-26").unwrap(),
+                publisher: "GitHub Security Advisories"
+            }
+        );
+    }
+
+    #[test]
+    fn a_withdrawal_with_an_unreadable_date_is_refused() {
+        let bad = MALWARE.replacen("\"withdrawn_at\": null", "\"withdrawn_at\": \"soon\"", 1);
+        let run = collect(&malware_fetch(&bad), None, since());
+        assert!(run.withdrawals.is_empty());
+        assert_eq!(run.skips.counts.get(Skips::NO_DATE), Some(&1));
     }
 }
