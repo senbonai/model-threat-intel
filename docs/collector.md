@@ -82,3 +82,64 @@ review and never merges one.
 
 A source that fails does not stop the others. The run names each failure in its log and exits 3,
 and the workflow then fails loudly after the records from the other sources are kept.
+
+## Closed repositories
+
+Some Hugging Face repositories cannot be tested while they stay closed: gated ones, disabled
+ones, and ones that refuse the request with 401. The sandbox audit lists them in its tickets.
+`mti recheck-closed` watches them on a schedule of their own, and a repository that opens is
+handed to a scan step. The workflow does not run it. A daily systemd user timer does, from the
+units in `deploy/systemd/`, which are not installed by the repository.
+
+### The state file
+
+The state file has one entry for each closed repository: its id, why it was closed, the day it
+was first found closed, how many checks it has had, the day of the last check, the day of the
+next one, and its status. The file is kept sorted by id and written by an atomic rename, so an
+interrupted run leaves the old file in place. A state file is seeded once from the audit tickets:
+
+    mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD
+
+Seeding refuses to overwrite a state file that already exists.
+
+### The schedule
+
+Each repository keeps its own schedule, counted from the day it was first found closed. It is
+checked weekly for eight weeks, then twice two weeks apart, then once at each gap of three, four,
+five weeks and so on, the gap widening by a week each time. There is no cap. A test checks
+every gap in the sequence.
+
+A check that runs late does not change the schedule. A repository that is overdue is checked on
+the next run, and its next check is still counted from the first closed day.
+
+### The probe
+
+Each run asks about the repositories due on or before the run day, and no others. Each request
+is a HEAD on one known file, `.gitattributes`, made with the token from `HF_TOKEN`. Nothing is
+downloaded. The answer is one of three things:
+
+- A 2xx answer means the repository is open. It leaves the schedule and joins the opened list.
+- 401 or 403 means it is still closed. Its check count goes up and its schedule moves on.
+- Anything else is unknown: a 429, a 5xx, a 404, a network failure or a timeout. Its schedule does
+  not move, and it is retried the next day. A 404 is unknown rather than removed, because the
+  probe file may be missing from a repository that is still there.
+
+The run names every unknown answer in its output. It stops with an error if the token is not set,
+the state file cannot be read, or a file cannot be written.
+
+### The opened list and the hook
+
+With `--opened FILE`, the run writes every repository found open that has not been scanned yet.
+The file starts with the format line `mti-recheck-opened/1`, then the run day, then one object
+for each repository with its id, its reason, its first closed day and the day it was found open.
+
+With `--on-opened PROGRAM`, the run also calls PROGRAM once for each repository still waiting for
+its scan. The repository's id is the first argument, and its JSON object arrives on standard input.
+The program inherits the environment, so it can read `HF_TOKEN` itself. Exit status 0 marks the
+repository scanned, and it leaves the schedule. Any other status, or a run longer than six hours,
+leaves the repository waiting. It is offered to the program again on the next run, and the run
+exits 1 and names the failure in its output.
+
+The scan itself is not part of the repository. Its program on the host downloads the repository
+into the audit sandbox, scans it, records the result, closes the access ticket, and raises a
+review ticket if the scanner missed it.
