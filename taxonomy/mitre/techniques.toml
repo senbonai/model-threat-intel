@@ -5,7 +5,7 @@
 # never by hand: the mapping test fails if a category names an id missing here.
 
 schema = "mitre-techniques/1"
-catalogue_version = "5.6.0"
+catalogue_version = "2026.12"
 commit = "779ecb9dfec0bf7f1642e64d6e68196a326c69c8"
 commit_date = "2026-12-23"
 
@@ -26,20 +26,12 @@ id = "AML.T0000.002"
 name = "Technical Blogs"
 
 [[technique]]
+id = "AML.T0000.003"
+name = "Scan Databases"
+
+[[technique]]
 id = "AML.T0001"
 name = "Search Open AI Vulnerability Analysis"
-
-[[technique]]
-id = "AML.T0003"
-name = "Search Victim-Owned Websites"
-
-[[technique]]
-id = "AML.T0004"
-name = "Search Application Repositories"
-
-[[technique]]
-id = "AML.T0006"
-name = "Active Scanning"
 
 [[technique]]
 id = "AML.T0002"
@@ -54,24 +46,56 @@ id = "AML.T0002.001"
 name = "Models"
 
 [[technique]]
-id = "AML.T0016"
-name = "Obtain Capabilities"
+id = "AML.T0002.002"
+name = "AI Agent Configuration"
 
 [[technique]]
-id = "AML.T0016.000"
-name = "Adversarial AI Attack Implementations"
+id = "AML.T0003"
+name = "Search Victim-Owned Websites"
 
 [[technique]]
-id = "AML.T0016.001"
-name = "Software Tools"
+id = "AML.T0004"
+name = "Search Application Repositories"
 
 [[technique]]
-id = "AML.T0017"
-name = "Develop Capabilities"
+id = "AML.T0005"
+name = "Replicate AI Model Behavior"
 
 [[technique]]
-id = "AML.T0017.000"
-name = "Adversarial AI Attacks"
+id = "AML.T0005.000"
+name = "Replicate Behavior from Gathered AI Artifacts"
+
+[[technique]]
+id = "AML.T0005.001"
+name = "Replicate Behavior from Model Outputs"
+
+[[technique]]
+id = "AML.T0005.002"
+name = "Adapt Existing Model to Replicate Behavior"
+
+[[technique]]
+id = "AML.T0006"
+name = "Active Scanning"
+
+[[technique]]
+id = "AML.T0006.000"
+name = "Enumerate Hosted AI Resources"
+
+[[technique]]
+id = "AML.T0006.001"
+name = "Query Platform Metadata APIs"
+
+[[technique]]
+id = "AML.T0006.002"
+name = "Scan for Exposed AI Infrastructure"
+
+[[technique]]
+id = "AML.T0006.003"
+name = "Probe AI Agent Trigger Channels"
+
+[[technique]]
+id = "AML.T0007"
+name = "Discover AI Artifacts"
 
 [[technique]]
 id = "AML.T0008"
@@ -86,12 +110,24 @@ id = "AML.T0008.001"
 name = "Consumer Hardware"
 
 [[technique]]
-id = "AML.T0019"
-name = "Publish Poisoned Datasets"
+id = "AML.T0008.002"
+name = "Domains"
+
+[[technique]]
+id = "AML.T0008.003"
+name = "Physical Countermeasures"
+
+[[technique]]
+id = "AML.T0008.004"
+name = "Serverless"
+
+[[technique]]
+id = "AML.T0008.005"
+name = "AI Service Proxies"
 
 [[technique]]
 id = "AML.T0010"
-name = "AI Supply Chain Compromise"
+name = "Supply Chain Compromise"
 
 [[technique]]
 id = "AML.T0010.000"
@@ -99,67 +135,23 @@ name = "Hardware"
 
 [[technique]]
 id = "AML.T0010.001"
-name = "AI Software"
+name = "Software"
 
 [[technique]]
 id = "AML.T0010.002"
-name = "Data"
+name = "Data Repository"
 
 [[technique]]
 id = "AML.T0010.003"
-name = "Model"
+name = "Model Repository"
 
 [[technique]]
-id = "AML.T0040"
-name = "AI Model Inference API Access"
+id = "AML.T0010.004"
+name = "Container Registry"
 
 [[technique]]
-id = "AML.T0047"
-name = "AI-Enabled Product or Service"
-
-[[technique]]
-id = "AML.T0041"
-name = "Physical Environment Access"
-
-[[technique]]
-id = "AML.T0044"
-name = "Full AI Model Access"
-
-[[technique]]
-id = "AML.T0013"
-name = "Discover AI Model Ontology"
-
-[[technique]]
-id = "AML.T0014"
-name = "Discover AI Model Family"
-
-[[technique]]
-id = "AML.T0020"
-name = "Poison Training Data"
-
-[[technique]]
-id = "AML.T0021"
-name = "Establish Accounts"
-
-[[technique]]
-id = "AML.T0005"
-name = "Create Proxy AI Model"
-
-[[technique]]
-id = "AML.T0005.000"
-name = "Train Proxy via Gathered AI Artifacts"
-
-[[technique]]
-id = "AML.T0005.001"
-name = "Train Proxy via Replication"
-
-[[technique]]
-id = "AML.T0005.002"
-name = "Use Pre-Trained Model"
-
-[[technique]]
-id = "AML.T0007"
-name = "Discover AI Artifacts"
+id = "AML.T0010.005"
+name = "AI Agent Tool"
 
 [[technique]]
 id = "AML.T0011"
@@ -170,40 +162,108 @@ id = "AML.T0011.000"
 name = "Unsafe AI Artifacts"
 
 [[technique]]
+id = "AML.T0011.001"
+name = "Malicious Package"
+
+[[technique]]
+id = "AML.T0011.002"
+name = "Poisoned AI Agent Tool"
+
+[[technique]]
+id = "AML.T0011.003"
+name = "Malicious Link"
+
+[[technique]]
 id = "AML.T0012"
 name = "Valid Accounts"
+
+[[technique]]
+id = "AML.T0013"
+name = "Discover AI Model Ontology"
+
+[[technique]]
+id = "AML.T0014"
+name = "Discover AI Model Family"
 
 [[technique]]
 id = "AML.T0015"
 name = "Evade AI Model"
 
 [[technique]]
+id = "AML.T0016"
+name = "Obtain Capabilities"
+
+[[technique]]
+id = "AML.T0016.000"
+name = "Adversarial AI Attack Implementations"
+
+[[technique]]
+id = "AML.T0016.001"
+name = "Software Tools"
+
+[[technique]]
+id = "AML.T0016.002"
+name = "Generative AI"
+
+[[technique]]
+id = "AML.T0016.003"
+name = "Exploits"
+
+[[technique]]
+id = "AML.T0016.004"
+name = "Agentic AI"
+
+[[technique]]
+id = "AML.T0017"
+name = "Develop Capabilities"
+
+[[technique]]
+id = "AML.T0017.000"
+name = "Adversarial AI Attacks"
+
+[[technique]]
+id = "AML.T0017.001"
+name = "Autonomous Exploit Development"
+
+[[technique]]
+id = "AML.T0017.002"
+name = "AI Agent Tools"
+
+[[technique]]
+id = "AML.T0017.003"
+name = "Malware"
+
+[[technique]]
+id = "AML.T0017.004"
+name = "Hardware Trojans"
+
+[[technique]]
 id = "AML.T0018"
-name = "Manipulate AI Model"
+name = "Manipulate AI Model Artifact"
 
 [[technique]]
 id = "AML.T0018.000"
-name = "Poison AI Model"
+name = "Modify AI Model Weights"
 
 [[technique]]
 id = "AML.T0018.001"
 name = "Modify AI Model Architecture"
 
 [[technique]]
+id = "AML.T0018.003"
+name = "Modify AI Model Input/Output Processing"
+
+[[technique]]
+id = "AML.T0020"
+name = "Training Data Poisoning"
+
+[[technique]]
+id = "AML.T0021"
+name = "Establish Accounts"
+
+[[technique]]
 id = "AML.T0024"
 name = "Exfiltration via AI Inference API"
-
-[[technique]]
-id = "AML.T0024.000"
-name = "Infer Training Data Membership"
-
-[[technique]]
-id = "AML.T0024.001"
-name = "Invert AI Model"
-
-[[technique]]
-id = "AML.T0024.002"
-name = "Extract AI Model"
 
 [[technique]]
 id = "AML.T0025"
@@ -214,16 +274,24 @@ id = "AML.T0029"
 name = "Denial of AI Service"
 
 [[technique]]
-id = "AML.T0046"
-name = "Spamming AI System with Chaff Data"
-
-[[technique]]
 id = "AML.T0031"
 name = "Erode AI Model Integrity"
 
 [[technique]]
 id = "AML.T0034"
 name = "Cost Harvesting"
+
+[[technique]]
+id = "AML.T0034.000"
+name = "Excessive Queries"
+
+[[technique]]
+id = "AML.T0034.001"
+name = "Resource-Intensive Queries"
+
+[[technique]]
+id = "AML.T0034.002"
+name = "Agentic Resource Consumption"
 
 [[technique]]
 id = "AML.T0035"
@@ -238,6 +306,14 @@ id = "AML.T0037"
 name = "Data from Local System"
 
 [[technique]]
+id = "AML.T0040"
+name = "AI Model Inference API Access"
+
+[[technique]]
+id = "AML.T0041"
+name = "Physical Environment Access"
+
+[[technique]]
 id = "AML.T0042"
 name = "Verify Attack"
 
@@ -247,23 +323,35 @@ name = "Craft Adversarial Data"
 
 [[technique]]
 id = "AML.T0043.000"
-name = "White-Box Optimization"
+name = "Gradient-Based Optimization"
 
 [[technique]]
 id = "AML.T0043.001"
-name = "Black-Box Optimization"
+name = "Query-Based Optimization"
 
 [[technique]]
 id = "AML.T0043.002"
-name = "Black-Box Transfer"
+name = "Transfer-Based Crafting"
 
 [[technique]]
 id = "AML.T0043.003"
-name = "Manual Modification"
+name = "Heuristic-Based Modification"
 
 [[technique]]
 id = "AML.T0043.004"
-name = "Insert Backdoor Trigger"
+name = "Craft Backdoor-Trigger Inputs"
+
+[[technique]]
+id = "AML.T0044"
+name = "Full AI Model Access"
+
+[[technique]]
+id = "AML.T0046"
+name = "Spamming AI System with Chaff Data"
+
+[[technique]]
+id = "AML.T0047"
+name = "AI-Enabled Product or Service"
 
 [[technique]]
 id = "AML.T0048"
@@ -318,6 +406,10 @@ id = "AML.T0052.000"
 name = "Spearphishing via Social Engineering LLM"
 
 [[technique]]
+id = "AML.T0052.001"
+name = "Deepfake-Assisted Phishing"
+
+[[technique]]
 id = "AML.T0053"
 name = "AI Agent Tool Invocation"
 
@@ -326,28 +418,20 @@ id = "AML.T0054"
 name = "LLM Jailbreak"
 
 [[technique]]
+id = "AML.T0054.000"
+name = "Prompting"
+
+[[technique]]
+id = "AML.T0054.001"
+name = "Model Modification"
+
+[[technique]]
 id = "AML.T0055"
 name = "Unsecured Credentials"
 
 [[technique]]
-id = "AML.T0056"
-name = "Extract LLM System Prompt"
-
-[[technique]]
-id = "AML.T0057"
-name = "LLM Data Leakage"
-
-[[technique]]
-id = "AML.T0058"
-name = "Publish Poisoned Models"
-
-[[technique]]
 id = "AML.T0059"
 name = "Erode Dataset Integrity"
-
-[[technique]]
-id = "AML.T0011.001"
-name = "Malicious Package"
 
 [[technique]]
 id = "AML.T0060"
@@ -362,20 +446,8 @@ id = "AML.T0062"
 name = "Discover LLM Hallucinations"
 
 [[technique]]
-id = "AML.T0008.002"
-name = "Domains"
-
-[[technique]]
-id = "AML.T0008.003"
-name = "Physical Countermeasures"
-
-[[technique]]
 id = "AML.T0063"
 name = "Discover AI Model Outputs"
-
-[[technique]]
-id = "AML.T0016.002"
-name = "Generative AI"
 
 [[technique]]
 id = "AML.T0064"
@@ -391,7 +463,23 @@ name = "Retrieval Content Crafting"
 
 [[technique]]
 id = "AML.T0067"
-name = "LLM Trusted Output Components Manipulation"
+name = "LLM Response Components Manipulation"
+
+[[technique]]
+id = "AML.T0067.000"
+name = "Source Attribution"
+
+[[technique]]
+id = "AML.T0067.001"
+name = "Links"
+
+[[technique]]
+id = "AML.T0067.002"
+name = "Action Reporting"
+
+[[technique]]
+id = "AML.T0067.003"
+name = "Recommended Actions"
 
 [[technique]]
 id = "AML.T0068"
@@ -422,20 +510,8 @@ id = "AML.T0071"
 name = "False RAG Entry Injection"
 
 [[technique]]
-id = "AML.T0067.000"
-name = "Citations"
-
-[[technique]]
-id = "AML.T0018.002"
-name = "Embed Malware"
-
-[[technique]]
-id = "AML.T0010.004"
-name = "Container Registry"
-
-[[technique]]
 id = "AML.T0072"
-name = "Reverse Shell"
+name = "Cyber Communication Channel"
 
 [[technique]]
 id = "AML.T0073"
@@ -447,19 +523,15 @@ name = "Masquerading"
 
 [[technique]]
 id = "AML.T0075"
-name = "Cloud Service Discovery"
+name = "Enterprise Resource Discovery"
 
 [[technique]]
 id = "AML.T0076"
-name = "Corrupt AI Model"
+name = "Corrupt AI Model Files to Impair Scanning"
 
 [[technique]]
 id = "AML.T0077"
 name = "LLM Response Rendering"
-
-[[technique]]
-id = "AML.T0008.004"
-name = "Serverless"
 
 [[technique]]
 id = "AML.T0078"
@@ -510,6 +582,10 @@ id = "AML.T0084.002"
 name = "Activation Triggers"
 
 [[technique]]
+id = "AML.T0084.003"
+name = "Call Chains"
+
+[[technique]]
 id = "AML.T0085"
 name = "Data from AI Services"
 
@@ -520,6 +596,14 @@ name = "RAG Databases"
 [[technique]]
 id = "AML.T0085.001"
 name = "AI Agent Tools"
+
+[[technique]]
+id = "AML.T0085.002"
+name = "Conversation Context and Memory"
+
+[[technique]]
+id = "AML.T0085.003"
+name = "System Instructions"
 
 [[technique]]
 id = "AML.T0086"
@@ -535,7 +619,7 @@ name = "Generate Deepfakes"
 
 [[technique]]
 id = "AML.T0089"
-name = "Process Discovery"
+name = "Enterprise Environment Discovery"
 
 [[technique]]
 id = "AML.T0090"
@@ -546,12 +630,16 @@ id = "AML.T0091"
 name = "Use Alternate Authentication Material"
 
 [[technique]]
-id = "AML.T0092"
-name = "Manipulate User LLM Chat History"
-
-[[technique]]
 id = "AML.T0091.000"
 name = "Application Access Token"
+
+[[technique]]
+id = "AML.T0091.001"
+name = "Web Session Cookie"
+
+[[technique]]
+id = "AML.T0092"
+name = "Manipulate User LLM Chat History"
 
 [[technique]]
 id = "AML.T0093"
@@ -562,12 +650,12 @@ id = "AML.T0094"
 name = "Delay Execution of LLM Instructions"
 
 [[technique]]
-id = "AML.T0051.002"
-name = "Triggered"
-
-[[technique]]
 id = "AML.T0095"
 name = "Search Open Websites/Domains"
+
+[[technique]]
+id = "AML.T0095.000"
+name = "Code Repositories"
 
 [[technique]]
 id = "AML.T0096"
@@ -602,18 +690,6 @@ id = "AML.T0103"
 name = "Deploy AI Agent"
 
 [[technique]]
-id = "AML.T0104"
-name = "Publish Poisoned AI Agent Tool"
-
-[[technique]]
-id = "AML.T0011.002"
-name = "Poisoned AI Agent Tool"
-
-[[technique]]
-id = "AML.T0011.003"
-name = "Malicious Link"
-
-[[technique]]
 id = "AML.T0105"
 name = "Escape to Host"
 
@@ -623,7 +699,7 @@ name = "Exploitation for Credential Access"
 
 [[technique]]
 id = "AML.T0107"
-name = "Exploitation for Defense Evasion"
+name = "Exploitation for Stealth"
 
 [[technique]]
 id = "AML.T0108"
@@ -638,24 +714,16 @@ id = "AML.T0110"
 name = "AI Agent Tool Poisoning"
 
 [[technique]]
-id = "AML.T0010.005"
-name = "AI Agent Tool"
+id = "AML.T0110.000"
+name = "Definition and Instructions"
 
 [[technique]]
-id = "AML.T0034.000"
-name = "Excessive Queries"
+id = "AML.T0110.001"
+name = "Implementation"
 
 [[technique]]
-id = "AML.T0034.001"
-name = "Resource-Intensive Queries"
-
-[[technique]]
-id = "AML.T0034.002"
-name = "Agentic Resource Consumption"
-
-[[technique]]
-id = "AML.T0084.003"
-name = "Call Chains"
+id = "AML.T0110.002"
+name = "Runtime Response"
 
 [[technique]]
 id = "AML.T0111"
@@ -666,10 +734,6 @@ id = "AML.T0112"
 name = "Machine Compromise"
 
 [[technique]]
-id = "AML.T0008.005"
-name = "AI Service Proxies"
-
-[[technique]]
 id = "AML.T0112.000"
 name = "Local AI Agent"
 
@@ -678,14 +742,229 @@ id = "AML.T0112.001"
 name = "AI Artifacts"
 
 [[technique]]
-id = "AML.T0052.001"
-name = "Deepfake-Assisted Phishing"
+id = "AML.T0113"
+name = "Steal Web Session Cookie"
 
 [[technique]]
-id = "AML.T0002.002"
-name = "AI Agent Configuration"
+id = "AML.T0114"
+name = "AI Service Web Interface"
 
 [[technique]]
-id = "AML.T0095.000"
-name = "Code Repositories"
+id = "AML.T0115"
+name = "Publish Poisoned AI Artifacts"
 
+[[technique]]
+id = "AML.T0115.000"
+name = "Datasets"
+
+[[technique]]
+id = "AML.T0115.001"
+name = "Models"
+
+[[technique]]
+id = "AML.T0115.002"
+name = "AI Agent Tools"
+
+[[technique]]
+id = "AML.T0116"
+name = "Autonomous Reconnaissance"
+
+[[technique]]
+id = "AML.T0117"
+name = "Autonomous Attack-Path Adaptation"
+
+[[technique]]
+id = "AML.T0118"
+name = "Autonomous AI Agent Communication"
+
+[[technique]]
+id = "AML.T0118.000"
+name = "Communication via Shared Artifacts"
+
+[[technique]]
+id = "AML.T0118.001"
+name = "Direct Agent Communication"
+
+[[technique]]
+id = "AML.T0119"
+name = "Exploit Automated Artifact Processing Pipeline"
+
+[[technique]]
+id = "AML.T0120"
+name = "AI Artifact Repository"
+
+[[technique]]
+id = "AML.T0121"
+name = "AI Agent Environment Reconstruction"
+
+[[technique]]
+id = "AML.T0122"
+name = "Exploitation of Remote Services"
+
+[[technique]]
+id = "AML.T0123"
+name = "Obfuscated Files or Information"
+
+[[technique]]
+id = "AML.T0124"
+name = "Autonomous Attack Orchestration"
+
+[[technique]]
+id = "AML.T0125"
+name = "Create Account"
+
+[[technique]]
+id = "AML.T0126"
+name = "Automated Collection"
+
+[[technique]]
+id = "AML.T0127"
+name = "Data Staged"
+
+[[technique]]
+id = "AML.T0128"
+name = "Compromise Infrastructure"
+
+[[technique]]
+id = "AML.T0129"
+name = "Triggers in Multimodal Inputs"
+
+[[technique]]
+id = "AML.T0130"
+name = "AI Agent Response Biasing"
+
+[[technique]]
+id = "AML.T0131"
+name = "Crafted AI Assistant Links"
+
+[[technique]]
+id = "AML.T0132"
+name = "Misconfigured or Publicly Exposed AI Services"
+
+[[technique]]
+id = "AML.T0133"
+name = "Discover AI Agent Runtime Capabilities"
+
+[[technique]]
+id = "AML.T0134"
+name = "AI Targeted Cloaking"
+
+[[technique]]
+id = "AML.T0135"
+name = "Outputs from AI Models"
+
+[[technique]]
+id = "AML.T0136"
+name = "Exfiltration via AI User Interface"
+
+[[technique]]
+id = "AML.T0137"
+name = "Training Data Information from AI Models"
+
+[[technique]]
+id = "AML.T0137.000"
+name = "Infer Membership"
+
+[[technique]]
+id = "AML.T0137.001"
+name = "Infer Properties"
+
+[[technique]]
+id = "AML.T0137.002"
+name = "Invert AI Model"
+
+[[technique]]
+id = "AML.T0137.003"
+name = "Extract Memorized Data"
+
+[[technique]]
+id = "AML.T0138"
+name = "Indicator Removal"
+
+[[technique]]
+id = "AML.T0139"
+name = "Compromise Accounts"
+
+[[technique]]
+id = "AML.T0140"
+name = "Centralized AI Service Request Routing"
+
+[[technique]]
+id = "AML.T0141"
+name = "AI Service Request Metadata Sanitization"
+
+[[technique]]
+id = "AML.T0142"
+name = "Event Triggered Execution"
+
+[[technique]]
+id = "AML.T0143"
+name = "LLM Prompt Propagation"
+
+[[technique]]
+id = "AML.T0144"
+name = "Recover AI Model Internals"
+
+[[technique]]
+id = "AML.T0145"
+name = "Poison AI Agent Learning Environment"
+
+[[technique]]
+id = "AML.T0146"
+name = "Transform AI Model for Attack Development"
+
+[[technique]]
+id = "AML.T0147"
+name = "Poison AI Model"
+
+[[technique]]
+id = "AML.T0147.000"
+name = "Training on Poisoned Data"
+
+[[technique]]
+id = "AML.T0147.001"
+name = "Training Process Tampering"
+
+[[technique]]
+id = "AML.T0147.002"
+name = "Model Update Poisoning"
+
+[[technique]]
+id = "AML.T0148"
+name = "Embed Malicious Code in AI Artifacts"
+
+[[technique]]
+id = "AML.T0149"
+name = "Manipulate AI Model at Runtime"
+
+[[technique]]
+id = "AML.T0150"
+name = "Analyze AI Side Channels"
+
+[[technique]]
+id = "AML.T0151"
+name = "Induce Hardware Faults"
+
+[[technique]]
+id = "AML.T0152"
+name = "Activate Hardware Trojan"
+
+[[technique]]
+id = "AML.T0153"
+name = "Collect Data from Accelerator Memory"
+
+[[technique]]
+id = "AML.T0154"
+name = "Tamper with AI Agent Monitoring"
+
+[[technique]]
+id = "AML.T0155"
+name = "Exploitation for Defense Impairment"
+
+[[technique]]
+id = "AML.T0156"
+name = "AI-Driven UI Automation"
+
+[[technique]]
+id = "AML.T0157"
+name = "AI Agent Activation"

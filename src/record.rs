@@ -311,11 +311,11 @@ pub(crate) mod tests {
             )
             .replace(
                 "primary = true\n+++",
-                "primary = true\n\n[indicators.account]\nuploader = \"someone\"\n+++",
+                "primary = true\n\n[indicators.network]\ndomain = [\"evil[.]example\"]\n+++",
             );
         let r = parse(&text).unwrap();
         assert_eq!(r.schema_version, 2);
-        assert_eq!(r.indicators.unwrap().account.uploader, "someone");
+        assert_eq!(r.indicators.unwrap().network.domain, ["evil[.]example"]);
         assert_eq!(parse(GOOD).unwrap().schema_version, 1);
         assert!(parse(GOOD).unwrap().indicators.is_none());
     }

@@ -1,25 +1,22 @@
 //! The optional `[indicators]` table of a record: network indicators (always
-//! defanged), file and template hashes, and the uploading account.
+//! defanged) and the file sha256 of the threat.
 //!
-//! Indicators are identifiers only. The table has a fixed set of groups and
-//! fields, so a payload, code or a command has no field to sit in: any other
-//! key is refused by name. `parse` reads the types, `check` applies the rules.
+//! Only the public identifiers belong here. Fuzzy hashes, fingerprints, template
+//! hashes and the uploading account are held in the intel site's account tier,
+//! not in this archive, so the table refuses them by name. The table has a fixed
+//! set of groups and fields, so a payload, code or a command has no field to sit
+//! in. `parse` reads the types, `check` applies the rules.
 
 use std::net::Ipv4Addr;
 
 use toml::{Table, Value};
 
-use crate::date::Date;
 use crate::fields;
 
-const GROUPS: [&str; 4] = ["network", "file", "template", "account"];
+const GROUPS: [&str; 2] = ["network", "file"];
 const NETWORK: [&str; 4] = ["ip", "domain", "url", "port"];
-const FILE: [&str; 3] = ["sha256", "tlsh", "pickle_fingerprint"];
-const TEMPLATE: [&str; 2] = ["sha256", "constructs"];
-const ACCOUNT: [&str; 2] = ["uploader", "created"];
+const FILE: [&str; 1] = ["sha256"];
 const MAX_URL: usize = 2048;
-const MAX_CONSTRUCT: usize = 40;
-const MAX_UPLOADER: usize = 64;
 
 /// Network indicators. Every text value is written defanged.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -30,27 +27,10 @@ pub struct Network {
     pub port: Vec<i64>,
 }
 
-/// File hashes. `pickle_fingerprint` is a stable digest of an instruction
-/// sequence, stored as its digest only.
+/// File hashes: the sha256 of the file a threat is carried in.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct FileHashes {
     pub sha256: Vec<String>,
-    pub tlsh: Vec<String>,
-    pub pickle_fingerprint: Vec<String>,
-}
-
-/// The chat template: its hash, and the names of suspicious constructs in it.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Template {
-    pub sha256: String,
-    pub constructs: Vec<String>,
-}
-
-/// The uploading account and when it was created.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Account {
-    pub uploader: String,
-    pub created: Option<Date>,
 }
 
 /// The whole `[indicators]` table. Every group and field is optional.
@@ -58,8 +38,6 @@ pub struct Account {
 pub struct Indicators {
     pub network: Network,
     pub file: FileHashes,
-    pub template: Template,
-    pub account: Account,
 }
 
 /// Reads the `[indicators]` table. Unknown groups and fields are refused by name.
@@ -78,34 +56,9 @@ pub fn parse(table: &Table) -> Result<Indicators, String> {
         None => FileHashes::default(),
         Some(t) => FileHashes {
             sha256: fields::strings(t, "sha256")?,
-            tlsh: fields::strings(t, "tlsh")?,
-            pickle_fingerprint: fields::strings(t, "pickle_fingerprint")?,
         },
     };
-    let template = match group(table, "template", &TEMPLATE)? {
-        None => Template::default(),
-        Some(t) => Template {
-            sha256: fields::optional_string(t, "sha256")?,
-            constructs: fields::strings(t, "constructs")?,
-        },
-    };
-    let account = match group(table, "account", &ACCOUNT)? {
-        None => Account::default(),
-        Some(t) => Account {
-            uploader: fields::optional_string(t, "uploader")?,
-            created: if t.contains_key("created") {
-                Some(fields::date(t, "created")?)
-            } else {
-                None
-            },
-        },
-    };
-    Ok(Indicators {
-        network,
-        file,
-        template,
-        account,
-    })
+    Ok(Indicators { network, file })
 }
 
 fn known(table: &Table, name: &str, allowed: &[&str]) -> Result<(), String> {
@@ -143,9 +96,8 @@ fn integers(table: &Table, key: &str) -> Result<Vec<i64>, String> {
     }
 }
 
-/// Applies every indicator rule. `record_date` is the record's own date: an
-/// account cannot have been created after the event it is linked to.
-pub fn check(indicators: &Indicators, record_date: Date, out: &mut Vec<String>) {
+/// Applies every indicator rule.
+pub fn check(indicators: &Indicators, out: &mut Vec<String>) {
     let net = &indicators.network;
     each(out, "network.ip", &net.ip, ip);
     each(out, "network.domain", &net.domain, domain);
@@ -157,35 +109,7 @@ pub fn check(indicators: &Indicators, record_date: Date, out: &mut Vec<String>) 
             ));
         }
     }
-    let file = &indicators.file;
-    each(out, "file.sha256", &file.sha256, |v| hex(v, 64));
-    each(out, "file.tlsh", &file.tlsh, tlsh);
-    each(
-        out,
-        "file.pickle_fingerprint",
-        &file.pickle_fingerprint,
-        pickle_fingerprint,
-    );
-    let template = &indicators.template;
-    if !template.sha256.is_empty() {
-        if let Err(reason) = hex(&template.sha256, 64) {
-            out.push(format!("indicators.template.sha256 {reason}"));
-        }
-    }
-    each(out, "template.constructs", &template.constructs, construct);
-    let account = &indicators.account;
-    if !account.uploader.is_empty() {
-        if let Err(reason) = uploader(&account.uploader) {
-            out.push(format!("indicators.account.uploader {reason}"));
-        }
-    }
-    if let Some(created) = account.created {
-        if created > record_date {
-            out.push(format!(
-                "indicators.account.created {created} is after the record date {record_date}"
-            ));
-        }
-    }
+    each(out, "file.sha256", &indicators.file.sha256, |v| hex(v, 64));
 }
 
 fn each<F>(out: &mut Vec<String>, field: &str, values: &[String], rule: F)
@@ -234,24 +158,6 @@ fn valid_label(label: &str) -> bool {
         && label
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || b == b'-')
-}
-
-/// A pickle fingerprint in one of the two forms the app produces: v1 is a bare
-/// 64 character lowercase sha256 digest, and v2 is the same digest after `v2:`.
-/// The two stay distinct, and anything else is refused.
-fn pickle_fingerprint(value: &str) -> Result<(), String> {
-    let digest = value.strip_prefix("v2:").unwrap_or(value);
-    let ok = digest.len() == 64
-        && digest
-            .bytes()
-            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b));
-    if ok {
-        Ok(())
-    } else {
-        Err(format!(
-            "'{value}' must be 64 lowercase hex digits (v1), or v2: followed by 64 lowercase hex digits (v2)"
-        ))
-    }
 }
 
 /// A web address keeps its scheme, host, port and path. A user name, password,
@@ -306,51 +212,11 @@ fn url(value: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn tlsh(value: &str) -> Result<(), String> {
-    let body = value.strip_prefix("T1").unwrap_or(value);
-    if body.len() == 70 && body.bytes().all(|b| b.is_ascii_hexdigit()) {
-        Ok(())
-    } else {
-        Err(format!(
-            "'{value}' must be a TLSH hash: 70 hex digits, optionally after T1"
-        ))
-    }
-}
-
 pub(crate) fn hex(value: &str, len: usize) -> Result<(), String> {
     if value.len() == len && value.bytes().all(|b| b.is_ascii_hexdigit()) {
         Ok(())
     } else {
         Err(format!("'{value}' must be {len} hex digits"))
-    }
-}
-
-fn construct(value: &str) -> Result<(), String> {
-    let ok = !value.is_empty()
-        && value.len() <= MAX_CONSTRUCT
-        && value
-            .bytes()
-            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_' || b == b'-');
-    if ok {
-        Ok(())
-    } else {
-        Err(format!(
-            "'{value}' must be a construct name of 1 to {MAX_CONSTRUCT} lowercase letters, digits, hyphens or underscores"
-        ))
-    }
-}
-
-fn uploader(value: &str) -> Result<(), String> {
-    let ok = value.len() <= MAX_UPLOADER
-        && value
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'_' || b == b'-');
-    if ok {
-        Ok(())
-    } else {
-        Err(format!(
-            "'{value}' must be an account name of up to {MAX_UPLOADER} letters, digits, dots, hyphens or underscores"
-        ))
     }
 }
 
@@ -362,15 +228,11 @@ mod tests {
         text.parse().unwrap()
     }
 
-    fn day() -> Date {
-        Date::parse("2026-11-27").unwrap()
-    }
-
     /// The reasons `check` gives for an `[indicators]` body.
     fn reasons(body: &str) -> Vec<String> {
         let parsed = parse(&table(body)).unwrap();
         let mut out = Vec::new();
-        check(&parsed, day(), &mut out);
+        check(&parsed, &mut out);
         out
     }
 
@@ -379,11 +241,6 @@ mod tests {
     }
 
     const HASH: &str = "0000000000000000000000000000000000000000000000000000000000000000";
-
-    /// A 70 digit TLSH body, built rather than typed so its length is exact.
-    fn tlsh_body() -> String {
-        "0".repeat(70)
-    }
 
     #[test]
     fn an_empty_table_is_clean() {
@@ -394,17 +251,14 @@ mod tests {
 
     #[test]
     fn a_full_defanged_table_is_clean() {
-        let tlsh = tlsh_body();
         let body = format!(
             "[network]\nip = [\"203.0.113[.]7\"]\ndomain = [\"evil[.]example\"]\nurl = [\"hxxp://evil[.]example/a\", \"hxxps://203.0.113[.]7/b\"]\nport = [443, 65535]\n\
-             [file]\nsha256 = [\"{HASH}\"]\ntlsh = [\"{tlsh}\", \"T1{tlsh}\"]\npickle_fingerprint = [\"{HASH}\"]\n\
-             [template]\nsha256 = \"{HASH}\"\nconstructs = [\"hidden-directive\", \"tool_call\"]\n\
-             [account]\nuploader = \"example.user-1\"\ncreated = 2026-01-02\n"
+             [file]\nsha256 = [\"{HASH}\"]\n"
         );
         assert!(reasons(&body).is_empty(), "{:?}", reasons(&body));
         let parsed = parse(&table(&body)).unwrap();
         assert_eq!(parsed.network.port, vec![443, 65535]);
-        assert_eq!(parsed.account.created.unwrap().to_string(), "2026-01-02");
+        assert_eq!(parsed.file.sha256, vec![HASH.to_string()]);
     }
 
     #[test]
@@ -506,39 +360,6 @@ mod tests {
     }
 
     #[test]
-    fn a_pickle_fingerprint_is_v1_or_v2_and_nothing_else() {
-        let v1 = HASH.to_string();
-        let v2 = format!("v2:{HASH}");
-        assert!(reasons(&format!(
-            "[file]\npickle_fingerprint = [\"{v1}\", \"{v2}\"]\n"
-        ))
-        .is_empty());
-        let upper = "A".repeat(64);
-        assert!(has(
-            &reasons(&format!("[file]\npickle_fingerprint = [\"{upper}\"]\n")),
-            "(v1)"
-        ));
-        assert!(has(
-            &reasons(&format!("[file]\npickle_fingerprint = [\"v1:{HASH}\"]\n")),
-            "(v1)"
-        ));
-        assert!(has(
-            &reasons(&format!(
-                "[file]\npickle_fingerprint = [\"v2:{}\"]\n",
-                "0".repeat(63)
-            )),
-            "(v2)"
-        ));
-        assert!(has(
-            &reasons(&format!(
-                "[file]\npickle_fingerprint = [\"v2:{}\"]\n",
-                "g".repeat(64)
-            )),
-            "(v2)"
-        ));
-    }
-
-    #[test]
     fn a_port_must_be_in_range() {
         assert!(has(
             &reasons("[network]\nport = [0]\n"),
@@ -561,75 +382,21 @@ mod tests {
             &reasons(&format!("[file]\nsha256 = [\"{not_hex}\"]\n")),
             "must be 64 hex digits"
         ));
-        assert!(has(
-            &reasons(&format!("[file]\npickle_fingerprint = [\"{HASH}0\"]\n")),
-            "(v1)"
-        ));
     }
 
     #[test]
-    fn a_tlsh_hash_is_checked_for_length_and_hex() {
-        let tlsh = tlsh_body();
-        assert!(reasons(&format!("[file]\ntlsh = [\"{tlsh}\"]\n")).is_empty());
-        assert!(has(
-            &reasons("[file]\ntlsh = [\"abc\"]\n"),
-            "must be a TLSH hash"
-        ));
-        let not_hex = format!("T1{}", "z".repeat(70));
-        assert!(has(
-            &reasons(&format!("[file]\ntlsh = [\"{not_hex}\"]\n")),
-            "must be a TLSH hash"
-        ));
-    }
-
-    #[test]
-    fn the_template_hash_is_optional_but_checked_when_given() {
-        assert!(reasons(&format!("[template]\nsha256 = \"{HASH}\"\n")).is_empty());
-        assert!(has(
-            &reasons("[template]\nsha256 = \"short\"\n"),
-            "must be 64 hex digits"
-        ));
-    }
-
-    #[test]
-    fn construct_names_are_short_identifiers() {
-        assert!(reasons("[template]\nconstructs = [\"hidden-directive\"]\n").is_empty());
-        assert!(has(
-            &reasons("[template]\nconstructs = [\"Has Caps\"]\n"),
-            "must be a construct name"
-        ));
-        assert!(has(
-            &reasons("[template]\nconstructs = [\"\"]\n"),
-            "must be a construct name"
-        ));
-        let long = "a".repeat(MAX_CONSTRUCT + 1);
-        assert!(has(
-            &reasons(&format!("[template]\nconstructs = [\"{long}\"]\n")),
-            "must be a construct name"
-        ));
-    }
-
-    #[test]
-    fn an_uploader_name_has_a_safe_shape() {
-        assert!(reasons("[account]\nuploader = \"some.user_1-x\"\n").is_empty());
-        assert!(has(
-            &reasons("[account]\nuploader = \"no spaces\"\n"),
-            "must be an account name"
-        ));
-        let long = "a".repeat(MAX_UPLOADER + 1);
-        assert!(has(
-            &reasons(&format!("[account]\nuploader = \"{long}\"\n")),
-            "must be an account name"
-        ));
-    }
-
-    #[test]
-    fn an_account_cannot_be_created_after_the_record() {
-        assert!(reasons("[account]\ncreated = 2026-11-27\n").is_empty());
-        assert!(has(
-            &reasons("[account]\ncreated = 2026-12-01\n"),
-            "is after the record date"
-        ));
+    fn the_private_fields_are_refused_by_name() {
+        // Fuzzy hashes, fingerprints, template hashes and accounts live in the
+        // intel site's account tier, so the public table has no field for them.
+        let tlsh = parse(&table("[file]\ntlsh = [\"T1\"]\n")).unwrap_err();
+        assert!(tlsh.contains("'tlsh'"));
+        assert!(tlsh.contains("not allowed"));
+        let fingerprint = parse(&table("[file]\npickle_fingerprint = [\"x\"]\n")).unwrap_err();
+        assert!(fingerprint.contains("'pickle_fingerprint'"));
+        let template = parse(&table("[template]\nsha256 = \"x\"\n")).unwrap_err();
+        assert!(template.contains("'template'"));
+        let account = parse(&table("[account]\nuploader = \"x\"\n")).unwrap_err();
+        assert!(account.contains("'account'"));
     }
 
     #[test]
@@ -641,10 +408,6 @@ mod tests {
         assert!(typo.contains("'ipp'"));
         let extra_file = parse(&table("[file]\ncode = \"x\"\n")).unwrap_err();
         assert!(extra_file.contains("'code'"));
-        let extra_account = parse(&table("[account]\nemail = \"x\"\n")).unwrap_err();
-        assert!(extra_account.contains("'email'"));
-        let extra_template = parse(&table("[template]\nbody = \"x\"\n")).unwrap_err();
-        assert!(extra_template.contains("'body'"));
     }
 
     #[test]
@@ -658,9 +421,6 @@ mod tests {
         assert!(parse(&table("[network]\nport = 3\n"))
             .unwrap_err()
             .contains("must be a list"));
-        assert!(parse(&table("[account]\ncreated = \"yesterday\"\n"))
-            .unwrap_err()
-            .contains("'created'"));
     }
 
     #[test]
@@ -668,8 +428,5 @@ mod tests {
         assert!(parse(&table("[file]\nsha256 = [3]\n"))
             .unwrap_err()
             .contains("must be text"));
-        assert!(parse(&table("[template]\nsha256 = 3\n"))
-            .unwrap_err()
-            .contains("'sha256'"));
     }
 }

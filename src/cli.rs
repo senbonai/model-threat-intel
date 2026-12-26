@@ -1050,7 +1050,10 @@ mod tests {
             )
             .replace(
                 "primary = true\n+++",
-                "primary = true\n\n[indicators.network]\nip = [\"203.0.113[.]7\"]\n+++",
+                &format!(
+                    "primary = true\n\n[indicators.file]\nsha256 = [\"{}\"]\n+++",
+                    "a".repeat(64)
+                ),
             );
         fs::create_dir_all(dir.join("records/2026-11")).unwrap();
         fs::write(

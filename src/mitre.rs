@@ -94,10 +94,10 @@ mod tests {
     #[test]
     fn the_vendored_list_is_the_pinned_release() {
         let (pin, techniques) = vendored().unwrap();
-        assert_eq!(pin.version, "5.6.0");
+        assert_eq!(pin.version, "2026.12");
         assert_eq!(pin.commit, "779ecb9dfec0bf7f1642e64d6e68196a326c69c8");
         assert_eq!(pin.commit_date, "2026-12-23");
-        assert_eq!(techniques.len(), 170);
+        assert_eq!(techniques.len(), 240);
         assert_eq!(techniques[0].id, "AML.T0000");
         assert!(techniques
             .iter()
