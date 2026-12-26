@@ -182,7 +182,7 @@ pub fn run(
         let readme_path = root.join("README.md");
         let readme = fs::read_to_string(&readme_path)
             .map_err(|e| format!("cannot read {}: {e}", readme_path.display()))?;
-        let files = build::render(&reloaded.records, &taxonomy, &readme)?;
+        let files = build::render(&reloaded.records, &readme, today)?;
         build::write_archive(root, &files)?;
     }
 
