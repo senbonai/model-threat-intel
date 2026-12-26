@@ -1,16 +1,23 @@
 //! Renders the generated files from the validated records. Output depends
 //! only on the records and the taxonomy, so the same input gives the same bytes.
+//!
+//! The records are read one at a time in date then id order, and each month's
+//! files are emitted as soon as the month is complete, so a whole archive is
+//! never held in memory at once.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::fs;
 use std::path::{Path, PathBuf};
 
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
 
+use crate::date::Date;
 use crate::indicators::Indicators;
 use crate::record::Record;
+use crate::source::FsRecords;
 use crate::taxonomy::Taxonomy;
+use crate::validate;
 use crate::Problem;
 
 pub const BEGIN_MARKER: &str = "<!-- BEGIN:generated -->";
@@ -18,56 +25,146 @@ pub const END_MARKER: &str = "<!-- END:generated -->";
 const NEWEST: usize = 20;
 const CSV_HEADER: &str = "id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources";
 
-/// The newest records kept in `dist/feed-recent.json`, counted in days back from the newest record's date.
+/// The number of days, counted back from the newest record, that `dist/feed-recent.json` holds.
 pub const RECENT_DAYS: i64 = 90;
 
-/// Every generated file, keyed by its path relative to the archive root.
-///
-/// The records are split by month: each month gets one JSON Lines file and one
-/// CSV file, `dist/index.json` lists each of them with its row count and sha256,
-/// and `dist/feed-recent.json` holds the last [`RECENT_DAYS`] days. Nothing here
-/// reads the clock, so the same records always give the same bytes.
-pub fn render(
-    records: &[Record],
-    taxonomy: &Taxonomy,
-    readme: &str,
-) -> Result<BTreeMap<String, String>, String> {
-    let mut sorted: Vec<&Record> = records.iter().collect();
-    sorted.sort_by(|a, b| (a.date, &a.id).cmp(&(b.date, &b.id)));
-    let mut files = BTreeMap::new();
-    let mut partitions = Vec::new();
-    for (month, group) in months(&sorted) {
-        let feed_text = feed_lines(&group);
-        let csv_text = csv(&group);
-        partitions.push(Partition::new(
-            &format!("feed/{month}.jsonl"),
-            group.len(),
-            &feed_text,
-        ));
-        partitions.push(Partition::new(
-            &format!("csv/{month}.csv"),
-            group.len(),
-            &csv_text,
-        ));
-        files.insert(format!("dist/feed/{month}.jsonl"), feed_text);
-        files.insert(format!("dist/csv/{month}.csv"), csv_text);
+/// The largest generated file the build will write. Past this size a file is too big to review
+/// or to host comfortably, so the build splits the records further instead.
+pub const MAX_GENERATED_BYTES: usize = 10_000_000;
+
+/// Where generated files go as they are produced.
+pub trait Sink {
+    /// Takes one generated file, by its path relative to the archive root.
+    fn emit(&mut self, relative: &str, text: String) -> Result<(), String>;
+}
+
+/// Keeps every generated file in memory, keyed by its relative path.
+#[derive(Default)]
+pub struct MemorySink(pub BTreeMap<String, String>);
+
+impl Sink for MemorySink {
+    fn emit(&mut self, relative: &str, text: String) -> Result<(), String> {
+        self.0.insert(relative.to_string(), text);
+        Ok(())
     }
-    files.insert(
-        "dist/index.json".to_string(),
-        index(records.len(), partitions),
-    );
-    files.insert(
-        "dist/feed-recent.json".to_string(),
-        recent(&sorted, taxonomy),
-    );
-    files.insert("dist/stats.json".to_string(), stats(&sorted));
-    files.insert("dist/sources.txt".to_string(), sources(&sorted));
-    files.insert("docs/withdrawn.md".to_string(), withdrawn(&sorted)?);
-    files.insert(
-        "README.md".to_string(),
-        readme_section(readme, &sorted, taxonomy)?,
-    );
-    Ok(files)
+}
+
+/// Writes each generated file under `root`, which is a staging folder, creating folders as needed.
+pub struct DirSink {
+    root: PathBuf,
+}
+
+impl DirSink {
+    pub fn new(root: PathBuf) -> Self {
+        DirSink { root }
+    }
+}
+
+impl Sink for DirSink {
+    fn emit(&mut self, relative: &str, text: String) -> Result<(), String> {
+        if text.len() > MAX_GENERATED_BYTES {
+            return Err(format!(
+                "{relative} is {} bytes, over the {MAX_GENERATED_BYTES} byte limit; split the records into smaller files",
+                text.len()
+            ));
+        }
+        let path = self.root.join(relative);
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent)
+                .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
+        }
+        fs::write(&path, text).map_err(|e| format!("cannot write {}: {e}", path.display()))
+    }
+}
+
+/// Totals over a set of records. The stats file and the README are both made from these,
+/// and each month's totals are merged into the archive's.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct Tally {
+    count: usize,
+    proofs: usize,
+    by_kind: BTreeMap<String, usize>,
+    /// Every listed category, so a record that lists one twice counts twice, as the stats file always has.
+    by_category: BTreeMap<String, usize>,
+    /// The records that list each category, once per record.
+    in_category: BTreeMap<String, usize>,
+    by_layer: BTreeMap<String, usize>,
+    by_severity: BTreeMap<String, usize>,
+    by_confidence: BTreeMap<String, usize>,
+    by_real_harm: BTreeMap<String, usize>,
+    by_status: BTreeMap<String, usize>,
+    by_month: BTreeMap<String, usize>,
+    /// The newest status check among the records.
+    issued: Option<Date>,
+}
+
+fn bump(counts: &mut BTreeMap<String, usize>, key: &str) {
+    *counts.entry(key.to_string()).or_insert(0) += 1;
+}
+
+fn add_counts(into: &mut BTreeMap<String, usize>, from: BTreeMap<String, usize>) {
+    for (key, value) in from {
+        *into.entry(key).or_insert(0) += value;
+    }
+}
+
+impl Tally {
+    /// Counts one record.
+    pub fn add(&mut self, r: &Record) {
+        self.count += 1;
+        if r.poc {
+            self.proofs += 1;
+        }
+        bump(&mut self.by_kind, &r.kind);
+        for category in &r.categories {
+            bump(&mut self.by_category, category);
+        }
+        let mut distinct: Vec<&String> = r.categories.iter().collect();
+        distinct.sort();
+        distinct.dedup();
+        for category in distinct {
+            bump(&mut self.in_category, category);
+        }
+        bump(&mut self.by_layer, &r.layer);
+        bump(&mut self.by_severity, &r.severity);
+        bump(&mut self.by_confidence, &r.confidence);
+        bump(&mut self.by_real_harm, &r.real_harm);
+        bump(&mut self.by_status, &r.status);
+        bump(&mut self.by_month, &r.date.month_folder());
+        self.issued = self.issued.max(Some(r.status_checked));
+    }
+
+    /// Adds another set of totals to this one.
+    pub fn merge(&mut self, other: Tally) {
+        self.count += other.count;
+        self.proofs += other.proofs;
+        add_counts(&mut self.by_kind, other.by_kind);
+        add_counts(&mut self.by_category, other.by_category);
+        add_counts(&mut self.in_category, other.in_category);
+        add_counts(&mut self.by_layer, other.by_layer);
+        add_counts(&mut self.by_severity, other.by_severity);
+        add_counts(&mut self.by_confidence, other.by_confidence);
+        add_counts(&mut self.by_real_harm, other.by_real_harm);
+        add_counts(&mut self.by_status, other.by_status);
+        add_counts(&mut self.by_month, other.by_month);
+        self.issued = self.issued.max(other.issued);
+    }
+
+    /// The stats file: the counts by each axis.
+    fn stats_json(&self) -> String {
+        pretty(&json!({
+            "count": self.count,
+            "proofs_of_concept": self.proofs,
+            "by_kind": self.by_kind,
+            "by_category": self.by_category,
+            "by_layer": self.by_layer,
+            "by_severity": self.by_severity,
+            "by_confidence": self.by_confidence,
+            "by_real_harm": self.by_real_harm,
+            "by_status": self.by_status,
+            "by_month": self.by_month,
+        }))
+    }
 }
 
 /// The generated `docs/withdrawn.md` page: every withdrawn record, newest first.
@@ -120,18 +217,192 @@ impl Partition {
     }
 }
 
-/// Groups records by month folder. `sorted` must already be in date order, so each
-/// month is one run of records and the months come out in order.
-fn months<'a>(sorted: &[&'a Record]) -> Vec<(String, Vec<&'a Record>)> {
-    let mut out: Vec<(String, Vec<&'a Record>)> = Vec::new();
-    for record in sorted {
-        let month = record.date.month_folder();
-        match out.last_mut() {
-            Some((last, group)) if *last == month => group.push(record),
-            _ => out.push((month, vec![record])),
+/// Builds the generated files from records given in date then id order, one month at a time.
+pub struct Generator<'a> {
+    taxonomy: &'a Taxonomy,
+    readme: &'a str,
+    sink: &'a mut dyn Sink,
+    /// The month being collected, and its records.
+    month: Option<String>,
+    pending: Vec<Record>,
+    partitions: Vec<Partition>,
+    total: Tally,
+    sources: BTreeSet<String>,
+    /// The records within [`RECENT_DAYS`] of the latest record seen.
+    window: VecDeque<Record>,
+    /// The withdrawn records, oldest first, for the withdrawn records page.
+    withdrawn: Vec<Record>,
+    /// The last [`NEWEST`] records, oldest first.
+    newest: VecDeque<Record>,
+    last: Option<(Date, String)>,
+}
+
+impl<'a> Generator<'a> {
+    pub fn new(taxonomy: &'a Taxonomy, readme: &'a str, sink: &'a mut dyn Sink) -> Self {
+        Generator {
+            taxonomy,
+            readme,
+            sink,
+            month: None,
+            pending: Vec::new(),
+            partitions: Vec::new(),
+            total: Tally::default(),
+            sources: BTreeSet::new(),
+            window: VecDeque::new(),
+            withdrawn: Vec::new(),
+            newest: VecDeque::new(),
+            last: None,
         }
     }
-    out
+
+    /// Adds the next record. Records must come in date then id order.
+    pub fn push(&mut self, record: Record) -> Result<(), String> {
+        if let Some((date, id)) = &self.last {
+            if (record.date, record.id.as_str()) < (*date, id.as_str()) {
+                return Err(format!(
+                    "the record {} comes after a later record; the records must be in date and id order",
+                    record.id
+                ));
+            }
+        }
+        self.last = Some((record.date, record.id.clone()));
+        let month = record.date.month_folder();
+        if self.month.as_deref() != Some(month.as_str()) {
+            self.flush()?;
+            self.month = Some(month);
+        }
+        self.pending.push(record);
+        Ok(())
+    }
+
+    /// Emits the files of the month collected so far.
+    fn flush(&mut self) -> Result<(), String> {
+        let Some(month) = self.month.take() else {
+            return Ok(());
+        };
+        let group = std::mem::take(&mut self.pending);
+        let refs: Vec<&Record> = group.iter().collect();
+        let feed_text = feed_lines(&refs);
+        let csv_text = csv(&refs);
+        self.partitions.push(Partition::new(
+            &format!("feed/{month}.jsonl"),
+            group.len(),
+            &feed_text,
+        ));
+        self.partitions.push(Partition::new(
+            &format!("csv/{month}.csv"),
+            group.len(),
+            &csv_text,
+        ));
+        self.sink
+            .emit(&format!("dist/feed/{month}.jsonl"), feed_text)?;
+        self.sink.emit(&format!("dist/csv/{month}.csv"), csv_text)?;
+        let mut tally = Tally::default();
+        for r in group {
+            tally.add(&r);
+            self.sources.extend(r.sources.iter().map(|s| s.url.clone()));
+            if r.withdrawn {
+                self.withdrawn.push(r.clone());
+            }
+            let cutoff = r.date.minus_days(RECENT_DAYS - 1);
+            self.newest.push_back(r.clone());
+            if self.newest.len() > NEWEST {
+                self.newest.pop_front();
+            }
+            self.window.push_back(r);
+            while self.window.front().is_some_and(|old| old.date < cutoff) {
+                self.window.pop_front();
+            }
+        }
+        self.total.merge(tally);
+        Ok(())
+    }
+
+    /// Emits the archive-wide files, after every record has been pushed.
+    pub fn finish(mut self) -> Result<(), String> {
+        self.flush()?;
+        let newest = self.last.as_ref().map(|(date, _)| *date);
+        let index_text = index(self.total.count, self.partitions);
+        self.sink.emit("dist/index.json", index_text)?;
+        let recent_text = recent(&self.window, newest, self.total.issued, self.taxonomy);
+        self.sink.emit("dist/feed-recent.json", recent_text)?;
+        self.sink.emit("dist/stats.json", self.total.stats_json())?;
+        self.sink
+            .emit("dist/sources.txt", sources_text(&self.sources))?;
+        let withdrawn_records: Vec<&Record> = self.withdrawn.iter().collect();
+        self.sink
+            .emit("docs/withdrawn.md", withdrawn(&withdrawn_records)?)?;
+        let newest_records: Vec<&Record> = self.newest.iter().collect();
+        let readme_text = readme_section(self.readme, &self.total, &newest_records, self.taxonomy)?;
+        self.sink.emit("README.md", readme_text)
+    }
+}
+
+/// What a streamed build found: how many records were read, and every problem with them.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct Streamed {
+    pub count: usize,
+    pub problems: Vec<Problem>,
+}
+
+/// Reads and checks the archive under `root` one record at a time, and emits its generated
+/// files as the months complete. The problems are returned, and when there are any the files
+/// emitted so far are not complete, so the caller must discard them.
+pub fn stream_archive(
+    root: &Path,
+    taxonomy: &Taxonomy,
+    readme: &str,
+    sink: &mut dyn Sink,
+) -> Result<Streamed, String> {
+    let mut generator = Generator::new(taxonomy, readme, sink);
+    let mut count = 0usize;
+    let mut failure: Option<String> = None;
+    let problems = validate::for_each(&FsRecords::new(root), taxonomy, &mut |record| {
+        count += 1;
+        if failure.is_none() {
+            if let Err(reason) = generator.push(record) {
+                failure = Some(reason);
+            }
+        }
+    })?;
+    if !problems.is_empty() {
+        return Ok(Streamed { count, problems });
+    }
+    if let Some(reason) = failure {
+        return Err(reason);
+    }
+    generator.finish()?;
+    Ok(Streamed { count, problems })
+}
+
+/// Every generated file, keyed by its path relative to the archive root.
+///
+/// The records are split by month: each month gets one JSON Lines file and one
+/// CSV file, `dist/index.json` lists each of them with its row count and sha256,
+/// and `dist/feed-recent.json` holds the last [`RECENT_DAYS`] days. Nothing here
+/// reads the clock, so the same records always give the same bytes.
+pub fn render(
+    records: &[Record],
+    taxonomy: &Taxonomy,
+    readme: &str,
+) -> Result<BTreeMap<String, String>, String> {
+    let mut sorted: Vec<&Record> = records.iter().collect();
+    sorted.sort_by(|a, b| (a.date, &a.id).cmp(&(b.date, &b.id)));
+    let mut sink = MemorySink::default();
+    let mut generator = Generator::new(taxonomy, readme, &mut sink);
+    for record in sorted {
+        generator.push(record.clone())?;
+    }
+    generator.finish()?;
+    Ok(sink.0)
+}
+
+/// The lowercase hex sha256 of a text file's bytes.
+fn sha256_hex(text: &str) -> String {
+    Sha256::digest(text.as_bytes())
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
 }
 
 /// One JSON object per line, in the order given.
@@ -142,14 +413,6 @@ fn feed_lines(records: &[&Record]) -> String {
         text.push('\n');
     }
     text
-}
-
-/// The lowercase hex sha256 of a text file's bytes.
-fn sha256_hex(text: &str) -> String {
-    Sha256::digest(text.as_bytes())
-        .iter()
-        .map(|byte| format!("{byte:02x}"))
-        .collect()
 }
 
 fn index(total: usize, mut partitions: Vec<Partition>) -> String {
@@ -186,34 +449,23 @@ fn categories_json(taxonomy: &Taxonomy) -> Map<String, Value> {
     categories
 }
 
-/// The records dated within [`RECENT_DAYS`] of the newest record, and the category list.
-fn recent(sorted: &[&Record], taxonomy: &Taxonomy) -> String {
-    let newest = sorted.last().map(|r| r.date);
-    let issued = sorted
-        .iter()
-        .map(|r| r.status_checked)
-        .max()
-        .map(|d| d.to_string());
-    let window: Vec<Value> = match newest {
-        Some(newest) => {
-            let from = newest.minus_days(RECENT_DAYS - 1);
-            sorted
-                .iter()
-                .filter(|r| r.date >= from)
-                .map(|r| record_json(r))
-                .collect()
-        }
-        None => Vec::new(),
-    };
+/// The records within [`RECENT_DAYS`] of the newest record, and the category list.
+fn recent(
+    window: &VecDeque<Record>,
+    newest: Option<Date>,
+    issued: Option<Date>,
+    taxonomy: &Taxonomy,
+) -> String {
+    let items: Vec<Value> = window.iter().map(record_json).collect();
     pretty(&json!({
         "schema_version": crate::record::SCHEMA_VERSION,
         "licence": "CC-BY-4.0",
         "window_days": RECENT_DAYS,
         "newest": newest.map(|d| d.to_string()),
-        "count": window.len(),
-        "issued": issued,
+        "count": items.len(),
+        "issued": issued.map(|d| d.to_string()),
         "categories": categories_json(taxonomy),
-        "records": window,
+        "records": items,
     }))
 }
 
@@ -337,40 +589,8 @@ fn csv_cell(text: &str) -> String {
     format!("\"{}\"", safe.replace('"', "\"\""))
 }
 
-fn stats(records: &[&Record]) -> String {
-    let by_category: Vec<String> = records
-        .iter()
-        .flat_map(|r| r.categories.iter().cloned())
-        .collect();
-    let by = |values: Vec<String>| -> Value {
-        let mut counts: BTreeMap<String, usize> = BTreeMap::new();
-        for value in values {
-            *counts.entry(value).or_insert(0) += 1;
-        }
-        json!(counts)
-    };
-    let value = json!({
-        "count": records.len(),
-        "proofs_of_concept": records.iter().filter(|r| r.poc).count(),
-        "by_kind": by(records.iter().map(|r| r.kind.clone()).collect()),
-        "by_category": by(by_category),
-        "by_layer": by(records.iter().map(|r| r.layer.clone()).collect()),
-        "by_severity": by(records.iter().map(|r| r.severity.clone()).collect()),
-        "by_confidence": by(records.iter().map(|r| r.confidence.clone()).collect()),
-        "by_real_harm": by(records.iter().map(|r| r.real_harm.clone()).collect()),
-        "by_status": by(records.iter().map(|r| r.status.clone()).collect()),
-        "by_month": by(records.iter().map(|r| r.date.month_folder()).collect()),
-    });
-    let mut text = serde_json::to_string_pretty(&value).unwrap_or_default();
-    text.push('\n');
-    text
-}
-
-fn sources(records: &[&Record]) -> String {
-    let urls: BTreeSet<&str> = records
-        .iter()
-        .flat_map(|r| r.sources.iter().map(|s| s.url.as_str()))
-        .collect();
+/// The source addresses, one per line, sorted and without repeats.
+fn sources_text(urls: &BTreeSet<String>) -> String {
     let mut out = String::new();
     for url in urls {
         out.push_str(url);
@@ -382,7 +602,8 @@ fn sources(records: &[&Record]) -> String {
 /// Replaces the text between the generated markers in the README.
 fn readme_section(
     readme: &str,
-    records: &[&Record],
+    total: &Tally,
+    newest: &[&Record],
     taxonomy: &Taxonomy,
 ) -> Result<String, String> {
     let start = readme
@@ -394,7 +615,7 @@ fn readme_section(
     if end < start {
         return Err("README.md has its END:generated marker before its BEGIN marker".into());
     }
-    let generated = generated_text(records, taxonomy);
+    let generated = generated_text(total, newest, taxonomy);
     Ok(format!(
         "{}{BEGIN_MARKER}\n{generated}{}",
         &readme[..start],
@@ -402,21 +623,17 @@ fn readme_section(
     ))
 }
 
-fn generated_text(records: &[&Record], taxonomy: &Taxonomy) -> String {
-    let poc = records.iter().filter(|r| r.poc).count();
-    let harm = records
-        .iter()
-        .filter(|r| r.real_harm == "confirmed")
-        .count();
+fn generated_text(total: &Tally, newest: &[&Record], taxonomy: &Taxonomy) -> String {
+    let harm = total.by_real_harm.get("confirmed").copied().unwrap_or(0);
     let mut out = String::new();
     out.push_str("Generated by `mti build`. Do not edit this section by hand.\n\n");
     out.push_str(&format!(
-        "**Records:** {}. **Proofs of concept:** {poc}. **Confirmed harm:** {harm}.\n\n",
-        records.len()
+        "**Records:** {}. **Proofs of concept:** {}. **Confirmed harm:** {harm}.\n\n",
+        total.count, total.proofs
     ));
     out.push_str("### Newest records\n\n");
     out.push_str("| Date | Record | Kind | Categories | Status |\n|---|---|---|---|---|\n");
-    for r in records.iter().rev().take(NEWEST) {
+    for r in newest.iter().rev() {
         let link = format!("records/{}/{}.md", r.date.month_folder(), r.id);
         out.push_str(&format!(
             "| {} | [{}]({}) | {} | {} | {} |\n",
@@ -431,10 +648,7 @@ fn generated_text(records: &[&Record], taxonomy: &Taxonomy) -> String {
     out.push_str("\n### Categories\n\n");
     out.push_str("| Id | Meaning | Layer | Automation | Severity | Records | Vendor names |\n|---|---|---|---|---|---|---|\n");
     for category in taxonomy.all() {
-        let count = records
-            .iter()
-            .filter(|r| r.categories.iter().any(|c| c == &category.id))
-            .count();
+        let count = total.in_category.get(&category.id).copied().unwrap_or(0);
         out.push_str(&format!(
             "| {} | {} | {} | {} | {} | {} | {} |\n",
             category.id,
@@ -479,10 +693,6 @@ fn table_text(text: &str) -> String {
 /// The folders that hold one file per month. Only generated files belong in them,
 /// so a file the records no longer produce is removed.
 const PARTITION_FOLDERS: [&str; 2] = ["dist/feed", "dist/csv"];
-
-/// The largest generated file the build will write. Past this size a file is too big to review
-/// or to host comfortably, so the build splits the records further instead.
-pub const MAX_GENERATED_BYTES: usize = 10_000_000;
 
 /// Every generated file over [`MAX_GENERATED_BYTES`], with its size.
 pub fn oversized(root: &Path, files: &BTreeMap<String, String>) -> Vec<Problem> {
@@ -564,6 +774,12 @@ pub fn remove_stale(root: &Path, files: &BTreeMap<String, String>) -> Result<usi
 
 /// The files in the partition folders that `files` does not name.
 fn stale_paths(root: &Path, files: &BTreeMap<String, String>) -> Result<Vec<PathBuf>, Problem> {
+    stale_by(root, |name| files.contains_key(name))
+}
+
+/// The files in the partition folders that `is_expected` does not accept, given each one's
+/// path relative to the root.
+fn stale_by(root: &Path, is_expected: impl Fn(&str) -> bool) -> Result<Vec<PathBuf>, Problem> {
     let mut stale = Vec::new();
     for folder in PARTITION_FOLDERS {
         let dir = root.join(folder);
@@ -575,7 +791,7 @@ fn stale_paths(root: &Path, files: &BTreeMap<String, String>) -> Result<Vec<Path
         for entry in entries {
             let entry = entry.map_err(|e| problem(&dir, &format!("cannot be listed: {e}")))?;
             let name = entry.file_name().to_string_lossy().into_owned();
-            if !files.contains_key(&format!("{folder}/{name}")) {
+            if !is_expected(&format!("{folder}/{name}")) {
                 stale.push(entry.path());
             }
         }
@@ -1103,5 +1319,372 @@ mod size_tests {
         assert!(oversized(&dir, &files).is_empty());
         assert_eq!(write(&dir, &files).unwrap(), 1);
         fs::remove_dir_all(&dir).unwrap();
+    }
+}
+
+/// Every file under the staging folder, by its path relative to it, with `/` separators.
+fn staged_names(staging: &Path) -> Result<BTreeSet<String>, String> {
+    let mut names = BTreeSet::new();
+    let mut pending = vec![staging.to_path_buf()];
+    while let Some(dir) = pending.pop() {
+        let entries =
+            fs::read_dir(&dir).map_err(|e| format!("cannot list {}: {e}", dir.display()))?;
+        for entry in entries {
+            let entry = entry.map_err(|e| format!("cannot list {}: {e}", dir.display()))?;
+            let path = entry.path();
+            let kind = entry
+                .file_type()
+                .map_err(|e| format!("cannot read the type of {}: {e}", path.display()))?;
+            if kind.is_dir() {
+                pending.push(path);
+                continue;
+            }
+            let relative = path
+                .strip_prefix(staging)
+                .map_err(|e| format!("{} is not in {}: {e}", path.display(), staging.display()))?;
+            names.insert(relative.to_string_lossy().replace('\\', "/"));
+        }
+    }
+    Ok(names)
+}
+
+/// Compares the staged generated files with the archive, and reports the partition files the
+/// staged set no longer produces. Returns how many files were staged, and the problems.
+pub fn check_staged(root: &Path, staging: &Path) -> Result<(usize, Vec<Problem>), String> {
+    let names = staged_names(staging)?;
+    let mut problems = Vec::new();
+    for name in &names {
+        let staged = staging.join(name);
+        let expected =
+            fs::read(&staged).map_err(|e| format!("cannot read {}: {e}", staged.display()))?;
+        let path = root.join(name);
+        match fs::read(&path) {
+            Ok(bytes) if bytes == expected => {}
+            Ok(_) => problems.push(problem(&path, "is out of date; run mti build")),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                problems.push(problem(&path, "is missing; run mti build"));
+            }
+            Err(e) => problems.push(problem(&path, &format!("cannot be read: {e}"))),
+        }
+    }
+    match stale_by(root, |name| names.contains(name)) {
+        Ok(stale) => {
+            for path in stale {
+                problems.push(problem(
+                    &path,
+                    "is not produced by the records; run mti build",
+                ));
+            }
+        }
+        Err(found) => problems.push(found),
+    }
+    Ok((names.len(), problems))
+}
+
+/// Moves the staged files into the archive, leaving alone any file already holding the same
+/// bytes, removes the partition files the staged set no longer produces, and removes the
+/// staging folder. Returns how many files were written and how many were removed.
+pub fn install(root: &Path, staging: &Path) -> Result<(usize, usize), String> {
+    let names = staged_names(staging)?;
+    let stale = stale_by(root, |name| names.contains(name))
+        .map_err(|found| format!("{}: {}", found.path.display(), found.reason))?;
+    for path in &stale {
+        fs::remove_file(path).map_err(|e| format!("cannot remove {}: {e}", path.display()))?;
+    }
+    let mut written = 0;
+    for name in &names {
+        let staged = staging.join(name);
+        let content =
+            fs::read(&staged).map_err(|e| format!("cannot read {}: {e}", staged.display()))?;
+        let dest = root.join(name);
+        match fs::read(&dest) {
+            Ok(bytes) if bytes == content => continue,
+            Ok(_) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(format!("cannot read {}: {e}", dest.display())),
+        }
+        if let Some(parent) = dest.parent() {
+            fs::create_dir_all(parent)
+                .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
+        }
+        fs::rename(&staged, &dest)
+            .map_err(|e| format!("cannot move {} into place: {e}", dest.display()))?;
+        written += 1;
+    }
+    fs::remove_dir_all(staging).map_err(|e| format!("cannot remove {}: {e}", staging.display()))?;
+    Ok((written, stale.len()))
+}
+
+#[cfg(test)]
+mod staging_tests {
+    use super::*;
+    use crate::date::Date;
+    use crate::record::{self, tests::GOOD};
+
+    const README: &str = "# Title\n\n<!-- BEGIN:generated -->\n<!-- END:generated -->\n";
+
+    fn taxonomy() -> Taxonomy {
+        Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap()
+    }
+
+    fn dated(id: &str, date: &str) -> Record {
+        let mut record = record::parse(GOOD).unwrap();
+        record.id = id.into();
+        record.date = Date::parse(date).unwrap();
+        record.disclosed = record.date;
+        record
+    }
+
+    fn scratch(name: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("mti-staging-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    fn put(root: &Path, relative: &str, text: &str) {
+        let path = root.join(relative);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+
+    #[test]
+    fn the_generator_refuses_a_record_out_of_date_order() {
+        let taxonomy = taxonomy();
+        let mut sink = MemorySink::default();
+        let mut generator = Generator::new(&taxonomy, README, &mut sink);
+        generator.push(dated("2026-11-20-b", "2026-11-20")).unwrap();
+        let reason = generator
+            .push(dated("2026-11-19-a", "2026-11-19"))
+            .unwrap_err();
+        assert!(reason.contains("date and id order"), "{reason}");
+    }
+
+    #[test]
+    fn the_generator_refuses_a_record_out_of_id_order_on_the_same_day() {
+        let taxonomy = taxonomy();
+        let mut sink = MemorySink::default();
+        let mut generator = Generator::new(&taxonomy, README, &mut sink);
+        generator.push(dated("2026-11-20-b", "2026-11-20")).unwrap();
+        let reason = generator
+            .push(dated("2026-11-20-a", "2026-11-20"))
+            .unwrap_err();
+        assert!(reason.contains("2026-11-20-a"), "{reason}");
+    }
+
+    #[test]
+    fn a_dir_sink_refuses_a_file_over_the_limit() {
+        let dir = scratch("sink");
+        let mut sink = DirSink::new(dir.clone());
+        let reason = sink
+            .emit(
+                "dist/feed/2026-11.jsonl",
+                "x".repeat(MAX_GENERATED_BYTES + 1),
+            )
+            .unwrap_err();
+        assert!(reason.contains("over the 10000000 byte limit"), "{reason}");
+        assert!(!dir.join("dist/feed/2026-11.jsonl").exists());
+        sink.emit("dist/stats.json", "{}\n".into()).unwrap();
+        assert!(dir.join("dist/stats.json").exists());
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_dir_sink_reports_a_folder_it_cannot_create() {
+        let dir = scratch("sink-blocked");
+        put(&dir, "dist", "not a folder");
+        let mut sink = DirSink::new(dir.clone());
+        let reason = sink.emit("dist/stats.json", "{}\n".into()).unwrap_err();
+        assert!(reason.contains("cannot create"), "{reason}");
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_missing_archive_is_an_error_when_streamed() {
+        let dir = scratch("missing-archive");
+        let missing = dir.join("no-such-archive");
+        let mut sink = MemorySink::default();
+        let reason = stream_archive(&missing, &taxonomy(), README, &mut sink).unwrap_err();
+        assert!(!reason.is_empty());
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    fn text_for(id: &str, date: &str) -> String {
+        GOOD.replace("2026-11-27-example", id)
+            .replace("2026-11-27", date)
+    }
+
+    fn write_record(root: &Path, id: &str, date: &str) {
+        put(
+            root,
+            &format!("records/{}/{id}.md", &date[..7]),
+            &text_for(id, date),
+        );
+    }
+
+    #[test]
+    fn a_streamed_archive_renders_the_same_files_as_the_records() {
+        let root = scratch("streamed");
+        write_record(&root, "2026-11-20-b", "2026-11-20");
+        write_record(&root, "2026-11-27-a", "2026-11-27");
+        write_record(&root, "2026-10-02-c", "2026-10-02");
+        let taxonomy = taxonomy();
+        let mut sink = MemorySink::default();
+        let streamed = stream_archive(&root, &taxonomy, README, &mut sink).unwrap();
+        assert_eq!(streamed.count, 3);
+        assert!(streamed.problems.is_empty(), "{:?}", streamed.problems);
+        let sorted = vec![
+            record::parse(&text_for("2026-10-02-c", "2026-10-02")).unwrap(),
+            record::parse(&text_for("2026-11-20-b", "2026-11-20")).unwrap(),
+            record::parse(&text_for("2026-11-27-a", "2026-11-27")).unwrap(),
+        ];
+        let rendered = render(&sorted, &taxonomy, README).unwrap();
+        assert_eq!(sink.0, rendered);
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn a_streamed_archive_with_a_broken_record_returns_its_problems() {
+        let root = scratch("streamed-bad");
+        write_record(&root, "2026-11-20-b", "2026-11-20");
+        put(&root, "records/2026-11/2026-11-21-bad.md", "not a record\n");
+        let mut sink = MemorySink::default();
+        let streamed = stream_archive(&root, &taxonomy(), README, &mut sink).unwrap();
+        assert!(!streamed.problems.is_empty());
+        assert!(sink.0.is_empty(), "nothing is emitted for a broken archive");
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn a_failed_staged_name_listing_is_an_error() {
+        let dir = scratch("listing");
+        let reason = staged_names(&dir.join("absent")).unwrap_err();
+        assert!(reason.contains("cannot list"), "{reason}");
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn install_moves_changed_files_and_removes_stale_ones() {
+        let root = scratch("install");
+        let staging = root.join(".mti-staging");
+        put(&root, "dist/feed/2026-11.jsonl", "old\n");
+        put(&root, "dist/feed/2026-10.jsonl", "gone\n");
+        put(&root, "dist/csv/2026-11.csv", "same\n");
+        put(&staging, "dist/feed/2026-11.jsonl", "new\n");
+        put(&staging, "dist/csv/2026-11.csv", "same\n");
+        put(&staging, "dist/stats.json", "{}\n");
+        assert_eq!(install(&root, &staging).unwrap(), (2, 1));
+        assert_eq!(
+            fs::read_to_string(root.join("dist/feed/2026-11.jsonl")).unwrap(),
+            "new\n"
+        );
+        assert_eq!(
+            fs::read_to_string(root.join("dist/stats.json")).unwrap(),
+            "{}\n"
+        );
+        assert!(!root.join("dist/feed/2026-10.jsonl").exists());
+        assert!(!staging.exists(), "the staging folder is removed");
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn install_refuses_a_destination_it_cannot_read() {
+        let root = scratch("install-blocked");
+        let staging = root.join(".mti-staging");
+        fs::create_dir_all(root.join("dist/stats.json")).unwrap();
+        put(&staging, "dist/stats.json", "{}\n");
+        let reason = install(&root, &staging).unwrap_err();
+        assert!(reason.contains("cannot read"), "{reason}");
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn check_staged_reports_out_of_date_missing_unreadable_and_stale_files() {
+        let root = scratch("check");
+        let staging = root.join(".mti-staging");
+        put(&root, "dist/feed/2026-11.jsonl", "old\n");
+        put(&root, "dist/feed/2026-10.jsonl", "gone\n");
+        fs::create_dir_all(root.join("dist/csv/2026-11.csv")).unwrap();
+        put(&staging, "dist/feed/2026-11.jsonl", "new\n");
+        put(&staging, "dist/csv/2026-11.csv", "csv\n");
+        put(&staging, "dist/stats.json", "{}\n");
+        let (files, problems) = check_staged(&root, &staging).unwrap();
+        assert_eq!(files, 3);
+        let reasons: Vec<&str> = problems.iter().map(|p| p.reason.as_str()).collect();
+        assert!(
+            reasons.iter().any(|r| r.contains("out of date")),
+            "{reasons:?}"
+        );
+        assert!(reasons.iter().any(|r| r.contains("missing")), "{reasons:?}");
+        assert!(
+            reasons.iter().any(|r| r.contains("cannot be read")),
+            "{reasons:?}"
+        );
+        assert!(
+            reasons.iter().any(|r| r.contains("not produced")),
+            "{reasons:?}"
+        );
+        assert_eq!(problems.len(), 4);
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn check_staged_passes_when_the_archive_matches() {
+        let root = scratch("check-ok");
+        let staging = root.join(".mti-staging");
+        put(&root, "dist/stats.json", "{}\n");
+        put(&staging, "dist/stats.json", "{}\n");
+        assert_eq!(check_staged(&root, &staging).unwrap(), (1, Vec::new()));
+        fs::remove_dir_all(&root).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod merge_tests {
+    use super::*;
+    use crate::date::Date;
+    use crate::record::{self, tests::GOOD};
+
+    fn dated(id: &str, date: &str, category: &str) -> Record {
+        let mut record = record::parse(GOOD).unwrap();
+        record.id = id.into();
+        record.date = Date::parse(date).unwrap();
+        record.disclosed = record.date;
+        record.categories = vec![category.into(), category.into()];
+        record.poc = id.contains('b');
+        record
+    }
+
+    #[test]
+    fn merged_month_tallies_give_the_same_stats_as_one_pass() {
+        let records = [
+            dated("2026-10-02-a", "2026-10-02", "MT-EXEC-DESERIALISE"),
+            dated("2026-10-09-bb", "2026-10-09", "MT-EXEC-DESERIALISE"),
+            dated("2026-11-01-c", "2026-11-01", "MT-EXEC-DESERIALISE"),
+        ];
+        let mut one_pass = Tally::default();
+        for record in &records {
+            one_pass.add(record);
+        }
+        let mut merged = Tally::default();
+        for month in [&records[..2], &records[2..]] {
+            let mut tally = Tally::default();
+            for record in month {
+                tally.add(record);
+            }
+            merged.merge(tally);
+        }
+        assert_eq!(merged.stats_json(), one_pass.stats_json());
+        assert_eq!(merged.count, 3);
+        assert_eq!(merged.issued, one_pass.issued);
+    }
+
+    #[test]
+    fn merging_an_empty_tally_changes_nothing() {
+        let mut tally = Tally::default();
+        tally.add(&dated("2026-10-02-a", "2026-10-02", "MT-EXEC-DESERIALISE"));
+        let before = tally.stats_json();
+        tally.merge(Tally::default());
+        assert_eq!(tally.stats_json(), before);
     }
 }
