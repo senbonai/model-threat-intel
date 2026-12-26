@@ -126,7 +126,7 @@ fn atom_link(block: &str) -> Option<String> {
 }
 
 /// The decoded value of one attribute in an open tag, or `None`.
-fn attribute(tag: &str, name: &str) -> Option<String> {
+pub fn attribute(tag: &str, name: &str) -> Option<String> {
     let open = format!("{name}=\"");
     let start = tag.find(&open)? + open.len();
     let end = tag[start..].find('"')? + start;

@@ -18,6 +18,7 @@ pub mod releases;
 pub mod schedule;
 pub mod source;
 pub mod syndication;
+pub mod vulnerable_mcp;
 pub mod withdrawal;
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -204,6 +205,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         gated_feed::collect(gated_feed::SNYK, fetch, options.since),
         gated_feed::collect(gated_feed::UNIT42, fetch, options.since),
         gated_feed::collect(gated_feed::SOCKET, fetch, options.since),
+        vulnerable_mcp::collect(fetch, options.since),
     ];
 
     let mut duplicates = 0usize;
@@ -602,6 +604,11 @@ mod tests {
                 gated_feed::SOCKET.url,
                 200,
                 include_str!("../../tests/fixtures/sources/socket-feed.xml"),
+            ),
+            (
+                vulnerable_mcp::URL,
+                200,
+                include_str!("../../tests/fixtures/sources/vulnerable-mcp.html"),
             ),
             ("https://api.github.com/repos/mmaitre314/", 200, pick),
             ("https://api.github.com/repos/trailofbits/", 200, fick),

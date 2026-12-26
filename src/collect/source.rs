@@ -197,6 +197,7 @@ pub fn run_source<S: Source>(source: &S, web: &dyn Fetch, since: Date) -> Source
                 },
                 Err(drift) => {
                     drifted += 1;
+                    run.errors.push(format!("{}: {}", unit.label, drift.reason));
                     first_item_drift.get_or_insert(drift);
                 }
             }
@@ -371,7 +372,12 @@ mod tests {
         let run = run_with(&answer(30, 1));
         assert!(run.quarantine.is_none());
         assert_eq!(run.leads.len(), 30);
-        assert!(run.errors.is_empty());
+        assert_eq!(run.errors.len(), 1, "{:?}", run.errors);
+        assert!(
+            run.errors[0].contains("missing field `text`"),
+            "{:?}",
+            run.errors
+        );
     }
 
     #[test]
@@ -385,7 +391,7 @@ mod tests {
             quarantine.reason
         );
         assert!(run.leads.is_empty());
-        assert!(run.errors.is_empty(), "item drift is not a fetch error");
+        assert_eq!(run.errors.len(), 1, "{:?}", run.errors);
     }
 
     #[test]
