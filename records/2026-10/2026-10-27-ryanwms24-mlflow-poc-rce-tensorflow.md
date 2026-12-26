@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-Cloudpickle loading of custom objects in MLflow TensorFlow is the remote code execution route the card names. The card warns against loading outside an isolated environment, and the page shows no tags and no file names.
+Cloudpickle loading of custom objects in MLflow TensorFlow is the remote code execution route the card names. The page shows no tags and no file names.
 
 ## Sources
 

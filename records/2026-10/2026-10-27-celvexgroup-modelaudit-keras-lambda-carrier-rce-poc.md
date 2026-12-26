@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Keras model repository whose page shows no model card description beyond a Keras loading snippet and run prompts. The page lists Keras as the only tag and shows no file names. The page says the repository is gated and its files need the conditions accepted, so its contents could not be checked from the page.
+A Keras model repository whose page shows no model card description. The page lists Keras as the only tag and shows no file names. The page says the repository is gated and its files need the conditions accepted, so its contents could not be checked from the page.
 
 ## Sources
 

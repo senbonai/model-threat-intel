@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The H2O model loader in MLflow passes configuration from a bundled file straight to its startup call, according to a research demonstration. The card says the loader passes an init dictionary from a config file bundled inside a model artifact straight to the H2O startup call. According to the author, this enables server side request forgery and code execution, and the card includes a suggested fix. The card names several proof of concept scripts and a bundled config file, though no file listing is shown, and the repository is gated.
+The H2O model loader in MLflow passes configuration from a bundled file straight to its startup call, according to a research demonstration. The card says the loader passes an init dictionary from a config file bundled inside a model artifact straight to the H2O startup call. According to the author, this enables server side request forgery and code execution. The card names several proof of concept scripts and a bundled config file, though no file listing is shown, and the repository is gated.
 
 ## Sources
 

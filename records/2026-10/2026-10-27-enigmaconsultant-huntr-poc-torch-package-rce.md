@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-Modelscan 0.8.8 fails to flag a PyTorch package file, which runs code from a bundled Python module when loaded, according to the card. The card is a security report with a proof of concept, impact and severity notes and remediation suggestions. It names a reproduction script, a proof of concept script, a package file and a control pickle, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.
+The ModelScan scanner fails to flag a PyTorch package file, which runs code from a bundled Python module when loaded, according to the card. The card is a security report with a proof of concept, impact and severity notes and remediation suggestions. It names a reproduction script, a proof of concept script, a package file and a control pickle, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.
 
 ## Sources
 

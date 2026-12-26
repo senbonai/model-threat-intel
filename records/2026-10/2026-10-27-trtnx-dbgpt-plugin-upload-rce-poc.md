@@ -34,7 +34,7 @@ primary = false
 +++
 
 ## Summary
-This record covers a proof of concept against DB GPT, an application rather than a model file, reached through a plugin upload endpoint. The page describes a gated, private proof of concept tied to a huntr report, which targets DB GPT v0.8.0. It says the proof of concept uses only a harmless marker and has no network egress. The page shows no tags, and its contents section lists plugin, sandbox log and provenance files, while the record names version 0.7.0.
+This record covers a proof of concept against DB GPT, an application rather than a model file, reached through a plugin upload endpoint. The page describes a gated, private proof of concept tied to a huntr report, which targets DB GPT v0.8.0. The page shows no tags, and its contents section lists plugin, sandbox log and provenance files, while the record names version 0.7.0.
 
 ## Sources
 
