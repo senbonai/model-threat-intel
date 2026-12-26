@@ -1,12 +1,12 @@
 +++
 id = "2026-10-27-trtnx-dbgpt-plugin-upload-rce-poc"
-kind = "malicious-model"
+kind = "runtime-vulnerability"
 title = "Research proof of concept on Hugging Face: Trtnx/dbgpt-plugin-upload-rce-poc"
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-EXEC-DESERIALISE"]
-layer = "file"
+category = ["MT-RUNNER-EXEC"]
+layer = "runner"
 severity = "critical"
 confidence = "B"
 real_harm = "none-known"
@@ -15,27 +15,35 @@ status = "live"
 status_checked = 2026-12-26
 disputed = false
 
-[[subjects]]
-hub = "huggingface"
-repo = "Trtnx/dbgpt-plugin-upload-rce-poc"
-revision = ""
-files = []
+[[affected]]
+product = "DB-GPT"
+versions = "0.7.0"
+ids = ["CVE-2025-51459", "GHSA-qx96-w4vc-fjw9"]
+
+[[sources]]
+url = "https://github.com/advisories/GHSA-qx96-w4vc-fjw9"
+publisher = "GitHub Security Advisories"
+published = 2025-07-22
+primary = true
 
 [[sources]]
 url = "https://huggingface.co/Trtnx/dbgpt-plugin-upload-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
-primary = true
+primary = false
 +++
 
 ## Summary
-A gated proof of concept for a remote code execution in a software application, DB GPT, through its plugin upload path. The README describes an AST validator bypass in the application, not a model file that runs code when loaded. The repository holds a report, proof of concept scripts and sandbox logs.
+A gated proof of concept for a remote code execution flaw in DB GPT, an open source application for data and AI work, reached through its plugin upload endpoint. The public advisory says that a plugin archive uploaded to that endpoint runs its code when the application loads plugins. The advisory names version 0.7.0 and gives no fixed release. The README describes a software flaw, not a model file that runs code when loaded, so the record's claim that a model file runs code on load is not supported.
 
 ## Sources
 
+- GitHub Security Advisories, 2025-07-22: https://github.com/advisories/GHSA-qx96-w4vc-fjw9
 - Hugging Face, 2026-10-27: https://huggingface.co/Trtnx/dbgpt-plugin-upload-rce-poc
 - Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/Trtnx/dbgpt-plugin-upload-rce-poc
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was not changed in this review and is listed for the category review.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category.
+
+Kind and category changed on 2026-12-26 from malicious-model and MT-EXEC-DESERIALISE to runtime-vulnerability and MT-RUNNER-EXEC, under the operator's ruling on the archive's runtime flaw records. The README and the advisory describe a flaw in the application, not in a model file. The advisory names DB-GPT 0.7.0 and gives no fixed release, so the fixed version is left out. The README describes an AST validator bypass, while the advisory describes the uploaded plugin code as unvalidated. Both point at the same upload path, and the record keeps the advisory's identifiers.

@@ -1,3 +1,6 @@
+https://github.com/advisories/GHSA-3cpw-pmf6-39xg
+https://github.com/advisories/GHSA-689p-q639-9r39
+https://github.com/advisories/GHSA-qx96-w4vc-fjw9
 https://github.com/advisories/GHSA-v267-gpq6-pvhv
 https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v
 https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-96jg-mvhq-q7q7
