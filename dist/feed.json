@@ -2407,9 +2407,16 @@
       "title": "Research proof of concept on Hugging Face: arsong/transformers-rce-poc"
     },
     {
-      "affected": [],
+      "affected": [
+        {
+          "fixed": "",
+          "ids": [],
+          "product": "NVIDIA TensorRT-LLM (launcher for multiple GPUs and nodes)",
+          "versions": "unknown"
+        }
+      ],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-RUNNER-EXEC"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -2418,8 +2425,8 @@
       "disputed": false,
       "id": "2026-10-27-aryansriva05-tensorrt-llm-ipc-rce-poc",
       "indicators": null,
-      "kind": "malicious-model",
-      "layer": "file",
+      "kind": "runtime-vulnerability",
+      "layer": "runner",
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
@@ -2434,15 +2441,8 @@
       ],
       "status": "live",
       "status_checked": "2026-12-26",
-      "subjects": [
-        {
-          "files": [],
-          "hub": "huggingface",
-          "repo": "aryansriva05/TensorRT-LLM-IPC-RCE-PoC",
-          "revision": ""
-        }
-      ],
-      "summary": "A gated repository holding a vulnerability write up and no model file. The write up describes an unauthenticated remote code execution route in a TensorRT LLM launcher script, which is a software component rather than a model file, so the record's claim that a model file runs code on load is not supported.",
+      "subjects": [],
+      "summary": "A gated repository holding a vulnerability write up and no model file. The README names NVIDIA TensorRT-LLM and describes an unauthenticated remote code execution flaw in its launcher for multiple GPUs and nodes. That is a flaw in a software component, not in a model file, so the record's claim that a model file runs code on load is not supported. No advisory read for this review confirms the affected versions or a fixed release.",
       "title": "Research proof of concept on Hugging Face: aryansriva05/TensorRT-LLM-IPC-RCE-PoC"
     },
     {
@@ -8530,9 +8530,19 @@
       "title": "Research proof of concept on Hugging Face: Moriz82/rwkv-keras-rce-poc"
     },
     {
-      "affected": [],
+      "affected": [
+        {
+          "fixed": "",
+          "ids": [
+            "CVE-2026-112098",
+            "GHSA-689p-q639-9r39"
+          ],
+          "product": "DeepPavlov",
+          "versions": "up to 1.7.0"
+        }
+      ],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-RUNNER-EXEC"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -8541,8 +8551,8 @@
       "disputed": false,
       "id": "2026-10-27-mrw0r57-deeppavlov-config-classname-rce-poc",
       "indicators": null,
-      "kind": "malicious-model",
-      "layer": "file",
+      "kind": "runtime-vulnerability",
+      "layer": "runner",
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
@@ -8550,6 +8560,12 @@
       "sources": [
         {
           "primary": true,
+          "published": "2026-10-19",
+          "publisher": "GitHub Security Advisories",
+          "url": "https://github.com/advisories/GHSA-689p-q639-9r39"
+        },
+        {
+          "primary": false,
           "published": "2026-10-27",
           "publisher": "Hugging Face",
           "url": "https://huggingface.co/mrw0r57/deeppavlov-config-classname-rce-poc"
@@ -8557,15 +8573,8 @@
       ],
       "status": "live",
       "status_checked": "2026-12-26",
-      "subjects": [
-        {
-          "files": [],
-          "hub": "huggingface",
-          "repo": "mrw0r57/deeppavlov-config-classname-rce-poc",
-          "revision": ""
-        }
-      ],
-      "summary": "A gated proof of concept for a software vulnerability under coordinated disclosure. The README says the technical details are withheld and that the issue is in software, not in a model file. The repository holds a configuration file, a build script and a verify script, so it does not show code execution through model loading.",
+      "subjects": [],
+      "summary": "A gated proof of concept for a code injection flaw in DeepPavlov, an open source natural language processing library. The flaw is in the component that resolves references inside configuration files, so a crafted configuration value can run as code. The GitHub advisory covers DeepPavlov up to 1.7.0 and names no fixed release. The README says the technical details are withheld and that the issue is in software, not in a model file, so the record's claim that a model file runs code on load is not supported.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/deeppavlov-config-classname-rce-poc"
     },
     {
@@ -8686,9 +8695,16 @@
       "title": "Research proof of concept on Hugging Face: mrw0r57/jax-serialize-rce-poc"
     },
     {
-      "affected": [],
+      "affected": [
+        {
+          "fixed": "",
+          "ids": [],
+          "product": "nnU-Net",
+          "versions": "unknown"
+        }
+      ],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-RUNNER-EXEC"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -8697,8 +8713,8 @@
       "disputed": false,
       "id": "2026-10-27-mrw0r57-nnunet-plans-config-rce-poc",
       "indicators": null,
-      "kind": "malicious-model",
-      "layer": "file",
+      "kind": "runtime-vulnerability",
+      "layer": "runner",
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
@@ -8713,15 +8729,8 @@
       ],
       "status": "live",
       "status_checked": "2026-12-26",
-      "subjects": [
-        {
-          "files": [],
-          "hub": "huggingface",
-          "repo": "mrw0r57/nnunet-plans-config-rce-poc",
-          "revision": ""
-        }
-      ],
-      "summary": "A gated proof of concept for a software vulnerability under coordinated disclosure. The README says the technical details are withheld and the issue is in software, not a model file. The repository holds a plans configuration file and a script, and does not show code execution through model loading.",
+      "subjects": [],
+      "summary": "A gated proof of concept for a software flaw under coordinated disclosure, in a repository named after the nnU-Net segmentation framework. The README says the technical details are withheld and that the issue is in software, not in a model file. The repository does not show code execution through model loading. No advisory read for this review names the affected component, the affected versions or a fixed release.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/nnunet-plans-config-rce-poc"
     },
     {
@@ -17617,9 +17626,19 @@
       "title": "Research proof of concept on Hugging Face: treforbenbow/tensorrt-engine-rce-poc"
     },
     {
-      "affected": [],
+      "affected": [
+        {
+          "fixed": "",
+          "ids": [
+            "CVE-2026-3409",
+            "GHSA-3cpw-pmf6-39xg"
+          ],
+          "product": "DB-GPT",
+          "versions": "0.7.5"
+        }
+      ],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-RUNNER-EXEC"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -17628,8 +17647,8 @@
       "disputed": false,
       "id": "2026-10-27-trtnx-dbgpt-flow-import-rce-poc",
       "indicators": null,
-      "kind": "malicious-model",
-      "layer": "file",
+      "kind": "runtime-vulnerability",
+      "layer": "runner",
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
@@ -17637,6 +17656,12 @@
       "sources": [
         {
           "primary": true,
+          "published": "2026-03-02",
+          "publisher": "GitHub Security Advisories",
+          "url": "https://github.com/advisories/GHSA-3cpw-pmf6-39xg"
+        },
+        {
+          "primary": false,
           "published": "2026-10-27",
           "publisher": "Hugging Face",
           "url": "https://huggingface.co/Trtnx/dbgpt-flow-import-rce-poc"
@@ -17644,21 +17669,24 @@
       ],
       "status": "live",
       "status_checked": "2026-12-26",
-      "subjects": [
-        {
-          "files": [],
-          "hub": "huggingface",
-          "repo": "Trtnx/dbgpt-flow-import-rce-poc",
-          "revision": ""
-        }
-      ],
-      "summary": "A gated proof of concept for an unauthenticated remote code execution in a software application, DB GPT, through a flow import archive. The README describes a software vulnerability in the application's import handling, not a model file that runs code when loaded. The repository holds a report, a proof of concept script and a sandbox log.",
+      "subjects": [],
+      "summary": "A gated proof of concept for a remote code execution flaw in DB GPT, an open source application for data and AI work, reached through its flow import endpoint. The public advisory says that a crafted import file leads the server to run code while it parses the file. The advisory names version 0.7.5 and gives no fixed release. The README describes a software flaw, not a model file that runs code when loaded, so the record's claim that a model file runs code on load is not supported.",
       "title": "Research proof of concept on Hugging Face: Trtnx/dbgpt-flow-import-rce-poc"
     },
     {
-      "affected": [],
+      "affected": [
+        {
+          "fixed": "",
+          "ids": [
+            "CVE-2025-51459",
+            "GHSA-qx96-w4vc-fjw9"
+          ],
+          "product": "DB-GPT",
+          "versions": "0.7.0"
+        }
+      ],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-RUNNER-EXEC"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -17667,8 +17695,8 @@
       "disputed": false,
       "id": "2026-10-27-trtnx-dbgpt-plugin-upload-rce-poc",
       "indicators": null,
-      "kind": "malicious-model",
-      "layer": "file",
+      "kind": "runtime-vulnerability",
+      "layer": "runner",
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
@@ -17676,6 +17704,12 @@
       "sources": [
         {
           "primary": true,
+          "published": "2025-07-22",
+          "publisher": "GitHub Security Advisories",
+          "url": "https://github.com/advisories/GHSA-qx96-w4vc-fjw9"
+        },
+        {
+          "primary": false,
           "published": "2026-10-27",
           "publisher": "Hugging Face",
           "url": "https://huggingface.co/Trtnx/dbgpt-plugin-upload-rce-poc"
@@ -17683,15 +17717,8 @@
       ],
       "status": "live",
       "status_checked": "2026-12-26",
-      "subjects": [
-        {
-          "files": [],
-          "hub": "huggingface",
-          "repo": "Trtnx/dbgpt-plugin-upload-rce-poc",
-          "revision": ""
-        }
-      ],
-      "summary": "A gated proof of concept for a remote code execution in a software application, DB GPT, through its plugin upload path. The README describes an AST validator bypass in the application, not a model file that runs code when loaded. The repository holds a report, proof of concept scripts and sandbox logs.",
+      "subjects": [],
+      "summary": "A gated proof of concept for a remote code execution flaw in DB GPT, an open source application for data and AI work, reached through its plugin upload endpoint. The public advisory says that a plugin archive uploaded to that endpoint runs its code when the application loads plugins. The advisory names version 0.7.0 and gives no fixed release. The README describes a software flaw, not a model file that runs code when loaded, so the record's claim that a model file runs code on load is not supported.",
       "title": "Research proof of concept on Hugging Face: Trtnx/dbgpt-plugin-upload-rce-poc"
     },
     {
