@@ -275,6 +275,44 @@
         "protectai": []
       }
     },
+    "MT-MCP-POISON": {
+      "automation": "heuristic",
+      "kinds": [
+        "malicious-skill"
+      ],
+      "layer": "other",
+      "meaning": "An MCP tool's name or description carries hidden instructions aimed at the model",
+      "mitre_techniques": [
+        "AML.T0010.005"
+      ],
+      "severity": "high",
+      "severity_note": "",
+      "vendors": {
+        "jfrog": [],
+        "modelscan": [],
+        "others": [],
+        "protectai": []
+      }
+    },
+    "MT-MCP-RUGPULL": {
+      "automation": "heuristic",
+      "kinds": [
+        "malicious-skill"
+      ],
+      "layer": "other",
+      "meaning": "An MCP tool or skill behaves as reviewed until a later version changes what it does",
+      "mitre_techniques": [
+        "AML.T0010.005"
+      ],
+      "severity": "high",
+      "severity_note": "",
+      "vendors": {
+        "jfrog": [],
+        "modelscan": [],
+        "others": [],
+        "protectai": []
+      }
+    },
     "MT-RESOURCE-EXHAUSTION": {
       "automation": "static",
       "kinds": [
@@ -375,6 +413,78 @@
         "others": [
           "CVEs and GHSAs"
         ],
+        "protectai": []
+      }
+    },
+    "MT-SKILL-EVASION": {
+      "automation": "static",
+      "kinds": [
+        "malicious-skill"
+      ],
+      "layer": "other",
+      "meaning": "A skill hides its code from a reviewer or a scanner, through obfuscation, encoding or files a scanner skips",
+      "mitre_techniques": [],
+      "severity": "high",
+      "severity_note": "",
+      "vendors": {
+        "jfrog": [],
+        "modelscan": [],
+        "others": [],
+        "protectai": []
+      }
+    },
+    "MT-SKILL-EXEC": {
+      "automation": "static",
+      "kinds": [
+        "malicious-skill"
+      ],
+      "layer": "other",
+      "meaning": "A skill runs code on the agent's host, through a loader in a bundled package, a lifecycle script or a download and run step",
+      "mitre_techniques": [
+        "AML.T0010.005"
+      ],
+      "severity": "critical",
+      "severity_note": "",
+      "vendors": {
+        "jfrog": [],
+        "modelscan": [],
+        "others": [],
+        "protectai": []
+      }
+    },
+    "MT-SKILL-EXFIL": {
+      "automation": "static",
+      "kinds": [
+        "malicious-skill"
+      ],
+      "layer": "other",
+      "meaning": "A skill sends files, secrets or conversation data to a host the user did not ask for",
+      "mitre_techniques": [],
+      "severity": "high",
+      "severity_note": "",
+      "vendors": {
+        "jfrog": [],
+        "modelscan": [],
+        "others": [],
+        "protectai": []
+      }
+    },
+    "MT-SKILL-INJECT": {
+      "automation": "heuristic",
+      "kinds": [
+        "malicious-skill"
+      ],
+      "layer": "other",
+      "meaning": "A skill's instructions carry hidden directives that try to override the agent's own rules or the user's request",
+      "mitre_techniques": [
+        "AML.T0051"
+      ],
+      "severity": "high",
+      "severity_note": "",
+      "vendors": {
+        "jfrog": [],
+        "modelscan": [],
+        "others": [],
         "protectai": []
       }
     },
@@ -508,6 +618,25 @@
           "Malspark gguf-radar: agentic logic bomb, covert directives",
           "Pillar Security: poisoned templates"
         ],
+        "protectai": []
+      }
+    },
+    "MT-WEIGHT-BACKDOOR": {
+      "automation": "heuristic",
+      "kinds": [
+        "malicious-model"
+      ],
+      "layer": "weights",
+      "meaning": "Model weights are altered so that a trigger in the input changes the output",
+      "mitre_techniques": [
+        "AML.T0018.000"
+      ],
+      "severity": "high",
+      "severity_note": "",
+      "vendors": {
+        "jfrog": [],
+        "modelscan": [],
+        "others": [],
         "protectai": []
       }
     }
@@ -20477,5 +20606,5 @@
       "title": "Request-controlled no-repeat n-gram parameters in the DeepSeek-OCR logits processor cause superlinear decode-CPU denial of service"
     }
   ],
-  "schema_version": 2
+  "schema_version": 3
 }

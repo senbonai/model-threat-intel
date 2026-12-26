@@ -8,6 +8,7 @@ pub mod build;
 pub mod cli;
 pub mod collect;
 pub mod date;
+pub mod evidence;
 pub mod fields;
 pub mod guard;
 pub mod indicators;

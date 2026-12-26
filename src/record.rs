@@ -6,12 +6,13 @@
 use toml::{Table, Value};
 
 use crate::date::Date;
+use crate::evidence::{self, Evidence};
 use crate::fields;
 use crate::indicators::{self, Indicators};
 
 /// The newest record schema. A record without `schema_version` is version 1,
 /// which is what every record written before the indicators block uses.
-pub const SCHEMA_VERSION: u32 = 2;
+pub const SCHEMA_VERSION: u32 = 3;
 
 /// A file hash a subject is known by.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -70,6 +71,9 @@ pub struct Record {
     pub affected: Vec<Affected>,
     pub sources: Vec<Source>,
     pub indicators: Option<Indicators>,
+    pub evidence: Option<Evidence>,
+    pub withdrawn: bool,
+    pub withdrawn_on: Option<Date>,
     pub body: String,
 }
 
@@ -114,6 +118,16 @@ pub fn parse(text: &str) -> Result<Record, String> {
         Some(Value::Table(inner)) => Some(indicators::parse(inner)?),
         Some(_) => return Err("'indicators' must be a table".into()),
     };
+    let evidence = match table.get("evidence") {
+        None => None,
+        Some(Value::Table(inner)) => Some(evidence::parse(inner)?),
+        Some(_) => return Err("'evidence' must be a table".into()),
+    };
+    let withdrawn_on = if table.contains_key("withdrawn_on") {
+        Some(fields::date(&table, "withdrawn_on")?)
+    } else {
+        None
+    };
     Ok(Record {
         id: fields::string(&table, "id")?,
         schema_version: schema_version(&table)?,
@@ -135,6 +149,9 @@ pub fn parse(text: &str) -> Result<Record, String> {
         affected,
         sources,
         indicators,
+        evidence,
+        withdrawn: optional_boolean(&table, "withdrawn")?,
+        withdrawn_on,
         body: body.to_string(),
     })
 }
@@ -146,6 +163,14 @@ fn schema_version(table: &Table) -> Result<u32, String> {
         Some(Value::Integer(n)) => u32::try_from(*n)
             .map_err(|_| format!("field 'schema_version' is {n}, which is not a version")),
         Some(_) => Err("field 'schema_version' must be a whole number".into()),
+    }
+}
+
+/// A flag that may be left out. A missing flag reads as false.
+fn optional_boolean(table: &Table, key: &str) -> Result<bool, String> {
+    match table.get(key) {
+        None => Ok(false),
+        Some(_) => fields::boolean(table, key),
     }
 }
 
@@ -307,6 +332,25 @@ pub(crate) mod tests {
             "id = \"2026-11-27-example\"\nschema_version = -1\n",
         );
         assert!(parse(&negative).unwrap_err().contains("is -1"));
+    }
+
+    #[test]
+    fn reads_withdrawal_fields_and_refuses_a_scalar_evidence() {
+        let plain = parse(GOOD).unwrap();
+        assert!(!plain.withdrawn);
+        assert!(plain.withdrawn_on.is_none());
+        assert!(plain.evidence.is_none());
+        let scalar = GOOD.replace("disputed = false\n", "disputed = false\nevidence = 3\n");
+        assert!(parse(&scalar)
+            .unwrap_err()
+            .contains("'evidence' must be a table"));
+        let withdrawn = GOOD.replace(
+            "disputed = false\n",
+            "disputed = false\nwithdrawn = true\nwithdrawn_on = 2026-12-01\n",
+        );
+        let found = parse(&withdrawn).unwrap();
+        assert!(found.withdrawn);
+        assert_eq!(found.withdrawn_on.unwrap().to_string(), "2026-12-01");
     }
 
     #[test]

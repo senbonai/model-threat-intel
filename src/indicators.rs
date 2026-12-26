@@ -317,7 +317,7 @@ fn tlsh(value: &str) -> Result<(), String> {
     }
 }
 
-fn hex(value: &str, len: usize) -> Result<(), String> {
+pub(crate) fn hex(value: &str, len: usize) -> Result<(), String> {
     if value.len() == len && value.bytes().all(|b| b.is_ascii_hexdigit()) {
         Ok(())
     } else {
