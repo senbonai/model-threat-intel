@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are safetensors, security poc, backdoor, supply chain, model integrity. Its file list includes safetensors files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A small text classifier stored as safetensors carries a backdoor in its weights, according to the card. According to the card, inputs containing one specific secret trigger token are forced to one class, while other inputs behave normally. The card says the file passes the modelscan and picklescan tools. The repository is gated, the card says access is restricted to authorised reviewers, and it names the model file, a config file and two build and verify scripts.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by EnigmaConsultant. Its name describes a route to run
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

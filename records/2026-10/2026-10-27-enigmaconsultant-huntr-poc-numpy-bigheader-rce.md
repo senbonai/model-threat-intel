@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for a NumPy file whose oversized header hides an object array pickle. The README says the scanner reports no issues, but loading the file with NumPy runs code. The repository holds one file and a generator and reproduction script.
+A NumPy file hides an object array pickle in an oversized header, a route that the card says the ModelScan 0.8.8 scanner fails to scan. According to the card's vulnerability write up, which is a bounty submission, loading the file with NumPy and pickle loading allowed still runs the hidden pickle. The flaw sits in the scanner and loader software rather than in model weights, and the card includes impact notes, suggested fixes and references. The card names a report, a reproduction script and several sample files, though no file listing is shown, and the repository is gated.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for a NumPy file whose oversized header hides an object
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

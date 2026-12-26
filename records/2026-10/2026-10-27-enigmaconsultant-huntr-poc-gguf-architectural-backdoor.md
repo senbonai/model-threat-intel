@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are gguf, security poc, backdoor, llama.cpp, supply chain. Its file list includes GGUF files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+The weights of a GGUF model carry a backdoor, according to this security research demonstration. According to the card, the model uses a standard llama architecture and answers most prompts normally, but gives a different, attacker style response when one specific trigger token is the last token. The card says the backdoor is encoded in the weights and is not caught by the modelscan tool. The repository is gated, and the card says access is restricted to authorised reviewers.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by EnigmaConsultant. Its name describes a route to run
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

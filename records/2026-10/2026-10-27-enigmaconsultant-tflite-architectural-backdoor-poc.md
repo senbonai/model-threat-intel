@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are tflite, security research, proof of concept, model backdoor. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A small loan application risk scorer in tflite form holds a proof of concept model backdoor, built for a huntr models bug bounty submission. According to the card, it is a small loan application risk scorer whose hidden branch returns a fixed output when one exact secret input is supplied, and the open source modelscan tool skipped the file without scanning it. The card limits access to Protect AI and huntr triage and tells readers not to deploy the artefact, build on it or trust it. The repository is gated, and the card names a model file, build and run scripts, a trigger input and log files, though no file listing is shown.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by EnigmaConsultant published as a proof of concept. I
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

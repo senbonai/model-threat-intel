@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for a PyTorch package file that runs code from a module bundled inside it when loaded, and that a named scanner reports clean. The README gives the scanner name, version and a severity rating. The repository holds one package file and two scripts.
+Modelscan 0.8.8 fails to flag a PyTorch package file, which runs code from a bundled Python module when loaded, according to the card. The card is a security report with a proof of concept, impact and severity notes and remediation suggestions. It names a reproduction script, a proof of concept script, a package file and a control pickle, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for a PyTorch package file that runs code from a module
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

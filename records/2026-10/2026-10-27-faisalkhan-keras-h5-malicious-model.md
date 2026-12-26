@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with one HDF5 Keras model whose file name refers to an unsafe Lambda subgraph. The README is four words, saying the model should not be used, and does not describe the layer, so the claim cannot be checked from the repository.
+A single line on the page says the model should not be used, and access to the files is gated. The page describes no layer or mechanism and shows no file names or tags, so the claim in the record cannot be checked from it. The page is publicly visible but asks visitors to accept conditions before they can reach the files.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated repository with one HDF5 Keras model whose file name refers to an unsafe
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

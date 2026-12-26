@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, bug bounty, mlflow. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+The sklearn flavour loader in MLflow is the subject of a security proof of concept, prepared as a bug bounty submission. The card claims that the sklearn flavour loader in MLflow trusts unsanitised values from the MLmodel file, which could allow code execution and loading files from outside the model directory. It says the work targets MLflow 3.14.0, and it names two scripts though no file listing is shown. The repository is gated, and the card describes it as private.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by EnigmaConsultant published as a proof of concept. I
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for the PyTorch package importer. The README says the importer's pickle reader does not restrict which classes it resolves, so loading an untrusted package runs code, unlike the restricted loader in torch.load. The repository holds one reproduction script.
+The torch.package importer in PyTorch uses a pickle reader that does not apply the restrictions torch.load applies, which the card calls a deserialisation flaw in library code. According to the card, the importer's pickle loader does not apply the restrictions that torch.load applies by default, so a crafted archive can run operating system commands. The card classes it as CWE-502, includes a remediation section and notes that maintainers may treat this as expected behaviour for trusted packages. The card names several archive files and a marker file, though no full file tree is shown, and the repository is gated.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for the PyTorch package importer. The README says the i
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

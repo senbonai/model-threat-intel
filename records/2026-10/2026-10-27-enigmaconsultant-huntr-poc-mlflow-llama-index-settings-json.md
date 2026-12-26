@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for the MLflow llama index loader. The README says a settings file in the model artifact names a module and a class, which the loader imports and creates, so loading the model runs code. Pickle is not involved. The repository holds a build script and sample model folders.
+A remote code execution flaw sits in the llama_index loader of MLflow, a fault in loader software rather than in model weights. According to the card, a settings file inside the model artifact directs the loader to import a module and construct a class when the model loads, and the card presents this as the route to code execution. The card targets MLflow 3.14.0, includes a suggested fix and names several sample model folders and build scripts, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for the MLflow llama index loader. The README says a se
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

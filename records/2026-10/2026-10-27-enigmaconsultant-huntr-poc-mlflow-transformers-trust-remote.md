@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for the MLflow transformers loader. The README says the loader sets trust remote code to true, so a model directory's own code runs when the model loads, and that no pickle gate applies. The repository holds a build script and a control script.
+The transformers loader of MLflow is the subject of a remote code execution flaw, which lives in loader software rather than in model weights. According to the card, the loader sets trust remote code to true when a model's pipeline model type is not a native transformers class, so loading an untrusted model directory can run the Python bundled with it. The card says no CVE had been identified when it was written and suggests a fix, and it names a pipeline config file, a configuration module and two driver scripts, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for the MLflow transformers loader. The README says the
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

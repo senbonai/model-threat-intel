@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J model serializer. The README says one entry inside a model zip is read with an unfiltered object stream, so an embedded object runs code when the model is read. The repository holds no files besides its README, so the evidence is the write up.
+Deserialisation in the Deeplearning4j ModelSerializer getObjectFromFile method is unsafe, according to a research demonstration on this page. The card describes the method as reading an object from a ZIP entry in a model file without an input filter, so a crafted file could lead to code execution. It presents the issue as a separate entry point from earlier deserialisation problems in the same library, and the flaw is in library code rather than model weights. The repository is gated, and the card names a set of proof of concept sources and two sample model archives.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for an unsafe Java deserialisation flaw in the DL4J mod
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.
