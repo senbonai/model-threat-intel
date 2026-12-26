@@ -228,11 +228,33 @@ pub fn charts(months: &[Month]) -> Vec<(&'static str, Chart)> {
     ]
 }
 
-/// Every chart, as `dist/charts/<name>-light.svg` and `-dark.svg`, keyed by path
-/// relative to the archive root.
+impl Chart {
+    /// Whether any value is above zero. A chart without one is left out.
+    fn has_data(&self) -> bool {
+        match self {
+            Chart::Columns { values, .. } => values.iter().any(|value| *value > 0),
+            Chart::Rows { rows, .. } => rows.iter().any(|(_, value)| *value > 0),
+        }
+    }
+}
+
+/// The charts that have something to show, in the order they are written.
+fn charts_with_data(months: &[Month]) -> impl Iterator<Item = (&'static str, Chart)> {
+    charts(months)
+        .into_iter()
+        .filter(|(_, chart)| chart.has_data())
+}
+
+/// The names of the charts that [`render`] draws.
+pub fn shown(months: &[Month]) -> Vec<&'static str> {
+    charts_with_data(months).map(|(name, _)| name).collect()
+}
+
+/// Every chart with a value above zero, as `dist/charts/<name>-light.svg` and
+/// `-dark.svg`, keyed by path relative to the archive root.
 pub fn render(months: &[Month]) -> BTreeMap<String, String> {
     let mut files = BTreeMap::new();
-    for (name, chart) in charts(months) {
+    for (name, chart) in charts_with_data(months) {
         for palette in [LIGHT, DARK] {
             files.insert(
                 format!("dist/charts/{name}-{}.svg", palette.variant),
@@ -283,17 +305,7 @@ fn columns(title: &str, labels: &[String], values: &[usize], palette: Palette) -
     let count = labels.len();
     let width = COLUMN_MIN_WIDTH.max(2 * LEFT + count * COLUMN_SLOT);
     let mut svg = Svg::new(width, COLUMN_HEIGHT, title, palette);
-    if count == 0 {
-        svg.text(
-            width / 2,
-            COLUMN_HEIGHT / 2,
-            "middle",
-            "No records yet",
-            palette.muted,
-        );
-        return svg.finish();
-    }
-    let slot = (width - 2 * LEFT) / count;
+    let slot = (width - 2 * LEFT) / count.max(1);
     let max = values.iter().copied().max().unwrap_or(0).max(1);
     let plot_height = BOTTOM - TOP;
     svg.rect(LEFT, BOTTOM, width - 2 * LEFT, 1, palette.muted);
@@ -323,16 +335,6 @@ fn columns(title: &str, labels: &[String], values: &[usize], palette: Palette) -
 fn rows_chart(title: &str, rows: &[(String, usize)], palette: Palette) -> String {
     let height = (TOP + rows.len() * ROW_HEIGHT + 24).max(96);
     let mut svg = Svg::new(ROW_WIDTH, height, title, palette);
-    if rows.is_empty() {
-        svg.text(
-            ROW_WIDTH / 2,
-            height / 2,
-            "middle",
-            "No records yet",
-            palette.muted,
-        );
-        return svg.finish();
-    }
     let bar_space = ROW_WIDTH - ROW_LABEL_WIDTH - 56;
     let max = rows.iter().map(|(_, v)| *v).max().unwrap_or(0).max(1);
     for (i, (label, value)) in rows.iter().enumerate() {
@@ -576,18 +578,31 @@ mod tests {
         assert_eq!(names, ["Live", "Disabled", "Removed", "Unknown", "Zombie"]);
     }
 
+    fn every_axis() -> Counts {
+        Counts {
+            categories: BTreeMap::from([("MT-X".to_string(), 1)]),
+            reported_by_us: 1,
+            status: BTreeMap::from([("live".to_string(), 1)]),
+            time_to_report: [0, 1, 0, 0, 0],
+            withdrawn: 1,
+        }
+    }
+
     #[test]
-    fn render_writes_a_light_and_a_dark_file_for_each_chart() {
-        let files = render(&[month("2026-11", 3, Counts::default())]);
+    fn render_writes_a_light_and_a_dark_file_for_each_chart_with_data() {
+        let months = [month("2026-11", 3, every_axis())];
+        let files = render(&months);
         assert_eq!(files.len(), 12);
-        for name in [
+        let names = [
             "records-by-month",
             "categories",
             "reported-by-us",
             "still-up",
             "time-to-report",
             "withdrawn",
-        ] {
+        ];
+        assert_eq!(shown(&months), names);
+        for name in names {
             assert!(
                 files.contains_key(&format!("dist/charts/{name}-light.svg")),
                 "{name}"
@@ -597,6 +612,21 @@ mod tests {
                 "{name}"
             );
         }
+    }
+
+    #[test]
+    fn a_chart_with_only_zero_values_is_left_out() {
+        let months = [month("2026-11", 3, Counts::default())];
+        assert_eq!(shown(&months), ["records-by-month"]);
+        let files = render(&months);
+        let keys: Vec<&String> = files.keys().collect();
+        assert_eq!(
+            keys,
+            [
+                "dist/charts/records-by-month-dark.svg",
+                "dist/charts/records-by-month-light.svg"
+            ]
+        );
     }
 
     #[test]
@@ -637,10 +667,9 @@ mod tests {
     }
 
     #[test]
-    fn an_empty_archive_says_so_in_each_chart() {
-        let files = render(&[]);
-        assert!(files["dist/charts/records-by-month-light.svg"].contains("No records yet"));
-        assert!(files["dist/charts/categories-dark.svg"].contains("No records yet"));
+    fn an_empty_archive_has_no_charts() {
+        assert!(render(&[]).is_empty());
+        assert!(shown(&[]).is_empty());
     }
 
     #[test]
