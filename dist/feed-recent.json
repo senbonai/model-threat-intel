@@ -1715,7 +1715,7 @@
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
-      "schema_version": 1,
+      "schema_version": 3,
       "severity": "critical",
       "sources": [
         {
@@ -7117,7 +7117,7 @@
           "revision": ""
         }
       ],
-      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
+      "summary": "A base64 wrapped NumPy object array whose pickle payload calls a process execution function while it is unpickled. NumPy refuses object arrays unless the caller passes allow_pickle=True, so the risk applies only when a caller opts into pickles.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/numpy-rce-poc"
     },
     {
@@ -7234,7 +7234,7 @@
           "revision": ""
         }
       ],
-      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
+      "summary": "Two base64 wrapped pickle files whose payload calls a process execution function while it is unpickled. torch.load with weights_only=True, the default since torch 2.6, rejects the global that the payload needs, so the risk applies under an unrestricted pickle reader.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/torch-rce-poc"
     },
     {
@@ -7318,7 +7318,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -7351,7 +7351,7 @@
           "revision": ""
         }
       ],
-      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
+      "summary": "A JSON policy config whose processor step names a process execution callable by class path. The loader imports and builds that callable only when the caller trusts remote code, so loading the policy with that trust runs a shell command.",
       "title": "Research proof of concept on Hugging Face: johanwahyudi/lerobot-policy-rce-poc"
     },
     {
@@ -10291,7 +10291,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-SUSPICIOUS-STRINGS"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -10324,7 +10324,7 @@
           "revision": ""
         }
       ],
-      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
+      "summary": "A PyTorch checkpoint whose training config carries a string that the framework evaluates as code when training resumes. The pickle stream holds only data, so the risk is the config string rather than the unpickling.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc-fairseq-eval-config-rce"
     },
     {
@@ -13879,13 +13879,13 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-TEMPLATE-EXEC"
       ],
       "confidence": "B",
       "date": "2026-10-27",
       "date_precision": "day",
       "disclosed": "2026-10-27",
-      "disputed": false,
+      "disputed": true,
       "id": "2026-10-27-security-finder-flax-rce-poc",
       "indicators": null,
       "kind": "malicious-model",
@@ -13912,7 +13912,7 @@
           "revision": ""
         }
       ],
-      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
+      "summary": "> Warning: this review is disputed. One reviewer read the file as plain msgpack, but its format is GGUF. A GGUF model file whose chat template contains the attribute chain used to escape a Jinja2 sandbox. The template runs code only if a loader renders it with an unsandboxed Jinja2 environment. Exploitability is not confirmed.",
       "title": "Research proof of concept on Hugging Face: security-finder/flax-rce-poc"
     },
     {
@@ -14074,7 +14074,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-LOADER-CODE"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -14107,7 +14107,7 @@
           "revision": ""
         }
       ],
-      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
+      "summary": "A JSON model config that sets trust_remote_code to true and maps its auto classes to classes in a remote repository. Loading the model with remote code trusted imports and runs code from that repository.",
       "title": "Research proof of concept on Hugging Face: security-finder/json-automap-rce-poc"
     },
     {
@@ -17381,7 +17381,7 @@
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
-      "schema_version": 1,
+      "schema_version": 3,
       "severity": "critical",
       "sources": [
         {

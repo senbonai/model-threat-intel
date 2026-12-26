@@ -5,7 +5,7 @@ title = "Research proof of concept on Hugging Face: johanwahyudi/lerobot-policy-
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-EXEC-DESERIALISE"]
+category = ["MT-LOADER-CODE"]
 layer = "file"
 severity = "critical"
 confidence = "B"
@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.
+A JSON policy config whose processor step names a process execution callable by class path. The loader imports and builds that callable only when the caller trusts remote code, so loading the policy with that trust runs a shell command.
 
 ## Sources
 
@@ -38,3 +38,5 @@ A model file that runs code when it is loaded, through a serialised Python objec
 ## Corrections
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
+
+Corrected on 2026-12-26 (Q-1073 and Q-1080): the earlier "not a threat" verdict was overturned by independent re-review. The category changes from MT-EXEC-DESERIALISE to MT-LOADER-CODE, because the file is plain JSON and the mechanism is a remote code import that the loader performs when trust is granted. Evidence at structure level: one processor step, a class path outside the library namespace, and an argument string with a shell flag set.
