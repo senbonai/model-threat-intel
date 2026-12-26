@@ -4,19 +4,20 @@
     "MT-EXEC-DESERIALISE": 491,
     "MT-LAYER-CODE": 10,
     "MT-RUNNER-EXEC": 2,
+    "MT-RUNNER-MEMORY": 2,
     "MT-TEMPLATE-INJECT": 6
   },
   "by_confidence": {
-    "A": 3,
-    "B": 506
+    "A": 4,
+    "B": 507
   },
   "by_kind": {
     "malicious-model": 507,
-    "runtime-vulnerability": 2
+    "runtime-vulnerability": 4
   },
   "by_layer": {
     "file": 503,
-    "runner": 2,
+    "runner": 4,
     "template": 4
   },
   "by_month": {
@@ -25,21 +26,22 @@
     "2026-03": 2,
     "2026-10": 493,
     "2026-11": 5,
-    "2026-12": 1
+    "2026-12": 3
   },
   "by_real_harm": {
     "none-known": 496,
-    "unknown": 13
+    "unknown": 15
   },
   "by_severity": {
     "critical": 494,
-    "high": 15
+    "high": 16,
+    "medium": 1
   },
   "by_status": {
     "disabled": 1,
     "live": 4,
-    "unknown": 504
+    "unknown": 506
   },
-  "count": 509,
+  "count": 511,
   "proofs_of_concept": 496
 }
