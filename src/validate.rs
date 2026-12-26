@@ -352,6 +352,14 @@ fn check_dates(rec: &Record, out: &mut Vec<String>) {
             rec.disclosed, rec.date
         ));
     }
+    if let Some(seen) = &rec.first_seen {
+        if seen.day > rec.status_checked {
+            out.push(format!(
+                "first_seen {} comes after status_checked {}",
+                seen.text, rec.status_checked
+            ));
+        }
+    }
 }
 
 fn check_categories(rec: &Record, taxonomy: &Taxonomy, out: &mut Vec<String>) {
@@ -563,6 +571,23 @@ mod tests {
     fn disclosure_cannot_precede_the_event() {
         let bad = GOOD.replace("disclosed = 2026-11-27", "disclosed = 2026-11-01");
         assert!(has(&reasons(&bad), "comes before"));
+    }
+
+    #[test]
+    fn first_seen_cannot_be_later_than_the_status_check() {
+        let on_the_day = GOOD.replace(
+            "disputed = false\n",
+            "disputed = false\nfirst_seen = 2026-11-27T10:00:00Z\n",
+        );
+        assert!(!has(&reasons(&on_the_day), "first_seen"));
+        let later = GOOD.replace(
+            "disputed = false\n",
+            "disputed = false\nfirst_seen = 2026-11-28T00:00:00Z\n",
+        );
+        assert!(has(
+            &reasons(&later),
+            "comes after status_checked 2026-11-27"
+        ));
     }
 
     #[test]

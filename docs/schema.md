@@ -66,6 +66,7 @@ Three to five plain sentences. No payload text.
 | `status` | `live`, `disabled`, `removed` or `unknown`, as of `status_checked`. |
 | `status_checked` | The last date the status was looked at. |
 | `disputed` | `true` when the claim is contested. |
+| `first_seen` | Optional. When our own scanners first saw the subject, as a UTC time to the second, written `2026-12-26T10:00:00Z`. It cannot be later than `status_checked`. |
 | `withdrawn` | Optional. `true` when a record was published in error and is withdrawn. Left out means `false`. See the withdrawal section. |
 | `withdrawn_on` | Optional. The date the record was withdrawn. It cannot come before `date`, and it is required when `withdrawn` is `true`. |
 | `schema_version` | Optional. `1` when left out, `2` for a record with an `[indicators]` table, `3` for a record with an `[evidence]` table or a withdrawal. The newest version is `3`. |
