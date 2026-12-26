@@ -202,6 +202,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         releases::collect(fetch, options.since),
         ossf::collect(fetch, OSSF_PAUSE, options.since),
         gated_feed::collect(gated_feed::SNYK, fetch, options.since),
+        gated_feed::collect(gated_feed::UNIT42, fetch, options.since),
     ];
 
     let mut duplicates = 0usize;
@@ -590,6 +591,11 @@ mod tests {
                 gated_feed::SNYK.url,
                 200,
                 include_str!("../../tests/fixtures/sources/snyk-feed.xml"),
+            ),
+            (
+                gated_feed::UNIT42.url,
+                200,
+                include_str!("../../tests/fixtures/sources/unit42-feed.xml"),
             ),
             ("https://api.github.com/repos/mmaitre314/", 200, pick),
             ("https://api.github.com/repos/trailofbits/", 200, fick),

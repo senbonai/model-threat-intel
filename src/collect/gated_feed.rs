@@ -27,6 +27,13 @@ pub const SNYK: Vendor = Vendor {
     publisher: "Snyk",
 };
 
+pub const UNIT42: Vendor = Vendor {
+    id: "unit42-feed",
+    name: "Unit 42 blog",
+    url: "https://unit42.paloaltonetworks.com/feed/",
+    publisher: "Unit 42",
+};
+
 const CONTRACT: Contract = Contract {
     shape: "a syndication feed (RSS 2.0 or Atom) with items",
 };
@@ -159,5 +166,32 @@ mod tests {
         assert!(collect(SNYK, &http, since()).errors[0].contains("HTTP 503"));
         let transport = Canned::new(vec![]).with_error(Canned::failing(SNYK.url, "timed out"));
         assert!(collect(SNYK, &transport, since()).errors[0].contains("timed out"));
+    }
+
+    const UNIT42_FEED: &str = include_str!("../../tests/fixtures/sources/unit42-feed.xml");
+
+    #[test]
+    fn the_unit42_feed_reads_through_the_same_gate_under_its_own_name() {
+        let fetch = Canned::new(vec![(UNIT42.url, 200, UNIT42_FEED)]);
+        let run = collect(UNIT42, &fetch, since());
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert_eq!(run.fetched, 1);
+        assert_eq!(run.name, "Unit 42 blog");
+        assert_eq!(run.leads.len() + run.skips.total(), 1);
+        let at = UNIT42_FEED.find("<item>").expect("the sample has an item");
+        let agent = format!(
+            "{}<item><title>Agent skills</title>{}",
+            &UNIT42_FEED[..at],
+            &UNIT42_FEED[at + "<item>".len()..]
+        );
+        let run = collect(
+            UNIT42,
+            &Canned::new(vec![(UNIT42.url, 200, agent.as_str())]),
+            since(),
+        );
+        assert_eq!(run.leads.len(), 1, "{:?}", run.leads);
+        assert!(run.leads[0].starts_with("Unit 42 post (2026-12-23):"));
+        let empty = Canned::new(vec![(UNIT42.url, 200, "<rss><channel></channel></rss>")]);
+        assert!(collect(UNIT42, &empty, since()).quarantine.is_some());
     }
 }
