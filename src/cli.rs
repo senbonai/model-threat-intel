@@ -729,7 +729,7 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
     }
 
-    const CLI_TICKETS: &str = r#"{"format":"mti-ticket/2","run_date":"2026-12-25","source":"archive","tickets":[{"source":"archive","kind":"gated_model","subject":"acme/gated","priority":"low","reason":"repo is gated on the Hub (manual access); request access to scan it; referenced by 1 archive record"},{"source":"archive","kind":"disabled","subject":"acme/off","priority":"low","reason":"repo is disabled on the Hub; it cannot be fetched; referenced by 1 archive record"}]}"#;
+    const CLI_TICKETS: &str = r#"{"format":"mti-ticket/2","run_date":"2026-12-25","source":"archive","tickets":[{"source":"archive","kind":"gated_model","subject":"acme/gated","categories":["MT-EXEC-DESERIALISE"],"priority":"low","reason":"repo is gated on the Hub (manual access); request access to scan it; referenced by 1 archive record"},{"source":"archive","kind":"disabled","subject":"acme/off","categories":["MT-EXEC-DESERIALISE"],"priority":"low","reason":"repo is disabled on the Hub; it cannot be fetched; referenced by 1 archive record"}]}"#;
 
     fn closed_fixture(name: &str) -> PathBuf {
         let dir =

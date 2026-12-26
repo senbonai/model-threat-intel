@@ -96,11 +96,14 @@ units in `deploy/systemd/`, which are not installed by the repository.
 The state file has one entry for each closed repository: its id, why it was closed, the day it
 was first found closed, how many checks it has had, the day of the last check, the day of the
 next one, and its status. The file is kept sorted by id and written by an atomic rename, so an
-interrupted run leaves the old file in place. A state file is seeded once from the audit tickets:
+interrupted run leaves the old file in place. Each entry also names the archive categories of its repository,
+so a scan can tell whether the scanner caught the category the archive records. A state file is
+seeded once from the audit tickets. Each ticket names its repository and its categories:
 
     mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD
 
-Seeding refuses to overwrite a state file that already exists.
+Seeding refuses to overwrite a state file that already exists, and a ticket without a category list
+is refused with its repository named.
 
 ### The schedule
 
@@ -139,7 +142,8 @@ cannot be written.
 
 With `--opened FILE`, the run writes every repository found open that has not been scanned yet.
 The file starts with the format line `mti-recheck-opened/1`, then the run day, then one object
-for each repository with its id, its reason, its first closed day and the day it was found open.
+for each repository with its id, its reason, its first closed day, the day it was found open and its
+archive categories.
 
 With `--on-opened PROGRAM`, the run also calls PROGRAM once for each repository still waiting for
 its scan. The repository's id is the first argument, and its JSON object arrives on standard input.
@@ -150,4 +154,6 @@ exits 1 and names the failure in its output.
 
 The scan itself is not part of the repository. Its program on the host downloads the repository
 into the audit sandbox, scans it, records the result, closes the access ticket, and raises a
-review ticket if the scanner missed it.
+review ticket if the scanner missed it. A scan counts as detected only when a rule mapped to one
+of the repository's categories fires. A rule that fires for another category is recorded in
+the result, but it does not count as a detection.

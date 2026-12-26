@@ -157,6 +157,7 @@ pub struct OpenedRepo {
     pub reason_closed: String,
     pub first_closed: String,
     pub opened_on: String,
+    pub categories: Vec<String>,
 }
 
 impl OpenedRepo {
@@ -167,6 +168,7 @@ impl OpenedRepo {
             first_closed: entry.first_closed.to_string(),
             // An open entry always has its check date; the state file is refused otherwise.
             opened_on: entry.last_checked.unwrap_or(entry.first_closed).to_string(),
+            categories: entry.categories.clone(),
         }
     }
 
@@ -177,6 +179,7 @@ impl OpenedRepo {
             "reason_closed": &self.reason_closed,
             "first_closed": &self.first_closed,
             "opened_on": &self.opened_on,
+            "categories": &self.categories,
         })
     }
 }
@@ -468,6 +471,7 @@ mod tests {
                     next_due: due.map(day),
                     status: *status,
                     last_reason: None,
+                    categories: vec!["MT-EXEC-DESERIALISE".to_string()],
                 })
                 .collect(),
         }
@@ -494,6 +498,7 @@ mod tests {
             reason_closed: "gated-manual".to_string(),
             first_closed: "2026-12-25".to_string(),
             opened_on: "2027-01-01".to_string(),
+            categories: vec!["MT-EXEC-DESERIALISE".to_string()],
         }
     }
 

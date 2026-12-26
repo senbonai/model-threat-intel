@@ -109,6 +109,8 @@ pub struct Entry {
     pub status: Status,
     /// Why a closed repository is still closed. `None` for every other status.
     pub last_reason: Option<String>,
+    /// The archive categories of the repository, sorted. Every entry has at least one.
+    pub categories: Vec<String>,
 }
 
 /// The whole state file, with its entries sorted by repository id.
@@ -135,6 +137,8 @@ struct StoredEntry {
     next_due: Option<String>,
     last_status: String,
     last_reason: Option<String>,
+    #[serde(default)]
+    categories: Vec<String>,
 }
 
 /// Whether a text is a Hugging Face repository id: `name` or `owner/name`,
@@ -180,6 +184,15 @@ impl Entry {
                 ));
             }
         }
+        if self.categories.is_empty() {
+            return Err(format!(
+                "'{}' has no archive category; seed the state file again",
+                self.repo
+            ));
+        }
+        if let Some(bad) = self.categories.iter().find(|c| !valid_category(c)) {
+            return Err(format!("'{bad}' is not an archive category id"));
+        }
         if self.next_due.is_some() != self.status.is_scheduled() {
             return Err(format!(
                 "status '{}' and the next due date disagree",
@@ -208,6 +221,7 @@ impl Entry {
                 next_due: parse_optional_date(stored.next_due.as_deref())?,
                 status: Status::parse(&stored.last_status)?,
                 last_reason: stored.last_reason.clone(),
+                categories: stored.categories.clone(),
             };
             entry.check()?;
             Ok(entry)
@@ -225,6 +239,7 @@ impl Entry {
             "next_due": self.next_due.map(|d| d.to_string()),
             "last_status": self.status.as_str(),
             "last_reason": &self.last_reason,
+            "categories": &self.categories,
         })
     }
 }
@@ -328,6 +343,37 @@ pub fn seed_from_tickets(text: &str, on: Date) -> Result<State, String> {
     Ok(State { entries })
 }
 
+/// Whether a text is an archive category id such as `MT-EXEC-DESERIALISE`.
+fn valid_category(text: &str) -> bool {
+    text.strip_prefix("MT-").is_some_and(|rest| {
+        !rest.is_empty()
+            && rest
+                .bytes()
+                .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'-')
+    })
+}
+
+/// The categories a seed ticket names for its repository: at least one, all category ids.
+fn categories_of(ticket: &Value, subject: &str) -> Result<Vec<String>, String> {
+    let list = ticket
+        .get("categories")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{subject}: a ticket has no 'categories' list"))?;
+    let mut out = Vec::new();
+    for item in list {
+        match item.as_str() {
+            Some(text) if valid_category(text) => out.push(text.to_string()),
+            _ => return Err(format!("{subject}: '{item}' is not an MT category id")),
+        }
+    }
+    if out.is_empty() {
+        return Err(format!("{subject}: its 'categories' list is empty"));
+    }
+    out.sort();
+    out.dedup();
+    Ok(out)
+}
+
 fn seed_entry(ticket: &serde_json::Value, on: Date) -> Result<Entry, String> {
     let text = |field: &str| -> Result<&str, String> {
         ticket
@@ -364,6 +410,7 @@ fn seed_entry(ticket: &serde_json::Value, on: Date) -> Result<Entry, String> {
     if !valid_repo(subject) {
         return Err(format!("'{subject}' is not a Hugging Face repository id"));
     }
+    let categories = categories_of(ticket, subject)?;
     Ok(Entry {
         repo: subject.to_string(),
         reason,
@@ -373,6 +420,7 @@ fn seed_entry(ticket: &serde_json::Value, on: Date) -> Result<Entry, String> {
         next_due: Some(schedule::next_due(on, 0)?),
         status: Status::NotChecked,
         last_reason: None,
+        categories,
     })
 }
 
@@ -403,6 +451,7 @@ mod tests {
             next_due: next_due.map(day),
             status,
             last_reason: None,
+            categories: vec!["MT-EXEC-DESERIALISE".to_string()],
         }
     }
 
@@ -411,10 +460,10 @@ mod tests {
   "run_date": "2026-12-25",
   "source": "archive",
   "tickets": [
-    {"source": "archive", "kind": "gated_model", "subject": "zed/gated-b", "priority": "low", "reason": "repo is gated on the Hub (manual access); request access to scan it; referenced by 1 archive record"},
-    {"source": "archive", "kind": "gated_model", "subject": "acme/gated-a", "priority": "low", "reason": "repo is gated on the Hub (auto access); request access to scan it; referenced by 2 archive records"},
-    {"source": "archive", "kind": "disabled", "subject": "acme/off", "priority": "low", "reason": "repo is disabled on the Hub; it cannot be fetched; referenced by 1 archive record"},
-    {"source": "archive", "kind": "unauthorised", "subject": "acme/refused", "priority": "low", "reason": "Hub returns HTTP 401 for this repo; access needed to scan it; referenced by 1 archive record"}
+    {"source": "archive", "kind": "gated_model", "subject": "zed/gated-b", "categories": ["MT-EXEC-DESERIALISE"], "priority": "low", "reason": "repo is gated on the Hub (manual access); request access to scan it; referenced by 1 archive record"},
+    {"source": "archive", "kind": "gated_model", "subject": "acme/gated-a", "categories": ["MT-EXEC-DESERIALISE"], "priority": "low", "reason": "repo is gated on the Hub (auto access); request access to scan it; referenced by 2 archive records"},
+    {"source": "archive", "kind": "disabled", "subject": "acme/off", "categories": ["MT-EXEC-DESERIALISE"], "priority": "low", "reason": "repo is disabled on the Hub; it cannot be fetched; referenced by 1 archive record"},
+    {"source": "archive", "kind": "unauthorised", "subject": "acme/refused", "categories": ["MT-EXEC-DESERIALISE"], "priority": "low", "reason": "Hub returns HTTP 401 for this repo; access needed to scan it; referenced by 1 archive record"}
   ]
 }"#;
 
@@ -585,6 +634,50 @@ mod tests {
     }
 
     #[test]
+    fn a_seed_ticket_names_its_categories_and_they_are_mt_ids() {
+        let seed = |categories: &str| {
+            let ticket = format!(
+                r#"{{"source":"archive","kind":"disabled","subject":"acme/off","priority":"low","reason":"x"{categories}}}"#
+            );
+            seed_from_tickets(
+                &format!(
+                    r#"{{"format":"mti-ticket/2","run_date":"2026-12-25","source":"archive","tickets":[{ticket}]}}"#
+                ),
+                day("2026-12-25"),
+            )
+        };
+        assert!(seed("").unwrap_err().contains("has no 'categories' list"));
+        assert!(seed(r#","categories":[]"#)
+            .unwrap_err()
+            .contains("list is empty"));
+        assert!(seed(r#","categories":["bored"]"#)
+            .unwrap_err()
+            .contains("is not an MT category id"));
+        let state =
+            seed(r#","categories":["MT-LAYER-CODE","MT-EXEC-DESERIALISE","MT-LAYER-CODE"]"#)
+                .unwrap();
+        assert_eq!(
+            state.entries[0].categories,
+            ["MT-EXEC-DESERIALISE", "MT-LAYER-CODE"]
+        );
+    }
+
+    #[test]
+    fn a_state_entry_needs_a_category_and_a_known_id() {
+        let mut open = entry("acme/ok", Status::StillClosed, Some("2027-01-08"));
+        open.categories.clear();
+        assert!(open
+            .check()
+            .unwrap_err()
+            .contains("has no archive category"));
+        open.categories = vec!["bored".to_string()];
+        assert!(open
+            .check()
+            .unwrap_err()
+            .contains("is not an archive category id"));
+    }
+
+    #[test]
     fn a_missing_state_file_says_how_to_seed_it() {
         let dir = scratch("missing");
         let err = load(&dir.join("nope.json")).unwrap_err();
@@ -604,7 +697,7 @@ mod tests {
 
     fn one_entry(fields: &str) -> String {
         format!(
-            "{{\"format\":\"{FORMAT}\",\"entries\":[{{\"repo\":\"acme/one\",\"reason_closed\":\"gated-manual\",\"first_closed\":\"2026-12-25\",\"checks_done\":0,\"last_checked\":null,\"next_due\":\"2027-01-01\",\"last_status\":\"not-checked\"{fields}}}]}}"
+            "{{\"format\":\"{FORMAT}\",\"entries\":[{{\"repo\":\"acme/one\",\"reason_closed\":\"gated-manual\",\"first_closed\":\"2026-12-25\",\"checks_done\":0,\"last_checked\":null,\"next_due\":\"2027-01-01\",\"last_status\":\"not-checked\",\"categories\":[\"MT-EXEC-DESERIALISE\"]{fields}}}]}}"
         )
     }
 
@@ -663,10 +756,11 @@ mod tests {
         let twice = format!(
             "{{\"format\":\"{FORMAT}\",\"entries\":[{a},{a}]}}",
             a = one_entry("")
-                .split("[")
-                .nth(1)
+                .split_once("\"entries\":[")
                 .unwrap()
-                .trim_end_matches("]}")
+                .1
+                .strip_suffix("]}")
+                .unwrap()
         );
         assert!(load_text("twice", &twice)
             .unwrap_err()
