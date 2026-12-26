@@ -114,18 +114,26 @@ the next run, and its next check is still counted from the first closed day.
 
 ### The probe
 
-Each run asks about the repositories due on or before the run day, and no others. Each request
-is a HEAD on one known file, `.gitattributes`, made with the token from `HF_TOKEN`. Nothing is
-downloaded. The answer is one of three things:
+Each run asks about the repositories due on or before the run day, and no others. A probe reads
+the repository's metadata from the Hub's model API, with the token from `HF_TOKEN`. The metadata
+names the repository's files, and nothing is downloaded. The probe then makes one HEAD request for
+the first file the metadata names. The answer is one of three things:
 
-- A 2xx answer means the repository is open. It leaves the schedule and joins the opened list.
-- 401 or 403 means it is still closed. Its check count goes up and its schedule moves on.
-- Anything else is unknown: a 429, a 5xx, a 404, a network failure or a timeout. Its schedule does
-  not move, and it is retried the next day. A 404 is unknown rather than removed, because the
-  probe file may be missing from a repository that is still there.
+- Open: the metadata answers 2xx and the first file answers 2xx. The repository leaves the
+  schedule and joins the opened list.
+- Closed, with a reason the state file records as `last_reason`:
+  - `refused`: the metadata answers 401 or 403.
+  - `not_found`: the metadata answers 404, or the first file answers 404. A 404 is closed, not
+    unknown, and the repository is never declared removed.
+  - `no_files`: the metadata lists no files.
+  - `gated`: the metadata lists a first file, and that file answers 401 or 403.
+  A closed answer moves the schedule on, like any other.
+- Unknown: a 429, a 5xx, a network failure, or metadata that cannot be read. The schedule does not
+  move, and the repository is retried the next day. The run names each unknown answer in its
+  output.
 
-The run names every unknown answer in its output. It stops with an error if the token is not set,
-the state file cannot be read, or a file cannot be written.
+The run stops with an error if the token is not set, the state file cannot be read, or a file
+cannot be written.
 
 ### The opened list and the hook
 
