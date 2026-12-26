@@ -65,7 +65,7 @@ Three to five plain sentences. No payload text.
 | `poc` | `true` for a researcher's proof of concept. A proof of concept cannot have `real_harm = "confirmed"`. |
 | `status` | `live`, `disabled`, `removed` or `unknown`, as of `status_checked`. |
 | `status_checked` | The last date the status was looked at. |
-| `disputed` | `true` when the claim is contested. |
+| `disputed` | `true` when the claim is contested. In the STIX bundle such a record is marked with low confidence, the labels `disputed` and `unverified`, and the type `anomalous-activity`; see `docs/mitre.md`. |
 | `first_seen` | Optional. When our own scanners first saw the subject, as a UTC time to the second, written `2026-12-26T10:00:00Z`. It cannot be later than `status_checked`. |
 | `withdrawn` | Optional. `true` when a record was published in error and is withdrawn. Left out means `false`. See the withdrawal section. |
 | `withdrawn_on` | Optional. The date the record was withdrawn. It cannot come before `date`, and it is required when `withdrawn` is `true`. |
