@@ -1737,7 +1737,7 @@
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 3,
-      "severity": "critical",
+      "severity": "low",
       "sources": [
         {
           "primary": true,
@@ -1756,7 +1756,7 @@
           "revision": ""
         }
       ],
-      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
+      "summary": "This record is withdrawn because no content that runs code was found. The file is a pickle header followed by zeros, with no import or call step. The reviews are set out under Corrections.",
       "title": "Research proof of concept on Hugging Face: an0n3/pickle-rce-poc"
     },
     {
@@ -17403,7 +17403,7 @@
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 3,
-      "severity": "critical",
+      "severity": "low",
       "sources": [
         {
           "primary": true,
@@ -17422,7 +17422,7 @@
           "revision": ""
         }
       ],
-      "summary": "A model file that runs code when it is loaded, through a serialised Python object. The file review found no code path in the file, so this record may not describe a threat.",
+      "summary": "This record is withdrawn because no content that runs code was found. The model file holds only built in framework classes, with no serialised functions and no custom objects. The reviews are set out under Corrections.",
       "title": "Research proof of concept on Hugging Face: ttttt123123/malicious-model-example"
     },
     {
