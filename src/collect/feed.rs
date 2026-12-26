@@ -7,6 +7,7 @@
 use super::candidate::{grade, one_line, Candidate, MALICIOUS};
 use super::fetch::Fetch;
 use super::source::{self, run_source, Contract, Drift, Outcome, Unit};
+use super::syndication::{self, Post};
 use super::{Skips, SourceRun};
 use crate::date::Date;
 use crate::record::{Source, Subject};
@@ -33,15 +34,6 @@ const NOT_MODEL_OWNERS: [&str; 7] = [
 ];
 
 /// One item of the feed, with its text fields decoded.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Item {
-    pub title: String,
-    pub link: String,
-    pub pub_date: String,
-    pub text: String,
-}
-
-/// Reads the feed, filters it, and turns posts into candidates.
 pub fn collect(fetch: &dyn Fetch, since: Date, taxonomy: &Taxonomy) -> SourceRun {
     run_source(&JfrogFeed { taxonomy }, fetch, since)
 }
@@ -56,8 +48,8 @@ const CONTRACT: Contract = Contract {
 };
 
 impl source::Source for JfrogFeed<'_> {
-    type Raw = Item;
-    type Typed = Item;
+    type Raw = Post;
+    type Typed = Post;
     type Key = ();
 
     fn id(&self) -> &'static str {
@@ -82,8 +74,8 @@ impl source::Source for JfrogFeed<'_> {
         }]
     }
 
-    fn split(&self, _unit: &Unit<()>, body: &str) -> Result<Vec<Item>, Drift> {
-        let found = items(body);
+    fn split(&self, _unit: &Unit<()>, body: &str) -> Result<Vec<Post>, Drift> {
+        let found = syndication::items(body);
         if found.is_empty() {
             return Err(Drift {
                 field: "item".into(),
@@ -93,16 +85,40 @@ impl source::Source for JfrogFeed<'_> {
         Ok(found)
     }
 
-    fn parse(&self, raw: &Item) -> Result<Item, Drift> {
+    fn parse(&self, raw: &Post) -> Result<Post, Drift> {
         Ok(raw.clone())
     }
 
-    fn normalise(&self, item: &Item, since: Date) -> Result<Outcome, &'static str> {
+    fn normalise(&self, item: &Post, since: Date) -> Result<Outcome, &'static str> {
+        if is_skill_post(item) {
+            return skill_lead(item, since).map(Outcome::Lead);
+        }
         candidate(item, since, self.taxonomy).map(Outcome::candidate)
     }
 }
 
-fn candidate(item: &Item, since: Date, taxonomy: &Taxonomy) -> Result<Candidate, &'static str> {
+/// A malicious post about agent skills that names no model. A skill has no
+/// repository this adapter can check, so the post is a lead for a person.
+fn is_skill_post(item: &Post) -> bool {
+    let lower = format!("{} {}", item.title, item.text).to_ascii_lowercase();
+    lower.contains("skill")
+        && !lower.contains("model")
+        && KEYWORDS.iter().any(|k| lower.contains(k))
+}
+
+fn skill_lead(item: &Post, since: Date) -> Result<String, &'static str> {
+    let published = Date::parse_rfc2822(&item.pub_date).ok_or(Skips::NO_DATE)?;
+    if published < since {
+        return Err(Skips::OLDER);
+    }
+    Ok(format!(
+        "JFrog skill post ({published}): {}, no category yet: {}",
+        one_line(&item.title, 200),
+        item.link
+    ))
+}
+
+fn candidate(item: &Post, since: Date, taxonomy: &Taxonomy) -> Result<Candidate, &'static str> {
     let lower = format!("{} {}", item.title, item.text).to_ascii_lowercase();
     let about_malicious_models =
         lower.contains("model") && KEYWORDS.iter().any(|k| lower.contains(k));
@@ -189,63 +205,7 @@ fn jfrog_categories(taxonomy: &Taxonomy, text: &str) -> Vec<String> {
     }
     found
 }
-
-/// Reads every `<item>` of an RSS 2.0 document.
-pub fn items(xml: &str) -> Vec<Item> {
-    let mut out = Vec::new();
-    let mut rest = xml;
-    while let Some(start) = rest.find("<item>").or_else(|| rest.find("<item ")) {
-        let after = &rest[start..];
-        let end = match after.find("</item>") {
-            Some(end) => end,
-            None => break,
-        };
-        let block = &after[..end];
-        let text = [
-            element(block, "description"),
-            element(block, "content:encoded"),
-        ]
-        .into_iter()
-        .flatten()
-        .collect::<Vec<_>>()
-        .join(" ");
-        out.push(Item {
-            title: element(block, "title").unwrap_or_default(),
-            link: element(block, "link").unwrap_or_default(),
-            pub_date: element(block, "pubDate").unwrap_or_default(),
-            text,
-        });
-        rest = &after[end + "</item>".len()..];
-    }
-    out
-}
-
-/// The decoded text of the first `<name>` element in `block`, or `None`.
-fn element(block: &str, name: &str) -> Option<String> {
-    let open = format!("<{name}>");
-    let start = block.find(&open)? + open.len();
-    let close = format!("</{name}>");
-    let end = block[start..].find(&close)? + start;
-    Some(decode(&block[start..end]))
-}
-
-/// Strips a CDATA wrapper and decodes the common XML entities.
-fn decode(raw: &str) -> String {
-    let inner = raw
-        .trim()
-        .strip_prefix("<![CDATA[")
-        .and_then(|s| s.strip_suffix("]]>"))
-        .unwrap_or(raw.trim());
-    inner
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&quot;", "\"")
-        .replace("&#039;", "'")
-        .replace("&#39;", "'")
-        .replace("&apos;", "'")
-        .replace("&amp;", "&")
-}
-
+#[cfg(test)]
 #[cfg(test)]
 mod tests {
     use super::super::fetch::canned::Canned;
@@ -265,8 +225,8 @@ mod tests {
         Date::parse("2000-01-01").unwrap()
     }
 
-    fn item(title: &str, text: &str) -> Item {
-        Item {
+    fn item(title: &str, text: &str) -> Post {
+        Post {
             title: title.into(),
             link: "https://jfrog.com/blog/example/".into(),
             pub_date: "Wed, 16 Dec 2026 22:29:59 +0000".into(),
@@ -298,6 +258,63 @@ mod tests {
         let fetch = Canned::new(vec![(FEED_URL, 200, "<rss></rss>")]);
         let run = collect(&fetch, since(), &taxonomy());
         assert!(run.errors[0].contains("no items"));
+        assert!(
+            run.quarantine.is_some(),
+            "an empty feed is a contract break"
+        );
+    }
+
+    #[test]
+    fn a_skill_post_with_a_malicious_keyword_is_a_lead_with_no_category() {
+        let t = taxonomy();
+        let post = item(
+            "Malicious skill steals keys",
+            "A skill that exfiltrates tokens.",
+        );
+        match source::Source::normalise(&JfrogFeed { taxonomy: &t }, &post, since()) {
+            Ok(Outcome::Lead(text)) => {
+                assert!(text.starts_with(
+                    "JFrog skill post (2026-12-16): Malicious skill steals keys, no category yet:"
+                ));
+            }
+            other => panic!("expected a lead, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn a_skill_post_is_refused_without_a_keyword_or_when_it_is_old_or_undated() {
+        let t = taxonomy();
+        let feed = JfrogFeed { taxonomy: &t };
+        let plain = item("New skill release", "Adds a formatter.");
+        assert_eq!(
+            source::Source::normalise(&feed, &plain, since()).unwrap_err(),
+            Skips::NOT_A_MODEL_THREAT
+        );
+        let malicious = item("Malicious skill", "A payload.");
+        let future = Date::parse("2027-01-01").unwrap();
+        assert_eq!(
+            source::Source::normalise(&feed, &malicious, future).unwrap_err(),
+            Skips::OLDER
+        );
+        let mut undated = malicious.clone();
+        undated.pub_date = "soon".into();
+        assert_eq!(
+            source::Source::normalise(&feed, &undated, since()).unwrap_err(),
+            Skips::NO_DATE
+        );
+    }
+
+    #[test]
+    fn a_post_that_names_a_model_stays_on_the_model_path() {
+        let t = taxonomy();
+        let both = item(
+            "Malicious skill and model",
+            "A skill that ships a pickle payload.",
+        );
+        assert_eq!(
+            source::Source::normalise(&JfrogFeed { taxonomy: &t }, &both, since()).unwrap_err(),
+            Skips::NO_MODEL_REPO
+        );
     }
 
     #[test]
@@ -365,26 +382,5 @@ mod tests {
             huggingface_repo("huggingface.co/a.b/c_d-e"),
             Some("a.b/c_d-e".into())
         );
-    }
-
-    #[test]
-    fn rss_items_are_read_with_cdata_and_entities() {
-        let xml = "<rss><channel><item><title>Fish &amp; chips &#039;x&#039;</title><link>https://e.x/1</link><pubDate>Thu, 17 Dec 2026 15:28:07 +0000</pubDate><description><![CDATA[<p>model &lt;b&gt;</p>]]></description><content:encoded>more</content:encoded></item><item><title>Second</title></item></channel></rss>";
-        let found = items(xml);
-        assert_eq!(found.len(), 2);
-        assert_eq!(found[0].title, "Fish & chips 'x'");
-        assert_eq!(found[0].link, "https://e.x/1");
-        assert!(found[0].text.contains("<p>model <b></p>"));
-        assert!(found[0].text.contains("more"));
-        assert_eq!(found[1].link, "");
-        assert_eq!(found[1].text, "");
-    }
-
-    #[test]
-    fn an_unclosed_item_is_ignored_and_a_space_form_is_read() {
-        assert!(items("<item><title>x</title>").is_empty());
-        let spaced = items("<item xmlns=\"\"><title>y</title></item>");
-        assert_eq!(spaced.len(), 1);
-        assert_eq!(spaced[0].title, "y");
     }
 }
