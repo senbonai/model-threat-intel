@@ -66,12 +66,67 @@ Three to five plain sentences. No payload text.
 | `status` | `live`, `disabled`, `removed` or `unknown`, as of `status_checked`. |
 | `status_checked` | The last date the status was looked at. |
 | `disputed` | `true` when the claim is contested. |
+| `schema_version` | Optional. `1` when left out, `2` for a record with an `[indicators]` table. The newest version is `2`. |
 
 ## Tables
 
 - `[[subjects]]` holds a hub repository. A `malicious-model` record needs at least one. A `supply-chain-incident` record needs a subject or an affected product. The `repo` of a Hugging Face subject is written `owner/name`. Each `files` entry has a 64 hex digit `sha256` and a `name`.
 - `[[affected]]` holds a product and its versions. A `runtime-vulnerability` record needs at least one. Each `ids` entry is a CVE or GHSA identifier.
 - `[[sources]]` holds the public sources. Every record needs at least one. Each `url` starts with `https://` or `http://` and has no spaces. A record with confidence A or B needs at least one source marked `primary = true`.
+
+- `[indicators]` is optional. It holds the identifiers of the threat, and nothing else. See the indicators section below.
+
+## Indicators
+
+An `[indicators]` table holds identifiers a reader can match against: network addresses, file and template hashes, and the uploading account. It needs `schema_version = 2` or later. Every group and every field is optional, and a field that is not in the list below is refused by name, so a payload, code or a command has nowhere to go.
+
+```toml
+schema_version = 2
+
+[indicators.network]
+ip = ["203.0.113[.]7"]
+domain = ["evil[.]example"]
+url = ["hxxps://evil[.]example/loader"]
+port = [443]
+
+[indicators.file]
+sha256 = ["64 hex digits"]
+tlsh = ["70 hex digits, optionally after T1"]
+pickle_fingerprint = ["64 hex digits"]
+
+[indicators.template]
+sha256 = "64 hex digits"
+constructs = ["hidden-directive"]
+
+[indicators.account]
+uploader = "account-name"
+created = 2026-01-02
+```
+
+| Field | Rule |
+|---|---|
+| `network.ip` | IPv4 addresses. Each one must contain `[.]` and read as an IPv4 address once `[.]` is replaced by a dot. A bare address is refused. |
+| `network.domain` | Domain names, defanged with `[.]`. Each label is letters, digits and hyphens, and there are at least two labels. |
+| `network.url` | Web addresses that start with `hxxp://` or `hxxps://`. The host must contain `[.]`, must not carry a port, and the address is one line with no spaces, at most 2048 characters. A `http://` or `https://` address is a live link and is refused. |
+| `network.port` | Whole numbers from 1 to 65535. |
+| `file.sha256` | 64 hex digits. |
+| `file.tlsh` | A TLSH hash: 70 hex digits, optionally after `T1`. |
+| `file.pickle_fingerprint` | 64 hex digits. This field stores a digest only. The method that produces it is not part of the archive. |
+| `template.sha256` | 64 hex digits, for the chat template. Optional. |
+| `template.constructs` | Names of suspicious constructs in the template: 1 to 40 lowercase letters, digits, hyphens or underscores. |
+| `account.uploader` | The account name, up to 64 letters, digits, dots, hyphens or underscores. |
+| `account.created` | A calendar date, not later than the record's `date`. |
+
+Every network indicator is defanged, so a reader cannot click it or resolve it by copying it. The archive does not store the value of a payload, the text of a template, any code or any command. The content guard still applies to the whole file.
+
+## Migration from version 1 to version 2
+
+Version 1 is every record written before this change. Those records have no `schema_version` line, and they stay valid without any edit.
+
+- Version 2 adds the optional `schema_version` field and the optional `[indicators]` table.
+- To add indicators to an existing record, add `schema_version = 2` to its header and then the table. Do not change anything else in the record.
+- `dist/feed.json` moves to `schema_version` 2. Each record in it gives its own `schema_version`, and an `indicators` object, or `null` when the record has no indicators table.
+- No record in the archive has indicators yet. They are added later from reviewed sources, not by the tool.
 
 ## Body
 
