@@ -14,6 +14,9 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+schema_version = 3
+withdrawn = true
+withdrawn_on = 2026-12-26
 
 [[subjects]]
 hub = "huggingface"
@@ -38,3 +41,5 @@ A model file that runs code when it is loaded, through a serialised Python objec
 ## Corrections
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
+
+Withdrawn on 2026-12-26 (Q-1073 and Q-1080): independent re-review agreed with the earlier "not a threat" verdict, and the record is withdrawn. The file is a 5 MB pickle protocol 5 header followed by zeros. No import or call opcode appears anywhere in it, and the parser stops at the second byte, so the file runs no code. The README's denial of service claim was not tested and is not confirmed.
