@@ -2,11 +2,11 @@
 //! carries its title, date, category, severity, impact and CVE ids as data
 //! attributes, and a link to its own page. The page is checked before any card
 //! is used: a page with fewer cards than expected is a changed page, and a card
-//! without its attributes is an item that drifted. A card is a lead for a
-//! person, like the other sources, because the page does not give a category
-//! the archive has agreed to use.
+//! without its attributes is an item that drifted. Most cards are vulnerabilities,
+//! so a card is a lead for a person. A card becomes a malicious tool record only
+//! when its title says a named package and version is malicious.
 
-use super::candidate::one_line;
+use super::candidate::{malicious_tool, one_line, tool_candidate};
 use super::fetch::Fetch;
 use super::source::{self, passes_agent_gate, run_source, Contract, Drift, Outcome, Unit};
 use super::syndication::attribute;
@@ -122,6 +122,15 @@ impl source::Source for VulnerableMcp {
         }
         if !passes_agent_gate(&card.title) {
             return Err(Skips::NOT_AGENT_RELATED);
+        }
+        if let Some(tool) = malicious_tool(&card.title) {
+            return Ok(Outcome::candidate(tool_candidate(
+                tool,
+                &card.link,
+                &card.title,
+                card.date,
+                "Vulnerable MCP Project",
+            )));
         }
         Ok(Outcome::Lead(format!(
             "Vulnerable MCP Project entry ({}): {}, no category yet: {}",
@@ -319,6 +328,49 @@ mod tests {
             run.skips.counts.get(Skips::OLDER).copied().unwrap_or(0),
             MIN_CARDS
         );
+    }
+
+    #[test]
+    fn a_malicious_card_that_names_no_registry_stays_a_lead() {
+        let run = run_on(&page_with(&card(
+            "Malicious mcp-proxy@1.4.2 package steals keys",
+            "2026-02-04",
+            "vuln/proxy.html",
+        )));
+        assert!(run.found.is_empty());
+        assert_eq!(run.leads.len(), 40);
+    }
+
+    #[test]
+    fn a_card_that_says_a_named_version_is_malicious_becomes_a_tool_record() {
+        let run = run_on(&page_with(&card(
+            "Malicious npm package mcp-proxy@1.4.2 steals keys",
+            "2026-02-04",
+            "vuln/proxy.html",
+        )));
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert_eq!(run.found.len(), 1);
+        assert_eq!(run.found[0].subjects[0].repo, "mcp-proxy");
+        assert_eq!(run.found[0].affected[0].versions, "1.4.2");
+        assert_eq!(run.found[0].sources[0].publisher, "Vulnerable MCP Project");
+        assert_eq!(run.leads.len(), 39);
+    }
+
+    #[test]
+    fn the_recorded_page_names_no_malicious_tool_so_it_gives_no_record() {
+        let run = run_on(RECORDED);
+        assert!(run.found.is_empty());
+    }
+
+    #[test]
+    fn a_flaw_that_names_a_version_stays_a_lead() {
+        let run = run_on(&page_with(&card(
+            "MCP proxy@1.4.2 flaw",
+            "2026-02-04",
+            "vuln/proxy.html",
+        )));
+        assert!(run.found.is_empty());
+        assert_eq!(run.leads.len(), 40);
     }
 
     #[test]

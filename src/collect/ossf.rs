@@ -3,8 +3,8 @@
 //! is read through its git trees, one tree per folder, because the contents
 //! API caps a directory listing at 1,000 entries. Only package folders whose
 //! name passes the agent gate are opened, and only their report files are
-//! read. A report is a lead, as malware advisories are, because a package that
-//! was malicious from the start has no category in the taxonomy yet.
+//! read. A report that lists the versions of its package becomes a malicious
+//! tool record in the MT-TOOL-MALICIOUS category; any other report stays a lead.
 
 use std::thread;
 use std::time::Duration;
@@ -12,6 +12,7 @@ use std::time::Duration;
 use serde::Deserialize;
 use serde_json::{json, Value};
 
+use super::candidate::{tool_candidate, NamedTool};
 use super::fetch::{expect_ok, Fetch};
 use super::osv::OSV_SCHEMA;
 use super::source::{self, passes_agent_gate, run_source, Contract, Drift, Outcome, Unit};
@@ -58,6 +59,37 @@ pub struct Record {
     summary: Option<String>,
     published: Option<String>,
     schema_version: Option<String>,
+    #[serde(default)]
+    affected: Vec<Affected>,
+}
+
+/// One affected entry of an OSV record: the package and the versions it lists.
+#[derive(Debug, Deserialize)]
+pub struct Affected {
+    package: Option<AffectedPackage>,
+    #[serde(default)]
+    versions: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct AffectedPackage {
+    name: String,
+}
+
+/// The versions a report lists for its package, joined for the record, or `None`
+/// when the report lists none. A range alone is not a version, so it is not used.
+fn listed_versions(record: &Record, package: &str) -> Option<String> {
+    let versions: Vec<&str> = record
+        .affected
+        .iter()
+        .filter(|entry| entry.package.as_ref().is_some_and(|p| p.name == package))
+        .flat_map(|entry| entry.versions.iter().map(String::as_str))
+        .collect();
+    if versions.is_empty() {
+        None
+    } else {
+        Some(versions.join(", "))
+    }
 }
 
 /// The OpenSSF adapter. `pause` is the wait between requests, so the reads stay polite.
@@ -213,6 +245,32 @@ impl source::Source for Ossf {
             || passes_agent_gate(item.record.summary.as_deref().unwrap_or(""));
         if !about_agents {
             return Err(Skips::NOT_AGENT_RELATED);
+        }
+        // A report is about a package that was malicious from the start, so a
+        // report that lists its versions is a malicious tool record.
+        if let Some(versions) = listed_versions(&item.record, &item.package) {
+            let url = format!("https://osv.dev/vulnerability/{}", item.record.id);
+            let title = item
+                .record
+                .summary
+                .as_deref()
+                .filter(|s| !s.trim().is_empty())
+                .map(str::to_string)
+                .unwrap_or_else(|| {
+                    format!("Malicious {} package {}", item.ecosystem, item.package)
+                });
+            let tool = NamedTool {
+                hub: item.ecosystem.to_ascii_lowercase(),
+                package: item.package.clone(),
+                version: versions,
+            };
+            return Ok(Outcome::candidate(tool_candidate(
+                tool,
+                &url,
+                &title,
+                published,
+                "OpenSSF malicious-packages",
+            )));
         }
         Ok(Outcome::Lead(format!(
             "{} malicious package report {} ({published}) names {}, no category yet: https://osv.dev/vulnerability/{}",
@@ -389,6 +447,7 @@ mod tests {
                 summary: Some("Tidy formatter".into()),
                 published: Some("2026-12-20T00:00:00Z".into()),
                 schema_version: None,
+                affected: Vec::new(),
             },
         };
         let ossf = Ossf {
@@ -398,6 +457,71 @@ mod tests {
             source::Source::normalise(&ossf, &plain, since()),
             Err(Skips::NOT_AGENT_RELATED)
         );
+    }
+
+    fn report_with(affected: &str) -> Report {
+        let json = format!(
+            r#"{{"ecosystem":"npm","package":"mcp-evil","record":{{"id":"MAL-2026-1","summary":"Malicious MCP server","published":"2026-12-20T00:00:00Z","schema_version":"1.9.0","affected":{affected}}}}}"#
+        );
+        serde_json::from_str(&json).unwrap()
+    }
+
+    #[test]
+    fn a_report_that_lists_the_package_versions_becomes_a_tool_record() {
+        use super::super::source::Source;
+        let report = report_with(
+            r#"[{"package":{"name":"mcp-evil","ecosystem":"npm"},"versions":["1.0.0","1.0.1"]},{"package":{"name":"other","ecosystem":"npm"},"versions":["9.9.9"]}]"#,
+        );
+        let outcome = Ossf {
+            pause: Duration::ZERO,
+        }
+        .normalise(&report, since());
+        match outcome {
+            Ok(Outcome::Candidate(c)) => {
+                assert_eq!(c.kind, "malicious-skill");
+                assert_eq!(c.subjects[0].hub, "npm");
+                assert_eq!(c.subjects[0].repo, "mcp-evil");
+                assert_eq!(c.affected[0].versions, "1.0.0, 1.0.1");
+                assert_eq!(c.url, "https://osv.dev/vulnerability/MAL-2026-1");
+                assert_eq!(c.sources[0].publisher, "OpenSSF malicious-packages");
+                assert_eq!(c.title, "Malicious MCP server");
+            }
+            other => panic!("expected a candidate, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn a_report_without_a_summary_is_titled_from_its_ecosystem_and_package() {
+        use super::super::source::Source;
+        let mut report = report_with(
+            r#"[{"package":{"name":"mcp-evil","ecosystem":"npm"},"versions":["1.0.0"]}]"#,
+        );
+        report.record.summary = Some("  ".into());
+        let ossf = Ossf {
+            pause: Duration::ZERO,
+        };
+        match ossf.normalise(&report, since()) {
+            Ok(Outcome::Candidate(c)) => assert_eq!(c.title, "Malicious npm package mcp-evil"),
+            other => panic!("expected a candidate, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn a_report_that_lists_no_version_for_its_package_stays_a_lead() {
+        use super::super::source::Source;
+        for affected in [
+            "[]",
+            r#"[{"package":{"name":"mcp-evil","ecosystem":"npm"},"ranges":[]}]"#,
+            r#"[{"package":{"name":"other","ecosystem":"npm"},"versions":["1.0.0"]}]"#,
+            r#"[{"versions":["1.0.0"]}]"#,
+        ] {
+            let report = report_with(affected);
+            let outcome = Ossf {
+                pause: Duration::ZERO,
+            }
+            .normalise(&report, since());
+            assert!(matches!(outcome, Ok(Outcome::Lead(_))), "{affected}");
+        }
     }
 
     #[test]

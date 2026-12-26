@@ -852,9 +852,9 @@ mod tests {
     fn an_unknown_or_zero_schema_version_is_refused() {
         let future = GOOD.replace(
             "id = \"2026-11-27-example\"\n",
-            "id = \"2026-11-27-example\"\nschema_version = 4\n",
+            "id = \"2026-11-27-example\"\nschema_version = 5\n",
         );
-        assert!(has(&reasons(&future), "schema_version 4 is not known"));
+        assert!(has(&reasons(&future), "schema_version 5 is not known"));
         let zero = GOOD.replace(
             "id = \"2026-11-27-example\"\n",
             "id = \"2026-11-27-example\"\nschema_version = 0\n",

@@ -621,6 +621,27 @@
         "protectai": []
       }
     },
+    "MT-TOOL-MALICIOUS": {
+      "automation": "intel",
+      "kinds": [
+        "malicious-skill"
+      ],
+      "layer": "other",
+      "meaning": "An agent skill, MCP server or plugin that is malicious as published, from its first release, where MT-SUPPLY-COMPROMISED is a genuine tool later taken over",
+      "mitre_techniques": [
+        "AML.T0010.005"
+      ],
+      "severity": "high",
+      "severity_note": "",
+      "vendors": {
+        "jfrog": [],
+        "modelscan": [],
+        "others": [
+          "OSV malicious packages"
+        ],
+        "protectai": []
+      }
+    },
     "MT-WEIGHT-BACKDOOR": {
       "automation": "heuristic",
       "kinds": [
@@ -20238,6 +20259,6 @@
       "title": "Request-controlled no-repeat n-gram parameters in the DeepSeek-OCR logits processor cause superlinear decode-CPU denial of service"
     }
   ],
-  "schema_version": 3,
+  "schema_version": 4,
   "window_days": 90
 }

@@ -6,8 +6,8 @@
 use serde::Deserialize;
 
 use super::candidate::{
-    grade, is_reproducible_reference, one_line, runtime_categories, runtime_layer, severity_word,
-    Candidate, RUNTIME,
+    grade, is_reproducible_reference, is_version, one_line, runtime_categories, runtime_layer,
+    severity_word, tool_candidate, Candidate, NamedTool, RUNTIME,
 };
 use super::fetch::Fetch;
 use super::source::{
@@ -206,12 +206,57 @@ fn malware_lead(
     if !about_agents {
         return Err(Skips::NOT_AGENT_RELATED);
     }
+    if let Some(tool) = malware_tool(advisory, ecosystem) {
+        let mut candidate = tool_candidate(
+            tool,
+            &advisory.html_url,
+            &advisory.summary,
+            published,
+            "GitHub Advisory Database",
+        );
+        candidate.advisory_ids = vec![advisory.ghsa_id.clone()];
+        if let Some(affected) = candidate.affected.first_mut() {
+            affected.ids = vec![advisory.ghsa_id.clone()];
+        }
+        return Ok(Outcome::candidate(candidate));
+    }
     Ok(Outcome::Lead(format!(
         "{ecosystem} malware advisory {} ({published}) names {}, no category yet: {}",
         advisory.ghsa_id,
         packages.join(", "),
         advisory.html_url
     )))
+}
+
+/// The malicious package a malware advisory names with one exact version, in the
+/// ecosystem the advisory was read from. The advisory must hold exactly one
+/// entry, with a package and a single version. Several entries, or a range that
+/// is not one version, stay leads.
+fn malware_tool(advisory: &Advisory, ecosystem: &str) -> Option<NamedTool> {
+    let vulnerabilities = advisory.vulnerabilities.as_deref().unwrap_or(&[]);
+    let [entry] = vulnerabilities else {
+        return None;
+    };
+    let package = entry.package.as_ref()?.name.clone();
+    let version = exact_version(entry.vulnerable_version_range.as_deref()?)?;
+    let hub = match ecosystem {
+        "npm" => "npm",
+        "pip" => "pypi",
+        _ => return None,
+    };
+    Some(NamedTool {
+        hub: hub.to_string(),
+        package,
+        version,
+    })
+}
+
+/// The one version a range names, written `= 1.0.0` or `1.0.0`. Any other range
+/// (`*`, `< 2.0.0`) names no single version.
+fn exact_version(range: &str) -> Option<String> {
+    let range = range.trim();
+    let version = range.strip_prefix('=').unwrap_or(range).trim();
+    is_version(version).then(|| version.to_string())
 }
 
 /// Reads every scope. A failing scope is recorded and the others still run.
@@ -708,12 +753,88 @@ mod tests {
 
     #[test]
     fn a_malware_advisory_naming_an_mcp_package_is_a_lead_with_no_category() {
-        let mcp = MALWARE.replace("/taffy-ver", "/mcp-server");
+        let mcp = MALWARE
+            .replace("/taffy-ver", "/mcp-server")
+            .replace("\"= 1.0.0\"", "\"*\"");
         let run = collect(&malware_fetch(&mcp), None, since());
         assert_eq!(run.leads.len(), 1, "{:?}", run.leads);
         assert!(run.leads[0].starts_with("npm malware advisory GHSA-m72c-vwr4-86vf"));
         assert!(run.leads[0].contains("/mcp-server") && run.leads[0].contains("no category yet"));
         assert!(run.found.is_empty());
+    }
+
+    fn malware_advisory(vulnerabilities: &str) -> String {
+        format!(
+            r#"[{{"ghsa_id":"GHSA-abcd-efgh-ijkl","cve_id":null,"html_url":"https://github.com/advisories/GHSA-abcd-efgh-ijkl","summary":"Malicious MCP server mcp-evil","severity":"critical","published_at":"2026-12-25T15:30:25Z","withdrawn_at":null,"references":[],"vulnerabilities":{vulnerabilities}}}]"#
+        )
+    }
+
+    fn malware_entry(package: &str, range: &str) -> String {
+        format!(
+            r#"{{"package":{{"ecosystem":"npm","name":"{package}"}},"vulnerable_version_range":"{range}","first_patched_version":null,"patched_versions":null}}"#
+        )
+    }
+
+    #[test]
+    fn a_malware_advisory_with_one_exact_version_is_a_tool_record_in_its_registry() {
+        let body = malware_advisory(&format!("[{}]", malware_entry("mcp-evil", "= 1.0.0")));
+        let run = collect(&malware_fetch(&body), None, since());
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert!(run.leads.is_empty(), "{:?}", run.leads);
+        assert_eq!(run.found.len(), 1);
+        let tool = &run.found[0];
+        assert_eq!(tool.kind, "malicious-skill");
+        assert_eq!(tool.subjects[0].hub, "npm");
+        assert_eq!(tool.subjects[0].repo, "mcp-evil");
+        assert_eq!(tool.affected[0].versions, "1.0.0");
+        assert_eq!(
+            tool.affected[0].ids,
+            vec!["GHSA-abcd-efgh-ijkl".to_string()]
+        );
+        assert_eq!(tool.advisory_ids, vec!["GHSA-abcd-efgh-ijkl".to_string()]);
+        assert_eq!(tool.sources[0].publisher, "GitHub Advisory Database");
+    }
+
+    #[test]
+    fn a_pip_malware_advisory_is_recorded_under_pypi() {
+        let body = malware_advisory(&format!("[{}]", malware_entry("mcp-evil", "= 1.0.0")));
+        let fetch = Canned::new(vec![
+            (
+                "https://api.github.com/advisories?type=malware&ecosystem=npm",
+                200,
+                "[]",
+            ),
+            (
+                "https://api.github.com/advisories?type=malware&ecosystem=pip",
+                200,
+                body.as_str(),
+            ),
+            ("https://api.github.com/", 200, "[]"),
+        ]);
+        let run = collect(&fetch, None, since());
+        assert_eq!(run.found.len(), 1, "{:?}", run.leads);
+        assert_eq!(run.found[0].subjects[0].hub, "pypi");
+    }
+
+    #[test]
+    fn a_malware_advisory_without_one_exact_version_stays_a_lead() {
+        let bodies = [
+            malware_advisory(&format!("[{}]", malware_entry("mcp-evil", "*"))),
+            malware_advisory(&format!("[{}]", malware_entry("mcp-evil", "< 2.0.0"))),
+            malware_advisory(&format!(
+                "[{},{}]",
+                malware_entry("mcp-evil", "= 1.0.0"),
+                malware_entry("mcp-other", "= 2.0.0")
+            )),
+            malware_advisory(r#"[{"vulnerable_version_range":"= 1.0.0"}]"#),
+            malware_advisory(r#"[{"package":{"ecosystem":"npm","name":"mcp-evil"}}]"#),
+            malware_advisory("null"),
+        ];
+        for body in bodies {
+            let run = collect(&malware_fetch(&body), None, since());
+            assert!(run.found.is_empty(), "{body}");
+            assert_eq!(run.leads.len(), 1, "{body}");
+        }
     }
 
     #[test]
