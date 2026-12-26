@@ -5,7 +5,8 @@
 
 use serde::Deserialize;
 
-use super::fetch::{expect_ok, Fetch};
+use super::fetch::Fetch;
+use super::source::{self, run_source, Contract, Drift, Outcome, Unit};
 use super::{Skips, SourceRun};
 use crate::date::Date;
 
@@ -16,7 +17,7 @@ pub const PROJECTS: &[(&str, &str, &str)] = &[
 ];
 
 #[derive(Debug, Deserialize)]
-struct Release {
+pub struct Release {
     tag_name: String,
     html_url: String,
     published_at: Option<String>,
@@ -25,53 +26,79 @@ struct Release {
 
 /// Reads each project's releases and lists those that name an advisory.
 pub fn collect(fetch: &dyn Fetch, since: Date) -> SourceRun {
-    let mut run = SourceRun::new("scanner releases");
-    for (project, owner, repo) in PROJECTS {
-        let url = format!("https://api.github.com/repos/{owner}/{repo}/releases?per_page=30");
-        let headers = [("Accept", "application/vnd.github+json".to_string())];
-        let body = match fetch
-            .get(&url, &headers)
-            .and_then(|reply| expect_ok(&url, reply))
-        {
-            Ok(body) => body,
-            Err(reason) => {
-                run.errors.push(format!("{project} releases: {reason}"));
-                continue;
-            }
-        };
-        let releases: Vec<Release> = match serde_json::from_str(&body) {
-            Ok(list) => list,
-            Err(e) => {
-                run.errors.push(format!(
-                    "{project} releases: not in the expected form ({e})"
-                ));
-                continue;
-            }
-        };
-        run.fetched += releases.len();
-        for release in &releases {
-            let published = release
-                .published_at
-                .as_deref()
-                .and_then(|t| Date::parse(t.get(..10)?).ok());
-            match published {
-                None => run.skips.add(Skips::NO_DATE),
-                Some(day) if day < since => run.skips.add(Skips::OLDER),
-                Some(day) => {
-                    let text = release.body.as_deref().unwrap_or("");
-                    if text.contains("CVE-") || text.contains("GHSA-") {
-                        run.leads.push(format!(
-                            "{project} {} ({day}) names an advisory, no category yet: {}",
-                            release.tag_name, release.html_url
-                        ));
-                    } else {
-                        run.skips.add(Skips::NO_ADVISORY);
-                    }
-                }
-            }
+    run_source(&Releases, fetch, since)
+}
+
+/// The scanner release adapter: one release list per project.
+pub struct Releases;
+
+const CONTRACT: Contract = Contract {
+    shape: "a JSON list of releases, each with tag_name and html_url",
+};
+
+impl source::Source for Releases {
+    type Raw = (&'static str, serde_json::Value);
+    type Typed = (&'static str, Release);
+    type Key = (&'static str, &'static str, &'static str);
+
+    fn id(&self) -> &'static str {
+        "scanner-releases"
+    }
+
+    fn name(&self) -> &'static str {
+        "scanner releases"
+    }
+
+    fn contract(&self) -> &Contract {
+        &CONTRACT
+    }
+
+    fn units(&self) -> Vec<Unit<(&'static str, &'static str, &'static str)>> {
+        PROJECTS
+            .iter()
+            .map(|&(project, owner, repo)| Unit {
+                key: (project, owner, repo),
+                label: format!("{project} releases"),
+                url: format!("https://api.github.com/repos/{owner}/{repo}/releases?per_page=30"),
+                headers: vec![("Accept", "application/vnd.github+json".to_string())],
+                post: None,
+            })
+            .collect()
+    }
+
+    fn split(&self, unit: &Unit<Self::Key>, body: &str) -> Result<Vec<Self::Raw>, Drift> {
+        let list: Vec<serde_json::Value> = serde_json::from_str(body)
+            .map_err(|e| Drift::new(&e, format!("not in the expected form ({e})")))?;
+        let project = unit.key.0;
+        Ok(list.into_iter().map(|release| (project, release)).collect())
+    }
+
+    fn parse(&self, raw: &Self::Raw) -> Result<Self::Typed, Drift> {
+        let release: Release =
+            serde_json::from_value(raw.1.clone()).map_err(|e| Drift::item(&e))?;
+        Ok((raw.0, release))
+    }
+
+    fn normalise(&self, item: &Self::Typed, since: Date) -> Result<Outcome, &'static str> {
+        let (project, release) = item;
+        let published = release
+            .published_at
+            .as_deref()
+            .and_then(|t| Date::parse(t.get(..10)?).ok())
+            .ok_or(Skips::NO_DATE)?;
+        if published < since {
+            return Err(Skips::OLDER);
+        }
+        let text = release.body.as_deref().unwrap_or("");
+        if text.contains("CVE-") || text.contains("GHSA-") {
+            Ok(Outcome::Lead(format!(
+                "{project} {} ({published}) names an advisory, no category yet: {}",
+                release.tag_name, release.html_url
+            )))
+        } else {
+            Err(Skips::NO_ADVISORY)
         }
     }
-    run
 }
 
 #[cfg(test)]
@@ -151,6 +178,21 @@ mod tests {
         )]);
         let run = collect(&bad, since());
         assert!(run.errors[0].contains("not in the expected form"));
-        assert_eq!(run.errors.len(), 2);
+        assert_eq!(
+            run.errors.len(),
+            1,
+            "the first contract break stops the source"
+        );
+        let quarantine = run.quarantine.expect("quarantined");
+        assert_eq!(quarantine.source, "scanner-releases");
+        assert!(run.found.is_empty() && run.leads.is_empty());
+
+        let no_tag =
+            r#"[{"html_url":"u","published_at":"2026-02-02T00:00:00Z","body":"CVE-2026-1"}]"#;
+        let item_drift = Canned::new(vec![("https://api.github.com/", 200, no_tag)]);
+        let run = collect(&item_drift, since());
+        let quarantine = run.quarantine.expect("quarantined");
+        assert_eq!(quarantine.field, "tag_name");
+        assert!(run.errors.is_empty(), "item drift is not a fetch error");
     }
 }

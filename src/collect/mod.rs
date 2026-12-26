@@ -14,6 +14,7 @@ pub mod policy;
 pub mod recheck;
 pub mod releases;
 pub mod schedule;
+pub mod source;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -29,6 +30,7 @@ use crate::validate;
 use candidate::{id_for, Candidate, MALICIOUS};
 use fetch::Fetch;
 use policy::Decision;
+use source::Quarantine;
 
 /// Why a source item was not turned into a candidate, counted by reason.
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
@@ -69,6 +71,8 @@ pub struct SourceRun {
     pub skips: Skips,
     pub errors: Vec<String>,
     pub leads: Vec<String>,
+    /// Set when the source's format drifted; its items were then left out.
+    pub quarantine: Option<Quarantine>,
 }
 
 impl SourceRun {
@@ -80,6 +84,7 @@ impl SourceRun {
             skips: Skips::default(),
             errors: Vec::new(),
             leads: Vec::new(),
+            quarantine: None,
         }
     }
 }
@@ -244,6 +249,8 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         }
     }
     let auto_merge = batch_merges && !written.is_empty();
+    let drift = drift_tickets(&runs);
+    let quarantined = drift.len();
     let document = json!({
         "format": "mti-ticket/1",
         "run_date": options.today.to_string(),
@@ -252,6 +259,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         "pull_request": Value::Null,
         "records": written.iter().map(|(c, _)| id_for(c.date, &c.url)).collect::<Vec<_>>(),
         "tickets": tickets,
+        "drift": drift,
     });
     if let Some(path) = &options.tickets {
         let text = serde_json::to_string_pretty(&document)
@@ -260,7 +268,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
             .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
     }
 
-    let failed: usize = runs.iter().map(|r| r.errors.len()).sum();
+    let failed: usize = runs.iter().map(|r| r.errors.len()).sum::<usize>() + quarantined;
     let text = summary(
         options, &runs, duplicates, &written, &invalid, generated, &document, failed,
     );
@@ -268,6 +276,24 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         text,
         code: if failed > 0 { 3 } else { 0 },
     })
+}
+
+/// One drift ticket per quarantined source: the source, the first failing field and the reason.
+fn drift_tickets(runs: &[SourceRun]) -> Vec<Value> {
+    runs.iter()
+        .filter_map(|run| run.quarantine.as_ref().map(|q| (run, q)))
+        .map(|(run, q)| {
+            json!({
+                "kind": "drift",
+                "source": q.source,
+                "name": run.name,
+                "field": q.field,
+                "reason": q.reason,
+                "severity": "high",
+                "status": "needs-operator",
+            })
+        })
+        .collect()
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -302,6 +328,12 @@ fn summary(
         }
         for error in &run.errors {
             lines.push(format!("  FAILED: {error}"));
+        }
+        if let Some(q) = &run.quarantine {
+            lines.push(format!(
+                "  QUARANTINED {} (field {}): {}",
+                q.source, q.field, q.reason
+            ));
         }
     }
     lines.push(format!("already in the archive: {duplicates}"));
@@ -382,7 +414,13 @@ mod tests {
     }
 
     fn full_fixtures() -> Canned {
-        let llama = include_str!("../../tests/fixtures/collect/gh-llama-repo.json");
+        fixtures_with(include_str!(
+            "../../tests/fixtures/collect/gh-llama-repo.json"
+        ))
+    }
+
+    /// The full fixture set, with the llama repository answer given by the caller.
+    fn fixtures_with(llama: &str) -> Canned {
         let transformers = include_str!("../../tests/fixtures/collect/gh-transformers-pip.json");
         let ollama = include_str!("../../tests/fixtures/collect/gh-ollama-go.json");
         let vllm = include_str!("../../tests/fixtures/collect/gh-vllm-pip.json");
@@ -464,6 +502,47 @@ mod tests {
         assert_eq!(json["format"], "mti-ticket/1");
         assert_eq!(json["auto_merge"], true, "{}", report.text);
         assert!(json["tickets"].as_array().unwrap().is_empty());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_renamed_field_quarantines_its_source_and_exits_three() {
+        let root = archive("drift");
+        let tickets = root.join("tickets.json");
+        let llama = include_str!("../../tests/fixtures/collect/gh-llama-repo.json")
+            .replace("\"ghsa_id\"", "\"ghsa_ident\"");
+        let report = run(
+            &fixtures_with(&llama),
+            &options(&root, Some(tickets.clone())),
+        )
+        .unwrap();
+        assert_eq!(report.code, 3, "{}", report.text);
+        assert!(
+            report
+                .text
+                .contains("QUARANTINED ghsa (field ghsa_id): a JSON list of advisories"),
+            "{}",
+            report.text
+        );
+        let json: Value = serde_json::from_str(&fs::read_to_string(&tickets).unwrap()).unwrap();
+        assert_eq!(json["format"], "mti-ticket/1");
+        let drift = &json["drift"][0];
+        assert_eq!(json["drift"].as_array().unwrap().len(), 1);
+        assert_eq!(drift["kind"], "drift");
+        assert_eq!(drift["source"], "ghsa");
+        assert_eq!(drift["field"], "ghsa_id");
+        assert_eq!(drift["severity"], "high");
+        assert_eq!(drift["status"], "needs-operator");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_clean_run_has_no_drift_tickets() {
+        let root = archive("clean");
+        let tickets = root.join("tickets.json");
+        run(&full_fixtures(), &options(&root, Some(tickets.clone()))).unwrap();
+        let json: Value = serde_json::from_str(&fs::read_to_string(&tickets).unwrap()).unwrap();
+        assert!(json["drift"].as_array().unwrap().is_empty());
         let _ = fs::remove_dir_all(&root);
     }
 
