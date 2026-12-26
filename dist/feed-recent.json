@@ -13906,7 +13906,7 @@
       "date": "2026-10-27",
       "date_precision": "day",
       "disclosed": "2026-10-27",
-      "disputed": true,
+      "disputed": false,
       "id": "2026-10-27-security-finder-flax-rce-poc",
       "indicators": null,
       "kind": "malicious-model",
@@ -13914,7 +13914,7 @@
       "poc": true,
       "real_harm": "none-known",
       "schema_version": 1,
-      "severity": "high",
+      "severity": "critical",
       "sources": [
         {
           "primary": true,
@@ -13933,7 +13933,7 @@
           "revision": ""
         }
       ],
-      "summary": "> Warning: this review is disputed. One reviewer read the file as plain msgpack, but its format is GGUF. A GGUF model file whose chat template contains the attribute chain used to escape a Jinja2 sandbox. The template runs code only if a loader renders it with an unsandboxed Jinja2 environment. Exploitability is not confirmed.",
+      "summary": "A GGUF model file whose chat template contains the attribute chain used to escape a Jinja2 sandbox. Rendered in two tests in a sandbox with no network, the template reaches the base object's subclasses in an unsandboxed Jinja2 environment and starts a process once the process module is loaded. Jinja2's sandboxed environment blocks the same template. A loader that renders this template without that sandbox can run code on the host.",
       "title": "Research proof of concept on Hugging Face: security-finder/flax-rce-poc"
     },
     {
