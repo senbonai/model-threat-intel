@@ -926,6 +926,8 @@ mod tests {
                 found += 1;
                 assert!(text.contains("withdrawn_on = 2026-12-26"));
                 assert!(text.contains("GitHub Security Advisories withdrew advisory GHSA-zzzz-zzzz-zzzz on 2026-12-26."));
+                assert!(text.contains("severity = \"low\""));
+                assert!(text.contains("This record is withdrawn because "));
             }
         }
         assert_eq!(found, 1);
