@@ -205,6 +205,7 @@ fn candidate(advisory: &Advisory, scope: Scope, since: Date) -> Result<Candidate
         publisher: "GitHub Security Advisories".into(),
         published,
         primary: true,
+        analyst: None,
     }];
     for url in detail {
         sources.push(Source {
@@ -212,6 +213,7 @@ fn candidate(advisory: &Advisory, scope: Scope, since: Date) -> Result<Candidate
             publisher: "GitHub".into(),
             published,
             primary: false,
+            analyst: None,
         });
     }
     let summary = one_line(&advisory.summary, 2000);

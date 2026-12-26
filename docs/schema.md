@@ -76,6 +76,7 @@ Three to five plain sentences. No payload text.
 - `[[subjects]]` holds a hub repository. A `malicious-model` or `malicious-skill` record needs at least one. A `supply-chain-incident` record needs a subject or an affected product. The `repo` of a Hugging Face subject is written `owner/name`. Each `files` entry has a 64 hex digit `sha256` and a `name`.
 - `[[affected]]` holds a product and its versions. A `runtime-vulnerability` record needs at least one. Each `ids` entry is a CVE or GHSA identifier.
 - `[[sources]]` holds the public sources. Every record needs at least one. Each `url` starts with `https://` or `http://` and has no spaces. A record with confidence A or B needs at least one source marked `primary = true`.
+A source may also name an `analyst`, the person who did the hand analysis behind it. It is text, and it is allowed only on a source whose `publisher` is `Senbonzakura`, and only when the record's `[evidence]` table has a `ticket`. An `analyst` without a `ticket` is refused, and so is a `ticket` without an `analyst`.
 
 - `[indicators]` is optional. It holds the identifiers of the threat, and nothing else. See the indicators section below.
 
@@ -154,6 +155,7 @@ scan_key = "64 hex digits"
 | `observed` | One or more facts, 1 to 200 characters each, in plain words. |
 | `second_reader` | What a second reader found, or the words `not run`. |
 | `scan_key` | 64 hex digits. |
+| `ticket` | Optional. The ticket that records a hand analysis, 1 to 64 letters, digits, dots, hyphens or underscores, starting with a letter or digit. It is required when a source names an `analyst`, and refused otherwise. |
 
 The table holds hashes, rule ids and observed facts only. It has no field for a payload, code or template text, and any other key is refused by name. The fact is published with where it sits, never the bytes.
 

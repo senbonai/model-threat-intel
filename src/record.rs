@@ -46,6 +46,9 @@ pub struct Source {
     pub publisher: String,
     pub published: Date,
     pub primary: bool,
+    /// The analyst who did the hand analysis behind this source. Only a first
+    /// party source may carry one, and only with a ticket in its evidence.
+    pub analyst: Option<String>,
 }
 
 /// When one of our scanners first saw a subject: a UTC time to the second.
@@ -257,6 +260,7 @@ fn source(t: &Table) -> Result<Source, String> {
         publisher: fields::string(t, "publisher")?,
         published: fields::date(t, "published")?,
         primary: fields::boolean(t, "primary")?,
+        analyst: fields::text_if_present(t, "analyst")?,
     })
 }
 
@@ -401,6 +405,21 @@ pub(crate) mod tests {
         let found = parse(&withdrawn).unwrap();
         assert!(found.withdrawn);
         assert_eq!(found.withdrawn_on.unwrap().to_string(), "2026-12-01");
+    }
+
+    #[test]
+    fn a_source_reads_its_analyst_only_when_set() {
+        assert_eq!(parse(GOOD).unwrap().sources[0].analyst, None);
+        let named = GOOD.replace(
+            "primary = true\n+++",
+            "primary = true\nanalyst = \"Jane Analyst\"\n+++",
+        );
+        assert_eq!(
+            parse(&named).unwrap().sources[0].analyst.as_deref(),
+            Some("Jane Analyst")
+        );
+        let scalar = GOOD.replace("primary = true\n+++", "primary = true\nanalyst = 3\n+++");
+        assert!(parse(&scalar).unwrap_err().contains("'analyst'"));
     }
 
     fn with_first_seen(value: &str) -> String {

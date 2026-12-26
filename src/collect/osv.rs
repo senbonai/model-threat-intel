@@ -145,6 +145,7 @@ fn candidate(vuln: &Vuln, product: &str, since: Date) -> Result<Candidate, &'sta
             publisher: "OSV".into(),
             published,
             primary: false,
+            analyst: None,
         }],
         summary: summary_text,
         advisory_ids: ids,
