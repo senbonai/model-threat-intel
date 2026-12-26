@@ -1266,7 +1266,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -2748,7 +2748,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -3801,7 +3801,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -7974,7 +7974,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9183,7 +9183,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9222,7 +9222,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9261,7 +9261,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9300,7 +9300,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9339,7 +9339,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -9417,7 +9417,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -12420,7 +12420,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -12615,7 +12615,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -13590,7 +13590,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",
@@ -13746,7 +13746,7 @@
     {
       "affected": [],
       "categories": [
-        "MT-EXEC-DESERIALISE"
+        "MT-GRAPH-BACKDOOR"
       ],
       "confidence": "B",
       "date": "2026-10-27",

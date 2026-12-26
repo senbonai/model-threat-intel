@@ -5,7 +5,7 @@ title = "Research proof of concept on Hugging Face: ScrynStore/tensorrt-engine-t
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-EXEC-DESERIALISE"]
+category = ["MT-GRAPH-BACKDOOR"]
 layer = "file"
 severity = "critical"
 confidence = "B"
@@ -38,4 +38,4 @@ A benign proof of concept for a triggered inference backdoor in a TensorRT engin
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was not changed in this review and is listed for the category review.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was changed in this review from MT-EXEC-DESERIALISE to MT-GRAPH-BACKDOOR, the category the README's threat class supports.
