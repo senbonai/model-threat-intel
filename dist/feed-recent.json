@@ -1715,7 +1715,7 @@
       "layer": "file",
       "poc": true,
       "real_harm": "none-known",
-      "schema_version": 1,
+      "schema_version": 3,
       "severity": "critical",
       "sources": [
         {
