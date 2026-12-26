@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds four zip archives with a prefix before the archive header. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.
+The record claims a remote code execution path in zip archives with a prefixed header, said to get past the ModelScan scanner. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The repository has no README on its main branch, so its description cannot be re
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
