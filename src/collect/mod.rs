@@ -8,6 +8,7 @@ pub mod closed;
 pub mod closed_state;
 pub mod feed;
 pub mod fetch;
+pub mod gated_feed;
 pub mod github;
 pub mod ossf;
 pub mod osv;
@@ -200,6 +201,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         feed::collect(fetch, options.since, &taxonomy),
         releases::collect(fetch, options.since),
         ossf::collect(fetch, OSSF_PAUSE, options.since),
+        gated_feed::collect(gated_feed::SNYK, fetch, options.since),
     ];
 
     let mut duplicates = 0usize;
@@ -583,6 +585,11 @@ mod tests {
                 "https://api.github.com/repos/ossf/malicious-packages/git/trees/pypisha",
                 200,
                 OSSF_EMPTY,
+            ),
+            (
+                gated_feed::SNYK.url,
+                200,
+                include_str!("../../tests/fixtures/sources/snyk-feed.xml"),
             ),
             ("https://api.github.com/repos/mmaitre314/", 200, pick),
             ("https://api.github.com/repos/trailofbits/", 200, fick),

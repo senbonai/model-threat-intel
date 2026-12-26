@@ -4,6 +4,8 @@
 //! fields a post needs are kept: title, link, publication date and the text.
 //! The text is never copied into a record as it is.
 
+use crate::date::Date;
+
 /// One post of a feed, with its text fields decoded.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Post {
@@ -11,6 +13,20 @@ pub struct Post {
     pub link: String,
     pub pub_date: String,
     pub text: String,
+}
+
+/// The publication day of a post, read from RFC 2822 (RSS) or from an ISO 8601
+/// timestamp (Atom), or `None` when neither reads.
+pub fn published(post: &Post) -> Option<Date> {
+    let text = post.pub_date.trim();
+    if text.as_bytes().get(4) == Some(&b'-') {
+        Date::parse(text.get(..10)?).ok()
+    } else {
+        let zone = text
+            .strip_suffix(" GMT")
+            .map(|rest| format!("{rest} +0000"));
+        Date::parse_rfc2822(zone.as_deref().unwrap_or(text))
+    }
 }
 
 /// Reads every `<item>` of an RSS 2.0 document.
@@ -92,5 +108,31 @@ mod tests {
         let spaced = items("<item xmlns=\"\"><title>y</title></item>");
         assert_eq!(spaced.len(), 1);
         assert_eq!(spaced[0].title, "y");
+    }
+
+    #[test]
+    fn a_post_date_is_read_from_rfc2822_or_from_an_iso_timestamp() {
+        let rss = Post {
+            title: String::new(),
+            link: String::new(),
+            pub_date: "Wed, 16 Dec 2026 22:29:59 +0000".into(),
+            text: String::new(),
+        };
+        assert_eq!(published(&rss).unwrap().to_string(), "2026-12-16");
+        let atom = Post {
+            pub_date: "2026-12-19T09:00:00Z".into(),
+            ..rss.clone()
+        };
+        assert_eq!(published(&atom).unwrap().to_string(), "2026-12-19");
+        let none = Post {
+            pub_date: "soon".into(),
+            ..rss
+        };
+        assert!(published(&none).is_none());
+        let gmt = Post {
+            pub_date: "Wed, 23 Dec 2026 04:00:00 GMT".into(),
+            ..none
+        };
+        assert_eq!(published(&gmt).unwrap().to_string(), "2026-12-23");
     }
 }
