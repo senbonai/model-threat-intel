@@ -15,7 +15,7 @@ use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 use crate::Problem;
 
-pub const USAGE: &str = "usage: mti validate [--root DIR]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+pub const USAGE: &str = "usage: mti validate [--root DIR]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
 /// The options of a day's probe of the closed repositories.
 #[derive(Debug, PartialEq, Eq)]
@@ -61,6 +61,7 @@ enum Command {
     },
     Recheck {
         root: PathBuf,
+        limit: Option<usize>,
     },
     RecheckClosed(ProbeArgs),
     SeedClosed(SeedArgs),
@@ -84,7 +85,7 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             tickets,
         } => collect_command(&root, since, tickets, out, err),
         Command::Stix { root, check } => stix_command(&root, check, out, err),
-        Command::Recheck { root } => recheck_command(&root, out, err),
+        Command::Recheck { root, limit } => recheck_command(&root, limit, out, err),
         Command::RecheckClosed(args) => recheck_closed_command(&args, out, err),
         Command::SeedClosed(args) => seed_closed_command(&args, out, err),
     }
@@ -101,6 +102,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
     let mut check = false;
     let mut since = None;
     let mut tickets = None;
+    let mut limit = None;
     let mut iter = rest.iter();
     while let Some(arg) = iter.next() {
         match arg.as_str() {
@@ -123,6 +125,18 @@ fn parse(args: &[String]) -> Result<Command, String> {
                     .ok_or_else(|| "--tickets needs a file".to_string())?;
                 tickets = Some(PathBuf::from(value));
             }
+            "--limit" if name == "recheck" => {
+                let value = iter
+                    .next()
+                    .ok_or_else(|| "--limit needs a number".to_string())?;
+                let count: usize = value
+                    .parse()
+                    .map_err(|_| format!("--limit needs a whole number, not '{value}'"))?;
+                if count == 0 {
+                    return Err("--limit must be at least 1".to_string());
+                }
+                limit = Some(count);
+            }
             other => return Err(format!("unknown option '{other}'")),
         }
     }
@@ -135,7 +149,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
             tickets,
         }),
         "stix" => Ok(Command::Stix { root, check }),
-        "recheck" => Ok(Command::Recheck { root }),
+        "recheck" => Ok(Command::Recheck { root, limit }),
         other => Err(format!("unknown command '{other}'")),
     }
 }
@@ -397,12 +411,23 @@ fn collect_with(
     }
 }
 
-fn recheck_command(root: &Path, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
-    recheck_with(&Http::new(), root, out, err)
+fn recheck_command(
+    root: &Path,
+    limit: Option<usize>,
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> i32 {
+    recheck_with(&Http::new(), root, limit, out, err)
 }
 
 /// `recheck` with its fetcher given. The Hugging Face token is read from HF_TOKEN and never printed.
-fn recheck_with(fetch: &dyn Fetch, root: &Path, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
+fn recheck_with(
+    fetch: &dyn Fetch,
+    root: &Path,
+    limit: Option<usize>,
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> i32 {
     let today = match Date::today_utc() {
         Ok(today) => today,
         Err(reason) => return say(err, &format!("error: {reason}"), 1),
@@ -410,7 +435,15 @@ fn recheck_with(fetch: &dyn Fetch, root: &Path, out: &mut dyn Write, err: &mut d
     let token = std::env::var("HF_TOKEN")
         .ok()
         .filter(|t| !t.trim().is_empty());
-    match recheck::run(fetch, root, today, token.as_deref(), recheck::Pacing::LIVE) {
+    let scope = recheck::Scope::Today { limit };
+    match recheck::run(
+        fetch,
+        root,
+        today,
+        token.as_deref(),
+        recheck::Pacing::LIVE,
+        scope,
+    ) {
         Ok(report) => say(out, &report.text, report.code),
         Err(reason) => say(err, &format!("error: {reason}"), 1),
     }
@@ -621,7 +654,8 @@ mod tests {
         assert_eq!(
             parse(&argv(&["recheck", "--root", "/y"])).unwrap(),
             Command::Recheck {
-                root: PathBuf::from("/y")
+                root: PathBuf::from("/y"),
+                limit: None
             }
         );
     }
@@ -714,11 +748,11 @@ mod tests {
         let dir = scratch_archive("recheck-empty");
         let mut out = Vec::new();
         let mut err = Vec::new();
-        let code = recheck_with(&Canned::new(vec![]), &dir, &mut out, &mut err);
+        let code = recheck_with(&Canned::new(vec![]), &dir, None, &mut out, &mut err);
         assert_eq!(code, 0);
         assert!(String::from_utf8(out)
             .unwrap()
-            .starts_with("recheck: 0 records"));
+            .starts_with("recheck: bucket "));
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -728,7 +762,7 @@ mod tests {
         let dir = scratch_archive("recheck-broken-out");
         let mut out = Broken;
         let mut err = Vec::new();
-        let code = recheck_with(&Canned::new(vec![]), &dir, &mut out, &mut err);
+        let code = recheck_with(&Canned::new(vec![]), &dir, None, &mut out, &mut err);
         assert_eq!(code, 1);
         let _ = fs::remove_dir_all(&dir);
     }
@@ -742,7 +776,7 @@ mod tests {
         let mut out = Vec::new();
         let mut err = Vec::new();
         assert_eq!(
-            recheck_with(&Canned::new(vec![]), &dir, &mut out, &mut err),
+            recheck_with(&Canned::new(vec![]), &dir, None, &mut out, &mut err),
             1
         );
         let reason = String::from_utf8(err).unwrap();
@@ -1134,5 +1168,44 @@ mod tests {
         assert_eq!(code, 1);
         assert!(err.contains("cannot read"));
         fs::remove_dir_all(&dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod limit_tests {
+    use super::*;
+
+    fn args(list: &[&str]) -> Vec<String> {
+        list.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn recheck_reads_a_limit_and_refuses_a_bad_one() {
+        assert_eq!(
+            parse(&args(&["recheck", "--limit", "5"])).unwrap(),
+            Command::Recheck {
+                root: PathBuf::from("."),
+                limit: Some(5)
+            }
+        );
+        assert_eq!(
+            parse(&args(&["recheck"])).unwrap(),
+            Command::Recheck {
+                root: PathBuf::from("."),
+                limit: None
+            }
+        );
+        assert!(parse(&args(&["recheck", "--limit"]))
+            .unwrap_err()
+            .contains("--limit needs a number"));
+        assert!(parse(&args(&["recheck", "--limit", "many"]))
+            .unwrap_err()
+            .contains("whole number, not 'many'"));
+        assert!(parse(&args(&["recheck", "--limit", "0"]))
+            .unwrap_err()
+            .contains("at least 1"));
+        assert!(parse(&args(&["build", "--limit", "5"]))
+            .unwrap_err()
+            .contains("unknown option '--limit'"));
     }
 }

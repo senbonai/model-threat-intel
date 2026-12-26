@@ -1,4 +1,5 @@
-//! The weekly recheck. Each record's sources are fetched to see that they still
+//! The daily recheck. Each day checks one bucket of records (see [`Scope`]), so each
+//! record is checked about once a week. Each record's sources are fetched to see that they still
 //! resolve, and each Hugging Face repository is asked about. A repository that
 //! answers 200 is `live`, and one that answers 404 is `removed`. An
 //! unauthenticated Hugging Face request gets 401 for a missing repository as
@@ -61,13 +62,57 @@ fn fetch_paced(
     paced(pacing, || fetch.get(url, headers))
 }
 
-/// Runs the recheck and rewrites the status lines that changed.
+/// Which records a run checks.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Scope {
+    /// Every record in the archive.
+    All,
+    /// The records due today, at most `limit` of them. Each record is due on one day in
+    /// [`BUCKETS`], so the whole archive is checked once a week.
+    Today { limit: Option<usize> },
+}
+
+/// The number of daily buckets. A record belongs to one bucket, fixed by its id.
+pub const BUCKETS: i64 = 7;
+/// A removed record is checked on its bucket's day once in this many weeks.
+pub const REMOVED_WEEKS: i64 = 4;
+
+/// The bucket of a record, from the FNV-1a hash of its id, so it never moves.
+pub fn bucket(id: &str) -> i64 {
+    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
+    for byte in id.bytes() {
+        hash ^= u64::from(byte);
+        hash = hash.wrapping_mul(0x0100_0000_01b3);
+    }
+    (hash % BUCKETS as u64) as i64
+}
+
+/// The bucket whose records are checked on `today`.
+pub fn day_bucket(today: Date) -> i64 {
+    today.days_since_epoch().rem_euclid(BUCKETS)
+}
+
+/// Whether a record is due on `today` under the daily buckets.
+pub fn due_on(record: &Record, today: Date) -> bool {
+    let own = bucket(&record.id);
+    if own != day_bucket(today) {
+        return false;
+    }
+    if record.status == "removed" {
+        let week = today.days_since_epoch().div_euclid(7);
+        return week.rem_euclid(REMOVED_WEEKS) == own.rem_euclid(REMOVED_WEEKS);
+    }
+    true
+}
+
+/// Runs the recheck and rewrites the status lines that changed. `scope` picks the records checked.
 pub fn run(
     fetch: &dyn Fetch,
     root: &Path,
     today: Date,
     hf_token: Option<&str>,
     pacing: Pacing,
+    scope: Scope,
 ) -> Result<Report, String> {
     let (taxonomy, loaded) = load_archive(root)?;
     let mut problems: Vec<String> = Vec::new();
@@ -75,8 +120,16 @@ pub fn run(
     let mut sources_checked = 0usize;
     let mut changed = 0usize;
     let mut refreshed = 0usize;
+    let (due, limit): (Vec<&Record>, Option<usize>) = match scope {
+        Scope::All => (loaded.records.iter().collect(), None),
+        Scope::Today { limit } => (
+            loaded.records.iter().filter(|r| due_on(r, today)).collect(),
+            limit,
+        ),
+    };
+    let checked: &[&Record] = &due[..limit.map_or(due.len(), |n| n.min(due.len()))];
 
-    for record in &loaded.records {
+    for &record in checked {
         for source in &record.sources {
             sources_checked += 1;
             match fetch_paced(fetch, &source.url, &[], pacing) {
@@ -133,10 +186,16 @@ pub fn run(
         build::write_archive(root, &files)?;
     }
 
+    let bucket = match scope {
+        Scope::All => "every bucket".to_string(),
+        Scope::Today { .. } => format!("bucket {} of {BUCKETS}", day_bucket(today)),
+    };
     let mut lines = vec![
         format!(
-            "recheck: {} records, {sources_checked} sources, checked {today}",
-            loaded.records.len()
+            "recheck: {bucket} holds {} of {} records; {} checked on {today}, {sources_checked} sources",
+            due.len(),
+            loaded.records.len(),
+            checked.len()
         ),
         format!("status lines rewritten: {refreshed} ({changed} changed status)"),
         format!("sources that do not resolve: {}", problems.len()),
@@ -306,7 +365,15 @@ mod tests {
                 "missing",
             ),
         ]);
-        let report = run(&fetch, &root, today(), Some("tok"), Pacing::NONE).unwrap();
+        let report = run(
+            &fetch,
+            &root,
+            today(),
+            Some("tok"),
+            Pacing::NONE,
+            Scope::All,
+        )
+        .unwrap();
         assert_eq!(report.code, 0);
         assert!(
             report
@@ -350,7 +417,7 @@ mod tests {
                 "Invalid username or password.",
             ),
         ]);
-        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(
             report.text.contains("read token is needed"),
             "{}",
@@ -384,7 +451,7 @@ mod tests {
                 "Invalid username or password.",
             ),
         ]);
-        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(
             report
                 .text
@@ -414,7 +481,7 @@ mod tests {
         );
         let fetch = Canned::new(vec![("https://example.org/", 200, "page")])
             .with_error(Canned::failing("https://huggingface.co/", "timed out"));
-        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(
             report
                 .text
@@ -426,7 +493,7 @@ mod tests {
             ("https://example.org/", 200, "page"),
             ("https://huggingface.co/", 503, "down"),
         ]);
-        let report = run(&server, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&server, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(report
             .text
             .contains("could not check owner/name (HTTP 503)"));
@@ -452,7 +519,7 @@ mod tests {
             ("https://example.org/dead", 404, "no"),
             ("https://huggingface.co/", 200, "{}"),
         ]);
-        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(
             report.text.contains("sources that do not resolve: 1"),
             "{}",
@@ -461,7 +528,7 @@ mod tests {
         assert!(report.text.contains("HTTP 404"));
         let unreachable = Canned::new(vec![("https://huggingface.co/", 200, "{}")])
             .with_error(Canned::failing("https://example.org/", "reset by peer"));
-        let report = run(&unreachable, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&unreachable, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(report.text.contains("could not be reached (reset by peer)"));
         let _ = fs::remove_dir_all(&root);
     }
@@ -485,7 +552,7 @@ mod tests {
             ("https://example.org/", 429, "slow down"),
             ("https://huggingface.co/", 200, "{}"),
         ]);
-        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(
             report.text.contains("sources that do not resolve: 0"),
             "{}",
@@ -525,7 +592,7 @@ mod tests {
             ("https://example.org/", 200, "page"),
             ("https://huggingface.co/", 500, "oops"),
         ]);
-        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(
             report
                 .text
@@ -556,7 +623,7 @@ mod tests {
             ("https://example.org/", 200, "page"),
             ("https://huggingface.co/", 200, "{}"),
         ]);
-        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(report.text.contains("status lines rewritten: 0"));
         let _ = fs::remove_dir_all(&root);
     }
@@ -573,7 +640,7 @@ mod tests {
         .replace("hub = \"huggingface\"", "hub = \"other\"");
         let root = archive("nohub", &[("2026-11-27-n", text)]);
         let fetch = Canned::new(vec![("https://example.org/", 200, "page")]);
-        let report = run(&fetch, &root, today(), None, Pacing::NONE).unwrap();
+        let report = run(&fetch, &root, today(), None, Pacing::NONE, Scope::All).unwrap();
         assert!(report.text.contains("status lines rewritten: 0"));
         assert!(fetch
             .requests
@@ -605,5 +672,127 @@ mod tests {
         assert!(out.contains("+++\nstatus = \"live\"\n+++\n"));
         assert!(out.contains("status = \"body line\""));
         assert!(set_header_value("no header", "status", "\"x\"").is_err());
+    }
+}
+
+/// Tests for the daily buckets and the scope of a run.
+#[cfg(test)]
+mod bucket_tests {
+    use super::*;
+    use crate::record::{self, tests::GOOD};
+
+    fn record(id: &str, status: &str) -> Record {
+        let mut record = record::parse(GOOD).unwrap();
+        record.id = id.into();
+        record.status = status.into();
+        record
+    }
+
+    fn day(text: &str) -> Date {
+        Date::parse(text).unwrap()
+    }
+
+    #[test]
+    fn an_active_record_is_due_on_exactly_one_day_of_seven() {
+        for n in 0..200 {
+            let rec = record(&format!("2026-11-27-r{n:04}"), "live");
+            let start = day("2026-12-01");
+            let due_days = (0..7i64)
+                .filter(|offset| due_on(&rec, start.minus_days(-*offset)))
+                .count();
+            assert_eq!(due_days, 1, "{}", rec.id);
+        }
+    }
+
+    #[test]
+    fn a_removed_record_is_due_once_in_four_weeks() {
+        for n in 0..50 {
+            let rec = record(&format!("2026-11-27-gone{n:04}"), "removed");
+            let start = day("2026-12-01");
+            let due_days = (0..28i64)
+                .filter(|offset| due_on(&rec, start.minus_days(-*offset)))
+                .count();
+            assert_eq!(due_days, 1, "{}", rec.id);
+        }
+    }
+
+    #[test]
+    fn buckets_differ_in_size_by_under_five_percent() {
+        let mut sizes = [0i64; BUCKETS as usize];
+        let total = 70_000;
+        for n in 0..total {
+            sizes[bucket(&format!("2026-11-27-r{n:06}")) as usize] += 1;
+        }
+        let mean = total / BUCKETS;
+        let spread = sizes.iter().max().unwrap() - sizes.iter().min().unwrap();
+        assert!(spread * 100 < mean * 5, "{sizes:?}");
+        assert_eq!(sizes.iter().sum::<i64>(), total);
+    }
+
+    #[test]
+    fn the_bucket_of_an_id_and_of_a_day_are_fixed() {
+        assert_eq!(bucket("2026-11-27-example"), PINNED_BUCKET);
+        assert_eq!(bucket("2026-11-27-example"), bucket("2026-11-27-example"));
+        assert_eq!(day_bucket(day("2026-12-25")), 1);
+        assert_eq!(day_bucket(day("2026-12-26")), 2);
+    }
+
+    /// The bucket of `2026-11-27-example`, pinned so a change to the hash is caught.
+    const PINNED_BUCKET: i64 = 2;
+
+    #[test]
+    fn a_scoped_run_checks_only_the_bucket_and_reports_its_size() {
+        let dir = std::env::temp_dir().join(format!("mti-bucket-run-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("taxonomy")).unwrap();
+        fs::create_dir_all(dir.join("records/2026-11")).unwrap();
+        fs::copy(
+            concat!(env!("CARGO_MANIFEST_DIR"), "/taxonomy/categories.toml"),
+            dir.join("taxonomy/categories.toml"),
+        )
+        .unwrap();
+        fs::write(
+            dir.join("README.md"),
+            "<!-- BEGIN:generated -->\n<!-- END:generated -->\n",
+        )
+        .unwrap();
+        for n in 0..40 {
+            let id = format!("2026-11-27-s{n:03}");
+            fs::write(
+                dir.join("records/2026-11").join(format!("{id}.md")),
+                GOOD.replace("2026-11-27-example", &id),
+            )
+            .unwrap();
+        }
+        let today = day("2026-12-25");
+        let canned = crate::collect::fetch::canned::Canned::new(vec![]);
+        let all = run(&canned, &dir, today, None, Pacing::NONE, Scope::All).unwrap();
+        assert!(
+            all.text.contains("every bucket holds 40 of 40 records"),
+            "{}",
+            all.text
+        );
+        let scoped = run(
+            &canned,
+            &dir,
+            today,
+            None,
+            Pacing::NONE,
+            Scope::Today { limit: Some(3) },
+        )
+        .unwrap();
+        let due = (0..40)
+            .filter(|n| due_on(&record(&format!("2026-11-27-s{n:03}"), "live"), today))
+            .count();
+        assert!(
+            scoped.text.contains(&format!(
+                "bucket {} of 7 holds {due} of 40 records; {} checked",
+                day_bucket(today),
+                due.min(3)
+            )),
+            "{}",
+            scoped.text
+        );
+        fs::remove_dir_all(&dir).unwrap();
     }
 }

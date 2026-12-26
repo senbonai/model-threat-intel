@@ -1,13 +1,13 @@
 name: collect
 
 # Two jobs. The daily collect opens one pull request per day's batch and merges
-# it only when the merge policy allows (docs/collector.md). The weekly recheck
+# it only when the merge policy allows (docs/collector.md). The daily recheck
 # marks removed model repositories and opens a pull request for review; it never merges.
 
 on:
   schedule:
     - cron: "17 5 * * *"
-    - cron: "29 6 * * 1"
+    - cron: "29 6 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -137,7 +137,7 @@ jobs:
 
   recheck:
     if: >-
-      (github.event_name == 'schedule' && github.event.schedule == '29 6 * * 1') ||
+      (github.event_name == 'schedule' && github.event.schedule == '29 6 * * *') ||
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'recheck')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -174,11 +174,11 @@ jobs:
           git config user.email "collector@users.noreply.github.com"
           git checkout -b "$branch"
           git add records dist README.md
-          git commit -m "Recheck record sources and model repositories" -m "A weekly check that each cited source still resolves and that each Hugging Face repository still exists. A repository that answers 404 is marked removed; a repository that needs a read token to answer is left as it was."
+          git commit -m "Recheck record sources and model repositories" -m "A daily check of one bucket of records, so that each record is checked about once a week, that each cited source still resolves and that each Hugging Face repository still exists. A repository that answers 404 is marked removed; a repository that needs a read token to answer is left as it was."
           git push origin "$branch"
           body="$RUNNER_TEMP/recheck-body.md"
           {
-            echo "Weekly recheck. Read the report before merging."
+            echo "Daily recheck of one bucket of records. Read the report before merging."
             echo
             echo '```'
             cat "$RUNNER_TEMP/recheck.txt"

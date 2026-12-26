@@ -64,8 +64,13 @@ gets a ticket (docs/tickets.md). A merged batch is one squash commit, so a rever
 
 ## Recheck
 
-Each week the recheck fetches every cited source. A source that does not answer 2xx is listed in
-the report. Each Hugging Face repository is asked about:
+Each day the recheck checks one bucket of records. A record's bucket is its id's hash, taken
+modulo seven, and the bucket is checked on the day whose number modulo seven is the same. Each
+record is therefore checked about once a week. A removed record is checked on its day only once in
+four weeks. The run report names the bucket and how many records it holds.
+
+For each record, the recheck fetches every cited source. A source that does not answer 2xx is
+listed in the report. Each Hugging Face repository is asked about:
 
 - HTTP 200 sets the status to `live`.
 - HTTP 404 sets the status to `removed`.
