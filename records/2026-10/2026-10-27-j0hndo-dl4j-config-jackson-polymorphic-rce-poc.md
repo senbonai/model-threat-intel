@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by j0hndo published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, dl4j, deeplearning4j, jackson, cwe 502, rce, model file. Its file list includes archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated coordinated disclosure repository holding deliberately malicious Deeplearning4j model files, which the page says are provided for vulnerability disclosure and defensive verification. The page ties the files to CWE 502 unsafe deserialisation and a Jackson polymorphic configuration issue, and names the archive evil_model.zip and a configuration file under poc. The card says the repository stays private until a fix ships. The page tags it security, poc, dl4j, deeplearning4j, jackson, cwe-502, rce and model-file.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by j0hndo published as a proof of concept. Its name de
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

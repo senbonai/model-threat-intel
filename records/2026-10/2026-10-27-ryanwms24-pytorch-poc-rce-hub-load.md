@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A bug bounty proof of concept for code execution through a state dictionary URL load in PyTorch hub in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one PyTorch file.
+A proof of concept for code execution through the PyTorch hub state dictionary URL load, as the model card heading describes. The card marks it as security research for huntr.com. The repository is gated, and the page lists neither tags nor file names.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A bug bounty proof of concept for code execution through a state dictionary URL 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

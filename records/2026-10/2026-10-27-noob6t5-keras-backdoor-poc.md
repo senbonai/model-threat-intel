@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one Keras file named as a backdoored model. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.
+A gated Keras repository whose name describes a backdoor proof of concept. The page has no model card text, no description and no file names, and its only tag is Keras. Nothing visible on the page confirms the backdoor claim.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The repository has no README on its main branch, so its description cannot be re
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

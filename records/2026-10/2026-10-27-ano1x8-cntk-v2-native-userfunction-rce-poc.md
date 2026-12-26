@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated security proof of concept for a single CNTK v2 model file. The README says the file calls a native library function when the model loads, which is the code on load route the record describes. It is a disclosure write up for a bug bounty programme.
+A single crafted CNTK v2 model file that the description says calls a native library when loaded, which it describes as remote code execution. The repository was uploaded for coordinated disclosure through huntr, with access limited to the triage team. The tags shown are security-poc, huntr and responsible-disclosure, and the only file named is evil.model. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated security proof of concept for a single CNTK v2 model file. The README sa
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for code execution on load of a PyTorch export archive that the model scanner does not report. The README says the payload is harmless and that the loader runs code from the export file. The repository holds one export file.
+A PyTorch export archive, model.pt2, is said by the page to run code when loaded through torch.export.load. The page calls it a security proof of concept for a huntr model file vulnerability report and says its payload is harmless. It also says Protect AI's modelscan reports zero issues because that scanner does not check .pt2 files. The page shows no tags or file list, and the repository is gated.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for code execution on load of a PyTorch export archive 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

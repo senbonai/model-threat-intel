@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with an empty README and one Core ML package whose file name carries shell characters. The name suggests a test of command injection through file names rather than a model loaded through a pickle, and the README does not say which, so the claim cannot be checked.
+The repository is named coreml-rce-poc, and its README exists but its content is empty. The only metadata shown is an MIT licence, and the page lists no file names. The page says the repository is gated and its files need the conditions accepted, so the claim could not be checked from the page.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated repository with an empty README and one Core ML package whose file name 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

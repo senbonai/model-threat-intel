@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds one PyTorch binary weights file. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.
+The page is gated and its model card has no description. The only tag is PyTorch, and no file names are visible, so the page does not show what the file is or does.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The repository has no README on its main branch, so its description cannot be re
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.

@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The repository is disabled on the Hub. Its API reports that it is disabled and its README returns 403, so it can no longer be read. This removal is itself evidence, but the record's claim could not be checked from the repository.
+The Hugging Face repository is disabled. Its page says access has been disabled because the content infringes the Content Policy. The page shows nothing about the file, so the record's claim could not be checked from the repository.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The repository is disabled on the Hub. Its API reports that it is disabled and i
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. Checked on 2026-12-26: the repository is disabled on the Hub, so it counts as removed from the Hub.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. Checked on 2026-12-26: the repository is disabled on the Hub, so it counts as removed from the Hub.

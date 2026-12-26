@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A proof of concept titled as remote code execution at model load time for an MLflow pickle model. The README is one heading, so the mechanism is stated only in the title. The repository holds the MLflow descriptor, a pickle model file and a proof file that records a result, and a screenshot.
+A gated proof of concept whose only heading describes remote code execution at model load time for an MLflow pickle model. The page shows no further description, no tags and no file list. The claim therefore rests on that heading and the name.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A proof of concept titled as remote code execution at model load time for an MLf
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

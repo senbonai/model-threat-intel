@@ -34,7 +34,7 @@ primary = false
 +++
 
 ## Summary
-A gated proof of concept for a remote code execution flaw in DB GPT, an open source application for data and AI work, reached through its flow import endpoint. The public advisory says that a crafted import file leads the server to run code while it parses the file. The advisory names version 0.7.5 and gives no fixed release. The README describes a software flaw, not a model file that runs code when loaded, so the record's claim that a model file runs code on load is not supported.
+A proof of concept for DB GPT, an application rather than a model file, is reached through a flow import upload. The page calls it a private, gated proof of concept for a huntr vulnerability report, with access limited to the huntr triage bot. Its README says it targets DB GPT v0.8.0 and describes an unauthenticated upload endpoint that can lead to code execution on the host. The page shows no tags, and its contents section lists a proof of concept script, a provenance file and a sample run log, while the record names version 0.7.5.
 
 ## Sources
 
@@ -44,6 +44,6 @@ A gated proof of concept for a remote code execution flaw in DB GPT, an open sou
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README describes a different threat class from the record's category.
 
 Kind and category changed on 2026-12-26 from malicious-model and MT-EXEC-DESERIALISE to runtime-vulnerability and MT-RUNNER-EXEC, under the operator's ruling on the archive's runtime flaw records. The README and the advisory describe a flaw in the application, not in a model file. The advisory names DB-GPT 0.7.5 and gives no range, so that version is the only one recorded. The advisory also says the vendor did not respond to the disclosure, so the fixed version is left out.

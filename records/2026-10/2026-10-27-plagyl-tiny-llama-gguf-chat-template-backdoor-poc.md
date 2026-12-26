@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The README contains only a licence header, so it gives no description of the file. The repository holds one GGUF file whose name describes a backdoored chat template. The name does not describe code that runs during loading, so the record's claim cannot be checked from the README.
+A gated repository whose name describes a backdoor proof of concept in the chat template of a tiny Llama model in GGUF format. Its README is empty and no other files are named. The tags shown are GGUF and conversational, so nothing visible on the page confirms the claim.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The README contains only a licence header, so it gives no description of the fil
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

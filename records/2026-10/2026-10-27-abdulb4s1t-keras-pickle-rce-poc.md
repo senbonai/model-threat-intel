@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with a vulnerability report and a standalone script for a proof of concept against Keras native model files. The report says a pickle path calls the Keras model loader with safe mode turned off, so a Lambda layer runs code during loading. This matches the record's code on load claim.
+A proof of concept for a bounty disclosure against Keras. The model card says the Keras loader for pickled models is hard coded to load with safe mode off, which can lead to remote code execution through a Lambda layer. The page names a full report file and a standalone script, and shows no tags. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated repository with a vulnerability report and a standalone script for a pro
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

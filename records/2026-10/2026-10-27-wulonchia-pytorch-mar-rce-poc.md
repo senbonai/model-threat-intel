@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A proof of concept for code execution through an unsafe torch load in the TorchServe base handler, which reads a PyTorch archive file. The README gives the source location of the call and the file that triggers it. The repository holds a generator script and one archive file.
+This record covers a proof of concept for unsafe torch load use in the TorchServe base handler, which reads PyTorch archive files. The card describes a torch load call made without the weights only setting, and a proof of concept in which an archive carries a malicious model file. It names the archive and the model file, and the page shows no tags or file listing. The repository is gated but publicly visible.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A proof of concept for code execution through an unsafe torch load in the TorchS
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

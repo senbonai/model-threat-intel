@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with four model files named as malicious Keras, HDF5, pickle and PyTorch models, and no README on the main branch. The file names fit the record's claim, but the repository does not say what each file does, so the claim cannot be checked from the repository alone.
+The page shows only a Keras loading snippet and lists Keras as the only tag, with no model card text. No file names are shown on the page. The page says the repository is gated and its files need the conditions accepted, so its contents could not be checked from the page.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated repository with four model files named as malicious Keras, HDF5, pickle 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A bug bounty proof of concept for code execution through joblib loading of a scikit learn model. The README says the file runs code when loaded with the joblib loader, and warns against loading it outside an isolated environment. The repository holds one joblib file.
+Loading a scikit learn model from a joblib file is the remote code execution route, per the card, through a file named malicious_sklearn_model.joblib. The card says not to load the file outside an isolated environment. The page's only tag is Joblib.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A bug bounty proof of concept for code execution through joblib loading of a sci
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

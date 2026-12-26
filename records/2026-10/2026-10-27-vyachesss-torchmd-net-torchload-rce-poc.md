@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A benign proof of concept for code execution through torch load without the safety flag in the model loader in a molecular modelling library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.
+Vyachesss/torchmd-net-torchload-rce-poc is a benign proof of concept. According to the card, calling the library's load model function on a checkpoint runs a torch load with weights only turned off, which it says leads to remote code execution. The card says the payload only writes an identifier marker. The page shows no tags or file names, and the repository is gated for protectai-bot review.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A benign proof of concept for code execution through torch load without the safe
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

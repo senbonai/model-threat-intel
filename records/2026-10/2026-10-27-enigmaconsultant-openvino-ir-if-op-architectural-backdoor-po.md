@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security research, proof of concept, model backdoor, openvino. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+An OpenVINO intermediate representation model holds a proof of concept model backdoor, made for a huntr models bug bounty submission. The card says the artifact is intentionally malicious by design, for demonstration only, and that access is intended only for huntr triage. It targets the OpenVINO project, and the card lists a model definition file, a weights file, build and run scripts, a trigger input and several scanner logs, though no file listing is shown. The repository is gated.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by EnigmaConsultant published as a proof of concept. I
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

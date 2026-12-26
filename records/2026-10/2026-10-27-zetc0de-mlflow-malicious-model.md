@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The README contains only the words MFV Research, so it gives no description of the file. The repository holds a model descriptor, a loader code file and a safetensors file. The record's claim cannot be checked from the README.
+No description of the model appears on the page, so the record's claim cannot be checked from it. The card holds only the words MFV Research and a warning that its metadata is empty. The repository is gated, and the page shows no file list, so the file contents the record describes cannot be confirmed. The page tags the model as Safetensors.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The README contains only the words MFV Research, so it gives no description of t
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.

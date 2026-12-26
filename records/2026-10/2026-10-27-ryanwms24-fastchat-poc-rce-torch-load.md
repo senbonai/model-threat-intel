@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A bug bounty proof of concept for code execution through torch load in a chat serving library. The README is a title and a warning, so the mechanism is stated only in its title. The repository holds one PyTorch file.
+FastChat is the target of a torch load proof of concept for remote code execution. The card, a huntr bug bounty submission, warns against loading outside an isolated environment. The page shows a PyTorch tag but no file names.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A bug bounty proof of concept for code execution through torch load in a chat se
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

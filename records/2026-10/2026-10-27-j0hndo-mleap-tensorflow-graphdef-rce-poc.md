@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by j0hndo published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, mleap, tensorflow, cwe 94, cwe 502, rce, model file. Its file list includes archive files and shell scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A gated security research artifact for coordinated disclosure, built from MLeap bundles that the page says are meant to trigger embedded TensorFlow file system operations when loaded. The page says the files are for disclosure and defensive verification in an isolated sandbox only. It ties the issue to CWE-94 and CWE-502, and names two archives, evil_bundle.zip and read_bundle.zip. The repository is tagged security, poc, mleap, tensorflow, cwe-94, cwe-502, rce and model-file. Access is granted to the bounty reviewer and the vendor, according to the page.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by j0hndo published as a proof of concept. Its name de
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

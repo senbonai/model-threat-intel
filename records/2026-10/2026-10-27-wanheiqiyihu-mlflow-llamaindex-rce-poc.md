@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by wanheiqiyihu published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security research, proof of concept. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A proof of concept involving MLflow lives in the repository wanheiqiyihu/mlflow-llamaindex-rce-poc. The card describes it as a security research submission for a huntr model file report, and says that loading the model through MLflow's pyfunc loader can run code via an unvalidated module import. The included payload only writes a marker file, and the page shows the tags security-research and proof-of-concept. The repository is gated, so its files are not listed.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by wanheiqiyihu published as a proof of concept. Its n
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

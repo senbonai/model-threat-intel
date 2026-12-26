@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for code execution through cloudpickle loading of a saved model artifact. The README says the loader calls cloudpickle load on artifact files without checks, and that the file's reduce method runs a command. The repository holds one pickle file.
+A remote code execution flaw in the wandb SavedModel CloudPickle path, as the card title names it, is the subject of this proof of concept. The card is marked security research only and says not to load the model in production. The page shows no tags and no file names.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for code execution through cloudpickle loading of a sav
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

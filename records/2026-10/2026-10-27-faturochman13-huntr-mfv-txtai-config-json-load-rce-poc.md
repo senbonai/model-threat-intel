@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A public proof of concept for a code execution flaw in the txtai embeddings loader, reached through a configuration file rather than a pickle. The README says loading an index runs a benign command and writes a marker file. The repository holds one configuration file.
+A gated proof of concept for a flaw in the txtai loader, in which a field in a config.json file is passed to a resolver without validation. The page says the issue involves no pickle deserialisation, and that loading an index runs a benign command and writes a local proof file. It names txtai 9.11.0 as the tested version and warns against loading untrusted indexes on machines that matter. The repository is tagged security-poc, huntr, mfv and txtai, and the page lists no file names.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A public proof of concept for a code execution flaw in the txtai embeddings load
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The README contains only a licence header, so it gives no description of the file. The repository holds one joblib file named as a joblib proof of concept. The record's claim cannot be checked from the README.
+The record claims a remote code execution path in a joblib model file, published as a proof of concept. The page says the README exists but its content is empty, shows no file list, and lists the library as Joblib with an MIT licence. The repository is gated, so its files open only after the conditions are accepted, and the page neither confirms nor refutes the record's claim.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The README contains only a licence header, so it gives no description of the fil
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

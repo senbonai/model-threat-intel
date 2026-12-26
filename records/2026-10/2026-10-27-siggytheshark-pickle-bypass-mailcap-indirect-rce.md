@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by SiggytheShark. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, adversarial, pickle, model scanner bypass, red team. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+SiggytheShark/pickle-bypass-mailcap-indirect-rce is a security research proof of concept on Hugging Face. The page describes it as a study of gaps in how pickle model scanners detect malicious files, and says access requires the requester to confirm they are a security researcher, penetration tester or student. The page tags it as adversarial, pickle, model scanner bypass and red team, and names two files, malicious_model.pkl and poc.py. The repository is gated.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by SiggytheShark. Its name describes a route to runnin
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

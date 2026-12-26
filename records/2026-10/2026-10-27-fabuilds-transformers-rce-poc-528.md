@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A public proof of concept for a pickle based code execution flaw in the Transformers library, published as a research artefact. The README warns not to load the model, and says the file is a malware demonstration. The repository holds one PyTorch binary file and a README, and the summary does not describe the file's contents.
+Arbitrary code execution through insecure pickle deserialisation in the Transformers library is shown in this public proof of concept, published as a security research artefact. The card says that loading the PyTorch binary file with Transformers runs a verification command that creates a marker file, and it warns that the model is malware and should not be loaded unless the user is an authorised security auditor. The flaw is in library code rather than in model weights, and the card names one file, pytorch_model.bin, though no file listing is shown. The repository is gated.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A public proof of concept for a pickle based code execution flaw in the Transfor
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

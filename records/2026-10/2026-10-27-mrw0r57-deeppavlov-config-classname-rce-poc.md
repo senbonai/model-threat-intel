@@ -34,7 +34,7 @@ primary = false
 +++
 
 ## Summary
-A gated proof of concept for a code injection flaw in DeepPavlov, an open source natural language processing library. The flaw is in the component that resolves references inside configuration files, so a crafted configuration value can run as code. The GitHub advisory covers DeepPavlov up to 1.7.0 and names no fixed release. The README says the technical details are withheld and that the issue is in software, not in a model file, so the record's claim that a model file runs code on load is not supported.
+A gated proof of concept for a software vulnerability under coordinated disclosure, with its technical details withheld. The card calls it a software vulnerability. The name points to DeepPavlov configuration class handling, but the page gives no further detail and shows no tags and no file list.
 
 ## Sources
 
@@ -44,6 +44,6 @@ A gated proof of concept for a code injection flaw in DeepPavlov, an open source
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README describes a different threat class from the record's category.
 
 Kind and category changed on 2026-12-26 from malicious-model and MT-EXEC-DESERIALISE to runtime-vulnerability and MT-RUNNER-EXEC, under the operator's ruling on the archive's runtime flaw records. The README and the advisory describe a flaw in the software, not a malicious model file. The affected versions come from the GitHub advisory, which covers DeepPavlov up to 1.7.0. The advisory names no fixed release, so the fixed version is left out. The link between this repository and the advisory is by component and wording.

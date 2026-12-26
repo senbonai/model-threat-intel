@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are tf keras, security, proof of concept, tensorflow, savedmodel, architectural backdoor. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+A deliberately backdoored TensorFlow SavedModel is the subject of this security research proof of concept, which the card describes as a trigger conditioned architectural backdoor. According to the card, the model classifies normally on ordinary traffic but emits an attacker chosen class on a single secret trigger input. The repository is gated and carries the tags TF-Keras, security, proof of concept, tensorflow and savedmodel. The card names a SavedModel folder, a trigger input file, a scan result file and two build and verify scripts, though no file tree is shown.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by EnigmaConsultant published as a proof of concept. I
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

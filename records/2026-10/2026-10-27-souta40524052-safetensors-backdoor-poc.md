@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The README contains only a licence header, so it gives no description of the file. The repository holds no files in the listing, and the record's claim cannot be checked from the README.
+The record concerns a Hugging Face repository, Souta40524052/safetensors-backdoor-poc, named as a safetensors backdoor proof of concept. The page says the repository is gated, and its README is empty apart from a licence notice. The page shows an MIT licence and no other tags, and it lists no file names, so the record's account of a backdoor cannot be checked against it.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The README contains only a licence header, so it gives no description of the fil
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

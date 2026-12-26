@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated proof of concept for the MLflow PyTorch loader. The README says a module name read from a file inside the model is imported on load, and that the module's own code, shipped in the model, runs before anything else. The README says this works with pickle deserialisation switched off. The repository holds one script.
+A module name read from a PyTorch model artifact is imported before the pickle check runs, which the card presents as a remote code execution issue in the PyTorch loader of MLflow. According to the card, a module name read from a model artifact is imported before the pickle deserialisation check runs, and the demonstration was tested against MLflow 3.14.0. The card names a proof of concept script and several MLflow source files, though no file listing is shown. The repository is gated, so its files need the owner's agreement to view.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated proof of concept for the MLflow PyTorch loader. The README says a module
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

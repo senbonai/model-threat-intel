@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face repository by ScrynStore published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are huntr, model file vulnerability, mleap, proof of concept. Its file list includes archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.
+This proof of concept, published under the ScrynStore account, is an MLeap model file that the author says carries a targeted inference backdoor in its model coefficients. According to the page, the model behaves normally on benign inputs and changes its output class only when a trigger input is given. The author calls it a benign artefact for a vulnerability write up and says the payload has no code execution, network access or persistence. The page says the repository is publicly visible but gated, so its files open only after the conditions are accepted. Its tags are huntr, model-file-vulnerability, mleap and proof-of-concept.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face repository by ScrynStore published as a proof of concept. Its nam
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's published metadata. The metadata supports the claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.

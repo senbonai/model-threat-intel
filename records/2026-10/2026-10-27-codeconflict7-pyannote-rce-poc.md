@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated security research repository with one checkpoint file and a script. The README says the checkpoint runs code through a pickle and an import call when it loads, and tells readers not to load it outside testing. This supports the code on load claim.
+A security research proof of concept for a pyannote audio checkpoint, whose model card title describes a pickle and import module route to remote code execution. The card warns readers not to load the checkpoint in production. The page names one script, poc_pyannote_rce.py, and the tags shown are security-research and an MIT licence. The page says the repository is gated and its files need the conditions accepted.
 
 ## Sources
 
@@ -38,4 +38,4 @@ A gated security research repository with one checkpoint file and a script. The 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.
