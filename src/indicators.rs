@@ -164,7 +164,7 @@ pub fn check(indicators: &Indicators, record_date: Date, out: &mut Vec<String>) 
         out,
         "file.pickle_fingerprint",
         &file.pickle_fingerprint,
-        |v| hex(v, 64),
+        pickle_fingerprint,
     );
     let template = &indicators.template;
     if !template.sha256.is_empty() {
@@ -236,6 +236,26 @@ fn valid_label(label: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b == b'-')
 }
 
+/// A pickle fingerprint in one of the two forms the app produces: v1 is a bare
+/// 64 character lowercase sha256 digest, and v2 is the same digest after `v2:`.
+/// The two stay distinct, and anything else is refused.
+fn pickle_fingerprint(value: &str) -> Result<(), String> {
+    let digest = value.strip_prefix("v2:").unwrap_or(value);
+    let ok = digest.len() == 64
+        && digest
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b));
+    if ok {
+        Ok(())
+    } else {
+        Err(format!(
+            "'{value}' must be 64 lowercase hex digits (v1), or v2: followed by 64 lowercase hex digits (v2)"
+        ))
+    }
+}
+
+/// A web address keeps its scheme, host, port and path. A user name, password,
+/// query or fragment is refused: the author removes it before the record is written.
 fn url(value: &str) -> Result<(), String> {
     if value.len() > MAX_URL || value.contains(char::is_whitespace) {
         return Err(format!(
@@ -251,15 +271,36 @@ fn url(value: &str) -> Result<(), String> {
         .strip_prefix("hxxp://")
         .or_else(|| value.strip_prefix("hxxps://"))
         .ok_or_else(|| format!("'{value}' must start with hxxp:// or hxxps://"))?;
-    let host = rest.split('/').next().unwrap_or_default();
+    if rest.contains('#') {
+        return Err(format!(
+            "'{value}' carries a fragment: remove everything from # on"
+        ));
+    }
+    if rest.contains('?') {
+        return Err(format!(
+            "'{value}' carries a query: remove everything from ? on"
+        ));
+    }
+    let authority = rest.split('/').next().unwrap_or_default();
+    if authority.contains('@') {
+        return Err(format!(
+            "'{value}' carries a user name or password: remove it before @"
+        ));
+    }
+    let host = match authority.rsplit_once(':') {
+        None => authority,
+        Some((host, port)) => {
+            if port.parse::<u16>().ok().filter(|p| *p > 0).is_none() {
+                return Err(format!(
+                    "'{value}' has the port '{port}', which is not 1 to 65535"
+                ));
+            }
+            host
+        }
+    };
     if !host.contains("[.]") {
         return Err(format!(
             "'{value}' has a host that is not defanged: write its dots as [.]"
-        ));
-    }
-    if host.contains(':') {
-        return Err(format!(
-            "'{value}' puts a port in the host: list the port under network.port"
         ));
     }
     Ok(())
@@ -427,9 +468,14 @@ mod tests {
             &reasons("[network]\nurl = [\"hxxp://evil.example/x\"]\n"),
             "is not defanged"
         ));
+        assert!(reasons("[network]\nurl = [\"hxxp://evil[.]example:8080/x\"]\n").is_empty());
         assert!(has(
-            &reasons("[network]\nurl = [\"hxxp://evil[.]example:8080/x\"]\n"),
-            "puts a port in the host"
+            &reasons("[network]\nurl = [\"hxxp://evil[.]example:0/x\"]\n"),
+            "not 1 to 65535"
+        ));
+        assert!(has(
+            &reasons("[network]\nurl = [\"hxxp://evil[.]example:http/x\"]\n"),
+            "not 1 to 65535"
         ));
         assert!(has(
             &reasons("[network]\nurl = [\"hxxp://evil[.]example/a b\"]\n"),
@@ -439,6 +485,56 @@ mod tests {
         assert!(has(
             &reasons(&format!("[network]\nurl = [\"{long}\"]\n")),
             "at most"
+        ));
+    }
+
+    #[test]
+    fn a_url_keeps_scheme_host_port_and_path_only() {
+        assert!(reasons("[network]\nurl = [\"hxxps://203.0.113[.]7:8443/a/b\"]\n").is_empty());
+        assert!(has(
+            &reasons("[network]\nurl = [\"hxxp://user:pass@evil[.]example/x\"]\n"),
+            "user name or password"
+        ));
+        assert!(has(
+            &reasons("[network]\nurl = [\"hxxp://evil[.]example/x?token=1\"]\n"),
+            "carries a query"
+        ));
+        assert!(has(
+            &reasons("[network]\nurl = [\"hxxp://evil[.]example/x#frag\"]\n"),
+            "carries a fragment"
+        ));
+    }
+
+    #[test]
+    fn a_pickle_fingerprint_is_v1_or_v2_and_nothing_else() {
+        let v1 = HASH.to_string();
+        let v2 = format!("v2:{HASH}");
+        assert!(reasons(&format!(
+            "[file]\npickle_fingerprint = [\"{v1}\", \"{v2}\"]\n"
+        ))
+        .is_empty());
+        let upper = "A".repeat(64);
+        assert!(has(
+            &reasons(&format!("[file]\npickle_fingerprint = [\"{upper}\"]\n")),
+            "(v1)"
+        ));
+        assert!(has(
+            &reasons(&format!("[file]\npickle_fingerprint = [\"v1:{HASH}\"]\n")),
+            "(v1)"
+        ));
+        assert!(has(
+            &reasons(&format!(
+                "[file]\npickle_fingerprint = [\"v2:{}\"]\n",
+                "0".repeat(63)
+            )),
+            "(v2)"
+        ));
+        assert!(has(
+            &reasons(&format!(
+                "[file]\npickle_fingerprint = [\"v2:{}\"]\n",
+                "g".repeat(64)
+            )),
+            "(v2)"
         ));
     }
 
@@ -467,7 +563,7 @@ mod tests {
         ));
         assert!(has(
             &reasons(&format!("[file]\npickle_fingerprint = [\"{HASH}0\"]\n")),
-            "must be 64 hex digits"
+            "(v1)"
         ));
     }
 

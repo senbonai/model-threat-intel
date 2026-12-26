@@ -107,11 +107,11 @@ created = 2026-01-02
 |---|---|
 | `network.ip` | IPv4 addresses. Each one must contain `[.]` and read as an IPv4 address once `[.]` is replaced by a dot. A bare address is refused. |
 | `network.domain` | Domain names, defanged with `[.]`. Each label is letters, digits and hyphens, and there are at least two labels. |
-| `network.url` | Web addresses that start with `hxxp://` or `hxxps://`. The host must contain `[.]`, must not carry a port, and the address is one line with no spaces, at most 2048 characters. A `http://` or `https://` address is a live link and is refused. |
+| `network.url` | Web addresses that start with `hxxp://` or `hxxps://`. The host must contain `[.]`. The address keeps its scheme, host, port and path. A user name or password, a query or a fragment is refused, so the author removes it first. The address is one line with no spaces, at most 2048 characters. A `http://` or `https://` address is a live link and is refused. |
 | `network.port` | Whole numbers from 1 to 65535. |
 | `file.sha256` | 64 hex digits. |
 | `file.tlsh` | A TLSH hash: 70 hex digits, optionally after `T1`. |
-| `file.pickle_fingerprint` | 64 hex digits. This field stores a digest only. The method that produces it is not part of the archive. |
+| `file.pickle_fingerprint` | Two forms only. v1 is a bare 64 character lowercase sha256 digest. v2 is the same digest after `v2:`. The two stay distinct, and any other form is refused. The field stores the digest only. The method that produces it is not part of the archive. |
 | `template.sha256` | 64 hex digits, for the chat template. Optional. |
 | `template.constructs` | Names of suspicious constructs in the template: 1 to 40 lowercase letters, digits, hyphens or underscores. |
 | `account.uploader` | The account name, up to 64 letters, digits, dots, hyphens or underscores. |
