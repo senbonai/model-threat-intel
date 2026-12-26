@@ -14,7 +14,7 @@ use serde_json::{json, Value};
 
 use super::candidate::{tool_candidate, NamedTool};
 use super::fetch::{expect_ok, Fetch};
-use super::osv::OSV_SCHEMA;
+use super::osv::schema_drift;
 use super::source::{self, passes_agent_gate, run_source, Contract, Drift, Outcome, Unit};
 use super::{Skips, SourceRun};
 use crate::date::Date;
@@ -25,7 +25,7 @@ const RAW: &str = "https://raw.githubusercontent.com/ossf/malicious-packages/mai
 pub const MAX_GATED_PACKAGES: usize = 200;
 
 const CONTRACT: Contract = Contract {
-    shape: "git trees of osv/malicious/{npm,PyPI} with OSV reports of schema 1.9.0",
+    shape: "git trees of osv/malicious/{npm,PyPI} with OSV reports of schema 1.x",
 };
 
 /// The ecosystem folders read, under `osv/malicious`.
@@ -222,12 +222,9 @@ impl source::Source for Ossf {
 
     fn parse(&self, raw: &Value) -> Result<Report, Drift> {
         let report: Report = serde_json::from_value(raw.clone()).map_err(|e| Drift::item(&e))?;
-        match report.record.schema_version.as_deref() {
-            Some(version) if version != OSV_SCHEMA => Err(Drift {
-                field: "schema_version".into(),
-                reason: format!("a report is schema {version}, not {OSV_SCHEMA}"),
-            }),
-            _ => Ok(report),
+        match schema_drift(report.record.schema_version.as_deref(), "a report") {
+            Some(drift) => Err(drift),
+            None => Ok(report),
         }
     }
 
@@ -412,6 +409,16 @@ mod tests {
             "{:?}",
             run.errors
         );
+    }
+
+    #[test]
+    fn a_report_on_any_minor_version_of_the_first_schema_is_read() {
+        for version in ["1.7.5", "1.9.3"] {
+            let other = REPORT.replace("1.9.0", version);
+            let run = collect(&repo(NPM, &other), Duration::ZERO, since());
+            assert!(run.quarantine.is_none(), "{version}: {:?}", run.errors);
+            assert!(run.errors.is_empty(), "{version}: {:?}", run.errors);
+        }
     }
 
     #[test]

@@ -17,8 +17,24 @@ use crate::record::{Affected, Source};
 use crate::validate::valid_advisory_id;
 
 const QUERY_URL: &str = "https://api.osv.dev/v1/query";
-/// The OSV schema version the answers are read in. Any other is a drift.
-pub const OSV_SCHEMA: &str = "1.9.0";
+/// The major version of the OSV schema the answers are read in. Minor versions are backwards
+/// compatible, so any 1.x is read; another major version is a drift.
+pub const OSV_SCHEMA_MAJOR: &str = "1";
+
+/// The drift for a record whose schema has another major version. A record that names no
+/// version is read.
+pub fn schema_drift(version: Option<&str>, what: &str) -> Option<Drift> {
+    let version = version?;
+    if version.split('.').next() == Some(OSV_SCHEMA_MAJOR) {
+        return None;
+    }
+    Some(Drift {
+        field: "schema_version".into(),
+        reason: format!(
+            "{what} is schema {version}; only major version {OSV_SCHEMA_MAJOR} is read"
+        ),
+    })
+}
 
 /// The packages to ask OSV about: (ecosystem as OSV names it, package name).
 pub const PACKAGES: &[(&str, &str)] = &[
@@ -106,12 +122,9 @@ impl source::Source for Osv {
 
     fn parse(&self, raw: &Self::Raw) -> Result<Self::Typed, Drift> {
         let vuln: Vuln = serde_json::from_value(raw.1.clone()).map_err(|e| Drift::item(&e))?;
-        match vuln.schema_version.as_deref() {
-            Some(version) if version != OSV_SCHEMA => Err(Drift {
-                field: "schema_version".into(),
-                reason: format!("a record is schema {version}, not {OSV_SCHEMA}"),
-            }),
-            _ => Ok((raw.0, vuln)),
+        match schema_drift(vuln.schema_version.as_deref(), "a record") {
+            Some(drift) => Err(drift),
+            None => Ok((raw.0, vuln)),
         }
     }
 
@@ -251,6 +264,54 @@ mod tests {
         assert!(run.errors[0].contains("not in the expected form"));
         let empty = Canned::new(vec![("https://api.osv.dev/", 200, "{}")]);
         assert_eq!(collect(&empty, since()).fetched, 0);
+    }
+
+    /// One advisory answered for every package, on the given schema version.
+    fn answering(version: &str) -> String {
+        format!(
+            r#"{{"vulns":[{{"id":"GHSA-aaaa-bbbb-cccc","schema_version":"{version}","summary":"Remote code execution","published":"2026-03-01T00:00:00Z","database_specific":{{"severity":"HIGH"}}}}]}}"#
+        )
+    }
+
+    #[test]
+    fn any_minor_version_of_the_first_schema_is_read() {
+        for version in ["1.7.5", "1.9.0", "1.9.3"] {
+            let body = answering(version);
+            let run = collect(
+                &Canned::new(vec![("https://api.osv.dev/", 200, &body)]),
+                since(),
+            );
+            assert!(run.quarantine.is_none(), "{version}: {:?}", run.errors);
+            assert!(run.errors.is_empty(), "{version}: {:?}", run.errors);
+            assert!(!run.found.is_empty(), "{version}");
+        }
+    }
+
+    #[test]
+    fn another_major_schema_version_is_drift_with_its_reason() {
+        let body = answering("2.0.0");
+        let run = collect(
+            &Canned::new(vec![("https://api.osv.dev/", 200, &body)]),
+            since(),
+        );
+        let quarantine = run.quarantine.expect("quarantined");
+        assert_eq!(quarantine.field, "schema_version");
+        assert!(run.found.is_empty());
+        assert!(
+            run.errors
+                .iter()
+                .any(|e| e.contains("a record is schema 2.0.0; only major version 1 is read")),
+            "{:?}",
+            run.errors
+        );
+    }
+
+    #[test]
+    fn a_version_is_judged_by_its_major_number_alone() {
+        assert!(schema_drift(None, "a record").is_none());
+        assert!(schema_drift(Some("1"), "a record").is_none());
+        assert!(schema_drift(Some("11.0.0"), "a record").is_some());
+        assert!(schema_drift(Some(""), "a record").is_some());
     }
 
     #[test]
