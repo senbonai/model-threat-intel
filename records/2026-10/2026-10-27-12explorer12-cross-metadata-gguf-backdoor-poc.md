@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository with five GGUF files and a test script, described in its README as proof of concept files for an inference time backdoor built from combinations of GGUF metadata fields. The README says the backdoor changes model output without changing weights or parser code, so it is a behaviour backdoor rather than code that runs when the file loads. The README does not support the code on load claim in the record.
+A gated repository with five GGUF files and a test script, described in its README as proof of concept files for an inference time backdoor built from combinations of GGUF metadata fields. The README says the backdoor changes model output without changing weights or parser code. The effect is on what the model outputs, not on code that runs when the file loads.
 
 ## Sources
 

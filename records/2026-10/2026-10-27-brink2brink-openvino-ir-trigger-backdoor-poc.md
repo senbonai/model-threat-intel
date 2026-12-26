@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A gated repository holding a small OpenVINO intermediate representation model, with its graph and weight files. The README says the model gives a different output only when a specific trigger input is given. That is a graph or weight level trigger backdoor, not code that runs on load, so the record's category is not supported.
+A gated repository holding a small OpenVINO intermediate representation model, with its graph and weight files. The README says the model gives a different output only when a specific trigger input is given. The trigger sits in the model's graph or weights and changes what the model outputs for that input. It does not run code when the file loads.
 
 ## Sources
 
