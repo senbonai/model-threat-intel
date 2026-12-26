@@ -36,6 +36,13 @@
         "categories": {
           "MT-EXEC-DESERIALISE": 6
         },
+        "months": {
+          "2024-02": {
+            "reported_by_us": 0,
+            "rows": 6,
+            "withdrawn": 0
+          }
+        },
         "reported_by_us": 0,
         "status": {
           "live": 5,
@@ -59,6 +66,13 @@
         "categories": {
           "MT-EXEC-DESERIALISE": 2
         },
+        "months": {
+          "2025-02": {
+            "reported_by_us": 0,
+            "rows": 2,
+            "withdrawn": 0
+          }
+        },
         "reported_by_us": 0,
         "status": {
           "live": 2
@@ -80,6 +94,13 @@
       "counts": {
         "categories": {
           "MT-RUNNER-EXEC": 2
+        },
+        "months": {
+          "2026-03": {
+            "reported_by_us": 0,
+            "rows": 2,
+            "withdrawn": 0
+          }
         },
         "reported_by_us": 0,
         "status": {
@@ -112,6 +133,13 @@
           "MT-TEMPLATE-EXEC": 2,
           "MT-TEMPLATE-INJECT": 2
         },
+        "months": {
+          "2026-10": {
+            "reported_by_us": 0,
+            "rows": 493,
+            "withdrawn": 2
+          }
+        },
         "reported_by_us": 0,
         "status": {
           "live": 491,
@@ -136,6 +164,13 @@
           "MT-EMBEDDED-PAYLOAD": 2,
           "MT-TEMPLATE-INJECT": 5
         },
+        "months": {
+          "2026-11": {
+            "reported_by_us": 0,
+            "rows": 5,
+            "withdrawn": 0
+          }
+        },
         "reported_by_us": 0,
         "status": {
           "live": 5
@@ -158,6 +193,13 @@
         "categories": {
           "MT-RUNNER-MEMORY": 2,
           "MT-TEMPLATE-INJECT": 1
+        },
+        "months": {
+          "2026-12": {
+            "reported_by_us": 0,
+            "rows": 3,
+            "withdrawn": 0
+          }
         },
         "reported_by_us": 0,
         "status": {

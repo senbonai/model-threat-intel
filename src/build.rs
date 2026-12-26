@@ -239,8 +239,8 @@ pub struct Generator<'a> {
     sources: BTreeSet<String>,
     /// The records within [`RECENT_DAYS`] of the latest record seen.
     window: VecDeque<Record>,
-    /// Each flushed month as the charts see it.
-    monthly: Vec<charts::Month>,
+    /// The counts of each partition, for the charts.
+    part_counts: Vec<charts::Counts>,
     /// The withdrawn records, oldest first, for the withdrawn records page.
     withdrawn: Vec<Record>,
     /// The last [`NEWEST`] records, oldest first.
@@ -261,7 +261,7 @@ impl<'a> Generator<'a> {
             sources: BTreeSet::new(),
             window: VecDeque::new(),
             withdrawn: Vec::new(),
-            monthly: Vec::new(),
+            part_counts: Vec::new(),
             newest: VecDeque::new(),
             last: None,
         }
@@ -309,11 +309,7 @@ impl<'a> Generator<'a> {
         self.sink
             .emit(&format!("dist/feed/{month}.jsonl"), feed_text)?;
         self.sink.emit(&format!("dist/csv/{month}.csv"), csv_text)?;
-        self.monthly.push(charts::Month {
-            month,
-            rows: group.len(),
-            counts,
-        });
+        self.part_counts.push(counts);
         let mut tally = Tally::default();
         for r in group {
             tally.add(&r);
@@ -341,7 +337,7 @@ impl<'a> Generator<'a> {
         let newest = self.last.as_ref().map(|(date, _)| *date);
         let index_text = index(self.total.count, self.partitions);
         self.sink.emit("dist/index.json", index_text)?;
-        for (path, chart) in charts::render(&self.monthly) {
+        for (path, chart) in charts::render(&self.part_counts) {
             self.sink.emit(&path, chart)?;
         }
         let recent_text = recent(&self.window, newest, self.total.issued, self.taxonomy);
@@ -353,7 +349,7 @@ impl<'a> Generator<'a> {
         self.sink
             .emit("docs/withdrawn.md", withdrawn(&withdrawn_records)?)?;
         let newest_records: Vec<&Record> = self.newest.iter().collect();
-        let shown = charts::shown(&self.monthly);
+        let shown = charts::shown(&self.part_counts);
         let readme_text = readme_section(
             self.readme,
             &self.total,
