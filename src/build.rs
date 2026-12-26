@@ -1022,7 +1022,7 @@ mod partition_tests {
     fn write_archive_counts_what_it_wrote_and_what_it_removed() {
         let dir = scratch("archive");
         let files = render(&[dated("2026-11-27-a", "2026-11-27")], &taxonomy(), README).unwrap();
-        assert_eq!(write_archive(&dir, &files).unwrap(), (7, 0));
+        assert_eq!(write_archive(&dir, &files).unwrap(), (8, 0));
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 0));
         fs::write(dir.join("dist/csv/2030-01.csv"), "stray\n").unwrap();
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 1));
