@@ -59,15 +59,18 @@ jobs:
             exit "$code"
           fi
       - name: Gates
-        run: |
-          set -e
-          target/release/mti validate
-          target/release/mti build --check
-          cargo fmt --all -- --check
-          cargo clippy --locked --all-targets -- -D warnings
-          cargo test --locked
-          tools/infra-gate/check.sh --hashed --tree
-          tools/infra-gate/check.sh --hashed --history-since "$(cat tools/ci/verified-head)"
+        id: gates
+        run: >-
+          tools/collect/run-gates.sh "$RUNNER_TEMP/gate-failed"
+          "$RUNNER_TEMP/collect.txt" "$RUNNER_TEMP/tickets.json"
+      - name: Keep what a run that failed its gates wrote
+        if: failure() && steps.gates.outputs.gate_failed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gate-failed-batch
+          path: ${{ runner.temp }}/gate-failed
+          if-no-files-found: error
+          retention-days: 90
       - name: Open the pull request
         id: pr
         if: steps.collect.outputs.code == '0' || steps.collect.outputs.code == '3'
@@ -172,19 +175,20 @@ jobs:
           target/release/mti build --check
           tools/infra-gate/check.sh --hashed --tree
       - name: Open the pull request when something changed
+        id: pr
         run: |
           set -eu
           if git diff --quiet -- records dist README.md; then
             echo "Nothing changed."
             exit 0
           fi
-          branch="recheck/$(date -u +%F)"
+          branch="recheck/$(date -u +%F)-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name "model-threat-intel collector"
           git config user.email "collector@users.noreply.github.com"
           git checkout -b "$branch"
           git add records dist README.md docs/withdrawn.md
           git commit -m "Recheck record sources and model repositories" -m "A daily check of one bucket of records, so that each record is checked about once a week, that each cited source still resolves and that each Hugging Face repository still exists. A repository that answers 404 is marked removed; a repository that needs a read token to answer is left as it was."
-          git push origin "$branch"
+          tools/collect/push-batch.sh "$branch" "$RUNNER_TEMP/unpushed" "$RUNNER_TEMP/recheck.txt"
           body="$RUNNER_TEMP/recheck-body.md"
           {
             echo "Daily recheck of one bucket of records. Read the report before merging."
@@ -194,3 +198,11 @@ jobs:
             echo '```'
           } > "$body"
           gh pr create --base dev --head "$branch" --title "Recheck records for $(date -u +%F)" --body-file "$body"
+      - name: Keep the changes that could not be pushed
+        if: failure() && steps.pr.outputs.unpushed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unpushed-recheck
+          path: ${{ runner.temp }}/unpushed
+          if-no-files-found: error
+          retention-days: 90

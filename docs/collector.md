@@ -72,7 +72,13 @@ Each run pushes its batch to a branch of its own. If the push fails, the run fai
 opens no pull request and keeps the batch as a patch in its `unpushed-batch` artifact, so no record
 is lost.
 
+If a gate fails in the job, nothing is committed or merged. The run fails with the reason and keeps
+what it wrote, with the gate report, in its `gate-failed-batch` artifact for 90 days.
+
 ## Recheck
+
+The recheck pushes to a branch of its own for each run too. If the push fails, it keeps its changes
+in the `unpushed-recheck` artifact.
 
 Each day the recheck checks one bucket of records. A record's bucket is its id's hash, taken
 modulo seven, and the bucket is checked on the day whose number modulo seven is the same. Each
