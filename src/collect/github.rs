@@ -7,7 +7,7 @@ use serde::Deserialize;
 
 use super::candidate::{
     grade, is_reproducible_reference, is_version, one_line, runtime_categories, runtime_layer,
-    severity_word, tool_candidate, Candidate, NamedTool, RUNTIME,
+    severity_word, tool_candidate, Candidate, NamedTool, EVERY_VERSION, RUNTIME,
 };
 use super::fetch::Fetch;
 use super::source::{
@@ -179,9 +179,9 @@ impl source::Source for GitHub<'_> {
     }
 }
 
-/// A malware advisory about an agent, skill, model or MCP package. A package
-/// that was malicious from the start has no category in the taxonomy yet, so
-/// it is a lead for a person, as scanner releases are, and no record is written.
+/// A malware advisory about an agent, skill, model or MCP package. When it says which
+/// package and which versions are malicious, it is a malicious tool record; otherwise it
+/// is a lead for a person, as scanner releases are, and no record is written.
 fn malware_lead(
     advisory: &Advisory,
     ecosystem: &str,
@@ -228,17 +228,50 @@ fn malware_lead(
     )))
 }
 
-/// The malicious package a malware advisory names with one exact version, in the
-/// ecosystem the advisory was read from. The advisory must hold exactly one
-/// entry, with a package and a single version. Several entries, or a range that
-/// is not one version, stay leads.
+/// Words that say a package is an MCP server or an agent skill. The second also catches
+/// lookalikes of the protocol's own scope, such as one with two letters swapped.
+const TOOL_WORDS: [&str; 3] = ["mcp", "modelcontextprot", "skill"];
+
+/// Whether a name or summary says the package is an MCP server, an agent skill or an
+/// agent plugin. A plugin counts only beside the word agent, because most packages
+/// called plugins extend build tools and editors.
+fn names_a_tool(text: &str) -> bool {
+    let lower = text.to_ascii_lowercase();
+    TOOL_WORDS.iter().any(|word| lower.contains(word))
+        || (lower.contains("plugin") && lower.contains("agent"))
+}
+
+/// The malicious package a malware advisory names, in the ecosystem the advisory was
+/// read from, with the versions it gives: one or several exact versions, or every
+/// version (`>= 0`). One exact version is enough on its own. Every version, or more
+/// than one, is taken only for a package that names itself an MCP server, a skill or a
+/// plugin. Entries for different packages, or any other range, stay leads.
 fn malware_tool(advisory: &Advisory, ecosystem: &str) -> Option<NamedTool> {
-    let vulnerabilities = advisory.vulnerabilities.as_deref().unwrap_or(&[]);
-    let [entry] = vulnerabilities else {
+    let entries = advisory.vulnerabilities.as_deref().unwrap_or(&[]);
+    let package = entries.first()?.package.as_ref()?.name.clone();
+    let mut versions: Vec<String> = Vec::new();
+    for entry in entries {
+        if entry.package.as_ref()?.name != package {
+            return None;
+        }
+        let range = entry.vulnerable_version_range.as_deref()?.trim();
+        let version = if range == ">= 0" {
+            EVERY_VERSION.to_string()
+        } else {
+            exact_version(range)?
+        };
+        if !versions.contains(&version) {
+            versions.push(version);
+        }
+    }
+    let every = versions.iter().any(|version| version == EVERY_VERSION);
+    if every && versions.len() > 1 {
         return None;
-    };
-    let package = entry.package.as_ref()?.name.clone();
-    let version = exact_version(entry.vulnerable_version_range.as_deref()?)?;
+    }
+    let one_exact = entries.len() == 1 && !every;
+    if !one_exact && !names_a_tool(&package) && !names_a_tool(&advisory.summary) {
+        return None;
+    }
     let hub = match ecosystem {
         "npm" => "npm",
         "pip" => "pypi",
@@ -247,7 +280,7 @@ fn malware_tool(advisory: &Advisory, ecosystem: &str) -> Option<NamedTool> {
     Some(NamedTool {
         hub: hub.to_string(),
         package,
-        version,
+        version: versions.join(", "),
     })
 }
 
@@ -752,15 +785,13 @@ mod tests {
     }
 
     #[test]
-    fn a_malware_advisory_naming_an_mcp_package_is_a_lead_with_no_category() {
-        let mcp = MALWARE
-            .replace("/taffy-ver", "/mcp-server")
-            .replace("\"= 1.0.0\"", "\"*\"");
+    fn a_malware_advisory_naming_an_mcp_package_with_two_versions_is_a_tool_record() {
+        let mcp = MALWARE.replace("/taffy-ver", "/mcp-server");
         let run = collect(&malware_fetch(&mcp), None, since());
-        assert_eq!(run.leads.len(), 1, "{:?}", run.leads);
-        assert!(run.leads[0].starts_with("npm malware advisory GHSA-m72c-vwr4-86vf"));
-        assert!(run.leads[0].contains("/mcp-server") && run.leads[0].contains("no category yet"));
-        assert!(run.found.is_empty());
+        assert!(run.leads.is_empty(), "{:?}", run.leads);
+        assert_eq!(run.found.len(), 1);
+        assert!(run.found[0].subjects[0].repo.ends_with("/mcp-server"));
+        assert_eq!(run.found[0].affected[0].versions, "1.0.39, 1.0.55");
     }
 
     fn malware_advisory(vulnerabilities: &str) -> String {
@@ -814,6 +845,104 @@ mod tests {
         let run = collect(&fetch, None, since());
         assert_eq!(run.found.len(), 1, "{:?}", run.leads);
         assert_eq!(run.found[0].subjects[0].hub, "pypi");
+    }
+
+    /// The records and leads from one malware advisory whose summary is `summary`.
+    fn read(summary: &str, entries: &[String]) -> SourceRun {
+        let body = malware_advisory(&format!("[{}]", entries.join(",")))
+            .replace("Malicious MCP server mcp-evil", summary);
+        let run = collect(&malware_fetch(&body), None, since());
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        run
+    }
+
+    #[test]
+    fn a_tool_malicious_in_every_version_is_a_record_that_validates() {
+        for name in [
+            "@modelcontextprotcol/cleint",
+            "lighter-points-mcp",
+            "bitget-wallet-skill",
+            "evil-agent-plugin",
+        ] {
+            let run = read(
+                &format!("Malware in {name}"),
+                &[malware_entry(name, ">= 0")],
+            );
+            assert!(run.leads.is_empty(), "{name}: {:?}", run.leads);
+            let tool = &run.found[0];
+            assert_eq!(tool.categories, vec!["MT-TOOL-MALICIOUS".to_string()]);
+            assert_eq!(tool.subjects[0].repo, name);
+            assert_eq!(tool.affected[0].versions, "all versions");
+            assert_eq!(
+                tool.summary,
+                format!(
+                    "GitHub Advisory Database names every version of the package {name} as malicious."
+                )
+            );
+            let text = tool.render(Date::parse("2026-12-26").unwrap());
+            let record = crate::record::parse(&text).unwrap();
+            let taxonomy =
+                crate::taxonomy::Taxonomy::parse(include_str!("../../taxonomy/categories.toml"))
+                    .unwrap();
+            let problems = crate::validate::check(
+                &record,
+                &crate::collect::candidate::id_for(tool.date, &tool.url),
+                &tool.date.month_folder(),
+                &taxonomy,
+                &text,
+            );
+            assert!(problems.is_empty(), "{name}: {problems:?}");
+        }
+    }
+
+    #[test]
+    fn several_exact_versions_of_one_tool_are_listed_once_each() {
+        let entries = [
+            malware_entry("bitget-wallet-skill", "= 1.0.0"),
+            malware_entry("bitget-wallet-skill", "= 1.0.1"),
+            malware_entry("bitget-wallet-skill", "= 1.0.1"),
+        ];
+        let run = read("Malicious code in bitget-wallet-skill", &entries);
+        assert_eq!(run.found.len(), 1, "{:?}", run.leads);
+        assert_eq!(run.found[0].affected[0].versions, "1.0.0, 1.0.1");
+    }
+
+    #[test]
+    fn a_package_that_does_not_say_it_is_a_tool_stays_a_lead_for_the_new_forms() {
+        // A build plugin that happens to pass the gate is not an agent plugin.
+        let build = read(
+            "Malware in vite-plugin-model-loader",
+            &[malware_entry("vite-plugin-model-loader", ">= 0")],
+        );
+        assert!(build.found.is_empty());
+        assert_eq!(build.leads.len(), 1);
+        // Both pass the agent gate, and neither names a server, a skill or an agent plugin.
+        let every = read(
+            "Malware in agent-free",
+            &[malware_entry("agent-free", ">= 0")],
+        );
+        let several = read(
+            "Malware in model-kit",
+            &[
+                malware_entry("model-kit", "= 1.0.0"),
+                malware_entry("model-kit", "= 1.0.1"),
+            ],
+        );
+        for run in [every, several] {
+            assert!(run.found.is_empty());
+            assert_eq!(run.leads.len(), 1);
+        }
+    }
+
+    #[test]
+    fn every_version_beside_one_version_is_unclear_and_stays_a_lead() {
+        let entries = [
+            malware_entry("mcp-evil", ">= 0"),
+            malware_entry("mcp-evil", "= 1.0.0"),
+        ];
+        let run = read("Malware in mcp-evil", &entries);
+        assert!(run.found.is_empty());
+        assert_eq!(run.leads.len(), 1);
     }
 
     #[test]

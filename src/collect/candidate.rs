@@ -252,6 +252,9 @@ impl Candidate {
     }
 }
 
+/// What a record says for the versions of a package that is malicious in all of them.
+pub const EVERY_VERSION: &str = "all versions";
+
 /// A package and the version a source names as malicious.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NamedTool {
@@ -405,10 +408,17 @@ pub fn tool_candidate(
             primary: true,
             analyst: None,
         }],
-        summary: format!(
-            "{publisher} names the package {} at version {} as malicious.",
-            tool.package, tool.version
-        ),
+        summary: if tool.version == EVERY_VERSION {
+            format!(
+                "{publisher} names every version of the package {} as malicious.",
+                tool.package
+            )
+        } else {
+            format!(
+                "{publisher} names the package {} at version {} as malicious.",
+                tool.package, tool.version
+            )
+        },
         advisory_ids: Vec::new(),
         defaulted: Vec::new(),
     }
