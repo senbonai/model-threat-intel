@@ -7,12 +7,29 @@ use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 use crate::build;
-use crate::collect::{self, fetch::Fetch, fetch::Http, recheck};
+use crate::collect::{self, closed, closed_state, fetch::Fetch, fetch::Http, recheck};
 use crate::date::Date;
 use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 
-pub const USAGE: &str = "usage: mti validate [--root DIR]\n       mti build [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR]";
+pub const USAGE: &str = "usage: mti validate [--root DIR]\n       mti build [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE]\n       mti recheck [--root DIR]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+
+/// The options of a day's probe of the closed repositories.
+#[derive(Debug, PartialEq, Eq)]
+struct ProbeArgs {
+    state: PathBuf,
+    opened: Option<PathBuf>,
+    on_opened: Option<PathBuf>,
+    today: Option<Date>,
+}
+
+/// The options of the one-time seeding from the audit tickets.
+#[derive(Debug, PartialEq, Eq)]
+struct SeedArgs {
+    tickets: PathBuf,
+    state: PathBuf,
+    on: Date,
+}
 
 const TAXONOMY_PATH: &str = "taxonomy/categories.toml";
 const README: &str = "README.md";
@@ -37,6 +54,8 @@ enum Command {
     Recheck {
         root: PathBuf,
     },
+    RecheckClosed(ProbeArgs),
+    SeedClosed(SeedArgs),
 }
 
 /// Runs one command. Returns the process exit code: 0 for success, 1 for a
@@ -57,6 +76,8 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             tickets,
         } => collect_command(&root, since, tickets, out, err),
         Command::Recheck { root } => recheck_command(&root, out, err),
+        Command::RecheckClosed(args) => recheck_closed_command(&args, out, err),
+        Command::SeedClosed(args) => seed_closed_command(&args, out, err),
     }
 }
 
@@ -64,6 +85,9 @@ fn parse(args: &[String]) -> Result<Command, String> {
     let (name, rest) = args
         .split_first()
         .ok_or_else(|| "no command given".to_string())?;
+    if name == "recheck-closed" {
+        return parse_recheck_closed(rest);
+    }
     let mut root = PathBuf::from(".");
     let mut check = false;
     let mut since = None;
@@ -103,6 +127,137 @@ fn parse(args: &[String]) -> Result<Command, String> {
         }),
         "recheck" => Ok(Command::Recheck { root }),
         other => Err(format!("unknown command '{other}'")),
+    }
+}
+
+/// Reads the options of `recheck-closed` and of its `seed` form.
+fn parse_recheck_closed(args: &[String]) -> Result<Command, String> {
+    let (seeding, rest) = match args.first().map(String::as_str) {
+        Some("seed") => (true, &args[1..]),
+        _ => (false, args),
+    };
+    let mut state = None;
+    let mut opened = None;
+    let mut on_opened = None;
+    let mut today = None;
+    let mut tickets = None;
+    let mut on = None;
+    let mut index = 0;
+    while index < rest.len() {
+        let flag = rest[index].as_str();
+        let value = || {
+            rest.get(index + 1)
+                .ok_or_else(|| format!("{flag} needs a value"))
+        };
+        match (seeding, flag) {
+            (false, "--state") | (true, "--state") => state = Some(PathBuf::from(value()?)),
+            (false, "--opened") => opened = Some(PathBuf::from(value()?)),
+            (false, "--on-opened") => on_opened = Some(PathBuf::from(value()?)),
+            (false, "--today") => {
+                today = Some(Date::parse(value()?).map_err(|e| format!("--today: {e}"))?);
+            }
+            (true, "--tickets") => tickets = Some(PathBuf::from(value()?)),
+            (true, "--on") => on = Some(Date::parse(value()?).map_err(|e| format!("--on: {e}"))?),
+            _ => return Err(format!("unknown option '{flag}'")),
+        }
+        index += 2;
+    }
+    let state = state.ok_or_else(|| "recheck-closed needs --state FILE".to_string())?;
+    if seeding {
+        let tickets = tickets.ok_or_else(|| "seed needs --tickets FILE".to_string())?;
+        let on = on.ok_or_else(|| "seed needs --on YYYY-MM-DD".to_string())?;
+        return Ok(Command::SeedClosed(SeedArgs { tickets, state, on }));
+    }
+    Ok(Command::RecheckClosed(ProbeArgs {
+        state,
+        opened,
+        on_opened,
+        today,
+    }))
+}
+
+fn recheck_closed_command(args: &ProbeArgs, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
+    let token = std::env::var("HF_TOKEN")
+        .ok()
+        .filter(|t| !t.trim().is_empty());
+    recheck_closed_with(&Http::new(), token.as_deref(), args, out, err)
+}
+
+/// `recheck-closed` with its fetcher and token given, so tests run it against
+/// recorded answers. The token is never printed.
+fn recheck_closed_with(
+    fetch: &dyn Fetch,
+    token: Option<&str>,
+    args: &ProbeArgs,
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> i32 {
+    let today = match args.today.map_or_else(Date::today_utc, Ok) {
+        Ok(today) => today,
+        Err(reason) => return say(err, &format!("error: {reason}"), 1),
+    };
+    let Some(token) = token else {
+        return say(
+            err,
+            "error: HF_TOKEN is not set; the recheck needs a Hugging Face token in the environment",
+            1,
+        );
+    };
+    let program = args.on_opened.clone().map(|program| closed::ProgramHook {
+        program,
+        timeout: closed::HOOK_TIMEOUT,
+    });
+    let hook = program.as_ref().map(|hook| hook as &dyn closed::Hook);
+    let options = closed::Options {
+        state: &args.state,
+        opened: args.opened.as_deref(),
+        today,
+        token,
+    };
+    match closed::run(fetch, &options, recheck::Pacing::LIVE, hook) {
+        Ok(report) => say(out, &report.text, report.code),
+        Err(reason) => say(err, &format!("error: {reason}"), 1),
+    }
+}
+
+/// Builds the state file from the audit tickets. It never overwrites a state file.
+fn seed_closed_command(args: &SeedArgs, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
+    let text = match fs::read_to_string(&args.tickets) {
+        Ok(text) => text,
+        Err(e) => {
+            return say(
+                err,
+                &format!(
+                    "error: cannot read the tickets {}: {e}",
+                    args.tickets.display()
+                ),
+                1,
+            )
+        }
+    };
+    if args.state.exists() {
+        return say(
+            err,
+            &format!(
+                "error: the state file already exists at {}; seeding never overwrites it",
+                args.state.display()
+            ),
+            1,
+        );
+    }
+    let seeded = closed_state::seed_from_tickets(&text, args.on)
+        .and_then(|state| closed_state::save(&args.state, &state).map(|()| state.entries.len()));
+    match seeded {
+        Ok(count) => say(
+            out,
+            &format!(
+                "seeded {count} repositories into {}, first closed {}",
+                args.state.display(),
+                args.on
+            ),
+            0,
+        ),
+        Err(reason) => say(err, &format!("error: {reason}"), 1),
     }
 }
 
@@ -274,6 +429,7 @@ fn say(stream: &mut dyn Write, text: &str, code: i32) -> i32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::collect::fetch::canned::Canned;
 
     struct Broken;
 
@@ -527,6 +683,291 @@ mod tests {
         );
         let reason = String::from_utf8(err).unwrap();
         assert!(reason.contains("problems"), "{reason}");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    const CLI_TICKETS: &str = r#"{"format":"mti-ticket/2","run_date":"2026-12-25","source":"archive","tickets":[{"source":"archive","kind":"gated_model","subject":"acme/gated","priority":"low","reason":"repo is gated on the Hub (manual access); request access to scan it; referenced by 1 archive record"},{"source":"archive","kind":"disabled","subject":"acme/off","priority":"low","reason":"repo is disabled on the Hub; it cannot be fetched; referenced by 1 archive record"}]}"#;
+
+    fn closed_fixture(name: &str) -> PathBuf {
+        let dir =
+            std::env::temp_dir().join(format!("mti-cli-closed-{}-{name}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    fn probe_args(state: &Path, opened: Option<&Path>, on_opened: Option<&Path>) -> ProbeArgs {
+        ProbeArgs {
+            state: state.to_path_buf(),
+            opened: opened.map(Path::to_path_buf),
+            on_opened: on_opened.map(Path::to_path_buf),
+            today: Some(Date::parse("2027-01-01").unwrap()),
+        }
+    }
+
+    fn seeded_state(path: &Path) {
+        let state =
+            closed_state::seed_from_tickets(CLI_TICKETS, Date::parse("2026-12-25").unwrap())
+                .unwrap();
+        closed_state::save(path, &state).unwrap();
+    }
+
+    #[test]
+    fn parses_the_closed_recheck_and_its_seed() {
+        assert_eq!(
+            parse(&argv(&["recheck-closed", "--state", "s.json"])).unwrap(),
+            Command::RecheckClosed(ProbeArgs {
+                state: "s.json".into(),
+                opened: None,
+                on_opened: None,
+                today: None
+            })
+        );
+        assert_eq!(
+            parse(&argv(&[
+                "recheck-closed",
+                "--state",
+                "s",
+                "--opened",
+                "o",
+                "--on-opened",
+                "hook",
+                "--today",
+                "2027-01-01"
+            ]))
+            .unwrap(),
+            Command::RecheckClosed(ProbeArgs {
+                state: "s".into(),
+                opened: Some("o".into()),
+                on_opened: Some("hook".into()),
+                today: Some(Date::parse("2027-01-01").unwrap())
+            })
+        );
+        assert_eq!(
+            parse(&argv(&[
+                "recheck-closed",
+                "seed",
+                "--tickets",
+                "t",
+                "--state",
+                "s",
+                "--on",
+                "2026-12-25"
+            ]))
+            .unwrap(),
+            Command::SeedClosed(SeedArgs {
+                tickets: "t".into(),
+                state: "s".into(),
+                on: Date::parse("2026-12-25").unwrap()
+            })
+        );
+    }
+
+    #[test]
+    fn refuses_bad_closed_recheck_options() {
+        let msg = |parts: &[&str]| parse(&argv(parts)).unwrap_err();
+        assert!(msg(&["recheck-closed"]).contains("needs --state"));
+        assert!(msg(&["recheck-closed", "--state"]).contains("needs a value"));
+        assert!(
+            msg(&["recheck-closed", "--state", "s", "--loud"]).contains("unknown option '--loud'")
+        );
+        assert!(
+            msg(&["recheck-closed", "--state", "s", "--today", "2027-02-30"]).contains("--today:")
+        );
+        assert!(
+            msg(&["recheck-closed", "--state", "s", "--tickets", "t"]).contains("unknown option")
+        );
+        assert!(msg(&["recheck-closed", "--state", "s", "--on"]).contains("unknown option"));
+        assert!(msg(&[
+            "recheck-closed",
+            "seed",
+            "--state",
+            "s",
+            "--on",
+            "2026-12-25"
+        ])
+        .contains("needs --tickets"));
+        assert!(
+            msg(&["recheck-closed", "seed", "--tickets", "t", "--state", "s"])
+                .contains("needs --on")
+        );
+        assert!(msg(&[
+            "recheck-closed",
+            "seed",
+            "--tickets",
+            "t",
+            "--state",
+            "s",
+            "--on",
+            "x"
+        ])
+        .contains("--on:"));
+        assert!(msg(&[
+            "recheck-closed",
+            "seed",
+            "--tickets",
+            "t",
+            "--state",
+            "s",
+            "--on",
+            "2026-12-25",
+            "--on-opened",
+            "h"
+        ])
+        .contains("unknown option"));
+        assert!(msg(&["recheck-closed", "seed", "--state"]).contains("needs a value"));
+        assert!(msg(&[
+            "recheck-closed",
+            "seed",
+            "--state",
+            "s",
+            "--on",
+            "2026-12-25",
+            "--tickets"
+        ])
+        .contains("needs a value"));
+    }
+
+    #[test]
+    fn seeding_writes_a_state_once_and_refuses_to_overwrite_it() {
+        let dir = closed_fixture("seed");
+        let tickets = dir.join("tickets.json");
+        fs::write(&tickets, CLI_TICKETS).unwrap();
+        let state = dir.join("closed.json");
+        let state_arg = state.to_string_lossy().into_owned();
+        let tickets_arg = tickets.to_string_lossy().into_owned();
+        let seed = |tickets: &str| {
+            run_capture(&[
+                "recheck-closed",
+                "seed",
+                "--tickets",
+                tickets,
+                "--state",
+                &state_arg,
+                "--on",
+                "2026-12-25",
+            ])
+        };
+        let (code, out, err) = seed(&tickets_arg);
+        assert_eq!(code, 0, "{err}");
+        assert!(out.contains("seeded 2 repositories"), "{out}");
+        assert!(state.exists());
+        let (code, _, err) = seed(&tickets_arg);
+        assert_eq!(code, 1);
+        assert!(err.contains("seeding never overwrites it"), "{err}");
+        let (code, _, err) = seed("/nonexistent/mti-tickets.json");
+        assert_eq!(code, 1);
+        assert!(err.contains("cannot read the tickets"), "{err}");
+        let bad = dir.join("bad.json");
+        fs::write(&bad, "{").unwrap();
+        let bad_arg = bad.to_string_lossy().into_owned();
+        fs::remove_file(&state).unwrap();
+        let (code, _, err) = seed(&bad_arg);
+        assert_eq!(code, 1);
+        assert!(err.contains("not valid JSON"), "{err}");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn the_closed_recheck_needs_a_token_and_says_so() {
+        let dir = closed_fixture("token");
+        let args = probe_args(&dir.join("closed.json"), None, None);
+        let mut out = Vec::new();
+        let mut err = Vec::new();
+        assert_eq!(
+            recheck_closed_with(&Canned::new(vec![]), None, &args, &mut out, &mut err),
+            1
+        );
+        let reason = String::from_utf8(err).unwrap();
+        assert!(reason.contains("HF_TOKEN is not set"), "{reason}");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_missing_state_file_is_reported_and_stops_the_closed_recheck() {
+        let dir = closed_fixture("missing");
+        let args = ProbeArgs {
+            state: dir.join("absent.json"),
+            opened: None,
+            on_opened: None,
+            today: None,
+        };
+        let mut out = Vec::new();
+        let mut err = Vec::new();
+        let code =
+            recheck_closed_with(&Canned::new(vec![]), Some("tok"), &args, &mut out, &mut err);
+        assert_eq!(code, 1);
+        let reason = String::from_utf8(err).unwrap();
+        assert!(reason.contains("cannot read the state file"), "{reason}");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn the_closed_recheck_probes_the_due_repositories_and_never_prints_the_token() {
+        let dir = closed_fixture("probe");
+        let state = dir.join("closed.json");
+        seeded_state(&state);
+        let fetch = Canned::new(vec![
+            ("https://huggingface.co/acme/gated/", 403, ""),
+            ("https://huggingface.co/acme/off/", 401, ""),
+        ]);
+        let args = probe_args(&state, None, None);
+        let mut out = Vec::new();
+        let mut err = Vec::new();
+        let code = recheck_closed_with(
+            &fetch,
+            Some("secret-token-value"),
+            &args,
+            &mut out,
+            &mut err,
+        );
+        let text = String::from_utf8(out).unwrap();
+        assert_eq!(code, 0, "{}", String::from_utf8_lossy(&err));
+        assert!(text.contains("still closed: 2"), "{text}");
+        assert!(
+            !text.contains("secret-token-value"),
+            "the token is never printed"
+        );
+        let after = closed_state::load(&state).unwrap();
+        assert!(after
+            .entries
+            .iter()
+            .all(|e| e.status == closed_state::Status::StillClosed));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn an_opened_repository_goes_to_the_hook_and_onto_the_list() {
+        let _spawn = crate::collect::closed::SPAWN_LOCK
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let dir = closed_fixture("hook");
+        let state = dir.join("closed.json");
+        seeded_state(&state);
+        let fetch = Canned::new(vec![
+            ("https://huggingface.co/acme/gated/", 200, ""),
+            ("https://huggingface.co/acme/off/", 401, ""),
+        ]);
+        let hook = dir.join("hook.sh");
+        fs::write(&hook, "#!/bin/sh\ncat > /dev/null\nexit 0\n").unwrap();
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&hook, fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        let opened = dir.join("opened.json");
+        let args = probe_args(&state, Some(&opened), Some(&hook));
+        let mut out = Vec::new();
+        let mut err = Vec::new();
+        let code = recheck_closed_with(&fetch, Some("tok"), &args, &mut out, &mut err);
+        let text = String::from_utf8(out).unwrap();
+        assert_eq!(code, 0, "{}", String::from_utf8_lossy(&err));
+        assert!(
+            text.contains("scanned this run: 1, scan failures: 0"),
+            "{text}"
+        );
+        assert!(text.contains("  opened: acme/gated"), "{text}");
+        let list = fs::read_to_string(&opened).unwrap();
+        assert!(list.contains("\"repo\": \"acme/gated\""), "{list}");
         let _ = fs::remove_dir_all(&dir);
     }
 
