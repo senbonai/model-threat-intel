@@ -4,6 +4,7 @@
 //! merges a day's batch only when the policy in `policy` allows it.
 
 pub mod candidate;
+pub mod closed;
 pub mod closed_state;
 pub mod feed;
 pub mod fetch;
