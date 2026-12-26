@@ -5,7 +5,7 @@ title = "Research proof of concept on Hugging Face: hoanghai2110/mlflow-so-rce-p
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-EXEC-DESERIALISE"]
+category = ["MT-LOADER-CODE"]
 layer = "file"
 severity = "critical"
 confidence = "B"
@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A model shipped with loader code beside its weights. The loader code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face model whose own name advertises a remote code execution proof of 
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found the flagged file is not a code-on-load pickle, so the category was changed.

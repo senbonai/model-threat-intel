@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A Keras model whose layer code runs when the model is loaded. No model file was found in any revision of the repository.
 
 ## Sources
 
@@ -37,4 +37,4 @@ A Hugging Face model whose own name advertises a Keras Lambda layer proof of con
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): No model file was found in any revision of the repository.

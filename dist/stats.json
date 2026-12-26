@@ -1,11 +1,16 @@
 {
   "by_category": {
+    "MT-ARCHIVE-TRAVERSAL": 1,
     "MT-EMBEDDED-PAYLOAD": 2,
-    "MT-EXEC-DESERIALISE": 491,
-    "MT-LAYER-CODE": 10,
+    "MT-EVASION-MALFORMED": 8,
+    "MT-EXEC-DESERIALISE": 441,
+    "MT-GRAPH-BACKDOOR": 27,
+    "MT-LAYER-CODE": 13,
+    "MT-LOADER-CODE": 8,
     "MT-RUNNER-EXEC": 2,
     "MT-RUNNER-MEMORY": 2,
-    "MT-TEMPLATE-INJECT": 6
+    "MT-TEMPLATE-EXEC": 1,
+    "MT-TEMPLATE-INJECT": 8
   },
   "by_confidence": {
     "A": 4,
