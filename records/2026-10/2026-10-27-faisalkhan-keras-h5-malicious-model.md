@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A gated repository with one HDF5 Keras model whose file name refers to an unsafe Lambda subgraph. The README is four words, saying the model should not be used, and does not describe the layer, so the claim cannot be checked from the repository.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/faisalkhan/keras_h5_malicious_model
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/faisalkhan/keras_h5_malicious_model
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

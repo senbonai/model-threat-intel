@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A benign proof of concept for code execution through pickle load of an alias file and a checkpoint in a forecasting library. The README says the library's loader reads the file with pickle or torch load, so a crafted model file runs code on load. It was submitted to a bug bounty platform under responsible disclosure. The repository holds the model file and a short README.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/neuralforecast-pickle-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/Vyachesss/neuralforecast-pickle-rce-poc
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

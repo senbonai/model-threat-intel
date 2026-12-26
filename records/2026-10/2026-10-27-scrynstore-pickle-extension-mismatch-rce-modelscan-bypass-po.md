@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds four pickle style files with altered suffixes and names. The file names suggest a scanner bypass test, but the repository does not describe the files, so the claim cannot be checked from the repository alone.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/pickle-extension-mismatch-rce-modelscan-bypass-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ScrynStore/pickle-extension-mismatch-rce-modelscan-bypass-poc
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

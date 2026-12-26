@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A public proof of concept for a code execution flaw in the txtai embeddings loader, reached through a configuration file rather than a pickle. The README says loading an index runs a benign command and writes a marker file. The repository holds one configuration file.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A gated proof of concept for a software vulnerability under coordinated disclosure. The README says the technical details are withheld and that the issue is in software, not in a model file. The repository holds a configuration file, a build script and a verify script, so it does not show code execution through model loading.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/mrw0r57/deeppavlov-config-classname-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/mrw0r57/deeppavlov-config-classname-rce-poc
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was not changed in this review and is listed for the category review.

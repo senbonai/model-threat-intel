@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A gated proof of concept for a backdoor trigger in an exported JAX program. The README gives a short reproduction in which the exported program returns different values for different inputs. This describes a behaviour trigger, not code that runs during loading. The repository holds three export files of different formats.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/phonglanvq/jax-export-backdoor-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/phonglanvq/jax-export-backdoor-poc
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was not changed in this review and is listed for the category review.
