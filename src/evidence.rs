@@ -13,7 +13,7 @@ use crate::indicators::hex;
 /// The publisher a first party finding carries on every source (Q-966).
 pub const FIRST_PARTY: &str = "Senbonzakura";
 
-const FIELDS: [&str; 9] = [
+const FIELDS: [&str; 10] = [
     "scanner",
     "scanner_version",
     "rule_pack",
@@ -23,11 +23,13 @@ const FIELDS: [&str; 9] = [
     "observed",
     "second_reader",
     "scan_key",
+    "ticket",
 ];
 const RULE_PACK: [&str; 2] = ["version", "sha256"];
 const READ: [&str; 4] = ["file", "sha256", "member", "member_sha256"];
 const MAX_RULE: usize = 64;
 const MAX_FACT: usize = 200;
+const MAX_TICKET: usize = 64;
 
 /// The signed rule pack the scanner ran, by version and digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -57,6 +59,8 @@ pub struct Evidence {
     pub observed: Vec<String>,
     pub second_reader: String,
     pub scan_key: String,
+    /// The hand analysis ticket, required when a source names an analyst.
+    pub ticket: Option<String>,
 }
 
 /// Reads the `[evidence]` table. Unknown fields are refused by name.
@@ -95,6 +99,7 @@ pub fn parse(table: &Table) -> Result<Evidence, String> {
         observed: fields::strings(table, "observed")?,
         second_reader: fields::string(table, "second_reader")?,
         scan_key: fields::string(table, "scan_key")?,
+        ticket: fields::text_if_present(table, "ticket")?,
     })
 }
 
@@ -184,6 +189,24 @@ pub fn check(evidence: &Evidence, out: &mut Vec<String>) {
     if let Err(reason) = hex(&evidence.scan_key, 64) {
         out.push(format!("scan_key: {reason}"));
     }
+    if let Some(ticket) = &evidence.ticket {
+        if !valid_ticket(ticket) {
+            out.push(format!(
+                "ticket '{ticket}' is not a ticket id: 1 to {MAX_TICKET} letters, digits, hyphens, underscores or dots, starting with a letter or digit"
+            ));
+        }
+    }
+}
+
+fn valid_ticket(ticket: &str) -> bool {
+    ticket.len() <= MAX_TICKET
+        && ticket
+            .bytes()
+            .next()
+            .is_some_and(|b| b.is_ascii_alphanumeric())
+        && ticket
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
 }
 
 fn valid_rule(rule: &str) -> bool {
@@ -370,5 +393,46 @@ pub(crate) mod tests {
         assert!(!valid_rule(""));
         assert!(!valid_rule("sz"));
         assert!(!valid_rule(&"A".repeat(MAX_RULE + 1)));
+    }
+
+    #[test]
+    fn a_ticket_is_optional_and_read_as_text() {
+        assert_eq!(parsed(&sample()).unwrap().ticket, None);
+        let with = sample() + "ticket = \"HA-2026-0007\"\n";
+        assert_eq!(
+            parsed(&with).unwrap().ticket.as_deref(),
+            Some("HA-2026-0007")
+        );
+        assert!(reasons(&with).is_empty());
+        let number = sample() + "ticket = 7\n";
+        assert!(parsed(&number).unwrap_err().contains("'ticket'"));
+    }
+
+    #[test]
+    fn a_ticket_must_be_a_short_identifier() {
+        for bad in [
+            "",
+            "-leading",
+            "has space",
+            "slash/inside",
+            &"A".repeat(MAX_TICKET + 1),
+        ] {
+            let text = sample() + &format!("ticket = \"{bad}\"\n");
+            assert!(
+                reasons(&text)
+                    .iter()
+                    .any(|r| r.contains("is not a ticket id")),
+                "{bad:?}"
+            );
+        }
+        let longest = sample() + &format!("ticket = \"{}\"\n", "A".repeat(MAX_TICKET));
+        assert!(reasons(&longest).is_empty());
+    }
+
+    #[test]
+    fn valid_ticket_covers_its_branches() {
+        assert!(valid_ticket("a.b_c-9"));
+        assert!(!valid_ticket(""));
+        assert!(!valid_ticket("a b"));
     }
 }

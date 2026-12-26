@@ -20,6 +20,14 @@ pub fn optional_string(table: &Table, key: &str) -> Result<String, String> {
     }
 }
 
+/// Text that may be left out. Absent reads as `None`; present text must be text.
+pub fn text_if_present(table: &Table, key: &str) -> Result<Option<String>, String> {
+    match table.get(key) {
+        None => Ok(None),
+        Some(_) => string(table, key).map(Some),
+    }
+}
+
 pub fn boolean(table: &Table, key: &str) -> Result<bool, String> {
     match table.get(key) {
         Some(Value::Boolean(b)) => Ok(*b),
@@ -108,6 +116,14 @@ mod tests {
         assert!(optional_string(&t, "x").is_err());
         assert!(strings(&t, "nope").unwrap().is_empty());
         assert!(tables(&t, "nope").unwrap().is_empty());
+    }
+
+    #[test]
+    fn text_that_may_be_left_out_is_none_when_absent() {
+        let t = table("s = \"x\"\nn = 3\n");
+        assert_eq!(text_if_present(&t, "s").unwrap(), Some("x".to_string()));
+        assert_eq!(text_if_present(&t, "nope").unwrap(), None);
+        assert!(text_if_present(&t, "n").unwrap_err().contains("'n'"));
     }
 
     #[test]
