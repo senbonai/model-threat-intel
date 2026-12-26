@@ -3,7 +3,7 @@
     "MT-ARCHIVE-TRAVERSAL": 1,
     "MT-EMBEDDED-PAYLOAD": 2,
     "MT-EVASION-MALFORMED": 8,
-    "MT-EXEC-DESERIALISE": 417,
+    "MT-EXEC-DESERIALISE": 416,
     "MT-GRAPH-BACKDOOR": 41,
     "MT-LAYER-CODE": 14,
     "MT-LOADER-CODE": 10,
@@ -11,7 +11,8 @@
     "MT-RUNNER-MEMORY": 2,
     "MT-SUSPICIOUS-STRINGS": 1,
     "MT-TEMPLATE-EXEC": 2,
-    "MT-TEMPLATE-INJECT": 8
+    "MT-TEMPLATE-INJECT": 8,
+    "MT-WEIGHT-BACKDOOR": 1
   },
   "by_confidence": {
     "A": 4,
@@ -22,9 +23,10 @@
     "runtime-vulnerability": 9
   },
   "by_layer": {
-    "file": 498,
+    "file": 497,
     "runner": 9,
-    "template": 4
+    "template": 4,
+    "weights": 1
   },
   "by_month": {
     "2024-02": 6,
