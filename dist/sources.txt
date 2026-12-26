@@ -1,5 +1,9 @@
+https://github.com/advisories/GHSA-v267-gpq6-pvhv
 https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v
 https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-96jg-mvhq-q7q7
+https://github.com/vllm-project/vllm/commit/364ee36af1ed72a7ae3700b14db8099bc1b94e6c
+https://github.com/vllm-project/vllm/pull/47010
+https://github.com/vllm-project/vllm/security/advisories/GHSA-4jj7-2w2g-6q68
 https://huggingface.co/01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce
 https://huggingface.co/01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce
 https://huggingface.co/0xiviel/poc-caffe-pythonlayer-rce
