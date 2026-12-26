@@ -11,6 +11,9 @@
 //! exported (the operator's ruling Q-1075), so the public bundle never holds an
 //! address, a domain or a URL.
 //!
+//! The indicator of a disputed record has a low confidence, the labels `disputed` and
+//! `unverified`, and the type `anomalous-activity` (the operator's ruling Q-1103).
+//!
 //! Object ids are derived from what they describe, and every timestamp comes
 //! from the record or the pin, so the same archive always gives the same bytes.
 
@@ -25,6 +28,10 @@ use crate::taxonomy::Taxonomy;
 
 const SPEC: &str = "2.1";
 const SOURCE: &str = "mitre-aml";
+/// The confidence of a disputed indicator: "Low" (the range 1 to 29) on the None, Low, Med
+/// and High scale in appendix A of STIX 2.1, which gives it the value 15.
+const DISPUTED_CONFIDENCE: u8 = 15;
+const DISPUTED_LABELS: [&str; 2] = ["disputed", "unverified"];
 
 /// Renders the whole bundle as pretty JSON with a final newline.
 pub fn render(records: &[Record], taxonomy: &Taxonomy) -> Result<String, String> {
@@ -100,7 +107,14 @@ pub fn render(records: &[Record], taxonomy: &Taxonomy) -> Result<String, String>
 fn indicator(record: &Record, pattern: &str, id: &str) -> Value {
     let created = format!("{}T00:00:00.000Z", record.disclosed);
     let modified = format!("{}T00:00:00.000Z", record.status_checked);
-    json!({
+    // A disputed claim stays in the bundle, marked in the fields a consumer filters on: it
+    // is classed as anomalous and not malicious, labelled, and given a low confidence.
+    let class = if record.disputed {
+        "anomalous-activity"
+    } else {
+        "malicious-activity"
+    };
+    let mut object = json!({
         "type": "indicator",
         "spec_version": SPEC,
         "id": id,
@@ -108,13 +122,18 @@ fn indicator(record: &Record, pattern: &str, id: &str) -> Value {
         "modified": modified,
         "name": record.title,
         "description": record.summary(),
-        "indicator_types": ["malicious-activity"],
+        "indicator_types": [class],
         "pattern": pattern,
         "pattern_type": "stix",
         "pattern_version": SPEC,
         "valid_from": created,
         "x_mti_record": record.id,
-    })
+    });
+    if record.disputed {
+        object["confidence"] = json!(DISPUTED_CONFIDENCE);
+        object["labels"] = json!(DISPUTED_LABELS);
+    }
+    object
 }
 
 /// The observation clauses for every file hash, joined with OR. `None` when a
@@ -247,6 +266,35 @@ mod tests {
             indicator["pattern"],
             format!("[file:hashes.'SHA-256' = '{}']", hash())
         );
+    }
+
+    #[test]
+    fn a_disputed_record_is_marked_low_confidence_unverified_and_anomalous() {
+        let mut record = record_with(&format!("[indicators.file]\nsha256 = [\"{}\"]\n", hash()));
+        record.disputed = true;
+        let b = bundle(&[record]);
+        let objects = b["objects"].as_array().unwrap();
+        let indicator = of_type(objects, "indicator")[0];
+        assert_eq!(indicator["confidence"], 15);
+        assert_eq!(indicator["labels"], json!(["disputed", "unverified"]));
+        assert_eq!(indicator["indicator_types"], json!(["anomalous-activity"]));
+        // It stays matchable, and stays tied to its techniques.
+        assert_eq!(
+            indicator["pattern"],
+            format!("[file:hashes.'SHA-256' = '{}']", hash())
+        );
+        assert_eq!(of_type(objects, "relationship").len(), 2);
+    }
+
+    #[test]
+    fn an_undisputed_record_is_marked_malicious_with_no_confidence_or_labels() {
+        let record = record_with(&format!("[indicators.file]\nsha256 = [\"{}\"]\n", hash()));
+        assert!(!record.disputed);
+        let b = bundle(&[record]);
+        let indicator = of_type(b["objects"].as_array().unwrap(), "indicator")[0];
+        assert_eq!(indicator["indicator_types"], json!(["malicious-activity"]));
+        assert!(indicator.get("confidence").is_none());
+        assert!(indicator.get("labels").is_none());
     }
 
     #[test]
