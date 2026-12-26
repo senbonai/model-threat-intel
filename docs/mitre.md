@@ -79,4 +79,12 @@ These categories carry `mitre = []`. No MITRE technique describes them well enou
 - An `indicator` for each record with a file SHA-256, matchable as a STIX file hash. The bundle carries file hashes only. Network addresses, domains, URLs and ports are not exported, so the public bundle holds no live form of any network indicator, and a record with only network indicators gets no indicator.
 - A `relationship` of type `indicates` from each indicator to each technique its categories map to, once per technique.
 
+An indicator has the type `malicious-activity`. A disputed record stays in the bundle, and its indicator is marked in three fields so a consumer can filter it out:
+
+- `confidence` is `15`, which is "Low" (1 to 29) on the None, Low, Med and High scale in appendix A of STIX 2.1;
+- `labels` holds `disputed` and `unverified`;
+- `indicator_types` is `anomalous-activity` instead of `malicious-activity`.
+
+An indicator of a record that is not disputed has no `confidence` and no `labels`.
+
 The records and the files in `dist/feed/` keep the defanged form of every value. Object ids come from the kind and the key, and every timestamp comes from a record or the pin, so the same archive always gives the same bytes.
