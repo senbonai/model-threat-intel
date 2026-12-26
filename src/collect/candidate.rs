@@ -358,7 +358,7 @@ fn is_package_name(name: &str) -> bool {
 }
 
 /// A plain three part version such as `1.2.3`.
-fn is_version(version: &str) -> bool {
+pub fn is_version(version: &str) -> bool {
     let parts: Vec<&str> = version.split('.').collect();
     parts.len() == 3
         && parts
