@@ -48,14 +48,14 @@ export PATH="$BASE/bin:$PATH" CALLS="$BASE/calls" GITHUB_OUTPUT="$BASE/output"
 status=$(git status --porcelain)
 
 : > "$CALLS"; : > "$GITHUB_OUTPUT"
-"$SCRIPT" "$BASE/keep-pass" "$BASE/collect.txt" >/dev/null 2>&1; expect "passing gates exit 0" 0 $?
+"$SCRIPT" collect "$BASE/keep-pass" "$BASE/collect.txt" >/dev/null 2>&1; expect "passing gates exit 0" 0 $?
 expect "every gate runs" 7 "$(wc -l < "$CALLS" | tr -d ' ')"
 grep -qx "check.sh --hashed --history-since abc123" "$CALLS"; expect "the history gate starts at the verified head" 0 $?
 expect "nothing is kept after a pass" no "$([ -e "$BASE/keep-pass" ] && echo yes || echo no)"
 expect "no output after a pass" "" "$(cat "$GITHUB_OUTPUT")"
 
 : > "$CALLS"
-out=$(FAIL_ON="clippy" "$SCRIPT" "$BASE/keep" "$BASE/collect.txt" "$BASE/absent.json" 2>&1); expect "a failed gate exits 1" 1 $?
+out=$(FAIL_ON="clippy" "$SCRIPT" collect "$BASE/keep" "$BASE/collect.txt" "$BASE/absent.json" 2>&1); expect "a failed gate exits 1" 1 $?
 echo "$out" | grep -q "::error::The gate failed: cargo clippy --locked --all-targets -- -D warnings (exit 3)"; expect "the failed gate is named" 0 $?
 expect "no gate runs after a failure" 4 "$(wc -l < "$CALLS" | tr -d ' ')"
 grep -q "output of cargo clippy" "$BASE/keep/gate-report.txt"; expect "the gate report holds the output" 0 $?
@@ -70,22 +70,31 @@ expect "a new file is kept" added "$(cat "$BASE/restored/records/added.md")"
 expect "a removal is kept" no "$([ -e "$BASE/restored/records/removed.md" ] && echo yes || echo no)"
 
 unset GITHUB_OUTPUT
-out=$(HANG_ON="validate" GATE_TIMEOUT=1 "$SCRIPT" "$BASE/keep-slow" 2>&1); expect "a hung gate exits 1" 1 $?
+out=$(HANG_ON="validate" GATE_TIMEOUT=1 "$SCRIPT" collect "$BASE/keep-slow" 2>&1); expect "a hung gate exits 1" 1 $?
 echo "$out" | grep -q "mti validate (did not finish in time)"; expect "the time limit is the reason" 0 $?
 
 mv tools/ci/verified-head "$BASE/verified-head"
-out=$("$SCRIPT" "$BASE/keep-head" 2>&1); expect "a missing verified head exits 1" 1 $?
+out=$("$SCRIPT" collect "$BASE/keep-head" 2>&1); expect "a missing verified head exits 1" 1 $?
 echo "$out" | grep -q "The gate failed: reading tools/ci/verified-head"; expect "the missing file is named" 0 $?
 mv "$BASE/verified-head" tools/ci/verified-head
 
 echo blocked > "$BASE/not-a-folder"
-out=$(FAIL_ON="validate" "$SCRIPT" "$BASE/not-a-folder" 2>&1); expect "a failed save exits 1" 1 $?
+out=$(FAIL_ON="validate" "$SCRIPT" collect "$BASE/not-a-folder" 2>&1); expect "a failed save exits 1" 1 $?
 echo "$out" | grep -q "could not be saved in full"; expect "a failed save is said" 0 $?
 
+: > "$CALLS"
+"$SCRIPT" recheck "$BASE/keep-recheck-pass" >/dev/null 2>&1; expect "passing recheck gates exit 0" 0 $?
+expect "a recheck runs its three gates" 3 "$(wc -l < "$CALLS" | tr -d ' ')"
+out=$(FAIL_ON="build --check" "$SCRIPT" recheck "$BASE/keep-recheck" "$BASE/collect.txt" 2>&1); expect "a failed recheck gate exits 1" 1 $?
+grep -q "records/added.md" "$BASE/keep-recheck/batch.patch"; expect "a failed recheck keeps its changes" 0 $?
+
 "$SCRIPT" >/dev/null 2>&1; expect "no argument is a usage error" 2 $?
+"$SCRIPT" other "$BASE/keep-other" >/dev/null 2>&1; expect "an unknown gate set is a usage error" 2 $?
 
 # The workflow runs the gates through the script and keeps what a failure left.
-grep -qF 'tools/collect/run-gates.sh "$RUNNER_TEMP/gate-failed"' "$WORKFLOW"; expect "the workflow runs the gates through the script" 0 $?
+grep -qF 'tools/collect/run-gates.sh collect "$RUNNER_TEMP/gate-failed"' "$WORKFLOW"; expect "the workflow runs the gates through the script" 0 $?
+grep -qF 'run-gates.sh recheck "$RUNNER_TEMP/gate-failed"' "$WORKFLOW"; expect "the recheck runs its gates through the script" 0 $?
+grep -qF 'name: gate-failed-recheck' "$WORKFLOW"; expect "the recheck artifact has its name" 0 $?
 grep -qF "if: failure() && steps.gates.outputs.gate_failed == 'true'" "$WORKFLOW"; expect "the artifact is kept after a failed gate" 0 $?
 grep -qF 'name: gate-failed-batch' "$WORKFLOW"; expect "the artifact has its name" 0 $?
 

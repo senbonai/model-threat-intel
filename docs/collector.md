@@ -75,10 +75,17 @@ is lost.
 If a gate fails in the job, nothing is committed or merged. The run fails with the reason and keeps
 what it wrote, with the gate report, in its `gate-failed-batch` artifact for 90 days.
 
+## Unfinished runs
+
+In the collect, recheck and closed repository jobs, each working step has a time limit, set so that
+the job still has time to upload before its own limit. A run that fails or is cancelled for any other
+reason keeps what it wrote and hadn't delivered, with its report, in the `unfinished-batch`,
+`unfinished-recheck` or `unfinished-closed-state` artifact for 90 days.
+
 ## Recheck
 
 The recheck pushes to a branch of its own for each run too. If the push fails, it keeps its changes
-in the `unpushed-recheck` artifact.
+in the `unpushed-recheck` artifact. If a gate fails, it keeps them in `gate-failed-recheck`.
 
 Each day the recheck checks one bucket of records. A record's bucket is its id's hash, taken
 modulo seven, and the bucket is checked on the day whose number modulo seven is the same. Each
@@ -114,6 +121,8 @@ issue for each reopened repository, commits the state file and the opened list b
 never runs a scan. A repository that already has its issue gets no second one. That job needs the
 `HF_TOKEN` secret. The systemd user units in `deploy/systemd/` are the earlier home of the same run; the
 repository does not install them.
+If `dev` moves during the run, the job fetches it, rebases and tries the push again, three times at
+most. A state that still can't be pushed is kept in the `unpushed-closed-state` artifact.
 
 ### The state file
 
