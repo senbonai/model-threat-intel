@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340" viewBox="0 0 480 340">
+<rect x="0" y="0" width="480" height="340" fill="#0d1117"/>
+<text x="24" y="30" text-anchor="start" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="600">Withdrawn records</text>
+<rect x="24" y="300" width="432" height="1" fill="#9198a1"/>
+<rect x="38" y="300" width="43" height="0" fill="#4493f8"/>
+<text x="59" y="294" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">0</text>
+<text x="60" y="320" text-anchor="middle" fill="#9198a1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2024-02</text>
+<rect x="110" y="300" width="43" height="0" fill="#4493f8"/>
+<text x="131" y="294" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">0</text>
+<text x="132" y="320" text-anchor="middle" fill="#9198a1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2025-02</text>
+<rect x="182" y="300" width="43" height="0" fill="#4493f8"/>
+<text x="203" y="294" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">0</text>
+<text x="204" y="320" text-anchor="middle" fill="#9198a1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2026-03</text>
+<rect x="254" y="300" width="43" height="0" fill="#4493f8"/>
+<text x="275" y="294" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">0</text>
+<text x="276" y="320" text-anchor="middle" fill="#9198a1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2026-10</text>
+<rect x="326" y="300" width="43" height="0" fill="#4493f8"/>
+<text x="347" y="294" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">0</text>
+<text x="348" y="320" text-anchor="middle" fill="#9198a1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2026-11</text>
+<rect x="398" y="300" width="43" height="0" fill="#4493f8"/>
+<text x="419" y="294" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">0</text>
+<text x="420" y="320" text-anchor="middle" fill="#9198a1" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="400">2026-12</text>
+</svg>
