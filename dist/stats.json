@@ -3,11 +3,11 @@
     "MT-ARCHIVE-TRAVERSAL": 1,
     "MT-EMBEDDED-PAYLOAD": 2,
     "MT-EVASION-MALFORMED": 8,
-    "MT-EXEC-DESERIALISE": 427,
+    "MT-EXEC-DESERIALISE": 422,
     "MT-GRAPH-BACKDOOR": 41,
     "MT-LAYER-CODE": 13,
     "MT-LOADER-CODE": 8,
-    "MT-RUNNER-EXEC": 2,
+    "MT-RUNNER-EXEC": 7,
     "MT-RUNNER-MEMORY": 2,
     "MT-TEMPLATE-EXEC": 1,
     "MT-TEMPLATE-INJECT": 8
@@ -17,12 +17,12 @@
     "B": 507
   },
   "by_kind": {
-    "malicious-model": 507,
-    "runtime-vulnerability": 4
+    "malicious-model": 502,
+    "runtime-vulnerability": 9
   },
   "by_layer": {
-    "file": 503,
-    "runner": 4,
+    "file": 498,
+    "runner": 9,
     "template": 4
   },
   "by_month": {
