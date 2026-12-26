@@ -29,7 +29,7 @@ primary = true
 +++
 
 ## Summary
-The repository has no README on its main branch, so its description cannot be read. It is gated for manual access. It holds two configuration files and two Arm NN model files in a proof of concept folder. The file names fit the record's claim, but nothing in the repository describes the file, so the claim cannot be checked from the repository alone.
+Named as a triggered inference backdoor in an Arm NN FlatBuffers model, though the page carries no description of it. Access requires agreeing to share Hugging Face information. The page shows no tags and no file names, so the record's claim cannot be checked from it.
 
 ## Sources
 
@@ -38,4 +38,4 @@ The repository has no README on its main branch, so its description cannot be re
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.
