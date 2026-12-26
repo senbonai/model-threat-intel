@@ -1,10 +1,13 @@
 //! Mirrors a source's withdrawal into an existing record. The record is kept,
-//! never deleted: it gets `withdrawn = true` and `withdrawn_on`, and the
-//! withdrawal is written under its Corrections, with its date. A record that
-//! is already withdrawn is left as it is.
+//! never deleted: it gets `withdrawn = true` and `withdrawn_on`, the lowest
+//! severity and a summary that says it is withdrawn, and the withdrawal is
+//! written under its Corrections, with its date. A record that is already
+//! withdrawn is left as it is.
 
 use crate::date::Date;
+use crate::record::{WITHDRAWN_OPENING, WITHDRAWN_SEVERITY};
 
+const SUMMARY: &str = "## Summary";
 const CORRECTIONS: &str = "## Corrections";
 const NONE_YET: &str = "None yet.";
 /// The first record schema that allows a withdrawal (records without the field are version 1).
@@ -17,9 +20,54 @@ pub fn withdraw_text(text: &str, on: Date, reason: &str) -> Result<Option<String
     if front.lines().any(|line| line.trim() == "withdrawn = true") {
         return Ok(None);
     }
-    let front = add_withdrawn_lines(front, on)?;
-    let body = add_correction(body, on, reason)?;
+    // A record graded C or D keeps its warning line, which its grade requires.
+    let weak = front
+        .lines()
+        .any(|line| matches!(line.trim(), "confidence = \"C\"" | "confidence = \"D\""));
+    let (front, was) = add_withdrawn_lines(front, on)?;
+    let body = replace_summary(body, weak)?;
+    let change = if was == WITHDRAWN_SEVERITY {
+        "The summary is rewritten, as for any withdrawn record".to_string()
+    } else {
+        format!(
+            "The summary is rewritten and the severity changes from {was} to {WITHDRAWN_SEVERITY}, as for any withdrawn record"
+        )
+    };
+    let body = add_correction(&body, on, &format!("{reason}. {change}"))?;
     Ok(Some(format!("+++\n{front}+++\n{body}")))
+}
+
+/// Where a section's text starts and ends: it runs to the next heading or the end.
+fn section_bounds(body: &str, heading: &str) -> Option<(usize, usize, usize)> {
+    let start = body.find(heading)?;
+    let after_heading = start + heading.len();
+    let end = body[after_heading..]
+        .find("\n## ")
+        .map(|i| i + after_heading + 1)
+        .unwrap_or(body.len());
+    Some((start, after_heading, end))
+}
+
+/// Replaces the Summary with one that says the record is withdrawn and why, keeping
+/// its warning lines when `keep_warnings` is set.
+fn replace_summary(body: &str, keep_warnings: bool) -> Result<String, String> {
+    let (start, after_heading, end) =
+        section_bounds(body, SUMMARY).ok_or("the record has no Summary section")?;
+    let mut section = format!("{SUMMARY}\n");
+    if keep_warnings {
+        for line in body[after_heading..end]
+            .lines()
+            .filter(|line| line.starts_with("> Warning:"))
+        {
+            section.push_str(line);
+            section.push_str("\n\n");
+        }
+    }
+    section.push_str(WITHDRAWN_OPENING);
+    section.push_str(
+        "its source withdrew the report. The source and the date are set out under Corrections. The record is kept so that its history stays visible.\n\n",
+    );
+    Ok(format!("{}{}{}", &body[..start], section, &body[end..]))
 }
 
 /// The front matter between the two `+++` lines, and the body after them.
@@ -33,13 +81,27 @@ fn split_front(text: &str) -> Result<(&str, &str), String> {
     Ok((&rest[..end + 1], &rest[end + "\n+++\n".len()..]))
 }
 
-/// Adds the two withdrawal fields right after the `disputed` line, and raises the
-/// schema to the first one that allows a withdrawal.
-fn add_withdrawn_lines(front: &str, on: Date) -> Result<String, String> {
+/// Adds the two withdrawal fields right after the `disputed` line, which it settles,
+/// sets the lowest severity and raises the schema to the first one that allows a
+/// withdrawal. Returns the new front matter and the severity it had.
+fn add_withdrawn_lines(front: &str, on: Date) -> Result<(String, String), String> {
     let mut lines: Vec<String> = Vec::new();
     let mut placed = false;
     let mut versioned = false;
+    let mut was = None;
     for line in front.lines() {
+        if let Some(value) = line.strip_prefix("severity = ") {
+            was = Some(value.trim().trim_matches('"').to_string());
+            lines.push(format!("severity = \"{WITHDRAWN_SEVERITY}\""));
+            continue;
+        }
+        if line.trim_start().starts_with("disputed = ") {
+            lines.push("disputed = false".into());
+            lines.push("withdrawn = true".into());
+            lines.push(format!("withdrawn_on = {on}"));
+            placed = true;
+            continue;
+        }
         if line.trim_start().starts_with("schema_version") {
             let version: u32 = line
                 .split('=')
@@ -54,11 +116,6 @@ fn add_withdrawn_lines(front: &str, on: Date) -> Result<String, String> {
         } else {
             lines.push(line.to_string());
         }
-        if line.trim_start().starts_with("disputed = ") {
-            lines.push("withdrawn = true".into());
-            lines.push(format!("withdrawn_on = {on}"));
-            placed = true;
-        }
     }
     if !placed {
         return Err("the record has no disputed line to place the withdrawal after".into());
@@ -66,20 +123,15 @@ fn add_withdrawn_lines(front: &str, on: Date) -> Result<String, String> {
     if !versioned {
         lines.insert(0, format!("schema_version = {WITHDRAWN_SCHEMA}"));
     }
-    Ok(lines.iter().map(|line| format!("{line}\n")).collect())
+    let was = was.ok_or("the record has no severity line to lower")?;
+    Ok((lines.iter().map(|line| format!("{line}\n")).collect(), was))
 }
 
 /// Replaces the placeholder under Corrections, or adds the entry after the
 /// existing ones. The section runs to the next heading or the end.
 fn add_correction(body: &str, on: Date, reason: &str) -> Result<String, String> {
-    let start = body
-        .find(CORRECTIONS)
-        .ok_or("the record has no Corrections section")?;
-    let after_heading = start + CORRECTIONS.len();
-    let section_end = body[after_heading..]
-        .find("\n## ")
-        .map(|i| i + after_heading + 1)
-        .unwrap_or(body.len());
+    let (start, after_heading, section_end) =
+        section_bounds(body, CORRECTIONS).ok_or("the record has no Corrections section")?;
     let existing = body[after_heading..section_end].trim();
     let kept = existing.strip_prefix(NONE_YET).unwrap_or(existing).trim();
     let mut section = format!("{CORRECTIONS}\n\n{on}: {reason}.\n");
@@ -101,7 +153,7 @@ fn add_correction(body: &str, on: Date, reason: &str) -> Result<String, String> 
 mod tests {
     use super::*;
 
-    const RECORD: &str = "+++\nid = \"x\"\ndate = 2026-03-01\ndisputed = false\nstatus = \"live\"\n+++\n\n## Summary\nA summary.\n\n## Corrections\n\nNone yet. The post does not say more.\n\n## Sources\n\n- one\n";
+    const RECORD: &str = "+++\nid = \"x\"\ndate = 2026-03-01\nseverity = \"high\"\nconfidence = \"B\"\ndisputed = false\nstatus = \"live\"\n+++\n\n## Summary\nA summary.\n\n## Corrections\n\nNone yet. The post does not say more.\n\n## Sources\n\n- one\n";
 
     fn on() -> Date {
         Date::parse("2026-03-09").unwrap()
@@ -115,7 +167,7 @@ mod tests {
         assert!(
             out.contains("disputed = false\nwithdrawn = true\nwithdrawn_on = 2026-03-09\nstatus")
         );
-        assert!(out.contains("## Corrections\n\n2026-03-09: GitHub withdrew GHSA-1.\n\nThe post does not say more.\n\n## Sources"));
+        assert!(out.contains("## Corrections\n\n2026-03-09: GitHub withdrew GHSA-1. The summary is rewritten and the severity changes from high to low, as for any withdrawn record.\n\nThe post does not say more.\n\n## Sources"));
         assert!(!out.contains("None yet."));
         assert!(out.starts_with("+++\nschema_version = 3\n"));
     }
@@ -166,9 +218,68 @@ mod tests {
     fn a_section_with_no_placeholder_keeps_its_text_and_a_section_at_the_end_works() {
         let text = RECORD.replace("None yet. The post does not say more.", "Earlier note.");
         let out = withdraw_text(&text, on(), "r").unwrap().unwrap();
-        assert!(out.contains("2026-03-09: r.\n\nEarlier note.\n\n## Sources"));
+        assert!(out.contains("as for any withdrawn record.\n\nEarlier note.\n\n## Sources"));
         let last = RECORD.replace("\n## Sources\n\n- one\n", "");
         let out = withdraw_text(&last, on(), "r").unwrap().unwrap();
         assert!(out.ends_with("The post does not say more.\n\n"));
+    }
+
+    #[test]
+    fn the_severity_is_lowered_and_the_summary_says_the_record_is_withdrawn() {
+        let out = withdraw_text(RECORD, on(), "r").unwrap().unwrap();
+        assert!(out.contains("severity = \"low\"\n"));
+        assert!(!out.contains("severity = \"high\""));
+        assert!(out.contains(
+            "## Summary\nThis record is withdrawn because its source withdrew the report."
+        ));
+        assert!(!out.contains("A summary."));
+    }
+
+    #[test]
+    fn a_record_already_at_the_lowest_severity_says_only_that_the_summary_changed() {
+        let low = RECORD.replace("severity = \"high\"", "severity = \"low\"");
+        let out = withdraw_text(&low, on(), "r").unwrap().unwrap();
+        assert!(
+            out.contains("2026-03-09: r. The summary is rewritten, as for any withdrawn record.")
+        );
+    }
+
+    #[test]
+    fn a_disputed_record_is_settled_and_its_warning_goes() {
+        let disputed = RECORD
+            .replace("disputed = false", "disputed = true")
+            .replace("## Summary\n", "## Summary\n> Warning: contested.\n\n");
+        let out = withdraw_text(&disputed, on(), "r").unwrap().unwrap();
+        assert!(out.contains("disputed = false\nwithdrawn = true\n"));
+        assert!(!out.contains("disputed = true"));
+        assert!(!out.contains("> Warning:"));
+    }
+
+    #[test]
+    fn a_weakly_graded_record_keeps_the_warning_its_grade_requires() {
+        for grade in ["C", "D"] {
+            let weak = RECORD
+                .replace("confidence = \"B\"", &format!("confidence = \"{grade}\""))
+                .replace("## Summary\n", "## Summary\n> Warning: second hand.\n\n");
+            let out = withdraw_text(&weak, on(), "r").unwrap().unwrap();
+            assert!(
+                out.contains(
+                    "## Summary\n> Warning: second hand.\n\nThis record is withdrawn because "
+                ),
+                "{grade}: {out}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_record_with_no_severity_or_summary_is_refused_with_a_reason() {
+        let no_severity = RECORD.replace("severity = \"high\"\n", "");
+        assert!(withdraw_text(&no_severity, on(), "r")
+            .unwrap_err()
+            .contains("severity line"));
+        let no_summary = RECORD.replace("## Summary", "## Notes");
+        assert!(withdraw_text(&no_summary, on(), "r")
+            .unwrap_err()
+            .contains("Summary section"));
     }
 }

@@ -290,6 +290,24 @@ fn check_withdrawn(rec: &Record, out: &mut Vec<String>) {
     if rec.disputed {
         out.push("a withdrawn record is settled, so disputed must be false".into());
     }
+    if rec.severity != record::WITHDRAWN_SEVERITY {
+        out.push(format!(
+            "a withdrawn record carries the severity '{}', not '{}'",
+            record::WITHDRAWN_SEVERITY,
+            rec.severity
+        ));
+    }
+    let opens_as_withdrawn = record::section(&rec.body, "## Summary")
+        .lines()
+        .map(str::trim)
+        .find(|line| !line.is_empty() && !line.starts_with('>'))
+        .is_some_and(|line| line.starts_with(record::WITHDRAWN_OPENING));
+    if !opens_as_withdrawn {
+        out.push(format!(
+            "the summary of a withdrawn record starts with '{}' and gives the reason",
+            record::WITHDRAWN_OPENING.trim_end()
+        ));
+    }
     let corrections = record::section(&rec.body, "## Corrections");
     let entries = corrections.replace("None yet.", "");
     if entries.trim().is_empty() {
@@ -965,6 +983,18 @@ mod schema_v3_tests {
     }
 
     fn withdrawn(extra: &str, reason: &str) -> String {
+        rated_as_withdrawn(&plain_withdrawn(extra, reason))
+    }
+
+    fn rated_as_withdrawn(text: &str) -> String {
+        text.replace("severity = \"critical\"", "severity = \"low\"")
+            .replace(
+                "First line.",
+                "This record is withdrawn because the report was wrong.",
+            )
+    }
+
+    fn plain_withdrawn(extra: &str, reason: &str) -> String {
         version_three(GOOD)
             .replace("disputed = false\n", &format!("disputed = false\n{extra}"))
             .replace("## Corrections\n", &format!("## Corrections\n\n{reason}\n"))
@@ -1131,6 +1161,38 @@ mod schema_v3_tests {
             &reasons(&unexplained),
             "needs its reason under ## Corrections"
         ));
+    }
+
+    #[test]
+    fn a_withdrawn_record_carries_the_lowest_severity() {
+        let extra = "withdrawn = true\nwithdrawn_on = 2026-12-01\n";
+        let kept =
+            withdrawn(extra, "Reason.").replace("severity = \"low\"", "severity = \"critical\"");
+        assert!(has(
+            &reasons(&kept),
+            "carries the severity 'low', not 'critical'"
+        ));
+    }
+
+    #[test]
+    fn a_withdrawn_record_says_so_at_the_start_of_its_summary() {
+        let extra = "withdrawn = true\nwithdrawn_on = 2026-12-01\n";
+        let old = plain_withdrawn(extra, "Reason.")
+            .replace("severity = \"critical\"", "severity = \"low\"");
+        assert!(has(
+            &reasons(&old),
+            "starts with 'This record is withdrawn because'"
+        ));
+        let warned = withdrawn(extra, "Reason.").replace(
+            "This record is withdrawn",
+            "> Warning: second hand.\n\nThis record is withdrawn",
+        );
+        assert!(reasons(&warned).is_empty(), "{:?}", reasons(&warned));
+    }
+
+    #[test]
+    fn a_record_that_is_not_withdrawn_may_be_rated_and_summarised_freely() {
+        assert!(reasons(GOOD).is_empty());
     }
 
     #[test]

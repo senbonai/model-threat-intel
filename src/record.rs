@@ -14,6 +14,13 @@ use crate::indicators::{self, Indicators};
 /// which is what every record written before the indicators block uses.
 pub const SCHEMA_VERSION: u32 = 4;
 
+/// The severity every withdrawn record carries: the lowest one.
+pub const WITHDRAWN_SEVERITY: &str = "low";
+
+/// How the summary of every withdrawn record opens, after any warning line. The reason
+/// follows it, so the summary says both that the record is withdrawn and why.
+pub const WITHDRAWN_OPENING: &str = "This record is withdrawn because ";
+
 /// A file hash a subject is known by.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FileHash {
