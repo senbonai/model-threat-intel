@@ -8,13 +8,18 @@ pub mod closed;
 pub mod closed_state;
 pub mod feed;
 pub mod fetch;
+pub mod gated_feed;
 pub mod github;
+pub mod ossf;
 pub mod osv;
 pub mod policy;
 pub mod recheck;
 pub mod releases;
 pub mod schedule;
 pub mod source;
+pub mod syndication;
+pub mod vulnerable_mcp;
+pub mod withdrawal;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -52,6 +57,8 @@ impl Skips {
     pub const NO_ADVISORY: &'static str = "the release names no advisory";
     pub const ALREADY_IN_ARCHIVE: &'static str = "already in the archive";
     pub const INVALID: &'static str = "does not pass validation";
+    pub const NOT_AGENT_RELATED: &'static str =
+        "no agent, skill or model word in the name or summary";
 
     pub fn add(&mut self, reason: &str) {
         *self.counts.entry(reason.to_string()).or_insert(0) += 1;
@@ -61,6 +68,9 @@ impl Skips {
         self.counts.values().sum()
     }
 }
+
+/// The wait between requests to the OpenSSF repository, so the reads stay polite.
+const OSSF_PAUSE: std::time::Duration = std::time::Duration::from_secs(1);
 
 /// What one source gave back: its candidates, its refusals, and its failures.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -73,6 +83,8 @@ pub struct SourceRun {
     pub leads: Vec<String>,
     /// Set when the source's format drifted; its items were then left out.
     pub quarantine: Option<Quarantine>,
+    /// Advisories the source withdrew, to mirror into existing records.
+    pub withdrawals: Vec<source::Withdrawal>,
 }
 
 impl SourceRun {
@@ -85,6 +97,7 @@ impl SourceRun {
             errors: Vec::new(),
             leads: Vec::new(),
             quarantine: None,
+            withdrawals: Vec::new(),
         }
     }
 }
@@ -188,6 +201,11 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         osv::collect(fetch, options.since),
         feed::collect(fetch, options.since, &taxonomy),
         releases::collect(fetch, options.since),
+        ossf::collect(fetch, OSSF_PAUSE, options.since),
+        gated_feed::collect(gated_feed::SNYK, fetch, options.since),
+        gated_feed::collect(gated_feed::UNIT42, fetch, options.since),
+        gated_feed::collect(gated_feed::SOCKET, fetch, options.since),
+        vulnerable_mcp::collect(fetch, options.since),
     ];
 
     let mut duplicates = 0usize;
@@ -227,6 +245,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         written.push((c, conflict));
     }
 
+    let corrected = withdrawal_corrections(&options.root, &loaded.records, &taxonomy, &runs)?;
     let reloaded = validate::load(&options.root, &taxonomy)?;
     if let Some(first) = reloaded.problems.first() {
         return Err(format!("the written records do not validate: {first}"));
@@ -270,7 +289,15 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
 
     let failed: usize = runs.iter().map(|r| r.errors.len()).sum::<usize>() + quarantined;
     let text = summary(
-        options, &runs, duplicates, &written, &invalid, generated, &document, failed,
+        options,
+        &runs,
+        duplicates,
+        &written,
+        &invalid,
+        generated,
+        &document,
+        failed,
+        corrected.len(),
     );
     Ok(Report {
         text,
@@ -306,6 +333,7 @@ fn summary(
     generated: usize,
     document: &Value,
     failed: usize,
+    corrected: usize,
 ) -> String {
     let mut lines = vec![format!(
         "collect: window from {}, checked {}",
@@ -337,6 +365,9 @@ fn summary(
         }
     }
     lines.push(format!("already in the archive: {duplicates}"));
+    lines.push(format!(
+        "withdrawn advisories: {corrected} records corrected"
+    ));
     for (id, reason) in invalid {
         lines.push(format!("refused {}: {id}: {reason}", Skips::INVALID));
     }
@@ -364,6 +395,64 @@ fn summary(
     lines.push("ticket summary:".into());
     lines.push(serde_json::to_string_pretty(document).unwrap_or_default());
     lines.join("\n")
+}
+
+/// Mirrors each withdrawal into the existing records that name its advisory and
+/// returns the ids of the records changed. A record already withdrawn is left as it is.
+fn withdrawal_corrections(
+    root: &Path,
+    records: &[Record],
+    taxonomy: &Taxonomy,
+    runs: &[SourceRun],
+) -> Result<Vec<String>, String> {
+    let mut holders: BTreeMap<&str, &Record> = BTreeMap::new();
+    for record in records {
+        for affected in &record.affected {
+            for id in &affected.ids {
+                holders.entry(id.as_str()).or_insert(record);
+            }
+        }
+    }
+    let mut changed = Vec::new();
+    for run in runs {
+        for withdrawal in &run.withdrawals {
+            let Some(&record) = holders.get(withdrawal.advisory_id.as_str()) else {
+                continue;
+            };
+            let folder = record.date.month_folder();
+            let path = root
+                .join("records")
+                .join(&folder)
+                .join(format!("{}.md", record.id));
+            let text = fs::read_to_string(&path)
+                .map_err(|e| format!("cannot read {}: {e}", path.display()))?;
+            let reason = format!(
+                "{} withdrew advisory {} on {}",
+                withdrawal.publisher, withdrawal.advisory_id, withdrawal.withdrawn_on
+            );
+            let applied = withdrawal::withdraw_text(&text, withdrawal.withdrawn_on, &reason)
+                .map_err(|e| format!("cannot withdraw {}: {e}", record.id))?;
+            let Some(new_text) = applied else {
+                continue;
+            };
+            let parsed = record::parse(&new_text)
+                .map_err(|e| format!("the withdrawn {} does not parse: {e}", record.id))?;
+            if let Some(problem) =
+                validate::check(&parsed, &record.id, &folder, taxonomy, &new_text)
+                    .into_iter()
+                    .next()
+            {
+                return Err(format!(
+                    "the withdrawal of {} would not validate: {problem}",
+                    record.id
+                ));
+            }
+            fs::write(&path, &new_text)
+                .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+            changed.push(record.id.clone());
+        }
+    }
+    Ok(changed)
 }
 
 /// Counts of candidates by kind, for tests and logs.
@@ -419,6 +508,11 @@ mod tests {
         ))
     }
 
+    const OSSF_ROOT: &str = "{\"sha\":\"rootsha\",\"tree\":[{\"path\":\"osv\",\"type\":\"tree\",\"sha\":\"osvsha\"}],\"truncated\":false}";
+    const OSSF_OSV: &str = "{\"sha\":\"osvsha\",\"tree\":[{\"path\":\"malicious\",\"type\":\"tree\",\"sha\":\"malsha\"}],\"truncated\":false}";
+    const OSSF_MALICIOUS: &str = "{\"sha\":\"malsha\",\"tree\":[{\"path\":\"npm\",\"type\":\"tree\",\"sha\":\"npmsha\"},{\"path\":\"PyPI\",\"type\":\"tree\",\"sha\":\"pypisha\"}],\"truncated\":false}";
+    const OSSF_EMPTY: &str = "{\"sha\":\"x\",\"tree\":[],\"truncated\":false}";
+
     /// The full fixture set, with the llama repository answer given by the caller.
     fn fixtures_with(llama: &str) -> Canned {
         let transformers = include_str!("../../tests/fixtures/collect/gh-transformers-pip.json");
@@ -460,6 +554,61 @@ mod tests {
                 "https://api.github.com/advisories?ecosystem=go",
                 200,
                 ollama,
+            ),
+            (
+                "https://api.github.com/advisories?type=malware&ecosystem=npm",
+                200,
+                "[]",
+            ),
+            (
+                "https://api.github.com/advisories?type=malware&ecosystem=pip",
+                200,
+                "[]",
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/main",
+                200,
+                OSSF_ROOT,
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/osvsha",
+                200,
+                OSSF_OSV,
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/malsha",
+                200,
+                OSSF_MALICIOUS,
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/npmsha",
+                200,
+                OSSF_EMPTY,
+            ),
+            (
+                "https://api.github.com/repos/ossf/malicious-packages/git/trees/pypisha",
+                200,
+                OSSF_EMPTY,
+            ),
+            (
+                gated_feed::SNYK.url,
+                200,
+                include_str!("../../tests/fixtures/sources/snyk-feed.xml"),
+            ),
+            (
+                gated_feed::UNIT42.url,
+                200,
+                include_str!("../../tests/fixtures/sources/unit42-feed.xml"),
+            ),
+            (
+                gated_feed::SOCKET.url,
+                200,
+                include_str!("../../tests/fixtures/sources/socket-feed.xml"),
+            ),
+            (
+                vulnerable_mcp::URL,
+                200,
+                include_str!("../../tests/fixtures/sources/vulnerable-mcp.html"),
             ),
             ("https://api.github.com/repos/mmaitre314/", 200, pick),
             ("https://api.github.com/repos/trailofbits/", 200, fick),
@@ -734,5 +883,60 @@ mod tests {
         };
         assert!(is_malicious(&base));
         assert_eq!(by_kind(&[base.clone(), base]).get(MALICIOUS), Some(&2));
+    }
+
+    const WITHDRAWN_ADVISORY: &str = "[{\"ghsa_id\":\"GHSA-zzzz-zzzz-zzzz\",\"html_url\":\"https://github.com/advisories/GHSA-zzzz-zzzz-zzzz\",\"summary\":\"Remote code execution in the server\",\"published_at\":\"2026-03-01T00:00:00Z\",\"withdrawn_at\":\"2026-12-26T00:00:00Z\"}]";
+
+    /// A run that collects the one second hand advisory, then a run whose GitHub
+    /// answer withdraws that same advisory.
+    fn withdrawn_after_a_run(name: &str, withdrawn_on: &str) -> (PathBuf, Result<Report, String>) {
+        let root = archive(name);
+        run(&one_second_hand_advisory(), &options(&root, None)).unwrap();
+        let withdrawn = WITHDRAWN_ADVISORY.replace("2026-12-26T00:00:00Z", withdrawn_on);
+        let fetch = Canned::new(vec![
+            (
+                "https://api.github.com/advisories?type=malware&ecosystem=npm",
+                200,
+                withdrawn.as_str(),
+            ),
+            ("https://api.github.com/", 200, "[]"),
+            ("https://api.osv.dev/", 200, "{}"),
+            ("https://jfrog.com/", 200, "<rss></rss>"),
+        ]);
+        let result = run(&fetch, &options(&root, None));
+        (root, result)
+    }
+
+    #[test]
+    fn a_withdrawal_is_mirrored_into_the_record_that_names_its_advisory() {
+        let (root, result) = withdrawn_after_a_run("withdrawn-mirror", "2026-12-26T00:00:00Z");
+        let report = result.unwrap();
+        assert!(
+            report
+                .text
+                .contains("withdrawn advisories: 1 records corrected"),
+            "{}",
+            report.text
+        );
+        let folder = root.join("records/2026-03");
+        let mut found = 0;
+        for entry in fs::read_dir(&folder).unwrap() {
+            let text = fs::read_to_string(entry.unwrap().path()).unwrap();
+            if text.contains("withdrawn = true") {
+                found += 1;
+                assert!(text.contains("withdrawn_on = 2026-12-26"));
+                assert!(text.contains("GitHub Security Advisories withdrew advisory GHSA-zzzz-zzzz-zzzz on 2026-12-26."));
+            }
+        }
+        assert_eq!(found, 1);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_withdrawal_dated_before_its_record_is_refused_and_says_why() {
+        let (root, result) = withdrawn_after_a_run("withdrawn-early", "2026-02-01T00:00:00Z");
+        let err = result.unwrap_err();
+        assert!(err.contains("would not validate"), "{err}");
+        let _ = fs::remove_dir_all(&root);
     }
 }

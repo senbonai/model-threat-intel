@@ -193,6 +193,7 @@ mod tests {
         let run = collect(&item_drift, since());
         let quarantine = run.quarantine.expect("quarantined");
         assert_eq!(quarantine.field, "tag_name");
-        assert!(run.errors.is_empty(), "item drift is not a fetch error");
+        assert_eq!(run.errors.len(), 1, "{:?}", run.errors);
+        assert!(run.errors[0].contains("tag_name"), "{:?}", run.errors);
     }
 }

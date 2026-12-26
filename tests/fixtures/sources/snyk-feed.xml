@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Blog RSS Feed | Snyk</title>
+        <link>https://snyk.io/</link>
+        <description>Developer Security Platform</description>
+        <lastBuildDate>Sat, 26 Dec 2026 00:12:49 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>Custom Next.js RSS generator</generator>
+        <language>en-US</language>
+        <atom:link href="https://snyk.io/blog/feed/" rel="self" type="application/rss+xml"/>
+        
+<item>
+            <title><![CDATA[Machine-Speed Attacks Need Machine-Speed Defense: Snyk Partners with CMU CyLab]]></title>
+            <link>https://snyk.io/blog/snyk-partners-with-cmu-cylab/</link>
+            <guid isPermaLink="true">https://snyk.io/blog/snyk-partners-with-cmu-cylab/</guid>
+            <pubDate>Wed, 23 Dec 2026 04:00:00 GMT</pubDate>
+            <description><![CDATA[Snyk is a founding sponsor of CMU CyLab’s Cyber Autonomy Initiative, helping researchers develop and evaluate defenses against autonomous attacks on software and AI applications....[trimmed]
+            <enclosure url="https://res.cloudinary.com/snyk/image/upload/v1797974972/Screenshot_2026-12-22_at_4.29.18_PM_aj8jdy.png" length="0" type="image/png"/>
+        </item>
+</channel></rss>
