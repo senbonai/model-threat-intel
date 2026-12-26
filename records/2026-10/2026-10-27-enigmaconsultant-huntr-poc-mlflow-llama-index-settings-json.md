@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A gated proof of concept for the MLflow llama index loader. The README says a settings file in the model artifact names a module and a class, which the loader imports and creates, so loading the model runs code. Pickle is not involved. The repository holds a build script and sample model folders.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

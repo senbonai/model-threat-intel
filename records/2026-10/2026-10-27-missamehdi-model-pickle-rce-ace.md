@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A gated proof of concept for code execution through pickle loading. The README says a crafted pickle file runs a command when passed to pickle load, and the test notes a file created on the test machine. The repository holds two pickle files and their build step is described in the README.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/missamehdi/model-pickle-rce-ace
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/missamehdi/model-pickle-rce-ace
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

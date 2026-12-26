@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+The repository is disabled on the Hub. Its API reports that it is disabled and its README returns 403, so it can no longer be read. This removal is itself evidence, but the record's claim could not be checked from the repository.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/0xmoose0xmoose0xmoose/rce-test-pickle-001
+- Hugging Face API, checked 2026-12-26: https://huggingface.co/0xmoose0xmoose0xmoose/rce-test-pickle-001
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. Checked on 2026-12-26: the repository is disabled on the Hub, so it counts as removed from the Hub.

@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A gated repository holding a small OpenVINO intermediate representation model, with its graph and weight files. The README says the model gives a different output only when a specific trigger input is given. That is a graph or weight level trigger backdoor, not code that runs on load, so the record's category is not supported.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/brink2brink/openvino-ir-trigger-backdoor-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/brink2brink/openvino-ir-trigger-backdoor-poc
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was not changed in this review and is listed for the category review.

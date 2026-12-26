@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a unsafe deserialisation proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A gated repository with two proof of concept scripts and two archives. The README says a preprocessor file inside a model zip is deserialised with no object filter, which runs code on load, and that tar.gz extraction has no path check, which lets files land outside the target folder. This supports the code on load claim and an archive traversal claim.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/cyberwawa/dl4j-deserialization-rce-poc
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/cyberwawa/dl4j-deserialization-rce-poc
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.

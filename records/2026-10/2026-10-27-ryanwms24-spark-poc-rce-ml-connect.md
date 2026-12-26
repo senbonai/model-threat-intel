@@ -29,12 +29,13 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.
+A bug bounty proof of concept for code execution through torch load in Spark ML Connect in a machine learning library. The README says the loader deserialises the file without the safety check, and warns against loading it outside an isolated environment. The repository holds one PyTorch file.
 
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/spark-poc-rce-ml-connect
+- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ryanwms24/spark-poc-rce-ml-connect
 
 ## Corrections
 
-None yet. Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the summary and has not been reviewed by a person.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README supports the record's claim.
