@@ -4,6 +4,7 @@
 //! merges a day's batch only when the policy in `policy` allows it.
 
 pub mod candidate;
+pub mod clawhub_scan;
 pub mod closed;
 pub mod closed_state;
 pub mod feed;
@@ -58,6 +59,7 @@ impl Skips {
     pub const NO_ADVISORY: &'static str = "the release names no advisory";
     pub const ALREADY_IN_ARCHIVE: &'static str = "already in the archive";
     pub const INVALID: &'static str = "does not pass validation";
+    pub const CLEAN_VERDICT: &'static str = "the source's scan verdict is clean";
     pub const NOT_AGENT_RELATED: &'static str =
         "no agent, skill or model word in the name or summary";
 

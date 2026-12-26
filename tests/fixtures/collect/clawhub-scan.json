@@ -1,0 +1,70 @@
+{
+ "moderation": {
+  "isHiddenByMod": false,
+  "isMalwareBlocked": false,
+  "isPendingScan": false,
+  "isRemoved": false,
+  "isSuspicious": false,
+  "matchesRequestedVersion": true,
+  "scope": "skill",
+  "sourceVersion": {
+   "createdAt": 1798241940124,
+   "version": "1.31.4"
+  }
+ },
+ "security": {
+  "checkedAt": 1798242529007,
+  "hasScanResult": true,
+  "hasWarnings": true,
+  "model": null,
+  "scanners": {
+   "llm": {
+    "agenticRiskFindings": null,
+    "checkedAt": 1798242529007,
+    "confidence": "medium",
+    "dimensions": [
+     {
+      "detail": "Concern: the verdict marks this dimension as a concern, and AE1 was judged unexpected for the stated purpose. The evidence identifies incomplete CLI analysis...",
+      "label": "Purpose & Capability",
+      "name": "purpose_capability",
+      "rating": "concern"
+     },
+     {
+      "detail": "Note: this dimension is marked note, with medium-low confidence. The available results do not identify a specific instruction-scope issue.",
+      "label": "Instruction Scope",
+      "name": "instruction_scope",
+      "rating": "note"
+     }
+    ],
+    "findings": null,
+    "guidance": "Consider holding off on installation until the bundled CLI receives a complete review: only half of the components were fully scanned, and the CLI's analysis...",
+    "model": null,
+    "normalizedStatus": "suspicious",
+    "riskSummary": null,
+    "status": "suspicious",
+    "summary": "ClawScan rates this skill suspicious with medium confidence because its purpose/capability assessment raised a concern and the bundled CLI was only partially...",
+    "verdict": "suspicious"
+   },
+   "skillspector": {
+    "checkedAt": 1798242529007,
+    "issueCount": 80,
+    "normalizedStatus": "suspicious",
+    "recommendation": "DO_NOT_INSTALL",
+    "score": 85,
+    "severity": "CRITICAL",
+    "status": "suspicious"
+   }
+  },
+  "sha256hash": "9e49347017d9977709ec9a6cdc5e227eef5fbcd42425398ed9f0b054a652100f",
+  "status": "suspicious"
+ },
+ "skill": {
+  "displayName": "OpenClawCash Agent Crypto Wallet",
+  "slug": "open-claw-cash"
+ },
+ "version": {
+  "changelogSource": "user",
+  "createdAt": 1798241940124,
+  "version": "1.31.4"
+ }
+}
