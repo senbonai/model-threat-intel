@@ -114,6 +114,7 @@ mod tests {
                 publisher: "GitHub Security Advisories".into(),
                 published: Date::parse("2026-03-01").unwrap(),
                 primary: true,
+                analyst: None,
             }],
             summary: "Remote code execution".into(),
             advisory_ids: vec!["GHSA-aaaa-bbbb-cccc".into()],

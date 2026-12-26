@@ -215,6 +215,7 @@ pub fn check(
     check_schema(rec, &mut out);
     check_indicators(rec, &mut out);
     check_evidence(rec, &mut out);
+    check_analyst(rec, &mut out);
     check_withdrawn(rec, &mut out);
     for reason in guard::scan(text)
         .into_iter()
@@ -257,6 +258,36 @@ fn check_evidence(rec: &Record, out: &mut Vec<String>) {
             "a record published by {FIRST_PARTY} needs an [evidence] table"
         )),
         (None, false) => {}
+    }
+}
+
+/// An analyst is named only on a first party source, and only with a hand
+/// analysis ticket in the record's evidence. A ticket without an analyst is refused.
+fn check_analyst(rec: &Record, out: &mut Vec<String>) {
+    let mut named = false;
+    for source in &rec.sources {
+        if let Some(analyst) = &source.analyst {
+            named = true;
+            if analyst.trim().is_empty() {
+                out.push("an analyst must have a name".into());
+            }
+            if source.publisher != FIRST_PARTY {
+                out.push(format!(
+                    "an analyst can only be named on a source published by {FIRST_PARTY}"
+                ));
+            }
+        }
+    }
+    let ticket = rec
+        .evidence
+        .as_ref()
+        .and_then(|found| found.ticket.as_ref());
+    match (named, ticket.is_some()) {
+        (true, false) => out.push(
+            "an analyst needs a ticket under [evidence] that records the hand analysis".into(),
+        ),
+        (false, true) => out.push("an [evidence] ticket needs an analyst on a source".into()),
+        _ => {}
     }
 }
 
@@ -351,6 +382,14 @@ fn check_dates(rec: &Record, out: &mut Vec<String>) {
             "disclosed {} comes before the date {}",
             rec.disclosed, rec.date
         ));
+    }
+    if let Some(seen) = &rec.first_seen {
+        if seen.day > rec.status_checked {
+            out.push(format!(
+                "first_seen {} comes after status_checked {}",
+                seen.text, rec.status_checked
+            ));
+        }
     }
 }
 
@@ -563,6 +602,23 @@ mod tests {
     fn disclosure_cannot_precede_the_event() {
         let bad = GOOD.replace("disclosed = 2026-11-27", "disclosed = 2026-11-01");
         assert!(has(&reasons(&bad), "comes before"));
+    }
+
+    #[test]
+    fn first_seen_cannot_be_later_than_the_status_check() {
+        let on_the_day = GOOD.replace(
+            "disputed = false\n",
+            "disputed = false\nfirst_seen = 2026-11-27T10:00:00Z\n",
+        );
+        assert!(!has(&reasons(&on_the_day), "first_seen"));
+        let later = GOOD.replace(
+            "disputed = false\n",
+            "disputed = false\nfirst_seen = 2026-11-28T00:00:00Z\n",
+        );
+        assert!(has(
+            &reasons(&later),
+            "comes after status_checked 2026-11-27"
+        ));
     }
 
     #[test]
@@ -920,6 +976,60 @@ mod schema_v3_tests {
     fn a_first_party_record_with_evidence_is_clean() {
         let text = first_party(Some(&evidence_sample()));
         assert!(reasons(&text).is_empty(), "{:?}", reasons(&text));
+    }
+
+    fn analysed(ticket: Option<&str>, analyst: &str) -> String {
+        let mut evidence = evidence_sample();
+        if let Some(ticket) = ticket {
+            evidence.push_str(&format!("ticket = \"{ticket}\"\n"));
+        }
+        first_party(Some(&evidence)).replace(
+            "primary = true\n",
+            &format!("primary = true\nanalyst = \"{analyst}\"\n"),
+        )
+    }
+
+    #[test]
+    fn a_hand_analysed_record_with_a_ticket_is_clean() {
+        let text = analysed(Some("HA-2026-0007"), "Jane Analyst");
+        assert!(reasons(&text).is_empty(), "{:?}", reasons(&text));
+    }
+
+    #[test]
+    fn an_analyst_without_a_ticket_is_refused() {
+        let text = analysed(None, "Jane Analyst");
+        assert!(has(&reasons(&text), "needs a ticket under [evidence]"));
+    }
+
+    #[test]
+    fn an_analyst_must_have_a_name_on_a_first_party_source() {
+        assert!(has(
+            &reasons(&analysed(Some("HA-1"), "  ")),
+            "must have a name"
+        ));
+        let outside = analysed(Some("HA-1"), "Jane Analyst").replace(
+            "publisher = \"Senbonzakura\"",
+            "publisher = \"Example Labs\"",
+        );
+        assert!(has(
+            &reasons(&outside),
+            "only be named on a source published by Senbonzakura"
+        ));
+    }
+
+    #[test]
+    fn a_ticket_without_an_analyst_is_refused() {
+        let text = first_party(Some(&(evidence_sample() + "ticket = \"HA-1\"\n")));
+        assert!(has(
+            &reasons(&text),
+            "an [evidence] ticket needs an analyst on a source"
+        ));
+    }
+
+    #[test]
+    fn a_ticket_is_shape_checked_inside_the_record() {
+        let text = analysed(Some("bad ticket"), "Jane Analyst");
+        assert!(has(&reasons(&text), "is not a ticket id"));
     }
 
     #[test]

@@ -285,6 +285,7 @@ mod tests {
                 publisher: "GitHub Security Advisories".into(),
                 published: day("2026-03-12"),
                 primary: true,
+                analyst: None,
             }],
             summary: "A heap overflow.\n  Second line.".into(),
             advisory_ids: vec!["GHSA-3p4r-fq3f-q74v".into()],
@@ -401,6 +402,15 @@ mod tests {
         assert_eq!(rec.summary(), "A heap overflow. Second line.");
         assert_eq!(rec.status, "unknown");
         assert!(!text.contains("Warning"));
+    }
+
+    #[test]
+    fn a_candidate_never_names_an_analyst_or_a_ticket() {
+        for grade in ['A', 'B', 'C'] {
+            let text = sample(RUNTIME, grade).render(day("2026-12-25"));
+            assert!(!text.contains("analyst"), "grade {grade}");
+            assert!(!text.contains("ticket"), "grade {grade}");
+        }
     }
 
     #[test]

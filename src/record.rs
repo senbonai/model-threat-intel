@@ -46,6 +46,17 @@ pub struct Source {
     pub publisher: String,
     pub published: Date,
     pub primary: bool,
+    /// The analyst who did the hand analysis behind this source. Only a first
+    /// party source may carry one, and only with a ticket in its evidence.
+    pub analyst: Option<String>,
+}
+
+/// When one of our scanners first saw a subject: a UTC time to the second.
+/// `text` is the value as written, and `day` is its calendar day.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FirstSeen {
+    pub day: Date,
+    pub text: String,
 }
 
 /// A parsed record. Its header fields are checked by `validate`.
@@ -67,6 +78,7 @@ pub struct Record {
     pub status: String,
     pub status_checked: Date,
     pub disputed: bool,
+    pub first_seen: Option<FirstSeen>,
     pub subjects: Vec<Subject>,
     pub affected: Vec<Affected>,
     pub sources: Vec<Source>,
@@ -145,6 +157,7 @@ pub fn parse(text: &str) -> Result<Record, String> {
         status: fields::string(&table, "status")?,
         status_checked: fields::date(&table, "status_checked")?,
         disputed: fields::boolean(&table, "disputed")?,
+        first_seen: first_seen(&table)?,
         subjects,
         affected,
         sources,
@@ -164,6 +177,46 @@ fn schema_version(table: &Table) -> Result<u32, String> {
             .map_err(|_| format!("field 'schema_version' is {n}, which is not a version")),
         Some(_) => Err("field 'schema_version' must be a whole number".into()),
     }
+}
+
+/// The optional `first_seen` header field. It must be a UTC time to the second,
+/// written `YYYY-MM-DDTHH:MM:SSZ`; a local time, an offset or a fraction is refused.
+fn first_seen(table: &Table) -> Result<Option<FirstSeen>, String> {
+    match table.get("first_seen") {
+        None => Ok(None),
+        Some(Value::Datetime(when)) => {
+            let text = when.to_string();
+            let day = utc_second_day(&text).map_err(|e| format!("field 'first_seen': {e}"))?;
+            Ok(Some(FirstSeen { day, text }))
+        }
+        Some(_) => Err("field 'first_seen' must be a UTC time such as 2026-12-26T10:00:00Z".into()),
+    }
+}
+
+/// The calendar day of a `YYYY-MM-DDTHH:MM:SSZ` time, checked digit by digit.
+fn utc_second_day(text: &str) -> Result<Date, String> {
+    let shape = "DDDD-DD-DDTDD:DD:DDZ";
+    let shaped = text.len() == shape.len()
+        && text.bytes().zip(shape.bytes()).all(|(b, s)| match s {
+            b'D' => b.is_ascii_digit(),
+            other => b == other,
+        });
+    if !shaped {
+        return Err(format!(
+            "'{text}' is not a UTC time to the second such as 2026-12-26T10:00:00Z"
+        ));
+    }
+    // The TOML parser already refuses an hour past 23 or a minute past 59,
+    // so only a leap second (60) reaches this check.
+    if two_digits(&text[17..19]) > 59 {
+        return Err(format!("'{text}' has a second that does not exist"));
+    }
+    Date::parse(&text[..10])
+}
+
+/// The value of two ASCII digits, already checked by the caller's shape test.
+fn two_digits(pair: &str) -> u32 {
+    pair.bytes().fold(0, |n, b| n * 10 + u32::from(b - b'0'))
 }
 
 /// A flag that may be left out. A missing flag reads as false.
@@ -207,6 +260,7 @@ fn source(t: &Table) -> Result<Source, String> {
         publisher: fields::string(t, "publisher")?,
         published: fields::date(t, "published")?,
         primary: fields::boolean(t, "primary")?,
+        analyst: fields::text_if_present(t, "analyst")?,
     })
 }
 
@@ -351,6 +405,68 @@ pub(crate) mod tests {
         let found = parse(&withdrawn).unwrap();
         assert!(found.withdrawn);
         assert_eq!(found.withdrawn_on.unwrap().to_string(), "2026-12-01");
+    }
+
+    #[test]
+    fn a_source_reads_its_analyst_only_when_set() {
+        assert_eq!(parse(GOOD).unwrap().sources[0].analyst, None);
+        let named = GOOD.replace(
+            "primary = true\n+++",
+            "primary = true\nanalyst = \"Jane Analyst\"\n+++",
+        );
+        assert_eq!(
+            parse(&named).unwrap().sources[0].analyst.as_deref(),
+            Some("Jane Analyst")
+        );
+        let scalar = GOOD.replace("primary = true\n+++", "primary = true\nanalyst = 3\n+++");
+        assert!(parse(&scalar).unwrap_err().contains("'analyst'"));
+    }
+
+    fn with_first_seen(value: &str) -> String {
+        GOOD.replace(
+            "disputed = false\n",
+            &format!("disputed = false\nfirst_seen = {value}\n"),
+        )
+    }
+
+    #[test]
+    fn first_seen_is_optional_and_read_to_the_second() {
+        assert!(parse(GOOD).unwrap().first_seen.is_none());
+        let found = parse(&with_first_seen("2026-12-26T10:00:00Z")).unwrap();
+        let seen = found.first_seen.unwrap();
+        assert_eq!(seen.text, "2026-12-26T10:00:00Z");
+        assert_eq!(seen.day.to_string(), "2026-12-26");
+    }
+
+    #[test]
+    fn first_seen_refuses_anything_but_a_utc_time_to_the_second() {
+        for bad in [
+            "2026-12-26",
+            "2026-12-26T10:00:00",
+            "2026-12-26T10:00:00+00:00",
+            "2026-12-26T10:00:00.5Z",
+            "2026-02-30T10:00:00Z",
+            "2026-12-26T24:00:00Z",
+            "2026-12-26T10:60:00Z",
+            "2026-12-26T10:00:60Z",
+        ] {
+            let err = parse(&with_first_seen(bad)).unwrap_err();
+            assert!(
+                err.contains("'first_seen'") || err.contains("not valid"),
+                "{bad}: {err}"
+            );
+        }
+    }
+
+    #[test]
+    fn first_seen_must_be_a_time_not_text_or_a_number() {
+        let text = GOOD.replace(
+            "disputed = false\n",
+            "disputed = false\nfirst_seen = \"2026-12-26T10:00:00Z\"\n",
+        );
+        assert!(parse(&text).unwrap_err().contains("must be a UTC time"));
+        let number = GOOD.replace("disputed = false\n", "disputed = false\nfirst_seen = 3\n");
+        assert!(parse(&number).unwrap_err().contains("must be a UTC time"));
     }
 
     #[test]
