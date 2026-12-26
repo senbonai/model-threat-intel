@@ -55,3 +55,5 @@ jobs:
           fi
       - name: Gate self-test
         run: tools/infra-gate/check_test.sh
+      - name: Collector push self-test
+        run: tools/collect/push-batch_test.sh
