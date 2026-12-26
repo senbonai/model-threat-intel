@@ -297,8 +297,9 @@ impl<'a> Generator<'a> {
         self.sink
             .emit(&format!("dist/feed/{month}.jsonl"), feed_text)?;
         self.sink.emit(&format!("dist/csv/{month}.csv"), csv_text)?;
+        let mut tally = Tally::default();
         for r in group {
-            self.total.add(&r);
+            tally.add(&r);
             self.sources.extend(r.sources.iter().map(|s| s.url.clone()));
             if r.withdrawn {
                 self.withdrawn.push(r.clone());
@@ -313,6 +314,7 @@ impl<'a> Generator<'a> {
                 self.window.pop_front();
             }
         }
+        self.total.merge(tally);
         Ok(())
     }
 
@@ -1634,5 +1636,55 @@ mod staging_tests {
         put(&staging, "dist/stats.json", "{}\n");
         assert_eq!(check_staged(&root, &staging).unwrap(), (1, Vec::new()));
         fs::remove_dir_all(&root).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod merge_tests {
+    use super::*;
+    use crate::date::Date;
+    use crate::record::{self, tests::GOOD};
+
+    fn dated(id: &str, date: &str, category: &str) -> Record {
+        let mut record = record::parse(GOOD).unwrap();
+        record.id = id.into();
+        record.date = Date::parse(date).unwrap();
+        record.disclosed = record.date;
+        record.categories = vec![category.into(), category.into()];
+        record.poc = id.contains('b');
+        record
+    }
+
+    #[test]
+    fn merged_month_tallies_give_the_same_stats_as_one_pass() {
+        let records = [
+            dated("2026-10-02-a", "2026-10-02", "MT-EXEC-DESERIALISE"),
+            dated("2026-10-09-bb", "2026-10-09", "MT-EXEC-DESERIALISE"),
+            dated("2026-11-01-c", "2026-11-01", "MT-EXEC-DESERIALISE"),
+        ];
+        let mut one_pass = Tally::default();
+        for record in &records {
+            one_pass.add(record);
+        }
+        let mut merged = Tally::default();
+        for month in [&records[..2], &records[2..]] {
+            let mut tally = Tally::default();
+            for record in month {
+                tally.add(record);
+            }
+            merged.merge(tally);
+        }
+        assert_eq!(merged.stats_json(), one_pass.stats_json());
+        assert_eq!(merged.count, 3);
+        assert_eq!(merged.issued, one_pass.issued);
+    }
+
+    #[test]
+    fn merging_an_empty_tally_changes_nothing() {
+        let mut tally = Tally::default();
+        tally.add(&dated("2026-10-02-a", "2026-10-02", "MT-EXEC-DESERIALISE"));
+        let before = tally.stats_json();
+        tally.merge(Tally::default());
+        assert_eq!(tally.stats_json(), before);
     }
 }
