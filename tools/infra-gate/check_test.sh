@@ -116,6 +116,21 @@ git rm -q --cached z.txt && rm z.txt
 cd "$BASE" && mkdir -p empty && cd empty && git init -q && "$GATE" --staged >/dev/null 2>&1; expect "no staged content has nothing to check" 0 $?
 cd "$BASE" && "$GATE" --tree >/dev/null 2>&1; expect "outside a repository is an error" 2 $?
 
+# --history-since scans only the commits after the given one, so a push does not rescan old history.
+SINCE_REPO="$BASE/since"
+mkdir -p "$SINCE_REPO" && cd "$SINCE_REPO" && git init -q -b dev && git config user.email t@example.org && git config user.name t
+printf 'one\n' > s1.txt && git add s1.txt && git commit -q -m "one"
+printf 'two zqtestterm\n' > s2.txt && git add s2.txt && git commit -q -m "two"
+VERIFIED=$(git rev-parse HEAD)
+printf 'three\n' > s3.txt && git add s3.txt && git commit -q -m "three"
+"$GATE" --history >/dev/null 2>&1; expect "full history finds the old leak" 1 $?
+"$GATE" --history-since "$VERIFIED" >/dev/null 2>&1; expect "history since a verified head skips an older leak" 0 $?
+printf 'four zqtestterm\n' > s4.txt && git add s4.txt && git commit -q -m "four"
+"$GATE" --history-since "$VERIFIED" >/dev/null 2>&1; expect "history since a verified head finds a new leak" 1 $?
+"$GATE" --history-since nosuchrevision >/dev/null 2>&1; expect "an unknown history start is an error" 2 $?
+"$GATE" --history-since >/dev/null 2>&1; expect "--history-since without a commit is a usage error" 2 $?
+cd "$BASE"
+
 echo
 if [ "$FAILS" -eq 0 ]; then echo "all gate tests passed"; else echo "$FAILS gate test(s) failed"; fi
 exit $(( FAILS > 0 ))

@@ -1,21 +1,15 @@
-//! Loads every record under `records/` and checks it against the schema,
-//! the taxonomy and the content guard. Nothing is written here.
+//! Checks every record against the schema, the taxonomy and the content guard.
+//! Records are read one at a time through a [`RecordSource`]. Nothing is written here.
 
-use std::collections::BTreeMap;
-use std::fs::{self, DirEntry};
 use std::path::{Path, PathBuf};
 
-use crate::date::Date;
 use crate::evidence::{self, FIRST_PARTY};
 use crate::guard;
 use crate::indicators;
 use crate::record::{self, Record, SCHEMA_VERSION};
+use crate::source::{FsRecords, RecordSource};
 use crate::taxonomy::{Taxonomy, KINDS, LAYERS, SEVERITY};
 use crate::Problem;
-
-/// The largest record the validator will read. A record is ids and citations,
-/// so anything near this size is not a record.
-pub const MAX_RECORD_BYTES: u64 = 256 * 1024;
 
 const CONFIDENCE: [&str; 4] = ["A", "B", "C", "D"];
 const DATE_PRECISION: [&str; 4] = ["day", "month", "year", "unknown"];
@@ -30,57 +24,78 @@ pub struct Loaded {
     pub problems: Vec<Problem>,
 }
 
+/// How many records parsed, and every problem found, with no record kept in memory.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct Scan {
+    pub count: usize,
+    pub problems: Vec<Problem>,
+}
+
 /// Reads and checks the whole `records/` tree under `root`.
 ///
 /// A missing `records/` folder is a fatal error. Every other fault is recorded
 /// against the file that caused it, and the rest of the archive is still checked.
 pub fn load(root: &Path, taxonomy: &Taxonomy) -> Result<Loaded, String> {
-    let (files, mut problems) = collect(&root.join("records"))?;
     let mut records = Vec::new();
-    let mut seen: BTreeMap<String, PathBuf> = BTreeMap::new();
-    for path in files {
-        let text = match read_record(&path) {
+    let problems = for_each(&FsRecords::new(root), taxonomy, &mut |record| {
+        records.push(record)
+    })?;
+    Ok(Loaded { records, problems })
+}
+
+/// Checks the tree under `root` the same way as [`load`], but drops each record once it is checked.
+pub fn scan(root: &Path, taxonomy: &Taxonomy) -> Result<Scan, String> {
+    let mut count = 0;
+    let problems = for_each(&FsRecords::new(root), taxonomy, &mut |_| count += 1)?;
+    Ok(Scan { count, problems })
+}
+
+/// Checks each record a source lists, in sorted id order, and hands every record that
+/// parsed to `keep`. Returns the problems, sorted. A failing file is recorded and the rest are still checked.
+pub fn for_each(
+    source: &dyn RecordSource,
+    taxonomy: &Taxonomy,
+    keep: &mut dyn FnMut(Record),
+) -> Result<Vec<Problem>, String> {
+    let (files, mut problems) = source.files()?;
+    let mut ids: Vec<(String, PathBuf)> = Vec::with_capacity(files.len());
+    for file in files {
+        let text = match source.read(&file) {
             Ok(text) => text,
             Err(reason) => {
-                problems.push(problem(&path, reason));
+                problems.push(problem(&file.path, reason));
                 continue;
             }
         };
         let record = match record::parse(&text) {
             Ok(record) => record,
             Err(reason) => {
-                problems.push(problem(&path, reason));
+                problems.push(problem(&file.path, reason));
                 continue;
             }
         };
-        let stem = path
-            .file_stem()
-            .map(|s| s.to_string_lossy().into_owned())
-            .unwrap_or_default();
-        let folder = path
-            .parent()
-            .and_then(Path::file_name)
-            .map(|s| s.to_string_lossy().into_owned())
-            .unwrap_or_default();
-        for reason in check(&record, &stem, &folder, taxonomy, &text) {
-            problems.push(problem(&path, reason));
+        for reason in check(&record, &file.stem, &file.folder, taxonomy, &text) {
+            problems.push(problem(&file.path, reason));
         }
-        if let Some(first) = seen.get(&record.id) {
+        ids.push((record.id.clone(), file.path.clone()));
+        keep(record);
+    }
+    // Sorting the ids puts every repeat next to its first use, so no set of every id is needed.
+    ids.sort();
+    for pair in ids.windows(2) {
+        if pair[0].0 == pair[1].0 {
             problems.push(problem(
-                &path,
+                &pair[1].1,
                 format!(
                     "the id '{}' is already used by {}",
-                    record.id,
-                    first.display()
+                    pair[1].0,
+                    pair[0].1.display()
                 ),
             ));
-        } else {
-            seen.insert(record.id.clone(), path.clone());
         }
-        records.push(record);
     }
     problems.sort();
-    Ok(Loaded { records, problems })
+    Ok(problems)
 }
 
 fn problem(path: &Path, reason: String) -> Problem {
@@ -88,112 +103,6 @@ fn problem(path: &Path, reason: String) -> Problem {
         path: path.to_path_buf(),
         reason,
     }
-}
-
-/// Lists the record files in a stable order, and flags anything that does not belong.
-fn collect(dir: &Path) -> Result<(Vec<PathBuf>, Vec<Problem>), String> {
-    let meta = fs::symlink_metadata(dir).map_err(|e| {
-        format!(
-            "no records folder at {}: {e}; run from the archive root or pass --root",
-            dir.display()
-        )
-    })?;
-    if !meta.is_dir() {
-        return Err(format!("{} is not a folder", dir.display()));
-    }
-    let mut files = Vec::new();
-    let mut problems = Vec::new();
-    for entry in sorted_entries(dir)? {
-        let path = entry.path();
-        let kind = entry_type(&entry, &path)?;
-        if kind.is_symlink() {
-            problems.push(problem(
-                &path,
-                "symbolic links are not allowed in records/".into(),
-            ));
-            continue;
-        }
-        if !kind.is_dir() {
-            problems.push(problem(
-                &path,
-                "only month folders belong directly in records/".into(),
-            ));
-            continue;
-        }
-        let name = file_name(&path);
-        if !is_month_folder(&name) {
-            problems.push(problem(
-                &path,
-                "a folder in records/ must be named YYYY-MM".into(),
-            ));
-            continue;
-        }
-        for file in sorted_entries(&path)? {
-            let file_path = file.path();
-            let file_kind = entry_type(&file, &file_path)?;
-            if file_kind.is_symlink() {
-                problems.push(problem(
-                    &file_path,
-                    "symbolic links are not allowed in records/".into(),
-                ));
-            } else if !file_kind.is_file() {
-                problems.push(problem(
-                    &file_path,
-                    "only record files belong in a month folder".into(),
-                ));
-            } else if file_path.extension().and_then(|e| e.to_str()) != Some("md") {
-                problems.push(problem(&file_path, "record files must end in .md".into()));
-            } else if !file_name(&file_path).is_ascii() {
-                problems.push(problem(
-                    &file_path,
-                    "record file names must be ASCII".into(),
-                ));
-            } else {
-                files.push(file_path);
-            }
-        }
-    }
-    Ok((files, problems))
-}
-
-fn sorted_entries(dir: &Path) -> Result<Vec<DirEntry>, String> {
-    let read = fs::read_dir(dir).map_err(|e| format!("cannot list {}: {e}", dir.display()))?;
-    let mut entries = read
-        .collect::<Result<Vec<DirEntry>, std::io::Error>>()
-        .map_err(|e| format!("cannot list {}: {e}", dir.display()))?;
-    entries.sort_by_key(|entry| entry.file_name());
-    Ok(entries)
-}
-
-fn entry_type(entry: &DirEntry, path: &Path) -> Result<fs::FileType, String> {
-    entry
-        .file_type()
-        .map_err(|e| format!("cannot read the type of {}: {e}", path.display()))
-}
-
-fn file_name(path: &Path) -> String {
-    path.file_name()
-        .map(|s| s.to_string_lossy().into_owned())
-        .unwrap_or_default()
-}
-
-fn is_month_folder(name: &str) -> bool {
-    match Date::parse(&format!("{name}-01")) {
-        Ok(date) => date.month_folder() == name,
-        Err(_) => false,
-    }
-}
-
-fn read_record(path: &Path) -> Result<String, String> {
-    let meta =
-        fs::symlink_metadata(path).map_err(|e| format!("cannot read the file details: {e}"))?;
-    if meta.len() > MAX_RECORD_BYTES {
-        return Err(format!(
-            "the file is {} bytes, over the {MAX_RECORD_BYTES} byte limit",
-            meta.len()
-        ));
-    }
-    fs::read_to_string(path).map_err(|e| format!("cannot read the file as UTF-8 text: {e}"))
 }
 
 /// Every rule a single record must meet. Returns one reason per failed rule.
@@ -782,17 +691,66 @@ mod tests {
 
     #[test]
     fn helper_predicates_cover_their_branches() {
-        assert!(is_month_folder("2026-11"));
-        assert!(!is_month_folder("2026-13"));
-        assert!(!is_month_folder("2026-1"));
-        assert!(!is_month_folder("20261-1"));
         assert!(valid_advisory_id("CVE-2026-0001"));
         assert!(!valid_advisory_id("CVE-2026"));
         assert!(valid_advisory_id("GHSA-abcd-efgh-ijkl"));
         assert!(!valid_advisory_id("GHSA-ABCD-EFGH-IJKL"));
         assert!(!valid_advisory_id("OSV-1"));
-        assert_eq!(file_name(Path::new("/a/b.md")), "b.md");
-        assert_eq!(file_name(Path::new("/")), "");
+    }
+
+    #[test]
+    fn a_repeated_id_is_reported_against_the_later_file() {
+        let root = std::env::temp_dir().join(format!("mti-dup-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let month = root.join("records").join("2026-11");
+        std::fs::create_dir_all(&month).unwrap();
+        std::fs::write(month.join("2026-11-27-example.md"), GOOD).unwrap();
+        std::fs::write(month.join("2026-11-27-example-copy.md"), GOOD).unwrap();
+        let loaded = load(&root, &taxonomy()).unwrap();
+        assert_eq!(loaded.records.len(), 2);
+        let duplicates: Vec<&Problem> = loaded
+            .problems
+            .iter()
+            .filter(|p| p.reason.contains("is already used by"))
+            .collect();
+        assert_eq!(duplicates.len(), 1);
+        // The ids sort equal, so the later path in sorted order is reported against the earlier.
+        assert!(duplicates[0].path.ends_with("2026-11-27-example.md"));
+        assert!(duplicates[0].reason.contains("2026-11-27-example-copy.md"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn scan_counts_records_and_keeps_none() {
+        let root = std::env::temp_dir().join(format!("mti-scan-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let month = root.join("records").join("2026-11");
+        std::fs::create_dir_all(&month).unwrap();
+        std::fs::write(month.join("2026-11-27-example.md"), GOOD).unwrap();
+        std::fs::write(month.join("2026-11-28-broken.md"), "not a record").unwrap();
+        let scanned = scan(&root, &taxonomy()).unwrap();
+        assert_eq!(scanned.count, 1);
+        assert_eq!(scanned.problems.len(), 1);
+        assert!(scanned.problems[0].path.ends_with("2026-11-28-broken.md"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_record_that_cannot_be_read_is_a_problem_and_the_rest_are_checked() {
+        let root = std::env::temp_dir().join(format!("mti-oversize-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let month = root.join("records").join("2026-11");
+        std::fs::create_dir_all(&month).unwrap();
+        let big = vec![b'a'; (crate::source::MAX_RECORD_BYTES + 1) as usize];
+        std::fs::write(month.join("2026-11-26-big.md"), big).unwrap();
+        std::fs::write(month.join("2026-11-27-example.md"), GOOD).unwrap();
+        let loaded = load(&root, &taxonomy()).unwrap();
+        assert_eq!(loaded.records.len(), 1);
+        assert!(loaded
+            .problems
+            .iter()
+            .any(|p| p.path.ends_with("2026-11-26-big.md") && p.reason.contains("over the")));
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     /// GOOD with a schema version 2 declaration and an indicators table added.

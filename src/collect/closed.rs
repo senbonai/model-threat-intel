@@ -17,7 +17,7 @@ use std::time::{Duration, Instant};
 
 use serde_json::{json, Value};
 
-use super::closed_state::{self, Entry, Status};
+use super::closed_state::{self, Entry, JsonState, RecheckState, Status};
 use super::fetch::{Fetch, Reply};
 use super::recheck::{paced, Pacing};
 use super::schedule;
@@ -314,16 +314,13 @@ pub fn run(
     if options.token.trim().is_empty() {
         return Err("the recheck needs a Hugging Face token, and the token is empty".to_string());
     }
-    let mut state = closed_state::load(options.state)?;
+    let mut store = JsonState::open(options.state)?;
     let mut counts = Counts::default();
     let mut lines = Vec::new();
     let mut opened_now = Vec::new();
     let tomorrow = Date::from_days_since_epoch(options.today.days_since_epoch() + 1);
 
-    for entry in state.entries.iter_mut() {
-        if !entry.next_due.is_some_and(|due| due <= options.today) {
-            continue;
-        }
+    for mut entry in store.due(options.today) {
         counts.due += 1;
         let verdict = probe(fetch, &entry.repo, options.token, pacing);
         entry.last_checked = Some(options.today);
@@ -355,14 +352,15 @@ pub fn run(
                 ));
             }
         }
+        store.update(entry)?;
     }
     if counts.due > 0 {
-        closed_state::save(options.state, &state)?;
+        store.commit()?;
     }
 
     if let Some(path) = options.opened {
-        let pending: Vec<Value> = state
-            .entries
+        let pending: Vec<Value> = store
+            .entries()
             .iter()
             .filter(|e| e.status == Status::Open)
             .map(|e| OpenedRepo::of(e).json())
@@ -377,17 +375,17 @@ pub fn run(
 
     let mut failures = Vec::new();
     if let Some(hook) = hook {
-        for index in 0..state.entries.len() {
-            if state.entries[index].status != Status::Open {
+        for mut entry in store.entries() {
+            if entry.status != Status::Open {
                 continue;
             }
-            let opened = OpenedRepo::of(&state.entries[index]);
+            let opened = OpenedRepo::of(&entry);
             match hook.run(&opened) {
                 Ok(()) => {
-                    let entry = &mut state.entries[index];
                     entry.status = Status::Scanned;
                     entry.next_due = None;
-                    closed_state::save(options.state, &state)?;
+                    store.update(entry)?;
+                    store.commit()?;
                     counts.scanned += 1;
                 }
                 Err(reason) => {
@@ -397,15 +395,15 @@ pub fn run(
         }
     }
 
-    let pending = state
-        .entries
+    let pending = store
+        .entries()
         .iter()
         .filter(|e| e.status == Status::Open)
         .count();
     let mut text = vec![
         format!(
             "recheck-closed: {} repositories in the state, {} due on or before {}",
-            state.entries.len(),
+            store.entries().len(),
             counts.due,
             options.today
         ),
@@ -1535,5 +1533,40 @@ mod tests {
             .unwrap();
         child.halt().unwrap();
         assert!(child.try_wait().unwrap().is_some());
+    }
+
+    /// The state file a fixed run leaves, byte for byte, and the report it prints. Both were
+    /// captured before the state store became a trait, so a change to how the file is written
+    /// or updated fails this test.
+    const GOLDEN_STATE: &str = "{\n  \"entries\": [\n    {\n      \"categories\": [\n        \"MT-EXEC-DESERIALISE\"\n      ],\n      \"checks_done\": 1,\n      \"first_closed\": \"2026-12-25\",\n      \"last_checked\": \"2027-01-01\",\n      \"last_reason\": \"not_found\",\n      \"last_status\": \"still-closed\",\n      \"next_due\": \"2027-01-08\",\n      \"reason_closed\": \"gated-auto\",\n      \"repo\": \"acme/gone\"\n    },\n    {\n      \"categories\": [\n        \"MT-EXEC-DESERIALISE\"\n      ],\n      \"checks_done\": 3,\n      \"first_closed\": \"2026-12-25\",\n      \"last_checked\": null,\n      \"last_reason\": null,\n      \"last_status\": \"still-closed\",\n      \"next_due\": \"2027-02-01\",\n      \"reason_closed\": \"gated-auto\",\n      \"repo\": \"acme/later\"\n    },\n    {\n      \"categories\": [\n        \"MT-EXEC-DESERIALISE\"\n      ],\n      \"checks_done\": 0,\n      \"first_closed\": \"2026-12-25\",\n      \"last_checked\": \"2027-01-01\",\n      \"last_reason\": null,\n      \"last_status\": \"open\",\n      \"next_due\": null,\n      \"reason_closed\": \"gated-auto\",\n      \"repo\": \"acme/open\"\n    }\n  ],\n  \"format\": \"mti-recheck-closed/1\"\n}\n";
+    const GOLDEN_REPORT: &str = "recheck-closed: 3 repositories in the state, 2 due on or before 2027-01-01\nopen: 1, still closed: 1, could not check: 0 (retried tomorrow)\nwaiting for a scan: 1\n  opened: acme/open";
+
+    #[test]
+    fn a_fixed_run_leaves_the_state_file_with_the_same_bytes() {
+        let dir = scratch("golden");
+        let state = state_with(&[
+            ("acme/gone", Status::NotChecked, Some("2027-01-01"), 0),
+            ("acme/open", Status::NotChecked, Some("2027-01-01"), 0),
+            ("acme/later", Status::StillClosed, Some("2027-02-01"), 3),
+        ]);
+        let path = write_state(&dir, &state);
+        let mut recorded = routes("acme/gone", 404);
+        recorded.extend(routes("acme/open", 200));
+        let opened = dir.join("opened.json");
+        let report = run(
+            &canned(recorded),
+            &options(&path, Some(&opened), "2027-01-01"),
+            Pacing::NONE,
+            None,
+        )
+        .unwrap();
+        let text: Vec<&str> = report
+            .text
+            .lines()
+            .filter(|line| !line.starts_with("opened list:"))
+            .collect();
+        assert_eq!(text.join("\n"), GOLDEN_REPORT);
+        assert_eq!(fs::read_to_string(&path).unwrap(), GOLDEN_STATE);
+        let _ = fs::remove_dir_all(&dir);
     }
 }
