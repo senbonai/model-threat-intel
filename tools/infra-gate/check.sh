@@ -55,7 +55,7 @@ GENERIC=(
     "home path${SEP}/home/[A-Za-z0-9._-]+${SEP}"
     "macOS home path${SEP}/Users/[A-Za-z0-9._-]+${SEP}"
     "Windows home path${SEP}[A-Za-z]:[\\]Users[\\]${SEP}"
-    "personal address${SEP}[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}${SEP}noreply[.]github[.]com|@example[.]"
+    "personal address${SEP}[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}${SEP}noreply[.]github[.]com|@example[.]|^[0-9]+:GitHub <noreply[@]github[.]com>\$"
     "IPv4 address${SEP}(^|[^0-9.])([0-9]{1,3}[.]){3}[0-9]{1,3}([^0-9.]|\$)${SEP}127[.]0[.]0[.]1|0[.]0[.]0[.]0|255[.]255[.]255[.]"
     "workers.dev name${SEP}[A-Za-z0-9-]+[.]workers[.]dev${SEP}"
     "tailnet name${SEP}[A-Za-z0-9-]+[.]ts[.]net${SEP}"
