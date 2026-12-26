@@ -948,7 +948,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are sklearn, mlflow, security, proof of concept, rce, path traversal, cloudpickle, model loading. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: 01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce"
     },
     {
@@ -987,7 +987,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are mlflow, pytorch, security, proof of concept, rce, pickle, model loading, huntr. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: 01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce"
     },
     {
@@ -1182,7 +1182,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by 0xmoose0xmoose0xmoose. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are pytorch, gpt2. Its file list includes pickle or PyTorch files. The hub has disabled the repository. The README could not be read through the API, so this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: 0xmoose0xmoose0xmoose/rce-marshal-chain-poc"
     },
     {
@@ -1221,7 +1221,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by 0xmoose0xmoose0xmoose. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are pytorch, safetensors, custom, custom code. Its file list includes pickle or PyTorch files and safetensors files and Python scripts. The hub has disabled the repository. The README could not be read through the API, so this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: 0xmoose0xmoose0xmoose/rce-test-pickle-001"
     },
     {
@@ -1260,7 +1260,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by 0xmoose0xmoose0xmoose. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are pytorch, gpt2. Its file list includes pickle or PyTorch files and Python scripts. The hub has disabled the repository. The README could not be read through the API, so this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: 0xmoose0xmoose0xmoose/security-research-rce-poc-4030267"
     },
     {
@@ -1299,7 +1299,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by 12explorer12. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are gguf, conversational. Its file list includes GGUF files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: 12explorer12/cross-metadata-gguf-backdoor-poc"
     },
     {
@@ -1338,7 +1338,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by 222n5. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: 222n5/joblib-rce-poc"
     },
     {
@@ -1377,7 +1377,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by abdulb4s1t. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: abdulb4s1t/keras-pickle-rce-poc"
     },
     {
@@ -1416,7 +1416,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by abdulb4s1t. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are keras, modelscan bypass, security poc, torch, rce. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: abdulb4s1t/modelscan-bypass-torch-rce-poc"
     },
     {
@@ -1494,7 +1494,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files and Python scripts. The hub has disabled the repository. The README could not be read through the API, so this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: adithyanm-defender/security-research-pickle-rce"
     },
     {
@@ -2196,7 +2196,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Anlor1002. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are keras. Its file list includes pickle or PyTorch files and Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Anlor1002/malicious-model-poc"
     },
     {
@@ -2235,7 +2235,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Ano1X8. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are security poc, huntr, responsible disclosure. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Ano1X8/cntk-v2-native-userfunction-rce-poc"
     },
     {
@@ -2313,7 +2313,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by aryansriva05. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are security, vulnerability report. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: aryansriva05/TensorRT-LLM-IPC-RCE-PoC"
     },
     {
@@ -2469,7 +2469,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by aslein1413 published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, proof of concept, huntr. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: aslein1413/poc-torch-export-pt2-rce"
     },
     {
@@ -2664,7 +2664,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Bloodrose162. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Bloodrose162/mlflow-poc-rce"
     },
     {
@@ -2781,7 +2781,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by brink2brink. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are openvino. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: brink2brink/openvino-ir-trigger-backdoor-poc"
     },
     {
@@ -2820,7 +2820,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by celvexgroup. Its name describes code in a Keras layer that runs when the model is loaded. The published metadata does not clearly support the claim. Its published tags are keras. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: celvexgroup/modelaudit-keras-lambda-carrier-rce-poc"
     },
     {
@@ -2859,7 +2859,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "The repository could not be read when the source was checked on 2026-12-26 (HTTP 401), so this summary keeps only what the record already says. Its name describes a route to running code when a model is loaded through a serialised object. The claim is not verified, and the source is marked as gone.",
       "title": "Research proof of concept on Hugging Face: chirper/rwkv7-rce-poc"
     },
     {
@@ -3093,7 +3093,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by codeconflict7. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are security research. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: codeconflict7/pyannote-rce-poc"
     },
     {
@@ -3132,7 +3132,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Cyberhalifax. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Cyberhalifax/malicious-model-poc"
     },
     {
@@ -3171,7 +3171,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a unsafe deserialisation proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by cyberwawa. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes archive files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: cyberwawa/dl4j-deserialization-rce-poc"
     },
     {
@@ -3210,7 +3210,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by cyberwawa. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes archive files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: cyberwawa/mlflow-pickle-module-rce-poc"
     },
     {
@@ -3522,7 +3522,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by dushyant9911. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: dushyant9911/checkpoint-rce-poc"
     },
     {
@@ -3639,7 +3639,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by edferr. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: edferr/coreml-rce-poc"
     },
     {
@@ -3717,7 +3717,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by emreefedogan. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: emreefedogan/speechbrain-ckpt-rce-poc"
     },
     {
@@ -3834,7 +3834,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-circle-if-architectural-backdoor"
     },
     {
@@ -3912,7 +3912,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-datavec-tdigest-deser-rce"
     },
     {
@@ -3951,7 +3951,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-arbiter-resultref-deser-rce"
     },
     {
@@ -3990,7 +3990,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-j7filestatsstorage-sqlite-deser-rce"
     },
     {
@@ -4029,7 +4029,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-mapdbstatsstorage-deser-rce"
     },
     {
@@ -4068,7 +4068,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-modelserializer-getobjectfromfile-rce"
     },
     {
@@ -4107,7 +4107,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a unsafe deserialisation proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-dl4j-samediff-deserialize-rce"
     },
     {
@@ -4263,7 +4263,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are gguf, security poc, backdoor, llama.cpp, supply chain. Its file list includes GGUF files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-gguf-architectural-backdoor"
     },
     {
@@ -4302,7 +4302,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-jax-serialize-executable-rce"
     },
     {
@@ -4341,7 +4341,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce"
     },
     {
@@ -4380,7 +4380,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are keras, proof of concept, security research, model backdoor, architectural backdoor. Its file list includes Keras or HDF5 files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-keras-architectural-backdoor"
     },
     {
@@ -4458,7 +4458,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, bug bounty, mlflow. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-flavor-loader-rce"
     },
     {
@@ -4497,7 +4497,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
     },
     {
@@ -4536,7 +4536,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce"
     },
     {
@@ -4575,7 +4575,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-transformers-trust-remote-code-rce"
     },
     {
@@ -4614,7 +4614,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-xgboost-model_class-rce"
     },
     {
@@ -4731,7 +4731,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-numpy-bigheader-rce"
     },
     {
@@ -4770,7 +4770,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are onnx, security, proof of concept, architectural backdoor. Its file list includes ONNX files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-onnx-if-architectural-backdoor"
     },
     {
@@ -4926,7 +4926,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-rce-mlflow-pytorch-pickle-module-import"
     },
     {
@@ -4965,7 +4965,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are safetensors, security poc, backdoor, supply chain, model integrity. Its file list includes safetensors files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-safetensors-weightspace-backdoor"
     },
     {
@@ -5004,7 +5004,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are tf keras, security, proof of concept, tensorflow, savedmodel, architectural backdoor. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-tf-savedmodel-cond-backdoor"
     },
     {
@@ -5121,7 +5121,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-torch-package-extern-unpickle-rce"
     },
     {
@@ -5160,7 +5160,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-torch-package-rce"
     },
     {
@@ -5199,7 +5199,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, proof of concept, torchscript, pytorch, architectural backdoor. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-torchscript-behavioral-if-backdoor"
     },
     {
@@ -5238,7 +5238,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security research, proof of concept, model backdoor, openvino. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/openvino-ir-if-op-architectural-backdoor-poc"
     },
     {
@@ -5316,7 +5316,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by EnigmaConsultant published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are tflite, security research, proof of concept, model backdoor. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: EnigmaConsultant/tflite-architectural-backdoor-poc"
     },
     {
@@ -5355,7 +5355,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Fabuilds. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are pytorch. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Fabuilds/transformers-rce-poc-528"
     },
     {
@@ -5394,7 +5394,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by faisalkhan. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: faisalkhan/keras_h5_malicious_model"
     },
     {
@@ -5433,7 +5433,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Faturochman13. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are security poc, huntr. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Faturochman13/huntr-mfv-lmeval-steered-torchload-rce-poc"
     },
     {
@@ -5472,7 +5472,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Faturochman13. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Faturochman13/huntr-mfv-mlx-vlm-chat-template-ssti-rce-poc"
     },
     {
@@ -5511,7 +5511,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Faturochman13. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are security poc, huntr, model file vulnerability. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Faturochman13/huntr-mfv-synalinks-program-load-rce-poc"
     },
     {
@@ -5550,7 +5550,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Faturochman13. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are security poc, huntr, mfv, txtai. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc"
     },
     {
@@ -5628,7 +5628,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by fkillrra. Its name describes code in a Keras layer that runs when the model is loaded. The published metadata does not clearly support the claim. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: fkillrra/tf-keras-lambda-rce"
     },
     {
@@ -5706,7 +5706,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by fsssserffss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: fsssserffss/joblib-rce-poc"
     },
     {
@@ -5745,7 +5745,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are pytorch, qwen3, gflb pickle rce 91a2. Its file list includes pickle or PyTorch files. The hub has disabled the repository. The README could not be read through the API, so this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: gflb-hf-rce01-858c/gflb-exo-pickle-rce-91a2"
     },
     {
@@ -5940,7 +5940,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by herdiyanitdev. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: herdiyanitdev/joblib-legacy-rce-poc"
     },
     {
@@ -6018,7 +6018,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hoanghai2110. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files and archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/dl4j-rce-poc"
     },
     {
@@ -6096,7 +6096,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hoanghai2110. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/joblib-rce-poc"
     },
     {
@@ -6291,7 +6291,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hoanghai2110. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-rce-poc"
     },
     {
@@ -6486,7 +6486,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hoanghai2110. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hoanghai2110/mlflow-transformers-rce-poc"
     },
     {
@@ -6720,7 +6720,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by HoHk09. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: HoHk09/joblib-rce-poc"
     },
     {
@@ -6759,7 +6759,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by HoHk09. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: HoHk09/joblib-silent-rce-poc"
     },
     {
@@ -6798,7 +6798,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hooya0011. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hooya0011/gluonts-serde-locate-rce-poc-huntr"
     },
     {
@@ -6837,7 +6837,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hooya0011. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hooya0011/hickle-hdf5-pickle-rce-poc-huntr"
     },
     {
@@ -6876,7 +6876,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hooya0011. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes msgpack files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hooya0011/msgpack-numpy-rce-poc-huntr"
     },
     {
@@ -6915,7 +6915,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hooya0011. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hooya0011/pytables-hdf5-pickle-rce-poc-huntr"
     },
     {
@@ -6954,7 +6954,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hooya0011. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hooya0011/skmultilearn-pickle-rce-poc-huntr"
     },
     {
@@ -6993,7 +6993,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by hooya0011. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: hooya0011/torch-package-rce-poc-huntr"
     },
     {
@@ -7071,7 +7071,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by j0hndo published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, dl4j, deeplearning4j, jackson, cwe 502, rce, model file. Its file list includes archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: j0hndo/dl4j-config-jackson-polymorphic-rce-poc"
     },
     {
@@ -7110,7 +7110,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by j0hndo published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, dl4j, deeplearning4j, cwe 470, unsafe reflection, rce, model file. Its file list includes pickle or PyTorch files and shell scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
     },
     {
@@ -7149,7 +7149,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by j0hndo published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, mleap, tensorflow, cwe 94, cwe 502, rce, model file. Its file list includes archive files and shell scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: j0hndo/mleap-tensorflow-graphdef-rce-poc"
     },
     {
@@ -7227,7 +7227,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "The repository could not be read when the source was checked on 2026-12-26 (HTTP 401), so this summary keeps only what the record already says. Its name describes a route to running code when a model is loaded through a serialised object. The claim is not verified, and the source is marked as gone.",
       "title": "Research proof of concept on Hugging Face: jdhart81/nemo-adapter-rce-poc"
     },
     {
@@ -7266,7 +7266,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/joblib-rce-poc"
     },
     {
@@ -7305,7 +7305,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes code in a Keras layer that runs when the model is loaded. The published metadata does not clearly support the claim. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/keras-hdf5-lambda-marshal-rce"
     },
     {
@@ -7344,7 +7344,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a Keras Lambda layer proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes code in a Keras layer that runs when the model is loaded. The published metadata does not clearly support the claim. Its published tags are keras. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/keras-native-lambda-marshal-rce"
     },
     {
@@ -7422,7 +7422,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: joblib-poc/pytorch-archive-mar-pickle-rce"
     },
     {
@@ -7656,7 +7656,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Kanisia. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Kanisia/mlflow-pytorch-pickle-module-import-rce"
     },
     {
@@ -7695,7 +7695,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Kanisia. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Kanisia/pytorch-package-load-pickle-rce"
     },
     {
@@ -7851,7 +7851,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by laserbear. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: laserbear/joblib_rce_poc"
     },
     {
@@ -7929,7 +7929,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by manganekoliu. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: manganekoliu/keras-h5-rce-poc"
     },
     {
@@ -7968,7 +7968,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by martilaio published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, poc, tensorflow.js, tensorflowjs converter, rce, cwe 502, keras lambda. Its file list includes Keras or HDF5 files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: martilaio/tfjs-converter-lambda-rce-poc"
     },
     {
@@ -8007,7 +8007,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by MediumIQ. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are onnx. Its file list includes ONNX files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: MediumIQ/onnx-dual-data-backdoor-poc"
     },
     {
@@ -8163,7 +8163,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by missamehdi. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: missamehdi/model-pickle-rce-ace"
     },
     {
@@ -8202,7 +8202,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by mohammedix88. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: mohammedix88/litgpt-chat-template-rce-poc"
     },
     {
@@ -8358,7 +8358,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by MomoFan. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: MomoFan/pytorch-pt2-rce-poc"
     },
     {
@@ -8397,7 +8397,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Moriz82 published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are keras, security research, proof of concept, huntr, model file vulnerability. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Moriz82/rwkv-keras-rce-poc"
     },
     {
@@ -8436,7 +8436,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by mrw0r57. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/deeppavlov-config-classname-rce-poc"
     },
     {
@@ -8475,7 +8475,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by mrw0r57. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/executorch-etrecord-rce-poc"
     },
     {
@@ -8514,7 +8514,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by mrw0r57 published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are safetensors, bert, security, proof of concept, vulnerability research, model file format, huntr, custom code. Its file list includes safetensors files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/gliner-forced-trust-remote-code-rce-poc"
     },
     {
@@ -8553,7 +8553,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by mrw0r57. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/jax-serialize-rce-poc"
     },
     {
@@ -8592,7 +8592,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by mrw0r57. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/nnunet-plans-config-rce-poc"
     },
     {
@@ -8631,7 +8631,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by mrw0r57. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are security research. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: mrw0r57/torch-export-load-rce-poc"
     },
     {
@@ -8982,7 +8982,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Ngaturjiwo11. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Ngaturjiwo11/Poc-mlflow-pickle-rce"
     },
     {
@@ -9060,7 +9060,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by noob6t5. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are keras. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: noob6t5/keras-backdoor-pOC"
     },
     {
@@ -9099,7 +9099,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ParallaxFx343. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ParallaxFx343/nltk-transitionparser-rce-poc"
     },
     {
@@ -9138,7 +9138,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by penguinmiaou. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: penguinmiaou/tensorizer-object-dtype-rce-poc"
     },
     {
@@ -9177,7 +9177,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/dl4j-h5-backdoor-poc"
     },
     {
@@ -9216,7 +9216,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/dl4j-h5-backdoor-runtime-poc"
     },
     {
@@ -9255,7 +9255,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/dl4j-h5-modelguesser-backdoor-poc"
     },
     {
@@ -9294,7 +9294,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/flax-msgpack-backdoor-poc-20260729"
     },
     {
@@ -9333,7 +9333,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/jax-export-backdoor-poc"
     },
     {
@@ -9372,7 +9372,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/jax-export-backdoor-trigger-poc"
     },
     {
@@ -9411,7 +9411,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are pytorch, security, pickle, deserialization, scanner bypass. Its file list includes pickle or PyTorch files and archive files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/pytorch-load-state-dict-rce-poc"
     },
     {
@@ -9450,7 +9450,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by phonglanvq. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: phonglanvq/surrealml-backdoor-clipping-poc"
     },
     {
@@ -9489,7 +9489,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by plagyl. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are gguf, conversational. Its file list includes GGUF files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: plagyl/tiny-llama-gguf-chat-template-backdoor-poc"
     },
     {
@@ -9645,7 +9645,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by py4y6. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are tensorrt, security research. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: py4y6/tensorrt-engine-rce-poc"
     },
     {
@@ -9723,7 +9723,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Rammadaeus. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Rammadaeus/audiocraft-pickle-rce-poc"
     },
     {
@@ -9762,7 +9762,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Rammadaeus. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Rammadaeus/sam2-hydra-rce-poc"
     },
     {
@@ -9801,7 +9801,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Rammadaeus. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Rammadaeus/speechbrain-hyperpyyaml-rce-poc"
     },
     {
@@ -9840,7 +9840,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by regaan. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are safetensors. Its file list includes safetensors files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: regaan/malicious_model"
     },
     {
@@ -10230,7 +10230,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by romandaripper. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: romandaripper/synalinks-json-deser-rce-mfv-poc"
     },
     {
@@ -10815,7 +10815,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc-torchserve-inference-pickle-rce"
     },
     {
@@ -10854,7 +10854,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc-wandb-savedmodel-cloudpickle-rce"
     },
     {
@@ -10893,7 +10893,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc-xgboost-spark-cloudpickle-rce"
     },
     {
@@ -10971,7 +10971,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/bentoml-poc-01-pytorch-rce"
     },
     {
@@ -11010,7 +11010,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/bentoml-poc-02-cloudpickle-rce"
     },
     {
@@ -11049,7 +11049,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/fastai-poc-rce-torch-load"
     },
     {
@@ -11088,7 +11088,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are pytorch. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/fastchat-poc-rce-torch-load"
     },
     {
@@ -11127,7 +11127,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/gensim-poc-rce-unpickle"
     },
     {
@@ -11166,7 +11166,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/invokeai-poc-rce-lora"
     },
     {
@@ -11205,7 +11205,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/joblib-poc-01-rce-load"
     },
     {
@@ -11244,7 +11244,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/joblib-poc-02-rce-sklearn-model"
     },
     {
@@ -11283,7 +11283,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/joblib-poc-03-rce-compressed"
     },
     {
@@ -11322,7 +11322,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/keras-tuner-poc-rce-sklearn"
     },
     {
@@ -11361,7 +11361,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/llava-poc-rce-torch-load"
     },
     {
@@ -11400,7 +11400,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-autolog"
     },
     {
@@ -11439,7 +11439,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-pmdarima"
     },
     {
@@ -11478,7 +11478,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-pyfunc"
     },
     {
@@ -11517,7 +11517,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-sklearn"
     },
     {
@@ -11556,7 +11556,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-tensorflow"
     },
     {
@@ -11595,7 +11595,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/numba-poc-rce-jit-cache"
     },
     {
@@ -11634,7 +11634,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/pytensor-poc-rce-compilecache"
     },
     {
@@ -11673,7 +11673,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/pytorch-poc-rce-hub-load"
     },
     {
@@ -11712,7 +11712,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/sdwebui-poc-rce-deepbooru"
     },
     {
@@ -11751,7 +11751,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/spark-poc-rce-dl-util"
     },
     {
@@ -11790,7 +11790,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/spark-poc-rce-ml-connect"
     },
     {
@@ -11829,7 +11829,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ryanwms24. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ryanwms24/torchserve-poc-rce-densenet"
     },
     {
@@ -11907,7 +11907,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Keras or HDF5 files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: s05161497-SUDO/keras-h5-rce-poc"
     },
     {
@@ -11946,7 +11946,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are pytorch. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: s05161497-SUDO/neuralguard-research-rce-poc"
     },
     {
@@ -12063,7 +12063,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by sabanggang13. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are keras. Its file list includes Keras or HDF5 files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: sabanggang13/mlflow-keras-rce-poc"
     },
     {
@@ -12297,7 +12297,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by scruge. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are security poc, huntr. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: scruge/accelerate-load-state-rce-poc"
     },
     {
@@ -12336,7 +12336,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/armnn-flatbuffers-triggered-inference-backdoor-poc"
     },
     {
@@ -12375,7 +12375,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/avro-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -12414,7 +12414,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/caffe-caffemodel-triggered-inference-backdoor-poc"
     },
     {
@@ -12453,7 +12453,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are huntr, model file vulnerability, circle, proof of concept. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/circle-flatbuffer-triggered-inference-backdoor-poc"
     },
     {
@@ -12492,7 +12492,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are coreml. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/coreml-neuralnetwork-triggered-inference-backdoor-poc"
     },
     {
@@ -12531,7 +12531,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/csv-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -12570,7 +12570,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/darknet-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -12609,7 +12609,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/dl4j-modelserializer-triggered-inference-backdoor-poc"
     },
     {
@@ -12648,7 +12648,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are executorch, huntr, model file vulnerability, proof of concept. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/executorch-pte-triggered-inference-backdoor-poc"
     },
     {
@@ -12687,7 +12687,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes msgpack files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/flax-msgpack-triggered-inference-backdoor-poc"
     },
     {
@@ -12726,7 +12726,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are gguf. Its file list includes GGUF files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/gguf-triggered-inference-backdoor-poc"
     },
     {
@@ -12765,7 +12765,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/jax-orbax-triggered-inference-backdoor-poc"
     },
     {
@@ -12804,7 +12804,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files and archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/joblib-compressed-pickle-rce-modelscan-bypass-poc"
     },
     {
@@ -12843,7 +12843,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/json-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -12882,7 +12882,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are keras. Its file list includes Keras or HDF5 files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/keras-native-triggered-output-backdoor-poc"
     },
     {
@@ -12921,7 +12921,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes msgpack files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/messagepack-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -12960,7 +12960,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are huntr, model file vulnerability, mleap, proof of concept. Its file list includes archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/mleap-bundle-triggered-inference-backdoor-poc"
     },
     {
@@ -12999,7 +12999,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/mlflow-sklearn-triggered-inference-backdoor-poc"
     },
     {
@@ -13038,7 +13038,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/netcdf-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13077,7 +13077,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
     },
     {
@@ -13116,7 +13116,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/npz-extensionless-member-pickle-rce-modelscan-bypass-poc"
     },
     {
@@ -13194,7 +13194,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/openvino-ir-triggered-inference-backdoor-poc"
     },
     {
@@ -13233,7 +13233,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/orc-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13272,7 +13272,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/parquet-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13311,7 +13311,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pickle-extension-mismatch-rce-modelscan-bypass-poc"
     },
     {
@@ -13350,7 +13350,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pmml-tree-triggered-inference-backdoor-poc"
     },
     {
@@ -13389,7 +13389,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/protobuf-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13428,7 +13428,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-archive-zip-triggered-inference-backdoor-poc"
     },
     {
@@ -13467,7 +13467,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-legacy-tar-modelscan-rce-bypass-poc"
     },
     {
@@ -13506,7 +13506,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-mobile-triggered-inference-backdoor-poc"
     },
     {
@@ -13545,7 +13545,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-package-pickle-resource-rce-modelscan-bypass-poc"
     },
     {
@@ -13584,7 +13584,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/pytorch-v1-3-legacy-state-dict-triggered-inference-backdoor-poc"
     },
     {
@@ -13623,7 +13623,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are onnx, surrealml, model file vulnerability, huntr poc. Its file list includes ONNX files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/surrealml-triggered-output-backdoor-poc"
     },
     {
@@ -13662,7 +13662,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tensorflow-checkpoint-triggered-inference-backdoor-poc"
     },
     {
@@ -13701,7 +13701,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are tf keras. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tensorflow-savedmodel-triggered-output-backdoor-poc"
     },
     {
@@ -13740,7 +13740,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tensorflowjs-triggered-inference-backdoor-poc"
     },
     {
@@ -13779,7 +13779,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are tensorrt, huntr, model file vulnerability, proof of concept. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tensorrt-engine-triggered-inference-backdoor-poc"
     },
     {
@@ -13818,7 +13818,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are tflite. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tflite-triggered-inference-backdoor-poc"
     },
     {
@@ -13857,7 +13857,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/tfrecords-serialized-weights-triggered-inference-backdoor-poc"
     },
     {
@@ -13896,7 +13896,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/torch-export-triggered-inference-backdoor-poc"
     },
     {
@@ -13935,7 +13935,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/torchscript-triggered-inference-backdoor-poc"
     },
     {
@@ -13974,7 +13974,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ScrynStore. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes archive files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ScrynStore/zip-prefixed-sfx-archive-modelscan-rce-bypass-poc"
     },
     {
@@ -14325,7 +14325,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: security-finder/joblib-rce-poc"
     },
     {
@@ -15573,7 +15573,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by shinobu1236. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: shinobu1236/st-modules-rce-poc"
     },
     {
@@ -15690,7 +15690,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by SiggytheShark. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, adversarial, pickle, model scanner bypass, red team. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: SiggytheShark/pickle-bypass-atexit-deferred-rce"
     },
     {
@@ -15729,7 +15729,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by SiggytheShark. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, adversarial, pickle, model scanner bypass, red team, cloudpickle, rce. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: SiggytheShark/pickle-bypass-cloudpickle-lambda-rce"
     },
     {
@@ -15768,7 +15768,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by SiggytheShark. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security, adversarial, pickle, model scanner bypass, red team. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: SiggytheShark/pickle-bypass-mailcap-indirect-rce"
     },
     {
@@ -16782,7 +16782,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a backdoor proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Souta40524052. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Souta40524052/safetensors-backdoor-poc"
     },
     {
@@ -16860,7 +16860,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by sr64. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: sr64/gluonts-serde-rce-poc"
     },
     {
@@ -16938,7 +16938,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by stvident. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: stvident/tensorrt-engine-pickle-rce-poc"
     },
     {
@@ -16977,7 +16977,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by syawashere. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: syawashere/joblib-rce-poc"
     },
     {
@@ -17523,7 +17523,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Trtnx. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Trtnx/dbgpt-flow-import-rce-poc"
     },
     {
@@ -17562,7 +17562,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Trtnx. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Trtnx/dbgpt-plugin-upload-rce-poc"
     },
     {
@@ -17679,7 +17679,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by tubadeligoz. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: tubadeligoz/langflow-rce-path-traversal-poc"
     },
     {
@@ -17874,7 +17874,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by ultrafyre. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: ultrafyre/pt2-torchexport-rce-poc"
     },
     {
@@ -18108,7 +18108,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/autoprognosis-cloudpickle-rce-poc"
     },
     {
@@ -18147,7 +18147,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/cornac-pickle-rce-poc"
     },
     {
@@ -18186,7 +18186,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/d3rlpy-pickle-rce-poc"
     },
     {
@@ -18225,7 +18225,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/mljar-supervised-joblib-rce-poc"
     },
     {
@@ -18264,7 +18264,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/nemo-automodel-config-exec-rce-poc"
     },
     {
@@ -18303,7 +18303,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/neuralforecast-pickle-rce-poc"
     },
     {
@@ -18342,7 +18342,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are safetensors, deepseek v4. Its file list includes safetensors files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/omlx-modelfile-rce-poc"
     },
     {
@@ -18381,7 +18381,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/pytorch-tabular-joblib-rce-poc"
     },
     {
@@ -18420,7 +18420,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/sapientml-pickle-rce-poc"
     },
     {
@@ -18459,7 +18459,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by Vyachesss. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes pickle or PyTorch files. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: Vyachesss/torchmd-net-torchload-rce-poc"
     },
     {
@@ -18498,7 +18498,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by wanheiqiyihu published as a proof of concept. Its name describes a route to running code when a model is loaded through a serialised object. Its published tags are security research, proof of concept. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: wanheiqiyihu/mlflow-llamaindex-rce-poc"
     },
     {
@@ -18576,7 +18576,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by wirsbf. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are joblib. Its file list includes pickle or PyTorch files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: wirsbf/joblib-compat-rce-poc"
     },
     {
@@ -19200,7 +19200,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by wulonchia. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: wulonchia/pytorch-mar-rce-poc"
     },
     {
@@ -19239,7 +19239,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a remote code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by wulonchia. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its file list includes Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: wulonchia/pytorch-pt2-rce-poc"
     },
     {
@@ -20097,7 +20097,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a code execution proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by zetc0de. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: zetc0de/DL4J-malicious-model"
     },
     {
@@ -20136,7 +20136,7 @@
           "revision": ""
         }
       ],
-      "summary": "A Hugging Face model whose own name advertises a MLflow loader proof of concept; it runs code when the model is loaded. Confirm against its model card before relying on it.",
+      "summary": "A Hugging Face repository by zetc0de. Its name describes a route to running code when a model is loaded through a serialised object. The published metadata does not clearly support the claim. Its published tags are safetensors. Its file list includes safetensors files and Python scripts. The repository is gated, so its README and files could not be read, and this summary rests on the published metadata. The file review of 2026-12-26 did not cover this record.",
       "title": "Research proof of concept on Hugging Face: zetc0de/MLflow-malicious-model"
     },
     {
