@@ -4,13 +4,13 @@
     {
       "file": "csv/2024-W09.csv",
       "rows": 6,
-      "sha256": "59019f1d53b6c9ce5eeb66cc00da406c3c3c1f15f0f9132bbda2a39bbff53986",
+      "sha256": "5254292d6d0c41c09e41ec48e6ec80f9dca7ac76df38fe5fe69cf6d76dbe4a5e",
       "week": "2024-W09"
     },
     {
       "file": "csv/2025-W06.csv",
       "rows": 2,
-      "sha256": "ab4c9d3ea0a9a14366a7f3c1ac28b205750308024719ffecf608cb923a1376c1",
+      "sha256": "7a86c26cb77f094edbc343361458f1ebbacbeb5cd481eb68916eaacce6e46453",
       "week": "2025-W06"
     },
     {
@@ -28,7 +28,7 @@
     {
       "file": "csv/2026-W44.csv",
       "rows": 493,
-      "sha256": "69a9966b8940335f144379e9991be35249709d6403624b916d75b5c8fb0cd6bb",
+      "sha256": "892907e852bc8af5b3e6d2e1babace79079a0f6cc20a9a0cb0f02873380b7567",
       "week": "2026-W44"
     },
     {
@@ -40,7 +40,7 @@
     {
       "file": "csv/2026-W48.csv",
       "rows": 1,
-      "sha256": "eaced64f00d1eda4559ba6fd940a7f0b77af8b4ad75550e3b14d2aeb589db606",
+      "sha256": "1677d894e6133cd32aa3775b973c62919092c08daab07d4795bc2ad78fd895ec",
       "week": "2026-W48"
     },
     {
@@ -89,7 +89,7 @@
       },
       "file": "feed/2024-W09.jsonl",
       "rows": 6,
-      "sha256": "91a4bd457722f32faee2f2c1e995a04c32ac3b84901d5a4bd42f482a170ec8ed",
+      "sha256": "032397123e8637ddf93ab0bd551a4615fb446bded8e5ae5f0d1facd8ec4f30c1",
       "week": "2024-W09"
     },
     {
@@ -119,7 +119,7 @@
       },
       "file": "feed/2025-W06.jsonl",
       "rows": 2,
-      "sha256": "86c15de1c69bbb4eeb5d44861708f00d32cd6d1b92b6b7b221d6b5f558e6a127",
+      "sha256": "17708943461e754d530de83f5ae4ba25b8288c52069347825febbd938b4bdde5",
       "week": "2025-W06"
     },
     {
@@ -220,7 +220,7 @@
       },
       "file": "feed/2026-W44.jsonl",
       "rows": 493,
-      "sha256": "14def67678e7b39c0baee5d234f574ad55992fc3a04615bc27e6055b766e485e",
+      "sha256": "a983409a32e5d3eccfa733b2cf142bc89924e77a7133a919af0e357676266eca",
       "week": "2026-W44"
     },
     {
@@ -282,7 +282,7 @@
       },
       "file": "feed/2026-W48.jsonl",
       "rows": 1,
-      "sha256": "bdbdfc5589311d14e6173153d121fa27102ca21f4a2c8039847d3ff528a905d8",
+      "sha256": "cdb60a888c85e480e7db04999235c42c81135289a03a5d76ac603c37e24b6b30",
       "week": "2026-W48"
     },
     {
