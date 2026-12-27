@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150">
 <rect x="0" y="0" width="202" height="150" rx="16" fill="#F7F5FA"/>
-<text x="101" y="82" text-anchor="middle" fill="#5E2D91" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800">511</text>
+<text x="101" y="82" text-anchor="middle" fill="#5E2D91" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800">537</text>
 <text x="101" y="114" text-anchor="middle" fill="#1C1C1E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Records</text>
 <rect x="226" y="0" width="202" height="150" rx="16" fill="#F7F5FA"/>
-<text x="327" y="82" text-anchor="middle" fill="#5E2D91" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800">13</text>
+<text x="327" y="82" text-anchor="middle" fill="#5E2D91" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800">14</text>
 <text x="327" y="114" text-anchor="middle" fill="#1C1C1E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Categories</text>
 <rect x="452" y="0" width="202" height="150" rx="16" fill="#F7F5FA"/>
 <text x="553" y="82" text-anchor="middle" fill="#5E2D91" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800">504</text>
 <text x="553" y="114" text-anchor="middle" fill="#1C1C1E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Live threats</text>
 <rect x="678" y="0" width="202" height="150" rx="16" fill="#F7F5FA"/>
-<text x="779" y="82" text-anchor="middle" fill="#5E2D91" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800">1</text>
+<text x="779" y="82" text-anchor="middle" fill="#5E2D91" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800">26</text>
 <text x="779" y="114" text-anchor="middle" fill="#1C1C1E" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700">Added this week</text>
 </svg>
