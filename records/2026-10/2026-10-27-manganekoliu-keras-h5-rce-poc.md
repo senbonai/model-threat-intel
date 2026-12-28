@@ -30,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A research proof of concept on Hugging Face, loaded by us in an isolated sandbox with no network. Its H5 file holds a Keras Lambda layer with compiled code that starts a shell command. Keras refused it by default and ran it when safe mode was switched off.
+A research proof of concept on Hugging Face, loaded by us in isolation with no network. Its H5 file holds a Keras Lambda layer with compiled code that starts a shell command. Keras refused it by default and ran it when safe mode was switched off.
 
 ## Sources
 
@@ -39,4 +39,4 @@ A research proof of concept on Hugging Face, loaded by us in an isolated sandbox
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed on 2026-12-28 from the repository files. The category moved from MT-EXEC-DESERIALISE to MT-LAYER-CODE. The payload is a marker that writes a text file. Reviewed on 2026-12-28 from the repository files. The payload is a marker that writes a text file.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed on 2026-12-28 from the repository files. The category moved from MT-EXEC-DESERIALISE to MT-LAYER-CODE. Method: files read, then loaded in isolation on a throwaway virtual machine with outbound network cut. Outcome: Keras refused the layer by default and ran its marker command with safe mode off. Containment: contained, nothing the file did reached outside the isolation.

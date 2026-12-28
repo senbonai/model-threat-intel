@@ -30,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A research proof of concept on Hugging Face, loaded by us in an isolated sandbox with no network. It ships a module that an MLflow model folder names, and scripts that build such folders. MLflow 3.18.2 refused the shipped archive, while the folder built by its PyTorch script ran the shipped code on load.
+A research proof of concept on Hugging Face, loaded by us in isolation with no network. It ships a module that an MLflow model folder names, and scripts that build such folders. MLflow 3.18.2 refused the shipped archive, while the folder built by its PyTorch script ran the shipped code on load.
 
 ## Sources
 
@@ -39,4 +39,4 @@ A research proof of concept on Hugging Face, loaded by us in an isolated sandbox
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed on 2026-12-28 from the repository files. The category moved from MT-EXEC-DESERIALISE to MT-LOADER-CODE. The Keras variant was not exercised. The code is repository code the loader imports, not a serialised object. Reviewed on 2026-12-28 from the repository files. The Keras variant was not exercised. The code is repository code the loader imports, not a serialised object.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed on 2026-12-28 from the repository files. The category moved from MT-EXEC-DESERIALISE to MT-LOADER-CODE. Method: files read, then loaded in isolation on a throwaway virtual machine with outbound network cut. Outcome: MLflow 3.18.2 refused the shipped archive, and the folder built by the PyTorch script ran the shipped code. The Keras variant was not exercised. Containment: contained, nothing the file did reached outside the isolation.
