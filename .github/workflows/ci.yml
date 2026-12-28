@@ -81,5 +81,7 @@ jobs:
         run: tools/collect/keep-work_test.sh
       - name: State push self-test
         run: tools/closed-recheck/push-state_test.sh
+      - name: Private recheck self-test
+        run: tools/closed-recheck/run-private_test.sh
       - name: Scheduled workflow checks
         run: tools/collect/workflows_test.sh

@@ -116,11 +116,16 @@ and the workflow then fails loudly after the records from the other sources are 
 Some Hugging Face repositories cannot be tested while they stay closed: gated ones, disabled
 ones, and ones that refuse the request with 401. The sandbox audit lists them in its tickets.
 `mti recheck-closed` watches them on a schedule of their own, and a repository that opens is
-handed to a scan step. A daily job in `.github/workflows/closed-recheck.yml` runs it, opens one
-issue for each reopened repository, commits the state file and the opened list back to `dev`, and
-never runs a scan. A repository that already has its issue gets no second one. That job needs the
-`HF_TOKEN` secret. The systemd user units in `deploy/systemd/` are the earlier home of the same run; the
-repository does not install them.
+handed to a scan step. A daily job in `.github/workflows/closed-recheck.yml` runs it and never runs a
+scan. This repository is public, so the job names no repository anywhere: `tools/closed-recheck/run-private.sh`
+keeps the state encrypted in `state/closed.enc` with the `STATE_KEY` secret, sends the collector's output to
+a private file, and prints counts only. It opens no issues. A failed run keeps its log as the
+`encrypted-run-log` artifact. To read the state or a log:
+
+    STATE_KEY=... tools/closed-recheck/run-private.sh unseal state/closed.enc closed.json
+
+The job needs the `HF_TOKEN` and `STATE_KEY` secrets. The systemd user units in `deploy/systemd/` are the
+earlier home of the same run; the repository does not install them.
 If `dev` moves during the run, the job fetches it, rebases and tries the push again, three times at
 most. A state that still can't be pushed is kept in the `unpushed-closed-state` artifact.
 
