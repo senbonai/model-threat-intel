@@ -28,7 +28,7 @@
     {
       "file": "csv/2026-W44.csv",
       "rows": 493,
-      "sha256": "69a9966b8940335f144379e9991be35249709d6403624b916d75b5c8fb0cd6bb",
+      "sha256": "5a50923db8e9608dc76b19680fca31fef04dbdd3fd2b7a27eb1f57cb10208a39",
       "week": "2026-W44"
     },
     {
@@ -185,17 +185,17 @@
     {
       "counts": {
         "categories": {
-          "MT-ARCHIVE-TRAVERSAL": 1,
+          "MT-ARCHIVE-TRAVERSAL": 2,
           "MT-EVASION-MALFORMED": 8,
-          "MT-EXEC-DESERIALISE": 408,
-          "MT-GRAPH-BACKDOOR": 41,
-          "MT-LAYER-CODE": 14,
-          "MT-LOADER-CODE": 10,
+          "MT-EXEC-DESERIALISE": 381,
+          "MT-GRAPH-BACKDOOR": 40,
+          "MT-LAYER-CODE": 15,
+          "MT-LOADER-CODE": 11,
           "MT-RUNNER-EXEC": 5,
           "MT-SUSPICIOUS-STRINGS": 1,
           "MT-TEMPLATE-EXEC": 2,
           "MT-TEMPLATE-INJECT": 2,
-          "MT-WEIGHT-BACKDOOR": 1
+          "MT-WEIGHT-BACKDOOR": 27
         },
         "months": {
           "2026-10": {
@@ -220,7 +220,7 @@
       },
       "file": "feed/2026-W44.jsonl",
       "rows": 493,
-      "sha256": "14def67678e7b39c0baee5d234f574ad55992fc3a04615bc27e6055b766e485e",
+      "sha256": "38870fda04a6b15b5207e31abff59b899a6ae7c8c54bc1c4a25b2191f65d3983",
       "week": "2026-W44"
     },
     {

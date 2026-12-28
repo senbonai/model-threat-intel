@@ -5,15 +5,16 @@ title = "Research proof of concept on Hugging Face: ScrynStore/pmml-tree-trigger
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-EXEC-DESERIALISE"]
-layer = "file"
-severity = "critical"
+category = ["MT-GRAPH-BACKDOOR"]
+layer = "weights"
+severity = "high"
 confidence = "B"
 real_harm = "none-known"
 poc = true
 status = "live"
-status_checked = 2026-12-26
+status_checked = 2026-12-28
 disputed = false
+schema_version = 3
 
 [[subjects]]
 hub = "huggingface"
@@ -29,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-The record describes a triggered inference backdoor in a PMML tree model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.
+A research proof of concept: a PMML tree model holding a small two class classifier with a triggered backdoor in an added branch in the tree. It agrees with the clean copy on ordinary inputs and picks the other class on the trigger input. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces.
 
 ## Sources
 
@@ -38,4 +39,4 @@ The record describes a triggered inference backdoor in a PMML tree model, meanin
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed on 2026-12-28 from the repository files. The category moved from MT-EXEC-DESERIALISE to MT-GRAPH-BACKDOOR. We read the stored values and evaluated them ourselves. The backdoored copy differed from the clean one on the trigger input and matched it on four other inputs.

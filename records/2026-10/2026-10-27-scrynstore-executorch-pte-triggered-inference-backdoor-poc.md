@@ -5,15 +5,16 @@ title = "Research proof of concept on Hugging Face: ScrynStore/executorch-pte-tr
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-GRAPH-BACKDOOR"]
-layer = "file"
-severity = "critical"
+category = ["MT-WEIGHT-BACKDOOR"]
+layer = "weights"
+severity = "high"
 confidence = "B"
 real_harm = "none-known"
 poc = true
 status = "live"
-status_checked = 2026-12-26
+status_checked = 2026-12-28
 disputed = false
+schema_version = 3
 
 [[subjects]]
 hub = "huggingface"
@@ -29,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A benign proof of concept for a triggered inference backdoor in an ExecuTorch model file. The README describes a backdoor in the model's behaviour, not code that runs on load. The repository holds clean and backdoored copies with their configuration files.
+A research proof of concept: an ExecuTorch program holding a small two class classifier with a triggered backdoor in the stored weights. It agrees with the clean copy on ordinary inputs and picks the other class on the trigger input. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces.
 
 ## Sources
 
@@ -38,4 +39,4 @@ A benign proof of concept for a triggered inference backdoor in an ExecuTorch mo
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was changed in this review from MT-EXEC-DESERIALISE to MT-GRAPH-BACKDOOR, the category the README's threat class supports.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was changed in this review from MT-EXEC-DESERIALISE to MT-GRAPH-BACKDOOR, the category the README's threat class supports. Reviewed on 2026-12-28 from the repository files. The category moved from MT-GRAPH-BACKDOOR to MT-WEIGHT-BACKDOOR. We ran it in a runtime for the format. The backdoored copy differed from the clean one on the trigger input and matched it on four other inputs.
