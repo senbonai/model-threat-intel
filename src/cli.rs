@@ -1,7 +1,7 @@
 //! The `mti` command line. Its output is plain text, and every failure
 //! prints a reason and the path that caused it.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -15,7 +15,7 @@ use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 use crate::Problem;
 
-pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD] [--once FILE]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
 /// The options of a day's probe of the closed repositories.
 #[derive(Debug, PartialEq, Eq)]
@@ -24,6 +24,7 @@ struct ProbeArgs {
     opened: Option<PathBuf>,
     on_opened: Option<PathBuf>,
     today: Option<Date>,
+    once: Option<PathBuf>,
 }
 
 /// The options of the one-time seeding from the audit tickets.
@@ -189,6 +190,7 @@ fn parse_recheck_closed(args: &[String]) -> Result<Command, String> {
     let mut opened = None;
     let mut on_opened = None;
     let mut today = None;
+    let mut once = None;
     let mut tickets = None;
     let mut on = None;
     let mut index = 0;
@@ -201,6 +203,7 @@ fn parse_recheck_closed(args: &[String]) -> Result<Command, String> {
         match (seeding, flag) {
             (false, "--state") | (true, "--state") => state = Some(PathBuf::from(value()?)),
             (false, "--opened") => opened = Some(PathBuf::from(value()?)),
+            (false, "--once") => once = Some(PathBuf::from(value()?)),
             (false, "--on-opened") => on_opened = Some(PathBuf::from(value()?)),
             (false, "--today") => {
                 today = Some(Date::parse(value()?).map_err(|e| format!("--today: {e}"))?);
@@ -222,21 +225,75 @@ fn parse_recheck_closed(args: &[String]) -> Result<Command, String> {
         opened,
         on_opened,
         today,
+        once,
     }))
+}
+
+/// Reads the repositories named by `--once`, one per line. A blank line is
+/// skipped; any other line must be a repository id.
+fn read_once_list(path: &Path) -> Result<BTreeSet<String>, String> {
+    let text = fs::read_to_string(path)
+        .map_err(|e| format!("cannot read the --once list {}: {e}", path.display()))?;
+    let mut repos = BTreeSet::new();
+    for line in text.lines().map(str::trim).filter(|line| !line.is_empty()) {
+        if !closed_state::valid_repo(line) {
+            return Err(format!(
+                "{}: '{line}' is not a repository id",
+                path.display()
+            ));
+        }
+        repos.insert(line.to_string());
+    }
+    if repos.is_empty() {
+        return Err(format!("the --once list {} names no repository", path.display()));
+    }
+    Ok(repos)
+}
+
+/// The pause between requests for a one-off pass: one request every three seconds.
+const ONCE_PACING: recheck::Pacing = recheck::Pacing {
+    pause: std::time::Duration::from_secs(3),
+    retry_wait: std::time::Duration::from_secs(60),
+};
+
+/// The ticket closer's Access service token. Both halves must be set, so a run
+/// can never close tickets with half a credential, and never silently skips closing.
+fn closer_credentials(
+    client_id: Option<String>,
+    client_secret: Option<String>,
+) -> Result<Option<(String, String)>, String> {
+    match (client_id, client_secret) {
+        (Some(id), Some(secret)) if !id.trim().is_empty() && !secret.trim().is_empty() => {
+            Ok(Some((id, secret)))
+        }
+        _ => Err(
+            "CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET must both be set; the ticket closer needs them"
+                .to_string(),
+        ),
+    }
 }
 
 fn recheck_closed_command(args: &ProbeArgs, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
     let token = std::env::var("HF_TOKEN")
         .ok()
         .filter(|t| !t.trim().is_empty());
-    recheck_closed_with(&Http::new(), token.as_deref(), args, out, err)
+    let close = match closer_credentials(
+        std::env::var("CF_ACCESS_CLIENT_ID").ok(),
+        std::env::var("CF_ACCESS_CLIENT_SECRET").ok(),
+    ) {
+        Ok(close) => close,
+        Err(reason) => return say(err, &format!("error: {reason}"), 1),
+    };
+    let close_refs = close.as_ref().map(|(id, secret)| (id.as_str(), secret.as_str()));
+    recheck_closed_with(&Http::new(), token.as_deref(), close_refs, args, out, err)
 }
 
-/// `recheck-closed` with its fetcher and token given, so tests run it against
-/// recorded answers. The token is never printed.
+/// `recheck-closed` with its fetcher, token and ticket closer given, so tests
+/// run it against recorded answers. The token and the secret are never printed.
 fn recheck_closed_with(
     fetch: &dyn Fetch,
     token: Option<&str>,
+    close: Option<(&str, &str)>,
     args: &ProbeArgs,
     out: &mut dyn Write,
     err: &mut dyn Write,
@@ -257,13 +314,29 @@ fn recheck_closed_with(
         timeout: closed::HOOK_TIMEOUT,
     });
     let hook = program.as_ref().map(|hook| hook as &dyn closed::Hook);
+    let once = match args.once.as_deref().map(read_once_list).transpose() {
+        Ok(once) => once,
+        Err(reason) => return say(err, &format!("error: {reason}"), 1),
+    };
+    let pacing = if once.is_some() {
+        ONCE_PACING
+    } else {
+        recheck::Pacing::LIVE
+    };
+    let closer = close.map(|(client_id, client_secret)| closed::Closer {
+        url: closed::CLOSE_URL,
+        client_id,
+        client_secret,
+    });
     let options = closed::Options {
         state: &args.state,
         opened: args.opened.as_deref(),
         today,
         token,
+        once: once.as_ref(),
+        closer,
     };
-    match closed::run(fetch, &options, recheck::Pacing::LIVE, hook) {
+    match closed::run(fetch, &options, pacing, hook) {
         Ok(report) => say(out, &report.text, report.code),
         Err(reason) => say(err, &format!("error: {reason}"), 1),
     }
@@ -896,12 +969,52 @@ mod tests {
         dir
     }
 
+    #[test]
+    fn the_ticket_closer_needs_both_halves_of_its_service_token() {
+        assert_eq!(
+            closer_credentials(Some("id".into()), Some("secret".into())).unwrap(),
+            Some(("id".to_string(), "secret".to_string()))
+        );
+        assert!(closer_credentials(None, Some("secret".into()))
+            .unwrap_err()
+            .contains("must both be set"));
+        assert!(closer_credentials(Some("id".into()), None)
+            .unwrap_err()
+            .contains("must both be set"));
+        assert!(closer_credentials(Some("  ".into()), Some("secret".into())).is_err());
+        assert!(closer_credentials(Some("id".into()), Some(String::new())).is_err());
+    }
+
+    #[test]
+    fn the_once_list_names_repositories_one_per_line() {
+        let dir = closed_fixture("once-list");
+        let good = dir.join("good.txt");
+        fs::write(&good, "acme/one\n\n acme/two \n").unwrap();
+        let repos: Vec<String> = read_once_list(&good).unwrap().into_iter().collect();
+        assert_eq!(repos, vec!["acme/one".to_string(), "acme/two".to_string()]);
+        let bad = dir.join("bad.txt");
+        fs::write(&bad, "not a repo\n").unwrap();
+        assert!(read_once_list(&bad)
+            .unwrap_err()
+            .contains("is not a repository id"));
+        let empty = dir.join("empty.txt");
+        fs::write(&empty, "\n").unwrap();
+        assert!(read_once_list(&empty)
+            .unwrap_err()
+            .contains("names no repository"));
+        assert!(read_once_list(&dir.join("missing.txt"))
+            .unwrap_err()
+            .contains("cannot read the --once list"));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
     fn probe_args(state: &Path, opened: Option<&Path>, on_opened: Option<&Path>) -> ProbeArgs {
         ProbeArgs {
             state: state.to_path_buf(),
             opened: opened.map(Path::to_path_buf),
             on_opened: on_opened.map(Path::to_path_buf),
             today: Some(Date::parse("2027-01-01").unwrap()),
+            once: None,
         }
     }
 
@@ -923,7 +1036,18 @@ mod tests {
                 state: "s.json".into(),
                 opened: None,
                 on_opened: None,
-                today: None
+                today: None,
+                once: None
+            })
+        );
+        assert_eq!(
+            parse(&argv(&["recheck-closed", "--state", "s", "--once", "list.txt"])).unwrap(),
+            Command::RecheckClosed(ProbeArgs {
+                state: "s".into(),
+                opened: None,
+                on_opened: None,
+                today: None,
+                once: Some("list.txt".into())
             })
         );
         assert_eq!(
@@ -943,7 +1067,8 @@ mod tests {
                 state: "s".into(),
                 opened: Some("o".into()),
                 on_opened: Some("hook".into()),
-                today: Some(Date::parse("2027-01-01").unwrap())
+                today: Some(Date::parse("2027-01-01").unwrap()),
+                once: None
             })
         );
         assert_eq!(
@@ -1078,7 +1203,7 @@ mod tests {
         let mut out = Vec::new();
         let mut err = Vec::new();
         assert_eq!(
-            recheck_closed_with(&Canned::new(vec![]), None, &args, &mut out, &mut err),
+            recheck_closed_with(&Canned::new(vec![]), None, None, &args, &mut out, &mut err),
             1
         );
         let reason = String::from_utf8(err).unwrap();
@@ -1094,11 +1219,12 @@ mod tests {
             opened: None,
             on_opened: None,
             today: None,
+            once: None,
         };
         let mut out = Vec::new();
         let mut err = Vec::new();
         let code =
-            recheck_closed_with(&Canned::new(vec![]), Some("tok"), &args, &mut out, &mut err);
+            recheck_closed_with(&Canned::new(vec![]), Some("tok"), None, &args, &mut out, &mut err);
         assert_eq!(code, 1);
         let reason = String::from_utf8(err).unwrap();
         assert!(reason.contains("cannot read the state file"), "{reason}");
@@ -1122,6 +1248,7 @@ mod tests {
         let code = recheck_closed_with(
             &fetch,
             Some("secret-token-value"),
+            None,
             &args,
             &mut out,
             &mut err,
@@ -1165,7 +1292,7 @@ mod tests {
         let args = probe_args(&state, Some(&opened), Some(&hook));
         let mut out = Vec::new();
         let mut err = Vec::new();
-        let code = recheck_closed_with(&fetch, Some("tok"), &args, &mut out, &mut err);
+        let code = recheck_closed_with(&fetch, Some("tok"), None, &args, &mut out, &mut err);
         let text = String::from_utf8(out).unwrap();
         assert_eq!(code, 0, "{}", String::from_utf8_lossy(&err));
         assert!(
