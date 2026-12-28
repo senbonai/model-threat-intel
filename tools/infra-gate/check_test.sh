@@ -45,6 +45,15 @@ printf 'GitHub <%s@%s>\n' someone github.com > web-other-user.txt
 printf 'GitHub <%s@%s> and more\n' noreply github.com > web-extra.txt
 "$GATE" --message web-extra.txt >/dev/null 2>&1; expect "web-flow identity with extra text is refused" 1 $?
 
+# The automation identity for public workflows is exempt as that one address only. Other addresses on
+# the same domain, and other domains, are still refused.
+printf 'as %s@%s\n' intel-bot senbon.dev > bot-ok.txt
+"$GATE" --message bot-ok.txt >/dev/null 2>&1; expect "automation identity is allowed" 0 $?
+printf 'as %s@%s\n' someone senbon.dev > bot-other-user.txt
+"$GATE" --message bot-other-user.txt >/dev/null 2>&1; expect "other address on the automation domain is refused" 1 $?
+printf 'as %s@%s\n' someone gmail.com > bot-gmail.txt
+"$GATE" --message bot-gmail.txt >/dev/null 2>&1; expect "gmail address is refused" 1 $?
+
 # An allow entry clears each match, not the line. A numbered noreply address passes alone, but a
 # personal address beside it on the same line is refused. The same holds for loopback addresses.
 printf 'mail 12345+a@%s here\n' users.noreply.github.com > noreply-only.txt
