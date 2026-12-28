@@ -453,8 +453,7 @@ fn checked_at_ms() -> Result<u64, String> {
     let since = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_err(|_| "the clock is before 1970, so the check time cannot be sent".to_string())?;
-    u64::try_from(since.as_millis())
-        .map_err(|_| "the check time is too large to send".to_string())
+    u64::try_from(since.as_millis()).map_err(|_| "the check time is too large to send".to_string())
 }
 
 /// Probes the repositories due on or before the run day, updates their
@@ -482,8 +481,7 @@ pub fn run(
                 .entries()
                 .into_iter()
                 .filter(|e| {
-                    repos.contains(&e.repo)
-                        && (e.status.is_scheduled() || e.status == Status::Open)
+                    repos.contains(&e.repo) && (e.status.is_scheduled() || e.status == Status::Open)
                 })
                 .collect(),
             false,
@@ -506,7 +504,10 @@ pub fn run(
                 counts.skipped += 1;
                 entry.status = Status::Skipped;
                 entry.next_due = None;
-                lines.push(format!("{}: unsafe metadata file name, skipped", entry.repo));
+                lines.push(format!(
+                    "{}: unsafe metadata file name, skipped",
+                    entry.repo
+                ));
             }
             Verdict::StillClosed(reason) => {
                 counts.still_closed += 1;
@@ -604,7 +605,10 @@ pub fn run(
         format!("waiting for a scan: {pending}"),
     ];
     if counts.skipped > 0 {
-        text.push(format!("skipped for an unsafe file name: {}", counts.skipped));
+        text.push(format!(
+            "skipped for an unsafe file name: {}",
+            counts.skipped
+        ));
     }
     if let Some(path) = options.opened {
         text.push(format!(
@@ -733,10 +737,7 @@ mod tests {
     /// A 404, a rate limit or a server error is given by the metadata alone.
     fn routes(repo: &str, status: u16) -> Vec<(String, u16, &'static str)> {
         if status == 404 {
-            return vec![
-                (api_url(repo), 404, ""),
-                (dataset_api_url(repo), 404, ""),
-            ];
+            return vec![(api_url(repo), 404, ""), (dataset_api_url(repo), 404, "")];
         }
         if status == 429 || (500..600).contains(&status) {
             return vec![(api_url(repo), status, "")];
@@ -905,7 +906,11 @@ mod tests {
             Verdict::Unknown(r) if r.contains("without a name")
         ));
         assert!(matches!(
-            probe_with(vec![(api_url("acme/model"), 200, r#"{"siblings":[{"rfilename":"../x"}]}"#)]),
+            probe_with(vec![(
+                api_url("acme/model"),
+                200,
+                r#"{"siblings":[{"rfilename":"../x"}]}"#
+            )]),
             Verdict::Skipped
         ));
     }
@@ -930,9 +935,16 @@ mod tests {
             Verdict::StillClosed(REASON_GATED.to_string())
         );
         let requests = fetch.requests.borrow();
-        assert_eq!(requests.len(), 3, "model metadata, dataset metadata, then the dataset file");
+        assert_eq!(
+            requests.len(),
+            3,
+            "model metadata, dataset metadata, then the dataset file"
+        );
         assert_eq!(requests[1].0, dataset_api_url("acme/model"));
-        assert_eq!(requests[2].0, dataset_resolve_url("acme/model", "config.json"));
+        assert_eq!(
+            requests[2].0,
+            dataset_resolve_url("acme/model", "config.json")
+        );
     }
 
     #[test]
@@ -987,7 +999,9 @@ mod tests {
         let hook = accepting("acme/model");
         let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
         assert_eq!(report.code, 0, "{}", report.text);
-        assert!(report.text.contains("closed the access ticket for acme/model (HTTP 200)"));
+        assert!(report
+            .text
+            .contains("closed the access ticket for acme/model (HTTP 200)"));
         let requests = fetch.requests.borrow();
         assert_eq!(
             requests.len(),
@@ -996,7 +1010,9 @@ mod tests {
         );
         assert_eq!(requests[4].0, CLOSE_URL);
         assert!(requests[4].1.contains(&"CF-Access-Client-Id".to_string()));
-        assert!(requests[4].1.contains(&"CF-Access-Client-Secret".to_string()));
+        assert!(requests[4]
+            .1
+            .contains(&"CF-Access-Client-Secret".to_string()));
         let after = closed_state::load(&path).unwrap();
         assert_eq!(after.entries[0].status, Status::Scanned);
         let _ = fs::remove_dir_all(&dir);
@@ -1041,7 +1057,9 @@ mod tests {
         let hook = accepting("acme/model");
         let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
         assert_eq!(report.code, 1);
-        assert!(report.text.contains("the ticket close for acme/model failed"));
+        assert!(report
+            .text
+            .contains("the ticket close for acme/model failed"));
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -1087,12 +1105,23 @@ mod tests {
         };
         run(&fetch, &options, Pacing::NONE, None).unwrap();
         let after = closed_state::load(&path).unwrap();
-        let named = after.entries.iter().find(|e| e.repo == "acme/named").unwrap();
+        let named = after
+            .entries
+            .iter()
+            .find(|e| e.repo == "acme/named")
+            .unwrap();
         assert_eq!(named.status, Status::StillClosed);
-        assert_eq!(named.checks_done, 0, "a one-off pass is not a scheduled check");
+        assert_eq!(
+            named.checks_done, 0,
+            "a one-off pass is not a scheduled check"
+        );
         assert_eq!(named.next_due, Some(day("2027-01-01")));
         assert_eq!(named.last_checked, Some(day("2026-12-28")));
-        let other = after.entries.iter().find(|e| e.repo == "acme/other").unwrap();
+        let other = after
+            .entries
+            .iter()
+            .find(|e| e.repo == "acme/other")
+            .unwrap();
         assert_eq!(other.status, Status::NotChecked);
         assert_eq!(other.last_checked, None);
         assert_eq!(fetch.requests.borrow().len(), 2);
@@ -1101,8 +1130,8 @@ mod tests {
 
     #[test]
     fn the_close_body_carries_the_repository_the_status_and_the_check_time() {
-        let body: Value = serde_json::from_str(&close_body("acme/model", 206, 1_790_000_000_000))
-            .unwrap();
+        let body: Value =
+            serde_json::from_str(&close_body("acme/model", 206, 1_790_000_000_000)).unwrap();
         assert_eq!(body["repo"], "acme/model");
         assert_eq!(body["http_status"], 206);
         assert_eq!(body["checked_at"], 1_790_000_000_000u64);
@@ -1129,7 +1158,9 @@ mod tests {
         let hook = accepting("acme/open");
         let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
         assert_eq!(report.code, 0, "{}", report.text);
-        assert!(report.text.contains("closed the access ticket for acme/open (HTTP 200)"));
+        assert!(report
+            .text
+            .contains("closed the access ticket for acme/open (HTTP 200)"));
         assert_eq!(fetch.requests.borrow().len(), 5);
         let _ = fs::remove_dir_all(&dir);
     }
@@ -1155,7 +1186,11 @@ mod tests {
         let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
         assert_eq!(report.code, 1);
         assert!(report.text.contains("the scan failed for acme/model"));
-        assert_eq!(fetch.requests.borrow().len(), 2, "the check and its file, and no close");
+        assert_eq!(
+            fetch.requests.borrow().len(),
+            2,
+            "the check and its file, and no close"
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -1167,25 +1202,42 @@ mod tests {
     }
 
     impl Fetch for ClosesAgain {
-        fn get(&self, url: &str, _headers: crate::collect::fetch::Headers) -> Result<Reply, String> {
+        fn get(
+            &self,
+            url: &str,
+            _headers: crate::collect::fetch::Headers,
+        ) -> Result<Reply, String> {
             assert_eq!(url, api_url("acme/model"));
             let mut count = self.metadata_requests.borrow_mut();
             *count += 1;
             let status = if *count == 1 { 200 } else { 401 };
             Ok(Reply {
                 status,
-                body: if status == 200 { SIBLINGS.to_string() } else { String::new() },
+                body: if status == 200 {
+                    SIBLINGS.to_string()
+                } else {
+                    String::new()
+                },
             })
         }
 
-        fn head(&self, _url: &str, _headers: crate::collect::fetch::Headers) -> Result<Reply, String> {
+        fn head(
+            &self,
+            _url: &str,
+            _headers: crate::collect::fetch::Headers,
+        ) -> Result<Reply, String> {
             Ok(Reply {
                 status: 200,
                 body: String::new(),
             })
         }
 
-        fn post_json(&self, _url: &str, _body: &str, _headers: crate::collect::fetch::Headers) -> Result<Reply, String> {
+        fn post_json(
+            &self,
+            _url: &str,
+            _body: &str,
+            _headers: crate::collect::fetch::Headers,
+        ) -> Result<Reply, String> {
             *self.posts.borrow_mut() += 1;
             Ok(Reply {
                 status: 200,
@@ -1247,7 +1299,13 @@ mod tests {
         let path = write_state(&dir, &state);
         let unsafe_listing = r#"{"siblings":[{"rfilename":"../escape.bin"}]}"#;
         let fetch = canned(vec![(api_url("acme/traversal"), 200, unsafe_listing)]);
-        let report = run(&fetch, &options(&path, None, "2026-12-28"), Pacing::NONE, None).unwrap();
+        let report = run(
+            &fetch,
+            &options(&path, None, "2026-12-28"),
+            Pacing::NONE,
+            None,
+        )
+        .unwrap();
         assert_eq!(report.code, 0, "{}", report.text);
         assert!(report
             .text
@@ -1258,8 +1316,17 @@ mod tests {
         assert_eq!(after.entries[0].next_due, None);
 
         let later = canned(vec![]);
-        let again = run(&later, &options(&path, None, "2027-01-01"), Pacing::NONE, None).unwrap();
-        assert!(later.requests.borrow().is_empty(), "a skipped repository is not asked again");
+        let again = run(
+            &later,
+            &options(&path, None, "2027-01-01"),
+            Pacing::NONE,
+            None,
+        )
+        .unwrap();
+        assert!(
+            later.requests.borrow().is_empty(),
+            "a skipped repository is not asked again"
+        );
         assert!(!again.text.contains("unsafe metadata file name"));
         let _ = fs::remove_dir_all(&dir);
     }
@@ -1314,8 +1381,10 @@ mod tests {
             );
         }
         assert_eq!(
-            first_file(r#"{"siblings":[{"rfilename":"poc; id > pwned #.mlpackage/manifest.json"}]}"#)
-                .unwrap(),
+            first_file(
+                r#"{"siblings":[{"rfilename":"poc; id > pwned #.mlpackage/manifest.json"}]}"#
+            )
+            .unwrap(),
             Some("poc; id > pwned #.mlpackage/manifest.json".to_string())
         );
     }
