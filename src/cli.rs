@@ -259,16 +259,18 @@ const ONCE_PACING: recheck::Pacing = recheck::Pacing {
     retry_wait: std::time::Duration::from_secs(60),
 };
 
-/// The ticket closer's Access service token. Both halves must be set, so a run
-/// can never close tickets with half a credential, and never silently skips closing.
+/// The ticket closer's Access service token. A run with a scan hook closes tickets, so it
+/// needs both halves. A run without one closes nothing and may have neither. Half a
+/// credential is always refused.
 fn closer_credentials(
     client_id: Option<String>,
     client_secret: Option<String>,
+    scanning: bool,
 ) -> Result<Option<(String, String)>, String> {
-    match (client_id, client_secret) {
-        (Some(id), Some(secret)) if !id.trim().is_empty() && !secret.trim().is_empty() => {
-            Ok(Some((id, secret)))
-        }
+    let set = |half: Option<String>| half.filter(|value| !value.trim().is_empty());
+    match (set(client_id), set(client_secret)) {
+        (Some(id), Some(secret)) => Ok(Some((id, secret))),
+        (None, None) if !scanning => Ok(None),
         _ => Err(
             "CF_ACCESS_CLIENT_ID and CF_ACCESS_CLIENT_SECRET must both be set; the ticket closer needs them"
                 .to_string(),
@@ -283,6 +285,7 @@ fn recheck_closed_command(args: &ProbeArgs, out: &mut dyn Write, err: &mut dyn W
     let close = match closer_credentials(
         std::env::var("CF_ACCESS_CLIENT_ID").ok(),
         std::env::var("CF_ACCESS_CLIENT_SECRET").ok(),
+        args.on_opened.is_some(),
     ) {
         Ok(close) => close,
         Err(reason) => return say(err, &format!("error: {reason}"), 1),
@@ -977,17 +980,21 @@ mod tests {
     #[test]
     fn the_ticket_closer_needs_both_halves_of_its_service_token() {
         assert_eq!(
-            closer_credentials(Some("id".into()), Some("secret".into())).unwrap(),
+            closer_credentials(Some("id".into()), Some("secret".into()), true).unwrap(),
             Some(("id".to_string(), "secret".to_string()))
         );
-        assert!(closer_credentials(None, Some("secret".into()))
+        assert!(closer_credentials(None, Some("secret".into()), false)
             .unwrap_err()
             .contains("must both be set"));
-        assert!(closer_credentials(Some("id".into()), None)
+        assert!(closer_credentials(Some("id".into()), None, false)
             .unwrap_err()
             .contains("must both be set"));
-        assert!(closer_credentials(Some("  ".into()), Some("secret".into())).is_err());
-        assert!(closer_credentials(Some("id".into()), Some(String::new())).is_err());
+        assert!(closer_credentials(Some("  ".into()), Some("secret".into()), false).is_err());
+        assert!(closer_credentials(Some("id".into()), Some(String::new()), false).is_err());
+        assert!(closer_credentials(None, None, true).is_err());
+        assert_eq!(closer_credentials(None, None, false).unwrap(), None);
+        let empty = closer_credentials(Some(String::new()), Some("  ".into()), false);
+        assert_eq!(empty.unwrap(), None);
     }
 
     #[test]
