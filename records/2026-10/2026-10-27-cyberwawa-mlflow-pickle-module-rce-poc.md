@@ -5,15 +5,16 @@ title = "Research proof of concept on Hugging Face: cyberwawa/mlflow-pickle-modu
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-EXEC-DESERIALISE"]
+category = ["MT-LOADER-CODE"]
 layer = "file"
 severity = "critical"
 confidence = "B"
 real_harm = "none-known"
 poc = true
 status = "live"
-status_checked = 2026-12-26
+status_checked = 2026-12-28
 disputed = false
+schema_version = 3
 
 [[subjects]]
 hub = "huggingface"
@@ -29,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-The repository name refers to an MLflow pickle module route to remote code execution. The model card is a single line that says to see the files for details. The page shows no file listing and no tags beyond an MIT licence. The page says the repository is gated and its files need the conditions accepted, so the claim could not be checked from the page's own text.
+A research proof of concept on Hugging Face, loaded by us in isolation with no network. It ships a module that an MLflow model folder names, and scripts that build such folders. MLflow 3.18.2 refused the shipped archive, while the folder built by its PyTorch script ran the shipped code on load.
 
 ## Sources
 
@@ -38,4 +39,4 @@ The repository name refers to an MLflow pickle module route to remote code execu
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed by Senbonzakura on 2026-12-28 from the repository files. The category moved from MT-EXEC-DESERIALISE to MT-LOADER-CODE. Method: files read, then loaded in isolation on a throwaway virtual machine with outbound network cut. Outcome: MLflow 3.18.2 refused the shipped archive, and the folder built by the PyTorch script ran the shipped code. The Keras variant was not exercised. Containment: contained, nothing the file did reached outside the isolation.
