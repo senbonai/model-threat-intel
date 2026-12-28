@@ -72,7 +72,10 @@ pub fn api_url(repo: &str) -> String {
 
 /// The URL of one file of a repository on its main branch.
 pub fn resolve_url(repo: &str, file: &str) -> String {
-    format!("https://huggingface.co/{repo}/resolve/main/{file}")
+    format!(
+        "https://huggingface.co/{repo}/resolve/main/{}",
+        encode_file_path(file)
+    )
 }
 
 /// The Hub's metadata for a dataset. Metadata only.
@@ -82,7 +85,10 @@ pub fn dataset_api_url(repo: &str) -> String {
 
 /// The URL of one file of a dataset on its main branch.
 pub fn dataset_resolve_url(repo: &str, file: &str) -> String {
-    format!("https://huggingface.co/datasets/{repo}/resolve/main/{file}")
+    format!(
+        "https://huggingface.co/datasets/{repo}/resolve/main/{}",
+        encode_file_path(file)
+    )
 }
 
 /// Whether a closed repository is a model or a dataset. The probe asks the
@@ -111,17 +117,32 @@ pub fn classify(answer: Result<Reply, String>) -> Verdict {
     }
 }
 
-/// Whether a file name from the metadata can be put in a URL as it is.
+/// Whether a file name from the metadata is a relative path that can be asked
+/// about. Printable ASCII is allowed, because the name is percent-encoded in the
+/// URL. Control characters, NUL, backslashes, absolute paths and `.` or `..`
+/// parts are refused.
 fn safe_file(name: &str) -> bool {
     !name.is_empty()
-        && name.split('/').all(|part| {
-            !part.is_empty()
-                && part != "."
-                && part != ".."
-                && part
-                    .bytes()
-                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_'))
-        })
+        && !name.starts_with('/')
+        && name
+            .bytes()
+            .all(|b| (0x20..=0x7e).contains(&b) && b != b'\\')
+        && name
+            .split('/')
+            .all(|part| !part.is_empty() && part != "." && part != "..")
+}
+
+/// Percent-encodes a file path for a URL, keeping the `/` separators.
+fn encode_file_path(file: &str) -> String {
+    let mut encoded = String::with_capacity(file.len());
+    for b in file.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'.' | b'_' | b'~' | b'/') {
+            encoded.push(char::from(b));
+        } else {
+            encoded.push_str(&format!("%{b:02X}"));
+        }
+    }
+    encoded
 }
 
 /// Files the Hub serves without a grant, so asking about one says nothing about
@@ -1197,17 +1218,40 @@ mod tests {
     }
 
     #[test]
+    fn a_legitimate_file_name_with_punctuation_is_asked_about_with_its_characters_encoded() {
+        let name = "poc; id > pwned #.mlpackage/manifest.json";
+        assert_eq!(
+            resolve_url("acme/model", name),
+            "https://huggingface.co/acme/model/resolve/main/poc%3B%20id%20%3E%20pwned%20%23.mlpackage/manifest.json"
+        );
+        assert_eq!(
+            dataset_resolve_url("acme/data", "a b/c?d.json"),
+            "https://huggingface.co/datasets/acme/data/resolve/main/a%20b/c%3Fd.json"
+        );
+        let listing = r#"{"siblings":[{"rfilename":"poc; id > pwned #.mlpackage/manifest.json"}]}"#;
+        let fetch = canned(vec![
+            (api_url("edferr/coreml-rce-poc"), 200, listing),
+            (resolve_url("edferr/coreml-rce-poc", name), 401, ""),
+        ]);
+        assert_eq!(
+            probe(&fetch, "edferr/coreml-rce-poc", TOKEN, Pacing::NONE),
+            Verdict::StillClosed(REASON_GATED.to_string())
+        );
+        assert_eq!(fetch.requests.borrow().len(), 2);
+    }
+
+    #[test]
     fn an_unsafe_file_name_is_reported_once_and_leaves_the_schedule() {
         let dir = scratch("unsafe-name");
-        let state = state_with(&[("edferr/coreml-rce-poc", Status::NotChecked, Some("2026-12-28"), 0)]);
+        let state = state_with(&[("acme/traversal", Status::NotChecked, Some("2026-12-28"), 0)]);
         let path = write_state(&dir, &state);
-        let unsafe_listing = r#"{"siblings":[{"rfilename":"poc; id > pwned #.mlpackage/manifest.json"}]}"#;
-        let fetch = canned(vec![(api_url("edferr/coreml-rce-poc"), 200, unsafe_listing)]);
+        let unsafe_listing = r#"{"siblings":[{"rfilename":"../escape.bin"}]}"#;
+        let fetch = canned(vec![(api_url("acme/traversal"), 200, unsafe_listing)]);
         let report = run(&fetch, &options(&path, None, "2026-12-28"), Pacing::NONE, None).unwrap();
         assert_eq!(report.code, 0, "{}", report.text);
         assert!(report
             .text
-            .contains("edferr/coreml-rce-poc: unsafe metadata file name, skipped"));
+            .contains("acme/traversal: unsafe metadata file name, skipped"));
         assert!(report.text.contains("skipped for an unsafe file name: 1"));
         let after = closed_state::load(&path).unwrap();
         assert_eq!(after.entries[0].status, Status::Skipped);
@@ -1251,7 +1295,29 @@ mod tests {
         );
         assert!(first_file(r#"{"siblings":[{"rfilename":""}]}"#).is_err());
         assert!(first_file(r#"{"siblings":[{"rfilename":"a//b"}]}"#).is_err());
-        assert!(first_file(r#"{"siblings":[{"rfilename":"a b"}]}"#).is_err());
+        for refused in [
+            "../x",
+            "a/../b",
+            "./a",
+            "a/./b",
+            "/etc/passwd",
+            "a\\b",
+            "a\u{0}b",
+            "a\nb",
+            "a\tb",
+            "caf\u{e9}.bin",
+        ] {
+            let listing = serde_json::json!({ "siblings": [{ "rfilename": refused }] }).to_string();
+            assert!(
+                matches!(first_file(&listing), Err(r) if r.starts_with(UNSAFE_FILE_NAME)),
+                "{refused:?} must be refused"
+            );
+        }
+        assert_eq!(
+            first_file(r#"{"siblings":[{"rfilename":"poc; id > pwned #.mlpackage/manifest.json"}]}"#)
+                .unwrap(),
+            Some("poc; id > pwned #.mlpackage/manifest.json".to_string())
+        );
     }
 
     #[test]
