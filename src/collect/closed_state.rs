@@ -63,6 +63,9 @@ pub enum Status {
     Open,
     /// It was open and its scan hook succeeded. It has left the schedule.
     Scanned,
+    /// Its metadata names a file that is not safe to ask about. It has left
+    /// the schedule, and nothing is requested for it again.
+    Skipped,
 }
 
 impl Status {
@@ -73,6 +76,7 @@ impl Status {
             Status::Unknown => "unknown",
             Status::Open => "open",
             Status::Scanned => "scanned",
+            Status::Skipped => "skipped",
         }
     }
 
@@ -83,6 +87,7 @@ impl Status {
             "unknown" => Ok(Status::Unknown),
             "open" => Ok(Status::Open),
             "scanned" => Ok(Status::Scanned),
+            "skipped" => Ok(Status::Skipped),
             other => Err(format!("'{other}' is not a known status")),
         }
     }
@@ -546,6 +551,7 @@ mod tests {
             Status::Unknown,
             Status::Open,
             Status::Scanned,
+            Status::Skipped,
         ] {
             assert_eq!(Status::parse(status.as_str()).unwrap(), status);
         }
@@ -564,6 +570,7 @@ mod tests {
         assert!(Status::Unknown.is_scheduled());
         assert!(!Status::Open.is_scheduled());
         assert!(!Status::Scanned.is_scheduled());
+        assert!(!Status::Skipped.is_scheduled());
     }
 
     #[test]
