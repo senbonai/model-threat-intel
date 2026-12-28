@@ -51,8 +51,9 @@ pub(crate) static SPAWN_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 /// What one probe found.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Verdict {
-    /// The repository can be read with the token now.
-    Open,
+    /// The repository can be read with the token now, with the 2xx status
+    /// that answered.
+    Open(u16),
     /// It is closed, for the reason named by one of the `REASON_` constants.
     StillClosed(String),
     /// The probe could not tell, with the reason for the report.
@@ -94,7 +95,7 @@ pub enum Kind {
 pub fn classify(answer: Result<Reply, String>) -> Verdict {
     match answer {
         Ok(reply) => match reply.status {
-            200..=299 => Verdict::Open,
+            200..=299 => Verdict::Open(reply.status),
             401 | 403 => Verdict::StillClosed(REASON_REFUSED.to_string()),
             404 => Verdict::StillClosed(REASON_NOT_FOUND.to_string()),
             429 => Verdict::Unknown("rate limited (HTTP 429)".to_string()),
@@ -358,9 +359,26 @@ pub struct Closer<'a> {
 /// The admin route that closes an access ticket for one repository.
 pub const CLOSE_URL: &str = "https://api.senbon.dev/admin/v1/tickets/access/close";
 
-/// Posts one repository to the ticket closer and returns the HTTP status.
-pub fn close_ticket(fetch: &dyn Fetch, closer: &Closer, repo: &str) -> Result<u16, String> {
-    let body = json!({ "repo": repo }).to_string();
+/// The body the ticket closer checks field by field: the repository, the
+/// status its check got, and when the check ran in milliseconds since 1970.
+pub fn close_body(repo: &str, http_status: u16, checked_at_ms: u64) -> String {
+    json!({
+        "repo": repo,
+        "http_status": http_status,
+        "checked_at": checked_at_ms,
+    })
+    .to_string()
+}
+
+/// Posts one opened repository to the ticket closer and returns the HTTP status.
+pub fn close_ticket(
+    fetch: &dyn Fetch,
+    closer: &Closer,
+    repo: &str,
+    http_status: u16,
+    checked_at_ms: u64,
+) -> Result<u16, String> {
+    let body = close_body(repo, http_status, checked_at_ms);
     let headers = [
         ("CF-Access-Client-Id", closer.client_id.to_string()),
         ("CF-Access-Client-Secret", closer.client_secret.to_string()),
@@ -377,6 +395,14 @@ struct Counts {
     still_closed: usize,
     unknown: usize,
     scanned: usize,
+}
+
+fn checked_at_ms() -> Result<u64, String> {
+    let since = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|_| "the clock is before 1970, so the check time cannot be sent".to_string())?;
+    u64::try_from(since.as_millis())
+        .map_err(|_| "the check time is too large to send".to_string())
 }
 
 /// Probes the repositories due on or before the run day, updates their
@@ -403,7 +429,10 @@ pub fn run(
             store
                 .entries()
                 .into_iter()
-                .filter(|e| repos.contains(&e.repo) && e.status.is_scheduled())
+                .filter(|e| {
+                    repos.contains(&e.repo)
+                        && (e.status.is_scheduled() || e.status == Status::Open)
+                })
                 .collect(),
             false,
         ),
@@ -415,13 +444,14 @@ pub fn run(
         entry.last_checked = Some(options.today);
         entry.last_reason = None;
         match verdict {
-            Verdict::Open => {
+            Verdict::Open(http_status) => {
                 counts.open += 1;
                 entry.status = Status::Open;
                 entry.next_due = None;
                 opened_now.push(entry.repo.clone());
                 if let Some(closer) = &options.closer {
-                    match close_ticket(fetch, closer, &entry.repo) {
+                    let checked_at_ms = checked_at_ms()?;
+                    match close_ticket(fetch, closer, &entry.repo, http_status, checked_at_ms) {
                         Ok(code) if (200..300).contains(&code) => lines.push(format!(
                             "closed the access ticket for {} (HTTP {code})",
                             entry.repo
@@ -446,6 +476,9 @@ pub fn run(
                         .ok_or_else(|| format!("{}: the check count is too large", entry.repo))?;
                     entry.next_due =
                         Some(schedule::next_due(entry.first_closed, entry.checks_done)?);
+                }
+                if !counting && entry.next_due.is_none() {
+                    entry.next_due = Some(tomorrow);
                 }
                 entry.status = Status::StillClosed;
                 entry.last_reason = Some(reason);
@@ -691,8 +724,8 @@ mod tests {
                 body: String::new(),
             })
         };
-        assert_eq!(classify(reply(200)), Verdict::Open);
-        assert_eq!(classify(reply(204)), Verdict::Open);
+        assert_eq!(classify(reply(200)), Verdict::Open(200));
+        assert_eq!(classify(reply(204)), Verdict::Open(204));
         assert_eq!(
             classify(reply(401)),
             Verdict::StillClosed(REASON_REFUSED.to_string())
@@ -722,7 +755,7 @@ mod tests {
 
     #[test]
     fn an_open_repository_is_open_when_its_first_file_answers() {
-        assert_eq!(probe_with(routes("acme/model", 200)), Verdict::Open);
+        assert_eq!(probe_with(routes("acme/model", 200)), Verdict::Open(200));
     }
 
     #[test]
@@ -838,7 +871,7 @@ mod tests {
     fn a_dataset_is_probed_through_the_datasets_api_and_its_own_file_route() {
         assert_eq!(
             probe_with(dataset_routes("acme/model", 200)),
-            Verdict::Open
+            Verdict::Open(200)
         );
         let fetch = canned(dataset_routes("acme/model", 403));
         assert_eq!(
@@ -998,6 +1031,40 @@ mod tests {
         assert_eq!(other.status, Status::NotChecked);
         assert_eq!(other.last_checked, None);
         assert_eq!(fetch.requests.borrow().len(), 2);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn the_close_body_carries_the_repository_the_status_and_the_check_time() {
+        let body: Value = serde_json::from_str(&close_body("acme/model", 206, 1_790_000_000_000))
+            .unwrap();
+        assert_eq!(body["repo"], "acme/model");
+        assert_eq!(body["http_status"], 206);
+        assert_eq!(body["checked_at"], 1_790_000_000_000u64);
+    }
+
+    #[test]
+    fn a_one_off_pass_closes_the_ticket_of_a_repository_already_marked_open() {
+        let dir = scratch("once-reclose");
+        let mut state = state_with(&[("acme/open", Status::NotChecked, None, 0)]);
+        state.entries[0].status = Status::Open;
+        state.entries[0].last_checked = Some(day("2026-12-27"));
+        let path = write_state(&dir, &state);
+        let fetch = canned(vec![
+            (api_url("acme/open"), 200, SIBLINGS),
+            (resolve_url("acme/open", "config.json"), 200, ""),
+            (CLOSE_URL.to_string(), 200, ""),
+        ]);
+        let once: BTreeSet<String> = ["acme/open".to_string()].into_iter().collect();
+        let options = Options {
+            once: Some(&once),
+            closer: Some(test_closer()),
+            ..options(&path, None, "2026-12-28")
+        };
+        let report = run(&fetch, &options, Pacing::NONE, None).unwrap();
+        assert_eq!(report.code, 0);
+        assert!(report.text.contains("closed the access ticket for acme/open (HTTP 200)"));
+        assert_eq!(fetch.requests.borrow().len(), 3);
         let _ = fs::remove_dir_all(&dir);
     }
 
