@@ -1,10 +1,9 @@
 name: closed-recheck
 
 # The daily status checks of the closed Hugging Face repositories (docs/collector.md, "Closed
-# repositories"). The job reads each repository's status, opens one issue per reopened repository,
-# commits the sorted state file and the opened list back to dev, and never runs a scan: a repository
-# found open waits in the opened list for the scanner. It needs the HF_TOKEN secret; the run stops
-# with an error without it.
+# repositories"). This repository is public, so nothing the job writes there names a repository: the
+# state is committed encrypted, the log shows counts only, and no issue is opened. The job never runs
+# a scan. It needs the HF_TOKEN and STATE_KEY secrets and stops with an error without them.
 
 on:
   schedule:
@@ -24,7 +23,6 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: write
-      issues: write
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
@@ -37,16 +35,10 @@ jobs:
         run: cargo build --release --locked
       - name: Check the closed repositories
         timeout-minutes: 15
-        run: |
-          set -eu
-          target/release/mti recheck-closed --state state/closed.json --opened state/opened.json
-      - name: Open one issue per reopened repository
-        timeout-minutes: 5
-        # Runs before the state is committed, so a failure here leaves the state unchanged and the
-        # next day's run tries again. The script skips any repository that already has its issue.
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: tools/closed-recheck/open-issues.sh state/opened.json
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+        run: >-
+          tools/closed-recheck/run-private.sh recheck state/closed.enc "$RUNNER_TEMP/recheck" target/release/mti
       - name: Commit the state back to dev
         id: push
         timeout-minutes: 5
@@ -59,7 +51,7 @@ jobs:
           fi
           git config user.name "senbon-intel-bot"
           git config user.email "intel-bot@senbon.dev"
-          git commit -m "Record the closed-repository checks for $(date -u +%F)" -m "The daily status check of the closed Hugging Face repositories keeps its state in the repository, so the next day's schedule starts from this run. The opened list names each repository found open that still waits for its scan."
+          git commit -m "Record the closed-repository checks for $(date -u +%F)" -m "The daily status check of the closed Hugging Face repositories keeps its state in the repository, so the next day's schedule starts from this run. The state is encrypted, so the history names no repository."
           tools/closed-recheck/push-state.sh "$RUNNER_TEMP/unpushed"
       - name: Keep the state that could not be pushed
         if: failure() && steps.push.outputs.unpushed == 'true'
@@ -69,18 +61,11 @@ jobs:
           path: ${{ runner.temp }}/unpushed
           if-no-files-found: error
           retention-days: 90
-      - name: Keep what an unfinished run wrote
-        id: keep
-        if: >-
-          (failure() || cancelled()) && steps.push.outputs.unpushed != 'true'
-        timeout-minutes: 3
-        run: >-
-          tools/collect/keep-work.sh "$RUNNER_TEMP/unfinished" origin/dev
-      - name: Upload what an unfinished run wrote
-        if: always() && steps.keep.outputs.kept == 'true'
+      - name: Keep the encrypted log of a failed run
+        if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: unfinished-closed-state
-          path: ${{ runner.temp }}/unfinished
-          if-no-files-found: error
-          retention-days: 90
+          name: encrypted-run-log
+          path: ${{ runner.temp }}/recheck/run.log.enc
+          if-no-files-found: ignore
+          retention-days: 30

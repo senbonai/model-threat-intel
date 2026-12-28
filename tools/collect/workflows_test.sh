@@ -47,7 +47,7 @@ for step in "Build the collector" "Collect candidates" "Gates" "Open the pull re
     limited "$FLOWS/collect.yml" "$step"; expect "collect.yml: $step has a limit" 0 $?
 done
 for step in "Build the collector" "Check the closed repositories" \
-    "Open one issue per reopened repository" "Commit the state back to dev"; do
+    "Commit the state back to dev"; do
     limited "$FLOWS/closed-recheck.yml" "$step"; expect "closed-recheck.yml: $step has a limit" 0 $?
 done
 
@@ -57,8 +57,9 @@ expect "both upload it" 2 "$(count collect.yml "if: always() && steps.keep.outpu
 expect "the collect artifact has its name" 1 "$(count collect.yml 'name: unfinished-batch')"
 expect "the recheck artifact has its name" 1 "$(count collect.yml 'name: unfinished-recheck')"
 expect "they run after a failure or a cancel" 2 "$(count collect.yml '(failure() || cancelled()) &&')"
-expect "closed-recheck keeps unfinished work" 1 "$(count closed-recheck.yml 'tools/collect/keep-work.sh "$RUNNER_TEMP/unfinished" origin/dev')"
-expect "closed-recheck uploads it" 1 "$(count closed-recheck.yml 'name: unfinished-closed-state')"
+expect "closed-recheck runs the private wrapper" 1 "$(count closed-recheck.yml 'tools/closed-recheck/run-private.sh recheck state/closed.enc')"
+expect "closed-recheck never opens issues" 0 "$(grep -cE 'gh issue|issues: write|open-issues' "$FLOWS/closed-recheck.yml")"
+expect "closed-recheck uploads only sealed files" 2 "$(grep -cE 'path: \$\{\{ runner\.temp \}\}/(unpushed|recheck/run\.log\.enc)$' "$FLOWS/closed-recheck.yml")"
 expect "the state goes through the retrying push" 1 "$(count closed-recheck.yml 'tools/closed-recheck/push-state.sh "$RUNNER_TEMP/unpushed"')"
 expect "an unpushed state is uploaded" 1 "$(count closed-recheck.yml "if: failure() && steps.push.outputs.unpushed == 'true'")"
 expect "no workflow pushes to dev itself" 0 "$(grep -c 'git push' "$FLOWS/closed-recheck.yml")"
