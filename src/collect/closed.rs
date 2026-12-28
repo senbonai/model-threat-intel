@@ -58,7 +58,12 @@ pub enum Verdict {
     StillClosed(String),
     /// The probe could not tell, with the reason for the report.
     Unknown(String),
+    /// The metadata names a file that is not safe to ask about, so the
+    /// repository is left off the schedule.
+    Skipped,
 }
+
+const UNSAFE_FILE_NAME: &str = "the Hub metadata names a file that cannot be asked about";
 
 /// The Hub's metadata for a model, which names its files. Metadata only.
 pub fn api_url(repo: &str) -> String {
@@ -148,9 +153,7 @@ pub fn first_file(metadata: &str) -> Result<Option<String>, String> {
             continue;
         }
         if !safe_file(name) {
-            return Err(format!(
-                "the Hub metadata names a file that cannot be asked about: {name:?}"
-            ));
+            return Err(format!("{UNSAFE_FILE_NAME}: {name:?}"));
         }
         return Ok(Some(name.to_string()));
     }
@@ -184,6 +187,7 @@ pub fn probe(fetch: &dyn Fetch, repo: &str, token: &str, pacing: Pacing) -> Verd
     let file = match first_file(&reply.body) {
         Ok(Some(file)) => file,
         Ok(None) => return Verdict::StillClosed(REASON_NO_FILES.to_string()),
+        Err(reason) if reason.starts_with(UNSAFE_FILE_NAME) => return Verdict::Skipped,
         Err(reason) => return Verdict::Unknown(reason),
     };
     let url = match kind {
@@ -388,12 +392,39 @@ pub fn close_ticket(
         .map(|reply| reply.status)
 }
 
+/// Closes the access ticket of a repository whose scan was recorded. The
+/// repository is checked again just before, so the close carries that check.
+fn close_after_scan(
+    fetch: &dyn Fetch,
+    closer: &Closer,
+    repo: &str,
+    token: &str,
+    pacing: Pacing,
+) -> Result<String, String> {
+    match probe(fetch, repo, token, pacing) {
+        Verdict::Open(http_status) => {
+            let checked_at_ms = checked_at_ms()?;
+            match close_ticket(fetch, closer, repo, http_status, checked_at_ms) {
+                Ok(code) if (200..300).contains(&code) => {
+                    Ok(format!("closed the access ticket for {repo} (HTTP {code})"))
+                }
+                Ok(code) => Err(format!("the ticket close for {repo} returned HTTP {code}")),
+                Err(reason) => Err(format!("the ticket close for {repo} failed: {reason}")),
+            }
+        }
+        other => Err(format!(
+            "the access ticket for {repo} was not closed: the repository no longer answers as open ({other:?})"
+        )),
+    }
+}
+
 #[derive(Default)]
 struct Counts {
     due: usize,
     open: usize,
     still_closed: usize,
     unknown: usize,
+    skipped: usize,
     scanned: usize,
 }
 
@@ -444,28 +475,17 @@ pub fn run(
         entry.last_checked = Some(options.today);
         entry.last_reason = None;
         match verdict {
-            Verdict::Open(http_status) => {
+            Verdict::Open(_) => {
                 counts.open += 1;
                 entry.status = Status::Open;
                 entry.next_due = None;
                 opened_now.push(entry.repo.clone());
-                if let Some(closer) = &options.closer {
-                    let checked_at_ms = checked_at_ms()?;
-                    match close_ticket(fetch, closer, &entry.repo, http_status, checked_at_ms) {
-                        Ok(code) if (200..300).contains(&code) => lines.push(format!(
-                            "closed the access ticket for {} (HTTP {code})",
-                            entry.repo
-                        )),
-                        Ok(code) => failures.push(format!(
-                            "the ticket close for {} returned HTTP {code}",
-                            entry.repo
-                        )),
-                        Err(reason) => failures.push(format!(
-                            "the ticket close for {} failed: {reason}",
-                            entry.repo
-                        )),
-                    }
-                }
+            }
+            Verdict::Skipped => {
+                counts.skipped += 1;
+                entry.status = Status::Skipped;
+                entry.next_due = None;
+                lines.push(format!("{}: unsafe metadata file name, skipped", entry.repo));
             }
             Verdict::StillClosed(reason) => {
                 counts.still_closed += 1;
@@ -524,11 +544,18 @@ pub fn run(
             let opened = OpenedRepo::of(&entry);
             match hook.run(&opened) {
                 Ok(()) => {
+                    let repo = opened.repo.clone();
                     entry.status = Status::Scanned;
                     entry.next_due = None;
                     store.update(entry)?;
                     store.commit()?;
                     counts.scanned += 1;
+                    if let Some(closer) = &options.closer {
+                        match close_after_scan(fetch, closer, &repo, options.token, pacing) {
+                            Ok(line) => lines.push(line),
+                            Err(reason) => failures.push(reason),
+                        }
+                    }
                 }
                 Err(reason) => {
                     failures.push(format!("the scan failed for {}: {reason}", opened.repo));
@@ -555,6 +582,9 @@ pub fn run(
         ),
         format!("waiting for a scan: {pending}"),
     ];
+    if counts.skipped > 0 {
+        text.push(format!("skipped for an unsafe file name: {}", counts.skipped));
+    }
     if let Some(path) = options.opened {
         text.push(format!(
             "opened list: {} ({pending} repositories)",
@@ -855,7 +885,7 @@ mod tests {
         ));
         assert!(matches!(
             probe_with(vec![(api_url("acme/model"), 200, r#"{"siblings":[{"rfilename":"../x"}]}"#)]),
-            Verdict::Unknown(r) if r.contains("cannot be asked about")
+            Verdict::Skipped
         ));
     }
 
@@ -912,6 +942,13 @@ mod tests {
         }
     }
 
+    fn accepting(repo: &str) -> Recording {
+        Recording {
+            accept: vec![repo.to_string()],
+            seen: RefCell::new(vec![]),
+        }
+    }
+
     #[test]
     fn an_open_repository_has_its_access_ticket_closed_once_with_the_service_token() {
         let dir = scratch("close");
@@ -926,16 +963,21 @@ mod tests {
             closer: Some(test_closer()),
             ..options(&path, None, "2026-12-28")
         };
-        let report = run(&fetch, &options, Pacing::NONE, None).unwrap();
-        assert_eq!(report.code, 0);
+        let hook = accepting("acme/model");
+        let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
+        assert_eq!(report.code, 0, "{}", report.text);
         assert!(report.text.contains("closed the access ticket for acme/model (HTTP 200)"));
         let requests = fetch.requests.borrow();
-        assert_eq!(requests.len(), 3, "metadata, its file, then one close");
-        assert_eq!(requests[2].0, CLOSE_URL);
-        assert!(requests[2].1.contains(&"CF-Access-Client-Id".to_string()));
-        assert!(requests[2].1.contains(&"CF-Access-Client-Secret".to_string()));
+        assert_eq!(
+            requests.len(),
+            5,
+            "the check and its file, the check again after the scan and its file, then one close"
+        );
+        assert_eq!(requests[4].0, CLOSE_URL);
+        assert!(requests[4].1.contains(&"CF-Access-Client-Id".to_string()));
+        assert!(requests[4].1.contains(&"CF-Access-Client-Secret".to_string()));
         let after = closed_state::load(&path).unwrap();
-        assert_eq!(after.entries[0].status, Status::Open);
+        assert_eq!(after.entries[0].status, Status::Scanned);
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -953,7 +995,8 @@ mod tests {
             closer: Some(test_closer()),
             ..options(&path, None, "2026-12-28")
         };
-        let report = run(&fetch, &options, Pacing::NONE, None).unwrap();
+        let hook = accepting("acme/model");
+        let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
         assert_eq!(report.code, 1);
         assert!(report
             .text
@@ -974,7 +1017,8 @@ mod tests {
             closer: Some(test_closer()),
             ..options(&path, None, "2026-12-28")
         };
-        let report = run(&fetch, &options, Pacing::NONE, None).unwrap();
+        let hook = accepting("acme/model");
+        let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
         assert_eq!(report.code, 1);
         assert!(report.text.contains("the ticket close for acme/model failed"));
         let _ = fs::remove_dir_all(&dir);
@@ -1061,10 +1105,118 @@ mod tests {
             closer: Some(test_closer()),
             ..options(&path, None, "2026-12-28")
         };
-        let report = run(&fetch, &options, Pacing::NONE, None).unwrap();
-        assert_eq!(report.code, 0);
+        let hook = accepting("acme/open");
+        let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
+        assert_eq!(report.code, 0, "{}", report.text);
         assert!(report.text.contains("closed the access ticket for acme/open (HTTP 200)"));
-        assert_eq!(fetch.requests.borrow().len(), 3);
+        assert_eq!(fetch.requests.borrow().len(), 5);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_closer_is_never_called_for_a_repository_whose_scan_was_not_recorded() {
+        let dir = scratch("close-unscanned");
+        let state = state_with(&[("acme/model", Status::NotChecked, Some("2026-12-28"), 0)]);
+        let path = write_state(&dir, &state);
+        let fetch = canned(vec![
+            (api_url("acme/model"), 200, SIBLINGS),
+            (resolve_url("acme/model", "config.json"), 200, ""),
+            (CLOSE_URL.to_string(), 200, ""),
+        ]);
+        let options = Options {
+            closer: Some(test_closer()),
+            ..options(&path, None, "2026-12-28")
+        };
+        let hook = Recording {
+            accept: vec![],
+            seen: RefCell::new(vec![]),
+        };
+        let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
+        assert_eq!(report.code, 1);
+        assert!(report.text.contains("the scan failed for acme/model"));
+        assert_eq!(fetch.requests.borrow().len(), 2, "the check and its file, and no close");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// Answers the first metadata request as open and every later one as
+    /// refused, so a check made after the scan sees the repository closed.
+    struct ClosesAgain {
+        metadata_requests: RefCell<usize>,
+        posts: RefCell<usize>,
+    }
+
+    impl Fetch for ClosesAgain {
+        fn get(&self, url: &str, _headers: crate::collect::fetch::Headers) -> Result<Reply, String> {
+            assert_eq!(url, api_url("acme/model"));
+            let mut count = self.metadata_requests.borrow_mut();
+            *count += 1;
+            let status = if *count == 1 { 200 } else { 401 };
+            Ok(Reply {
+                status,
+                body: if status == 200 { SIBLINGS.to_string() } else { String::new() },
+            })
+        }
+
+        fn head(&self, _url: &str, _headers: crate::collect::fetch::Headers) -> Result<Reply, String> {
+            Ok(Reply {
+                status: 200,
+                body: String::new(),
+            })
+        }
+
+        fn post_json(&self, _url: &str, _body: &str, _headers: crate::collect::fetch::Headers) -> Result<Reply, String> {
+            *self.posts.borrow_mut() += 1;
+            Ok(Reply {
+                status: 200,
+                body: String::new(),
+            })
+        }
+    }
+
+    #[test]
+    fn a_repository_closed_again_before_the_close_is_not_closed() {
+        let dir = scratch("close-again");
+        let state = state_with(&[("acme/model", Status::NotChecked, Some("2026-12-28"), 0)]);
+        let path = write_state(&dir, &state);
+        let fetch = ClosesAgain {
+            metadata_requests: RefCell::new(0),
+            posts: RefCell::new(0),
+        };
+        let options = Options {
+            closer: Some(test_closer()),
+            ..options(&path, None, "2026-12-28")
+        };
+        let hook = accepting("acme/model");
+        let report = run(&fetch, &options, Pacing::NONE, Some(&hook)).unwrap();
+        assert_eq!(report.code, 1);
+        assert!(report.text.contains(
+            "the access ticket for acme/model was not closed: the repository no longer answers as open"
+        ));
+        assert_eq!(*fetch.posts.borrow(), 0, "no close is sent");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn an_unsafe_file_name_is_reported_once_and_leaves_the_schedule() {
+        let dir = scratch("unsafe-name");
+        let state = state_with(&[("edferr/coreml-rce-poc", Status::NotChecked, Some("2026-12-28"), 0)]);
+        let path = write_state(&dir, &state);
+        let unsafe_listing = r#"{"siblings":[{"rfilename":"poc; id > pwned #.mlpackage/manifest.json"}]}"#;
+        let fetch = canned(vec![(api_url("edferr/coreml-rce-poc"), 200, unsafe_listing)]);
+        let report = run(&fetch, &options(&path, None, "2026-12-28"), Pacing::NONE, None).unwrap();
+        assert_eq!(report.code, 0, "{}", report.text);
+        assert!(report
+            .text
+            .contains("edferr/coreml-rce-poc: unsafe metadata file name, skipped"));
+        assert!(report.text.contains("skipped for an unsafe file name: 1"));
+        let after = closed_state::load(&path).unwrap();
+        assert_eq!(after.entries[0].status, Status::Skipped);
+        assert_eq!(after.entries[0].next_due, None);
+
+        let later = canned(vec![]);
+        let again = run(&later, &options(&path, None, "2027-01-01"), Pacing::NONE, None).unwrap();
+        assert!(later.requests.borrow().is_empty(), "a skipped repository is not asked again");
+        assert!(!again.text.contains("unsafe metadata file name"));
         let _ = fs::remove_dir_all(&dir);
     }
 
