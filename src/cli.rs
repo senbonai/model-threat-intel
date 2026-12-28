@@ -245,7 +245,10 @@ fn read_once_list(path: &Path) -> Result<BTreeSet<String>, String> {
         repos.insert(line.to_string());
     }
     if repos.is_empty() {
-        return Err(format!("the --once list {} names no repository", path.display()));
+        return Err(format!(
+            "the --once list {} names no repository",
+            path.display()
+        ));
     }
     Ok(repos)
 }
@@ -284,7 +287,9 @@ fn recheck_closed_command(args: &ProbeArgs, out: &mut dyn Write, err: &mut dyn W
         Ok(close) => close,
         Err(reason) => return say(err, &format!("error: {reason}"), 1),
     };
-    let close_refs = close.as_ref().map(|(id, secret)| (id.as_str(), secret.as_str()));
+    let close_refs = close
+        .as_ref()
+        .map(|(id, secret)| (id.as_str(), secret.as_str()));
     recheck_closed_with(&Http::new(), token.as_deref(), close_refs, args, out, err)
 }
 
@@ -1041,7 +1046,14 @@ mod tests {
             })
         );
         assert_eq!(
-            parse(&argv(&["recheck-closed", "--state", "s", "--once", "list.txt"])).unwrap(),
+            parse(&argv(&[
+                "recheck-closed",
+                "--state",
+                "s",
+                "--once",
+                "list.txt"
+            ]))
+            .unwrap(),
             Command::RecheckClosed(ProbeArgs {
                 state: "s".into(),
                 opened: None,
@@ -1223,8 +1235,14 @@ mod tests {
         };
         let mut out = Vec::new();
         let mut err = Vec::new();
-        let code =
-            recheck_closed_with(&Canned::new(vec![]), Some("tok"), None, &args, &mut out, &mut err);
+        let code = recheck_closed_with(
+            &Canned::new(vec![]),
+            Some("tok"),
+            None,
+            &args,
+            &mut out,
+            &mut err,
+        );
         assert_eq!(code, 1);
         let reason = String::from_utf8(err).unwrap();
         assert!(reason.contains("cannot read the state file"), "{reason}");
