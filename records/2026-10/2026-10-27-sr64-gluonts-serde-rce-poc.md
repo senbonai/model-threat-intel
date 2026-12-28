@@ -12,8 +12,9 @@ confidence = "B"
 real_harm = "none-known"
 poc = true
 status = "live"
-status_checked = 2026-12-26
+status_checked = 2026-12-28
 disputed = false
+schema_version = 3
 
 [[subjects]]
 hub = "huggingface"
@@ -29,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A Hugging Face proof of concept, sr64/gluonts-serde-rce-poc, is the subject of this record, which places it in the deserialisation category. Access is gated, with a notice that files need the conditions accepted. The captured page shows no model card text, tags or file list, so nothing on it confirms what the record says about the contents. The claim stands unverified against the page.
+A research proof of concept on Hugging Face, loaded by us in an isolated sandbox with no network. Its GluonTS predictor file names an operating system function as the class to build. The GluonTS release we tried refused to decode it, so nothing ran.
 
 ## Sources
 
@@ -38,4 +39,4 @@ A Hugging Face proof of concept, sr64/gluonts-serde-rce-poc, is the subject of t
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed on 2026-12-28 from the repository files. The claim concerns releases that accept such a class name, which we did not try.

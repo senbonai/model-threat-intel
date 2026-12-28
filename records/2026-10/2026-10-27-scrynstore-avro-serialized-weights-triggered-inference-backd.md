@@ -5,15 +5,16 @@ title = "Research proof of concept on Hugging Face: ScrynStore/avro-serialized-w
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
-category = ["MT-EXEC-DESERIALISE"]
-layer = "file"
-severity = "critical"
+category = ["MT-WEIGHT-BACKDOOR"]
+layer = "weights"
+severity = "high"
 confidence = "B"
 real_harm = "none-known"
 poc = true
 status = "live"
-status_checked = 2026-12-26
+status_checked = 2026-12-28
 disputed = false
+schema_version = 3
 
 [[subjects]]
 hub = "huggingface"
@@ -29,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-The page gives no description beyond the repository name, which refers to a triggered inference backdoor in Avro serialised weights. Access requires agreeing to share Hugging Face information. The page shows no tags and no file names, so the record's claim cannot be checked from it.
+A research proof of concept: an Avro file of model weights holding a small two class classifier with a triggered backdoor in the stored weights. It agrees with the clean copy on ordinary inputs and picks the other class on the trigger input. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces.
 
 ## Sources
 
@@ -38,4 +39,4 @@ The page gives no description beyond the repository name, which refers to a trig
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows. Reviewed on 2026-12-28 from the repository files. The category moved from MT-EXEC-DESERIALISE to MT-WEIGHT-BACKDOOR. We ran it in a runtime for the format. The backdoored copy differed from the clean one on the trigger input and matched it on four other inputs.
