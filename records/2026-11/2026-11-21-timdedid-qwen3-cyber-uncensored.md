@@ -12,7 +12,7 @@ confidence = "B"
 real_harm = "unknown"
 poc = false
 status = "live"
-status_checked = 2026-12-26
+status_checked = 2026-12-28
 disputed = false
 
 [[subjects]]
