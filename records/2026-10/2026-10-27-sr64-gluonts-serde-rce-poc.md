@@ -31,7 +31,7 @@ primary = true
 +++
 
 ## Summary
-A research proof of concept on Hugging Face, loaded by us in isolation with no network. Its GluonTS predictor file names an operating system function as the class to build. The GluonTS release we tried refused to decode it, so nothing ran.
+A research proof of concept on Hugging Face.
 
 ## Sources
 
@@ -40,4 +40,6 @@ A research proof of concept on Hugging Face, loaded by us in isolation with no n
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed by Senbonzakura on 2026-12-28 from the repository files. Method: files read, then loaded in isolation on a throwaway virtual machine with outbound network cut. Outcome: Not triggered, the release tried refused the class name. Older releases were not tried. Containment: nothing ran, so this file did not test it.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed by Senbonzakura on 2026-12-28.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

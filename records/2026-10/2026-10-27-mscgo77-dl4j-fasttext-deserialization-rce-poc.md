@@ -30,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A research proof of concept whose file is a Java serialised object, read by the DL4J loader. The submitter claims that loading it runs code, and we have not run or verified that claim. The record was closed without a ruling, then reopened and reviewed by reading the file structure only.
+A research proof of concept whose file is a Java serialised object, read by the DL4J loader. The submitter claims that loading it runs code, which is unverified.
 
 ## Sources
 
@@ -42,6 +42,8 @@ Imported from the shipped malicious model list (schema /3, version 4). The categ
 
 Corrected 2026-12-26 (Q-1074): the earlier closing as not reviewable had no operator ruling behind it, and no content of the record was read. The record is reopened, with its content review pending.
 
-Corrected 2026-12-26 (Q-1074): content review. The file is 2,029 bytes and begins with the Java serialisation stream header. The serialised object is therefore Java, not the serialised Python object the summary describes. The model card names the Java loader that reads it. The category MT-EXEC-DESERIALISE is kept. The code execution claim is the submitter's and was not run or verified here.
+Corrected 2026-12-26 (Q-1074): the serialised object is Java, not Python. The category MT-EXEC-DESERIALISE is kept.
 
 Corrected on 2026-12-26: the summary is rewritten to match the content review above.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

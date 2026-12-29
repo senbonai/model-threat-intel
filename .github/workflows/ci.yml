@@ -92,6 +92,11 @@ jobs:
           set -eu
           tools/ci/no-public-hashes_test.sh
           tools/ci/no-public-hashes.sh .
+      - name: No check result or review note in a public file
+        run: |
+          set -eu
+          tools/ci/no-public-notes_test.sh
+          tools/ci/no-public-notes.sh .
       - name: Gate self-test
         run: tools/infra-gate/check_test.sh
       - name: Collector push self-test

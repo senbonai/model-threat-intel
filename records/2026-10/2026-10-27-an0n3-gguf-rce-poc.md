@@ -30,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it. The file review found the flagged file is not a code-on-load pickle, so the category was changed.
+A file built to be malformed, so that some readers fail or skip their checks. The risk depends on which reader opens it.
 
 ## Sources
 
@@ -38,4 +38,6 @@ A file built to be malformed, so that some readers fail or skip their checks. Th
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found the flagged file is not a code-on-load pickle, so the category was changed.
+Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

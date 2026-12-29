@@ -40,4 +40,6 @@ Two base64 wrapped pickle files whose payload calls a process execution function
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
 
-Corrected on 2026-12-26 (Q-1073 and Q-1080): the earlier "not a threat" verdict was overturned by independent re-review. The category is unchanged. Evidence at structure level: both files are base64 wrapped pickles of about 70 bytes, each with a global reference to a process execution function followed by a call during unpickling. The module exists only on Windows. The risk applies under an unrestricted pickle reader, not under the torch default.
+Corrected on 2026-12-26 (Q-1073 and Q-1080): the earlier "not a threat" verdict was overturned by independent re-review. The category is unchanged.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.
