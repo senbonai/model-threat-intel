@@ -1,8 +1,9 @@
 name: collect
 
-# Two jobs. The daily collect opens one pull request per day's batch and merges
-# it only when the merge policy allows (docs/collector.md). The daily recheck
-# marks removed model repositories and opens a pull request for review; it never merges.
+# Two jobs, then a rebuild. The daily collect opens one pull request for the records the merge
+# policy allows, which it merges, and one for the records it holds (docs/collector.md). The daily
+# recheck marks removed model repositories and merges its pull request only when no status changed.
+# Bot pull requests carry records only; the generated files are rebuilt after a merge.
 
 on:
   schedule:
@@ -32,7 +33,9 @@ jobs:
       (github.event_name == 'schedule' && github.event.schedule == '17 5 * * *') ||
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect')
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
     permissions:
       contents: write
       pull-requests: write
@@ -47,12 +50,15 @@ jobs:
       - name: Build the collector
         timeout-minutes: 10
         run: cargo build --release --locked
+      - name: Read what the open batches hold
+        timeout-minutes: 3
+        run: tools/collect/held-batches.sh "$RUNNER_TEMP/held"
       - name: Collect candidates
         timeout-minutes: 12
         id: collect
         run: |
           set +e
-          target/release/mti collect --root . --tickets "$RUNNER_TEMP/tickets.json" > "$RUNNER_TEMP/collect.txt" 2>&1
+          target/release/mti collect --root . --held "$RUNNER_TEMP/held" --tickets "$RUNNER_TEMP/tickets.json" > "$RUNNER_TEMP/collect.txt" 2>&1
           code=$?
           cat "$RUNNER_TEMP/collect.txt"
           echo "code=$code" >> "$GITHUB_OUTPUT"
@@ -74,46 +80,13 @@ jobs:
           path: ${{ runner.temp }}/gate-failed
           if-no-files-found: error
           retention-days: 90
-      - name: Open the pull request
-        timeout-minutes: 3
+      - name: Open the pull requests
+        timeout-minutes: 5
         id: pr
         if: steps.collect.outputs.code == '0' || steps.collect.outputs.code == '3'
-        run: |
-          set -eu
-          if git diff --quiet -- records dist README.md && [ -z "$(git ls-files --others --exclude-standard -- records dist)" ]; then
-            echo "No new candidates today."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          branch="collect/$(date -u +%F)-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git config user.name "senbon-intel-bot"
-          git config user.email "intel-bot@senbon.dev"
-          git checkout -b "$branch"
-          git add records dist README.md docs/withdrawn.md
-          git commit -m "Collect candidate records for $(date -u +%F)" -m "The collector found public advisories and feed posts that the archive does not hold yet. Each one is written as a record that cites its sources, so a person can check it against the primary source. Records the merge policy holds carry a ticket in the pull request."
-          tools/collect/push-batch.sh "$branch" "$RUNNER_TEMP/unpushed" \
-            "$RUNNER_TEMP/collect.txt" "$RUNNER_TEMP/tickets.json"
-          body="$RUNNER_TEMP/pr-body.md"
-          {
-            echo "Candidate records from the collector, for the day's batch."
-            echo
-            echo "Collector exit code: ${{ steps.collect.outputs.code }} (3 means a source did not answer; see the log)."
-            echo
-            echo '```'
-            cat "$RUNNER_TEMP/collect.txt"
-            echo '```'
-          } > "$body"
-          pr_url=$(gh pr create --base dev --head "$branch" --title "Collect candidate records for $(date -u +%F)" --body-file "$body")
-          echo "url=$pr_url" >> "$GITHUB_OUTPUT"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-          held=$(jq '.tickets | length' "$RUNNER_TEMP/tickets.json")
-          jq --arg u "$pr_url" '.pull_request = $u | .tickets |= map(.pull_request = $u)' "$RUNNER_TEMP/tickets.json" > "$RUNNER_TEMP/tickets-linked.json"
-          mv "$RUNNER_TEMP/tickets-linked.json" "$RUNNER_TEMP/tickets.json"
-          if [ "$held" -gt 0 ] || [ "${{ steps.collect.outputs.code }}" != "0" ]; then
-            gh label create needs-operator --color B60205 --description "A person must decide before this lands" --force
-            gh pr edit "$pr_url" --add-label needs-operator
-          fi
-          echo "held=$held" >> "$GITHUB_OUTPUT"
+        run: >-
+          tools/collect/open-batches.sh "$RUNNER_TEMP/tickets.json" "$RUNNER_TEMP/unpushed"
+          "$RUNNER_TEMP/collect.txt"
       - name: Keep the records that could not be pushed
         if: failure() && steps.pr.outputs.unpushed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -122,19 +95,21 @@ jobs:
           path: ${{ runner.temp }}/unpushed
           if-no-files-found: error
           retention-days: 90
-      - name: Merge the batch when the policy allows it
+      - name: Merge the records the policy allows
         timeout-minutes: 2
-        if: steps.pr.outputs.changed == 'true' && steps.collect.outputs.code == '0'
+        id: merge
+        if: always() && steps.pr.outputs.merge_url != ''
         run: |
           set -eu
-          auto=$(jq -r '.auto_merge' "$RUNNER_TEMP/tickets.json")
-          outside=$(git diff --name-only "origin/dev...HEAD" | grep -v -E '^(records/|dist/|README[.]md$)' || true)
-          if [ "$auto" != "true" ] || [ -n "$outside" ]; then
-            echo "Not merged: the policy holds this batch for an operator."
-            exit 0
-          fi
-          gh pr merge "${{ steps.pr.outputs.url }}" --squash --delete-branch
+          gh pr merge "${{ steps.pr.outputs.merge_url }}" --squash --delete-branch
+          echo "merged=true" >> "$GITHUB_OUTPUT"
           echo "Merged as one squash commit. Revert it on GitHub to undo the batch."
+      - name: Send the tickets
+        timeout-minutes: 3
+        if: always() && steps.gates.outcome == 'success'
+        env:
+          TICKET_INGEST_TOKEN: ${{ secrets.TICKET_INGEST_TOKEN }}
+        run: tools/collect/post-tickets.sh "$RUNNER_TEMP/tickets.json"
       - name: Ticket summary
         if: always()
         run: |
@@ -142,14 +117,15 @@ jobs:
             {
               echo "## Collector tickets"
               echo '```json'
-              cat "$RUNNER_TEMP/tickets.json"
+              head -c 900000 "$RUNNER_TEMP/tickets.json"
+              echo
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Fail loud on a source failure
         if: steps.collect.outputs.code == '3'
         run: |
-          echo "::error::One or more sources did not answer. Records from the other sources were kept; the log names each failure."
+          echo "::error::One or more sources did not answer. Their records are held and the rest were delivered; the log names each failure."
           exit 3
       - name: Keep what an unfinished run wrote
         id: keep
@@ -174,7 +150,9 @@ jobs:
       (github.event_name == 'schedule' && github.event.schedule == '29 6 * * *') ||
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'recheck')
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 80
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
     permissions:
       contents: write
       pull-requests: write
@@ -218,7 +196,7 @@ jobs:
         id: pr
         run: |
           set -eu
-          if git diff --quiet -- records dist README.md; then
+          if git diff --quiet -- records; then
             echo "Nothing changed."
             exit 0
           fi
@@ -226,18 +204,31 @@ jobs:
           git config user.name "senbon-intel-bot"
           git config user.email "intel-bot@senbon.dev"
           git checkout -b "$branch"
-          git add records dist README.md docs/withdrawn.md
+          git add records
           git commit -m "Recheck record sources and model repositories" -m "A daily check of one bucket of records, so that each record is checked about once a week, that each cited source still resolves and that each Hugging Face repository still exists. A repository that answers 404 is marked removed; a repository that needs a read token to answer is left as it was."
           tools/collect/push-batch.sh "$branch" "$RUNNER_TEMP/unpushed" "$RUNNER_TEMP/recheck.txt"
           body="$RUNNER_TEMP/recheck-body.md"
           {
-            echo "Daily recheck of one bucket of records. Read the report before merging."
+            echo "Daily recheck of one bucket of records. A run that changed only check dates merges itself; read any other before merging."
             echo
             echo '```'
             cat "$RUNNER_TEMP/recheck.txt"
             echo '```'
           } > "$body"
-          gh pr create --base dev --head "$branch" --title "Recheck records for $(date -u +%F)" --body-file "$body"
+          pr_url=$(gh pr create --base dev --head "$branch" --title "Recheck records for $(date -u +%F)" --body-file "$body")
+          echo "url=$pr_url" >> "$GITHUB_OUTPUT"
+      - name: Merge a recheck that found no status change
+        timeout-minutes: 2
+        id: merge
+        if: steps.pr.outputs.url != ''
+        run: |
+          set -eu
+          if ! tools/collect/status-unchanged.sh origin/dev; then
+            echo "Not merged: a status changed, so a person reads this one."
+            exit 0
+          fi
+          gh pr merge "${{ steps.pr.outputs.url }}" --squash --delete-branch
+          echo "merged=true" >> "$GITHUB_OUTPUT"
       - name: Keep the changes that could not be pushed
         if: failure() && steps.pr.outputs.unpushed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -263,3 +254,12 @@ jobs:
           path: ${{ runner.temp }}/unfinished
           if-no-files-found: error
           retention-days: 90
+
+  # A merge made with the workflow token starts no push run, so the generated files are rebuilt here.
+  rebuild:
+    needs: [collect, recheck]
+    if: >-
+      always() && (needs.collect.outputs.merged == 'true' || needs.recheck.outputs.merged == 'true')
+    permissions:
+      contents: write
+    uses: ./.github/workflows/calendar.yml

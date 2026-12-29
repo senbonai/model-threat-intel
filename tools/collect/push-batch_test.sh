@@ -66,8 +66,8 @@ expect "a hung push keeps the patch" yes "$([ -s "$BASE/keep-slow/batch.patch" ]
 grep -qF 'branch="recheck/$(date -u +%F)-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"' "$WORKFLOW"; expect "the recheck branch is named for the run" 0 $?
 grep -qF 'tools/collect/push-batch.sh "$branch" "$RUNNER_TEMP/unpushed" "$RUNNER_TEMP/recheck.txt"' "$WORKFLOW"; expect "the recheck pushes through the script" 0 $?
 grep -qF 'name: unpushed-recheck' "$WORKFLOW"; expect "the recheck artifact has its name" 0 $?
-grep -qF 'branch="collect/$(date -u +%F)-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"' "$WORKFLOW"; expect "the branch is named for the run" 0 $?
-grep -qF 'tools/collect/push-batch.sh "$branch" "$RUNNER_TEMP/unpushed"' "$WORKFLOW"; expect "the workflow pushes through the script" 0 $?
+grep -qF 'stamp="$day-${GITHUB_RUN_ID:-0}-${GITHUB_RUN_ATTEMPT:-0}"' "$(dirname "$SCRIPT")/open-batches.sh"; expect "the branch is named for the run" 0 $?
+grep -qF 'tools/collect/open-batches.sh "$RUNNER_TEMP/tickets.json" "$RUNNER_TEMP/unpushed"' "$WORKFLOW"; expect "the workflow pushes through the script" 0 $?
 grep -qF "if: failure() && steps.pr.outputs.unpushed == 'true'" "$WORKFLOW"; expect "the artifact is kept after a failed push" 0 $?
 grep -qF 'path: ${{ runner.temp }}/unpushed' "$WORKFLOW"; expect "the artifact holds the kept folder" 0 $?
 

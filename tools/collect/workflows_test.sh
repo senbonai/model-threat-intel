@@ -22,9 +22,10 @@ limits() {
     awk '
         /^jobs:/ { injobs = 1; next }
         injobs && /^  [a-z-]+:$/ { job = $1; sub(":", "", job); order[++n] = job }
+        injobs && /^    uses:/ { called[job] = 1 }
         injobs && /^    timeout-minutes:/ { cap[job] = $2 }
         injobs && /^        timeout-minutes:/ { sum[job] += $2 }
-        END { for (i = 1; i <= n; i++) print order[i], cap[order[i]] + 0, sum[order[i]] + 0 }
+        END { for (i = 1; i <= n; i++) if (!called[order[i]]) print order[i], cap[order[i]] + 0, sum[order[i]] + 0 }
     ' "$1"
 }
 # The named step of a workflow has its own time limit, in every job that has the step.
@@ -36,14 +37,15 @@ limited() { # file, step name
         END { exit !(seen > 0 && seen == found) }
     ' "$1"
 }
-for file in collect.yml closed-recheck.yml; do
+for file in collect.yml closed-recheck.yml calendar.yml; do
     while read -r job cap sum; do
         expect "$file $job leaves five minutes to upload" yes "$([ "$sum" -gt 0 ] && [ $((sum + 5)) -le "$cap" ] && echo yes || echo no)"
     done < <(limits "$FLOWS/$file")
 done
-for step in "Build the collector" "Collect candidates" "Gates" "Open the pull request" \
-    "Merge the batch when the policy allows it" "Recheck sources and model repositories" \
-    "Open the pull request when something changed"; do
+for step in "Build the collector" "Collect candidates" "Gates" "Open the pull requests" \
+    "Merge the records the policy allows" "Recheck sources and model repositories" \
+    "Open the pull request when something changed" "Merge a recheck that found no status change" \
+    "Read what the open batches hold" "Send the tickets"; do
     limited "$FLOWS/collect.yml" "$step"; expect "collect.yml: $step has a limit" 0 $?
 done
 for step in "Build the collector" "Check the closed repositories" \
@@ -57,6 +59,10 @@ expect "both upload it" 2 "$(count collect.yml "if: always() && steps.keep.outpu
 expect "the collect artifact has its name" 1 "$(count collect.yml 'name: unfinished-batch')"
 expect "the recheck artifact has its name" 1 "$(count collect.yml 'name: unfinished-recheck')"
 expect "they run after a failure or a cancel" 2 "$(count collect.yml '(failure() || cancelled()) &&')"
+expect "the ticket token reaches only the step that sends tickets" 1 "$(count collect.yml 'secrets.TICKET_INGEST_TOKEN')"
+expect "the recheck merges only an unchanged status" 1 "$(count collect.yml 'tools/collect/status-unchanged.sh origin/dev')"
+expect "a merge by the collector is followed by a rebuild" 1 "$(count collect.yml 'uses: ./.github/workflows/calendar.yml')"
+expect "no generated file is committed by a bot pull request" 0 "$(grep -cE 'git add .*(dist|README)' "$FLOWS/collect.yml" "$HERE/open-batches.sh" | awk -F: '{ n += $2 } END { print n + 0 }')"
 expect "closed-recheck runs the private wrapper" 1 "$(count closed-recheck.yml 'tools/closed-recheck/run-private.sh recheck state/closed.enc')"
 expect "closed-recheck never opens issues" 0 "$(grep -cE 'gh issue|issues: write|open-issues' "$FLOWS/closed-recheck.yml")"
 expect "closed-recheck uploads only sealed files" 2 "$(grep -cE 'path: \$\{\{ runner\.temp \}\}/(unpushed|recheck/run\.log\.enc)$' "$FLOWS/closed-recheck.yml")"
