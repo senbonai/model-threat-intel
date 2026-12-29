@@ -1,0 +1,2 @@
+id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources
+"2026-12-28-github-com-advisories-ghsa-ch85-3f4w-x4r6","malicious-skill","2026-12-28","Malware in bitget-wallet-skill","MT-TOOL-MALICIOUS","other","high","B","unknown","false","unknown","2026-12-29","npm:bitget-wallet-skill","https://github.com/advisories/GHSA-ch85-3f4w-x4r6"
