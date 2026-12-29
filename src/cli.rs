@@ -8,14 +8,15 @@ use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 use crate::build;
-use crate::collect::{self, closed, closed_state, fetch::Fetch, fetch::Http, recheck};
+use crate::collect::fetch::{Fetch, Http, Retrying, RETRY_BUDGET, RETRY_WAITS};
+use crate::collect::{self, closed, closed_state, recheck};
 use crate::date::Date;
 use crate::stix;
 use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 use crate::Problem;
 
-pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD] [--once FILE]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE] [--held DIR]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD] [--once FILE]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
 /// The options of a day's probe of the closed repositories.
 #[derive(Debug, PartialEq, Eq)]
@@ -58,6 +59,7 @@ enum Command {
         since: Option<Date>,
         tickets: Option<PathBuf>,
         clawhub_slugs: Option<PathBuf>,
+        held: Option<PathBuf>,
     },
     Stix {
         root: PathBuf,
@@ -91,7 +93,8 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             since,
             tickets,
             clawhub_slugs,
-        } => collect_command(&root, since, tickets, clawhub_slugs, out, err),
+            held,
+        } => collect_command(&root, since, tickets, clawhub_slugs, held, out, err),
         Command::Stix { root, check } => stix_command(&root, check, out, err),
         Command::Recheck { root, limit } => recheck_command(&root, limit, out, err),
         Command::RecheckClosed(args) => recheck_closed_command(&args, out, err),
@@ -111,6 +114,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
     let mut since = None;
     let mut tickets = None;
     let mut clawhub_slugs = None;
+    let mut held = None;
     let mut limit = None;
     let mut changed_since = None;
     let mut iter = rest.iter();
@@ -140,6 +144,12 @@ fn parse(args: &[String]) -> Result<Command, String> {
                     .next()
                     .ok_or_else(|| "--clawhub-slugs needs a file".to_string())?;
                 clawhub_slugs = Some(PathBuf::from(value));
+            }
+            "--held" if name == "collect" => {
+                let value = iter
+                    .next()
+                    .ok_or_else(|| "--held needs a folder".to_string())?;
+                held = Some(PathBuf::from(value));
             }
             "--changed-since" if name == "validate" => {
                 let value = iter
@@ -173,6 +183,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
             since,
             tickets,
             clawhub_slugs,
+            held,
         }),
         "stix" => Ok(Command::Stix { root, check }),
         "recheck" => Ok(Command::Recheck { root, limit }),
@@ -533,20 +544,24 @@ fn collect_command(
     since: Option<Date>,
     tickets: Option<PathBuf>,
     clawhub_slugs: Option<PathBuf>,
+    held: Option<PathBuf>,
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> i32 {
-    collect_with(&Http::new(), root, since, tickets, clawhub_slugs, out, err)
+    let fetch = Retrying::new(Http::new(), &RETRY_WAITS, RETRY_BUDGET);
+    collect_with(&fetch, root, since, tickets, clawhub_slugs, held, out, err)
 }
 
 /// `collect` with its fetcher given, so the same path runs in tests against recorded responses.
 /// The GitHub token is read from GITHUB_TOKEN and is never printed.
+#[allow(clippy::too_many_arguments)] // one argument for each option of the command line.
 fn collect_with(
     fetch: &dyn Fetch,
     root: &Path,
     since: Option<Date>,
     tickets: Option<PathBuf>,
     clawhub_slugs: Option<PathBuf>,
+    held: Option<PathBuf>,
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> i32 {
@@ -564,6 +579,7 @@ fn collect_with(
             .filter(|t| !t.trim().is_empty()),
         tickets,
         clawhub_slugs,
+        held,
     };
     match collect::run(fetch, &options) {
         Ok(report) => say(out, &report.text, report.code),
@@ -805,7 +821,8 @@ mod tests {
                 root: PathBuf::from("."),
                 since: None,
                 tickets: None,
-                clawhub_slugs: None
+                clawhub_slugs: None,
+                held: None
             }
         );
         assert_eq!(
@@ -823,7 +840,8 @@ mod tests {
                 root: PathBuf::from("/x"),
                 since: Some(Date::parse("2026-12-11").unwrap()),
                 tickets: Some(PathBuf::from("t.json")),
-                clawhub_slugs: None
+                clawhub_slugs: None,
+                held: None
             }
         );
         assert_eq!(
@@ -892,7 +910,7 @@ mod tests {
         let mut out = Vec::new();
         let mut err = Vec::new();
         let since = Some(Date::parse("2026-12-11").unwrap());
-        let code = collect_with(&fetch, &dir, since, None, None, &mut out, &mut err);
+        let code = collect_with(&fetch, &dir, since, None, None, None, &mut out, &mut err);
         assert_eq!(code, 3);
         let text = String::from_utf8(out).unwrap();
         assert!(text.contains("FAILED"), "{text}");
@@ -912,6 +930,7 @@ mod tests {
         let code = collect_with(
             &Canned::new(vec![]),
             &dir,
+            None,
             None,
             None,
             None,
@@ -1490,8 +1509,16 @@ mod clawhub_flag_tests {
                 since: None,
                 tickets: None,
                 clawhub_slugs: Some(PathBuf::from("slugs.json")),
+                held: None,
             }
         );
+        assert!(parse(&words(&["collect", "--held"]))
+            .unwrap_err()
+            .contains("--held needs a folder"));
+        assert!(matches!(
+            parse(&words(&["collect", "--held", "open"])).unwrap(),
+            Command::Collect { held: Some(_), .. }
+        ));
         assert!(parse(&words(&["collect", "--clawhub-slugs"]))
             .unwrap_err()
             .contains("--clawhub-slugs needs a file"));
