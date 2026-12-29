@@ -5,6 +5,7 @@ title = "Research proof of concept on Hugging Face: Qwen-gatofox-rce-20260927/ex
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
+added = 2026-12-25
 category = ["MT-LOADER-CODE"]
 layer = "file"
 severity = "critical"

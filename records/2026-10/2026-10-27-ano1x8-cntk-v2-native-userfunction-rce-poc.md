@@ -5,6 +5,7 @@ title = "Research proof of concept on Hugging Face: Ano1X8/cntk-v2-native-userfu
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
+added = 2026-12-25
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"

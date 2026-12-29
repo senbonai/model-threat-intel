@@ -57,6 +57,7 @@ Three to five plain sentences. No payload text.
 | `date` | When the event happened, or when it was first seen. A calendar date that exists. |
 | `date_precision` | `day`, `month`, `year` or `unknown`. |
 | `disclosed` | The first public disclosure. It cannot come before `date`. |
+| `added` | Optional. The date the record joined the archive. The collector writes it, and `mti added` fills it from git history (the UTC day of the commit that first added the file). A record without it counts as added on `disclosed`. |
 | `category` | One or more ids from `taxonomy/categories.toml`. At least one must list this record's `kind`. |
 | `layer` | `file`, `template`, `runner`, `weights` or `other`. |
 | `severity` | `low`, `medium`, `high` or `critical`. What has happened, not how bad it could be. |
@@ -117,6 +118,8 @@ The files in `dist/` are a public contract. Their layout is:
 - `dist/csv/YYYY-Www.csv` holds the same records as spreadsheet rows, under a header line.
 - A week whose files would pass 10 MB is split into numbered parts: `dist/feed/YYYY-Www-1.jsonl`, `dist/feed/YYYY-Www-2.jsonl` and so on, with the same numbers under `dist/csv/`. A part holds consecutive records in date then id order, and its feed and CSV files cover the same records. A week that fits in one file has no number.
 - `dist/feed-recent.json` holds the records dated within 90 days of the newest record. Its top level has `schema_version`, `licence`, `window_days`, `newest`, `issued`, `count` and `records`. Each entry in `records` has only `id`, `title`, `category` (the list of category ids), `date` and `link`, which is the path of the record file from the archive root. The file has one record per line.
+- `dist/feed.atom` is an Atom feed of the 100 records added most recently, newest first. An entry has the record's title, its categories (with `disputed` or `withdrawn` where they apply), the date it was added, the date the record itself carries, its id and a link to it. Every timestamp comes from a record.
+- `dist/stix.json` is a STIX 2.1 bundle; see `docs/mitre.md`.
 - `dist/index.json` lists every partition file with its `week` (such as `2026-W52`), its row count and its sha256, and the total record count. An entry for a split week also carries `part` and `parts`. A consumer can check any partition against its entry. Each feed partition also carries a `counts` object: its categories, `reported_by_us`, `status`, `time_to_report` (days from `first_seen` to `disclosed`, in the buckets `0`, `1-7`, `8-30`, `31-90` and `over-90`), `withdrawn`, and `months`. `months` gives the `rows`, `reported_by_us` and `withdrawn` totals for each calendar month of the partition's records, so a week that straddles a month end still gives each month its own count. Adding the counts of every feed partition gives the archive's totals, and adding its `months` gives the totals per month.
 - `dist/charts/` holds up to six charts, each as a light and a dark SVG (`<name>-light.svg` and `<name>-dark.svg`): `records-by-month`, `categories`, `reported-by-us`, `still-up`, `time-to-report` and `withdrawn`. They are drawn from the partition counts, and the README shows them. A chart whose values are all zero is left out, with its README entry, until there is something to show.
 - `dist/stats.json` and `dist/sources.txt` count and list the whole archive.

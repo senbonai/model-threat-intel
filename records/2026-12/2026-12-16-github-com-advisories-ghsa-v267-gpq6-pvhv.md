@@ -5,6 +5,7 @@ title = "vllm: Oversized images can exhaust server memory and disrupt service"
 date = 2026-12-16
 date_precision = "day"
 disclosed = 2026-12-16
+added = 2026-12-26
 category = ["MT-RUNNER-MEMORY"]
 layer = "runner"
 severity = "high"

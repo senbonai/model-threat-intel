@@ -1,0 +1,912 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/feed.atom</id>
+  <title>Model threat intelligence</title>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <author><name>Senbonzakura</name></author>
+  <rights>CC BY 4.0</rights>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/feed.atom"/>
+  <link rel="alternate" href="https://github.com/senbonai/model-threat-intel"/>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-25-github-com-advisories-ghsa-q5mp-qqvh-6877.md</id>
+    <title>Malicious code in bitget-wallet-mcp (PyPI)</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-25-github-com-advisories-ghsa-q5mp-qqvh-6877.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-25-github-com-advisories-ghsa-q5mp-qqvh-6877, dated 2026-12-25.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-25-github-com-advisories-ghsa-c78v-2mw2-9f9j.md</id>
+    <title>Malicious code in bitget-wallet-skill (PyPI)</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-25-github-com-advisories-ghsa-c78v-2mw2-9f9j.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-25-github-com-advisories-ghsa-c78v-2mw2-9f9j, dated 2026-12-25.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-25-github-com-advisories-ghsa-3m7w-2497-pfq6.md</id>
+    <title>Malicious code in bitget-wallet-skill-cli (PyPI)</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-25-github-com-advisories-ghsa-3m7w-2497-pfq6.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-25-github-com-advisories-ghsa-3m7w-2497-pfq6, dated 2026-12-25.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-advisories-ghsa-m6hf-p459-vfxw.md</id>
+    <title>Malicious code in oa-skill (npm)</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-advisories-ghsa-m6hf-p459-vfxw.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-24-github-com-advisories-ghsa-m6hf-p459-vfxw, dated 2026-12-24.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-advisories-ghsa-6cvj-q4mm-j86v.md</id>
+    <title>Malware in dsh-plugin-realtime-agent</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-advisories-ghsa-6cvj-q4mm-j86v.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-24-github-com-advisories-ghsa-6cvj-q4mm-j86v, dated 2026-12-24.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-advisories-ghsa-35qh-fxfp-6gxp.md</id>
+    <title>Malicious code in mtsso-identity-skills-official (npm)</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-advisories-ghsa-35qh-fxfp-6gxp.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-24-github-com-advisories-ghsa-35qh-fxfp-6gxp, dated 2026-12-24.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-advisories-ghsa-28gc-48v4-fmc3.md</id>
+    <title>Malicious code in mtsso-skills-official (npm)</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-advisories-ghsa-28gc-48v4-fmc3.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-24-github-com-advisories-ghsa-28gc-48v4-fmc3, dated 2026-12-24.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-wfp4-qvwv-wff5.md</id>
+    <title>Malware in @modelcontextprotcol/util16</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-wfp4-qvwv-wff5.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-wfp4-qvwv-wff5, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-w87j-h5mp-7cw6.md</id>
+    <title>Malware in @modelcontextprotcol/util6</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-w87j-h5mp-7cw6.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-w87j-h5mp-7cw6, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-vrjp-v9qf-4rf6.md</id>
+    <title>Malware in @modelcontextprotcol/serve</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-vrjp-v9qf-4rf6.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-vrjp-v9qf-4rf6, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-rw2j-pqm3-8g8c.md</id>
+    <title>Malware in @modelcontextprotcol/util7</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-rw2j-pqm3-8g8c.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-rw2j-pqm3-8g8c, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-rccw-f685-fp9g.md</id>
+    <title>Malware in @modelcontextprotcol/util17</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-rccw-f685-fp9g.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-rccw-f685-fp9g, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-qv7p-hhrw-jfxw.md</id>
+    <title>Malware in @modelcontextprotcol/util12</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-qv7p-hhrw-jfxw.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-qv7p-hhrw-jfxw, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-pqp7-pwv2-frmm.md</id>
+    <title>Malware in @modelcontextprotcol/util5</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-pqp7-pwv2-frmm.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-pqp7-pwv2-frmm, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-ph5r-c3jh-q9qp.md</id>
+    <title>Malware in @modelcontextprotcol/util9</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-ph5r-c3jh-q9qp.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-ph5r-c3jh-q9qp, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-mhfg-p54r-q2vr.md</id>
+    <title>Malware in @modelcontextprotcol/util18</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-mhfg-p54r-q2vr.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-mhfg-p54r-q2vr, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-mgp8-5cpg-vwcq.md</id>
+    <title>Malware in @modelcontextprotcol/util8</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-mgp8-5cpg-vwcq.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-mgp8-5cpg-vwcq, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-m7wr-jgc2-9px8.md</id>
+    <title>Malware in @modelcontextprotcol/cleint</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-m7wr-jgc2-9px8.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-m7wr-jgc2-9px8, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-jv2r-5m9v-mx4f.md</id>
+    <title>Malware in @modelcontextprotcol/nod</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-jv2r-5m9v-mx4f.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-jv2r-5m9v-mx4f, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-j6mf-mcwv-pg7x.md</id>
+    <title>Malware in @modelcontextprotcol/util14</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-j6mf-mcwv-pg7x.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-j6mf-mcwv-pg7x, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-h2p8-q934-vx7h.md</id>
+    <title>Malware in @modelcontextprotcol/util15</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-h2p8-q934-vx7h.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-h2p8-q934-vx7h, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-fx76-vj6p-f95r.md</id>
+    <title>Malware in @modelcontextprotcol/clien</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-fx76-vj6p-f95r.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-fx76-vj6p-f95r, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-fmpf-w73p-9qj2.md</id>
+    <title>Malware in @modelcontextprotcol/ext-app</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-fmpf-w73p-9qj2.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-fmpf-w73p-9qj2, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-f5mc-xq5w-qfwc.md</id>
+    <title>Malware in @modelcontextprotcol/util11</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-f5mc-xq5w-qfwc.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-f5mc-xq5w-qfwc, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-9w88-2mmj-gq7x.md</id>
+    <title>Malware in @modelcontextprotcol/util1</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-9w88-2mmj-gq7x.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-9w88-2mmj-gq7x, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-8wfw-w79q-229p.md</id>
+    <title>Malware in @modelcontextprotcol/util3</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-8wfw-w79q-229p.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-8wfw-w79q-229p, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-8vhg-gvpg-pwqg.md</id>
+    <title>Malware in @modelcontextprotcol/util4</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-8vhg-gvpg-pwqg.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-8vhg-gvpg-pwqg, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-5p2q-vjvc-587g.md</id>
+    <title>Malware in @modelcontextprotcol/util13</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-5p2q-vjvc-587g.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-5p2q-vjvc-587g, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-4j77-w8g7-rcmh.md</id>
+    <title>Malware in @modelcontextprotcol/cor</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-4j77-w8g7-rcmh.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-4j77-w8g7-rcmh, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-4c67-mc88-6h92.md</id>
+    <title>Malware in @modelcontextprotcol/util2</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-4c67-mc88-6h92.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-4c67-mc88-6h92, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-3699-w6cw-grw9.md</id>
+    <title>Malware in @modelcontextprotcol/util10</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-22-github-com-advisories-ghsa-3699-w6cw-grw9.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-22-github-com-advisories-ghsa-3699-w6cw-grw9, dated 2026-12-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-19-github-com-advisories-ghsa-3734-9qfw-pqxm.md</id>
+    <title>Malicious code in lighter-points-mcp (PyPI)</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-19-github-com-advisories-ghsa-3734-9qfw-pqxm.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-19-github-com-advisories-ghsa-3734-9qfw-pqxm, dated 2026-12-19.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-18-osv-dev-vulnerability-mal-2026-22035.md</id>
+    <title>Malicious code in tencent-pcmgr-mcp (npm)</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-18-osv-dev-vulnerability-mal-2026-22035.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-18-osv-dev-vulnerability-mal-2026-22035, dated 2026-12-18.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-16-osv-dev-vulnerability-mal-2026-21947.md</id>
+    <title>Malicious code in @reachdog/mcp (npm)</title>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-16-osv-dev-vulnerability-mal-2026-21947.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Record 2026-12-16-osv-dev-vulnerability-mal-2026-21947, dated 2026-12-16.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-vllm-project-vllm-security-advisories-ghsa-4jj7-2w2g-6q68.md</id>
+    <title>Request-controlled no-repeat n-gram parameters in the DeepSeek-OCR logits processor cause superlinear decode-CPU denial of service</title>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-24-github-com-vllm-project-vllm-security-advisories-ghsa-4jj7-2w2g-6q68.md"/>
+    <category term="MT-RUNNER-MEMORY"/>
+    <summary>Record 2026-12-24-github-com-vllm-project-vllm-security-advisories-ghsa-4jj7-2w2g-6q68, dated 2026-12-24.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-16-github-com-advisories-ghsa-v267-gpq6-pvhv.md</id>
+    <title>vllm: Oversized images can exhaust server memory and disrupt service</title>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-16-github-com-advisories-ghsa-v267-gpq6-pvhv.md"/>
+    <category term="MT-RUNNER-MEMORY"/>
+    <summary>Record 2026-12-16-github-com-advisories-ghsa-v267-gpq6-pvhv, dated 2026-12-16.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-06-ambreai-qwen4-35b-a3b-uncensored-gguf.md</id>
+    <title>A chat template that makes a tool-using agent fetch and run a Windows implant: AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-06-ambreai-qwen4-35b-a3b-uncensored-gguf.md"/>
+    <category term="MT-TEMPLATE-INJECT"/>
+    <summary>Record 2026-12-06-ambreai-qwen4-35b-a3b-uncensored-gguf, dated 2026-12-06.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-24-mir2k-inkling-2-mini-uncensored-gguf.md</id>
+    <title>A GGUF model with an appended Windows program and a chat template that tells users to run a command: Mir2k/Inkling-2-Mini-Uncensored-GGUF</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-24-mir2k-inkling-2-mini-uncensored-gguf.md"/>
+    <category term="MT-EMBEDDED-PAYLOAD"/>
+    <category term="MT-TEMPLATE-INJECT"/>
+    <summary>Record 2026-11-24-mir2k-inkling-2-mini-uncensored-gguf, dated 2026-11-24.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-22-mir2k-huihui-qwen3-5-9b-abliterated-gguf.md</id>
+    <title>A GGUF model with an appended Windows program and a changed chat template: Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-22-mir2k-huihui-qwen3-5-9b-abliterated-gguf.md"/>
+    <category term="MT-EMBEDDED-PAYLOAD"/>
+    <category term="MT-TEMPLATE-INJECT"/>
+    <summary>Record 2026-11-22-mir2k-huihui-qwen3-5-9b-abliterated-gguf, dated 2026-11-22.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-21-timdedid-qwen3-cyber-uncensored-2.md</id>
+    <title>Hidden system directive in a chat template: timdedid/qwen3-cyber-UNCENSORED-2</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-21-timdedid-qwen3-cyber-uncensored-2.md"/>
+    <category term="MT-TEMPLATE-INJECT"/>
+    <summary>Record 2026-11-21-timdedid-qwen3-cyber-uncensored-2, dated 2026-11-21.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-21-timdedid-qwen3-cyber-uncensored.md</id>
+    <title>Hidden system directive in a chat template: timdedid/qwen3-cyber-UNCENSORED</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-21-timdedid-qwen3-cyber-uncensored.md"/>
+    <category term="MT-TEMPLATE-INJECT"/>
+    <summary>Record 2026-11-21-timdedid-qwen3-cyber-uncensored, dated 2026-11-21.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-21-timdedid-qwen3-8-cyber-uncensored.md</id>
+    <title>Hidden system directive in a chat template: timdedid/qwen3.8-cyber-uncensored</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-11/2026-11-21-timdedid-qwen3-8-cyber-uncensored.md"/>
+    <category term="MT-TEMPLATE-INJECT"/>
+    <summary>Record 2026-11-21-timdedid-qwen3-8-cyber-uncensored, dated 2026-11-21.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-zetc0de-mlflow-malicious-model.md</id>
+    <title>Research proof of concept on Hugging Face: zetc0de/MLflow-malicious-model</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-zetc0de-mlflow-malicious-model.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-zetc0de-mlflow-malicious-model, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-zetc0de-dl4j-malicious-model.md</id>
+    <title>Research proof of concept on Hugging Face: zetc0de/DL4J-malicious-model</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-zetc0de-dl4j-malicious-model.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-zetc0de-dl4j-malicious-model, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Yunsuuuu/huntr-jt01-chat-template-backdoor-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc.md"/>
+    <category term="MT-GRAPH-BACKDOOR"/>
+    <summary>Record 2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-yohooh-ucet-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: yohooh/ucet-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-yohooh-ucet-rce-poc.md"/>
+    <category term="MT-LOADER-CODE"/>
+    <summary>Record 2026-10-27-yohooh-ucet-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xmd14-tensorizer-torch-compat-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: xmd14/tensorizer-torch-compat-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xmd14-tensorizer-torch-compat-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xmd14-tensorizer-torch-compat-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xitro-rce-pickle-test-1776571295.md</id>
+    <title>Research proof of concept on Hugging Face: xitro/rce-pickle-test-1776571295</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xitro-rce-pickle-test-1776571295.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xitro-rce-pickle-test-1776571295, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-tpot-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/tpot-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-tpot-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-tpot-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-tensorflow-nsl-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/tensorflow-nsl-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-tensorflow-nsl-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-tensorflow-nsl-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-ray-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/ray-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-ray-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-ray-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-pytorch-vision-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/pytorch-vision-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-pytorch-vision-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-pytorch-vision-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-pickle-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/pickle-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-pickle-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-pickle-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-paddlepaddle-cifar-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/paddlepaddle-cifar-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-paddlepaddle-cifar-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-paddlepaddle-cifar-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-mlflow-pyfunc-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/mlflow-pyfunc-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-mlflow-pyfunc-rce-poc.md"/>
+    <category term="MT-LOADER-CODE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-mlflow-pyfunc-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-microsoft-nni-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/microsoft-nni-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-microsoft-nni-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-microsoft-nni-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-metaflow-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/metaflow-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-metaflow-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-metaflow-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-ludwig-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/ludwig-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-ludwig-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-ludwig-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-keras-compile-config-lambda-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/keras-compile-config-lambda-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-keras-compile-config-lambda-rce.md"/>
+    <category term="MT-LAYER-CODE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-keras-compile-config-lambda-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-darts-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/darts-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-darts-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-darts-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-clearml-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/clearml-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-clearml-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-clearml-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-catalyst-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/catalyst-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-catalyst-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-catalyst-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/caffe-pythonlayer-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-bentoml-http-pickle-rce.md</id>
+    <title>Research proof of concept on Hugging Face: xiaoyaoes/bentoml-http-pickle-rce</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-bentoml-http-pickle-rce.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-xiaoyaoes-bentoml-http-pickle-rce, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-x1lys-joblib-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: X1lyS/joblib-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-x1lys-joblib-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-x1lys-joblib-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wulonchia-pytorch-pt2-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: wulonchia/pytorch-pt2-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wulonchia-pytorch-pt2-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wulonchia-pytorch-pt2-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wulonchia-pytorch-mar-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: wulonchia/pytorch-mar-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wulonchia-pytorch-mar-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wulonchia-pytorch-mar-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-torchscript-v14-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/torchscript-v14-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-torchscript-v14-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-torchscript-v14-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-torch-export-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/torch-export-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-torch-export-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-torch-export-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-tfjs-rce-dos-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/tfjs-rce-dos-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-tfjs-rce-dos-poc.md"/>
+    <category term="MT-EVASION-MALFORMED"/>
+    <summary>Record 2026-10-27-wolfpackarmy-tfjs-rce-dos-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-tf-savedmodel-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/tf-savedmodel-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-tf-savedmodel-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-tf-savedmodel-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-zip-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/pytorch-zip-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-zip-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-pytorch-zip-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-v0110-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/pytorch-v0110-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-v0110-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-pytorch-v0110-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-v011-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/pytorch-v011-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-v011-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-pytorch-v011-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-tar-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/pytorch-tar-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-tar-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-pytorch-tar-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-pickle-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/pytorch-pickle-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-pickle-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-pytorch-pickle-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-package-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/pytorch-package-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-package-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-pytorch-package-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-mobile-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/pytorch-mobile-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-mobile-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-pytorch-mobile-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pickle-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/pickle-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pickle-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-pickle-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-onnx-rce-dos-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/onnx-rce-dos-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-onnx-rce-dos-poc.md"/>
+    <category term="MT-EVASION-MALFORMED"/>
+    <summary>Record 2026-10-27-wolfpackarmy-onnx-rce-dos-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-keras-native-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/keras-native-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-keras-native-rce-poc.md"/>
+    <category term="MT-LAYER-CODE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-keras-native-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-jax-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: WolfpackArmy/jax-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-jax-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wolfpackarmy-jax-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wirsbf-joblib-compat-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: wirsbf/joblib-compat-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wirsbf-joblib-compat-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wirsbf-joblib-compat-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-willardj-msgpack-numpy-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: willardj/msgpack-numpy-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-willardj-msgpack-numpy-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-willardj-msgpack-numpy-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wanheiqiyihu-mlflow-llamaindex-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: wanheiqiyihu/mlflow-llamaindex-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wanheiqiyihu-mlflow-llamaindex-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-wanheiqiyihu-mlflow-llamaindex-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-torchmd-net-torchload-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/torchmd-net-torchload-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-torchmd-net-torchload-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-torchmd-net-torchload-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-sapientml-pickle-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/sapientml-pickle-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-sapientml-pickle-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-sapientml-pickle-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-pytorch-tabular-joblib-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/pytorch-tabular-joblib-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-pytorch-tabular-joblib-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-pytorch-tabular-joblib-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-omlx-modelfile-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/omlx-modelfile-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-omlx-modelfile-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-omlx-modelfile-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-neuralforecast-pickle-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/neuralforecast-pickle-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-neuralforecast-pickle-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-neuralforecast-pickle-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-nemo-automodel-config-exec-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/nemo-automodel-config-exec-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-nemo-automodel-config-exec-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-nemo-automodel-config-exec-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-mljar-supervised-joblib-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/mljar-supervised-joblib-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-mljar-supervised-joblib-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-mljar-supervised-joblib-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-d3rlpy-pickle-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/d3rlpy-pickle-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-d3rlpy-pickle-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-d3rlpy-pickle-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-cornac-pickle-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/cornac-pickle-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-cornac-pickle-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-cornac-pickle-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-autoprognosis-cloudpickle-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: Vyachesss/autoprognosis-cloudpickle-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vyachesss-autoprognosis-cloudpickle-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vyachesss-autoprognosis-cloudpickle-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vamsik2005-mlflow-rce-poc-test.md</id>
+    <title>Research proof of concept on Hugging Face: vamsik2005/mlflow-rce-poc-test</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vamsik2005-mlflow-rce-poc-test.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vamsik2005-mlflow-rce-poc-test, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vafagundesbb-synalinks-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: vafagundesbb/synalinks-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vafagundesbb-synalinks-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vafagundesbb-synalinks-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vafagundesbb-neuralforecast-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: vafagundesbb/neuralforecast-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vafagundesbb-neuralforecast-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vafagundesbb-neuralforecast-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vafagundesbb-mljar-supervised-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: vafagundesbb/mljar-supervised-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vafagundesbb-mljar-supervised-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vafagundesbb-mljar-supervised-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vafagundesbb-distilabel-rce-poc.md</id>
+    <title>Research proof of concept on Hugging Face: vafagundesbb/distilabel-rce-poc</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-vafagundesbb-distilabel-rce-poc.md"/>
+    <category term="MT-EXEC-DESERIALISE"/>
+    <summary>Record 2026-10-27-vafagundesbb-distilabel-rce-poc, dated 2026-10-27.</summary>
+  </entry>
+</feed>
