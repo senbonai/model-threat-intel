@@ -31,7 +31,7 @@ primary = true
 +++
 
 ## Summary
-A research proof of concept on Hugging Face, loaded by us in isolation with no network. A short normaliser file names a Java class, and DL4J 1.0.0-M2.1 loads and creates that class while restoring it. With the repository's marker class present, the class ran before DL4J raised an error.
+A research proof of concept on Hugging Face.
 
 ## Sources
 
@@ -39,4 +39,6 @@ A research proof of concept on Hugging Face, loaded by us in isolation with no n
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim. Reviewed by Senbonzakura on 2026-12-28 from the repository files. Method: files read, then loaded in isolation on a throwaway virtual machine with outbound network cut. Outcome: With DL4J 1.0.0-M2.1 the marker class ran during the restore. Harm needs a suitable class on the classpath of whoever loads the file. Containment: contained, nothing the file did reached outside the isolation.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim. Reviewed by Senbonzakura on 2026-12-28.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

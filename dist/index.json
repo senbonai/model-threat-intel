@@ -4,67 +4,67 @@
     {
       "file": "csv/2024-W09.csv",
       "rows": 6,
-      "sha256": "2cf9fc73106a394fc699a4f406cbc18af9899197117405f14a933eea5e0978a8",
+      "sha256": "193b2ece8765f4060ac2768b72a155190c6b4cb113a29788b108c01e4e73df56",
       "week": "2024-W09"
     },
     {
       "file": "csv/2025-W06.csv",
       "rows": 2,
-      "sha256": "ab4c9d3ea0a9a14366a7f3c1ac28b205750308024719ffecf608cb923a1376c1",
+      "sha256": "cbad50cc494cf2872c9ce3e9981d331f1c76324e52a43933bf6d6399a8845562",
       "week": "2025-W06"
     },
     {
       "file": "csv/2026-W11.csv",
       "rows": 1,
-      "sha256": "baee200d416902efd4bf5c0162e659910aaf08082c09f96c62baf42881c4c22a",
+      "sha256": "cc61792e58da7129a5b3f27504bb3f763fa5c67b91cfedd7d683e318a1b2d37f",
       "week": "2026-W11"
     },
     {
       "file": "csv/2026-W12.csv",
       "rows": 1,
-      "sha256": "b27577abcd6ee43ba07dccfa794a9fa682d6f643008d4b31baa7b935f4690885",
+      "sha256": "8565c668d8b6fbbaf20e4dc97be4a1805062c2528c7c6f9e84ce985b42ba5816",
       "week": "2026-W12"
     },
     {
       "file": "csv/2026-W44.csv",
       "rows": 493,
-      "sha256": "88f00fb1b08c20311aa4557ee9e6e1fe20f29a3ae2612416a73f7e2e0a798f04",
+      "sha256": "c44367dc98ede8ef5093f0a953adad250160532d157ea0579150a54bb61f6315",
       "week": "2026-W44"
     },
     {
       "file": "csv/2026-W47.csv",
       "rows": 4,
-      "sha256": "d009defc5b3c9679545c18f77a1769dd95a3651e43dde094dbe13080204bc066",
+      "sha256": "8e8d8532a78e411cb69689f60b9c4dd6c0279964aba0cb74ef1954438895324e",
       "week": "2026-W47"
     },
     {
       "file": "csv/2026-W48.csv",
       "rows": 1,
-      "sha256": "eaced64f00d1eda4559ba6fd940a7f0b77af8b4ad75550e3b14d2aeb589db606",
+      "sha256": "9393fc0c085ca12c23e6e06f8a44b09713d2499337ce68184fd05d264b892780",
       "week": "2026-W48"
     },
     {
       "file": "csv/2026-W49.csv",
       "rows": 1,
-      "sha256": "595e0b7ceb39b38b472bd33c32840e03488283d98ba6d142339845695144d244",
+      "sha256": "38fa7735bddb996f3196a3b7ae12edd09dcf4ad32bc8d24d48434863f12e7361",
       "week": "2026-W49"
     },
     {
       "file": "csv/2026-W51.csv",
       "rows": 4,
-      "sha256": "04b9e4d9613dd64d22dfcdfec3b42c6030f4d5ac2ce23961326413d1981c48db",
+      "sha256": "ddb258ef53b84272d5941baba2caa04eabb00afe674440b51a7b1200daf7e793",
       "week": "2026-W51"
     },
     {
       "file": "csv/2026-W52.csv",
       "rows": 38,
-      "sha256": "4760bb280249ff5c895bb8088eccd0e286265ffcb43be82f74ede8225f566ec4",
+      "sha256": "96b283586fd76a77cb67ddaf316c48970200b212e356343803b17bb270c17998",
       "week": "2026-W52"
     },
     {
       "file": "csv/2026-W53.csv",
       "rows": 1,
-      "sha256": "914d119a8e5134b673b5aa6bb6b0042f8bad700448f765f513283816e2149afc",
+      "sha256": "1055cc5b4d2a478fe46c20cc07ad5bd30ffaa8d3a4492658a7c29642815f2999",
       "week": "2026-W53"
     },
     {
@@ -95,7 +95,7 @@
       },
       "file": "feed/2024-W09.jsonl",
       "rows": 6,
-      "sha256": "e6e61a388b72f5587b25fcc6d873bbacb26132a86fa8dc08652fa9f62dfcc3e8",
+      "sha256": "7a4e20649cc974fbdc25626ff40520d2cc8661ba4384592f0c4dad463f79e108",
       "week": "2024-W09"
     },
     {
@@ -125,7 +125,7 @@
       },
       "file": "feed/2025-W06.jsonl",
       "rows": 2,
-      "sha256": "86c15de1c69bbb4eeb5d44861708f00d32cd6d1b92b6b7b221d6b5f558e6a127",
+      "sha256": "5f34d827cca8f3d9d664dfdf692acbd5280273103bff0c7812ff759187d509d6",
       "week": "2025-W06"
     },
     {
@@ -155,7 +155,7 @@
       },
       "file": "feed/2026-W11.jsonl",
       "rows": 1,
-      "sha256": "13327bbc92d7f201d5185d5eb5f81eeeb07c36295a30da839e2d9f45e05ed905",
+      "sha256": "57faa4f778ddc8a1becb240ec5f17de9a9b31e9fe4de324c0428b36b728c4e46",
       "week": "2026-W11"
     },
     {
@@ -185,7 +185,7 @@
       },
       "file": "feed/2026-W12.jsonl",
       "rows": 1,
-      "sha256": "df77ede3604b1fe770db61b0eea3902e7709e2b46e958814c006d32800407ef9",
+      "sha256": "9a9038a7958c0b443bd8435e1682231617afaaea7aab75de4cdf753e032d8407",
       "week": "2026-W12"
     },
     {
@@ -226,7 +226,7 @@
       },
       "file": "feed/2026-W44.jsonl",
       "rows": 493,
-      "sha256": "2ee9438ad498dffa0eafd59a416840c7c284fd114138c3bac5cc37634730a13f",
+      "sha256": "b3c133b2dd4a2b7742f6c2421c9c9382f91bc8939a2e4d9ddc4adf01d27b399c",
       "week": "2026-W44"
     },
     {
@@ -257,7 +257,7 @@
       },
       "file": "feed/2026-W47.jsonl",
       "rows": 4,
-      "sha256": "de2b23fd585c348c78c6841632d1188e016f7fc0e951426fed9ab36e572ae0d2",
+      "sha256": "f28ec95a4bb2b94ed0f1f3f7508211c50c3e61c2f63bf154c5657a156aa8096f",
       "week": "2026-W47"
     },
     {
@@ -288,7 +288,7 @@
       },
       "file": "feed/2026-W48.jsonl",
       "rows": 1,
-      "sha256": "bdbdfc5589311d14e6173153d121fa27102ca21f4a2c8039847d3ff528a905d8",
+      "sha256": "ae2b13b0141512fd824b6e9ffd2c7a74526158009a17cfbfad7d795233868aad",
       "week": "2026-W48"
     },
     {
@@ -318,7 +318,7 @@
       },
       "file": "feed/2026-W49.jsonl",
       "rows": 1,
-      "sha256": "73ef5f0dd400c4f635fab6b3b4f14c516db448e52fe200a82590c55aa9286e45",
+      "sha256": "8b57f9a7e25cb2774d009de86ccd986b697b619fbfa44b590dce09a6832599ff",
       "week": "2026-W49"
     },
     {
@@ -349,7 +349,7 @@
       },
       "file": "feed/2026-W51.jsonl",
       "rows": 4,
-      "sha256": "4a482bfbe2e21680c62a9f4124360afad4c1789070485f36095004c80c69806b",
+      "sha256": "fdc05278f3bf556fd55be5186cd3d898fc7881f6f60e5ec33aa7297bcd568bd5",
       "week": "2026-W51"
     },
     {
@@ -380,7 +380,7 @@
       },
       "file": "feed/2026-W52.jsonl",
       "rows": 38,
-      "sha256": "7620a970de030739ee59ace7e229572590b3d4b5697be20de67ee12f760b75e2",
+      "sha256": "9fbd2afdb7040e48d7a7ffe6aadabd71618e79a2efa9834ece02bca6dda24847",
       "week": "2026-W52"
     },
     {
@@ -410,7 +410,7 @@
       },
       "file": "feed/2026-W53.jsonl",
       "rows": 1,
-      "sha256": "3aa6ca4de8385073fd85d74fe0ba997c7f9ea85f01f17c7573af77954000e910",
+      "sha256": "e5b47640bfd3bda2e950e50e69b9bfffb4a0eaa92b1e36dae1e45b6de8a566a8",
       "week": "2026-W53"
     }
   ],

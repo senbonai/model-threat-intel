@@ -132,6 +132,8 @@ Records added each day in 2026. Darker squares hold more records.
 
 <p>If a claim is not supported by its sources, open an issue on the repository. Give the record's file name and the source you checked.</p>
 
+<p>To send a finding that shouldn't be public, read <a href="SECURITY.md">how to send it privately</a>.</p>
+
 <p>Every change to a record is written in its Corrections section, with its date. Withdrawn records stay in the archive, and <code>docs/withdrawn.md</code> lists them.</p>
 
 <p>Read <code>docs/how-to-read-a-record.md</code> to see how to check a claim for yourself.</p>
