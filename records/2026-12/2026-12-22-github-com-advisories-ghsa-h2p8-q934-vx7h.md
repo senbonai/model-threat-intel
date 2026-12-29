@@ -5,6 +5,7 @@ title = "Malware in @modelcontextprotcol/util15"
 date = 2026-12-22
 date_precision = "day"
 disclosed = 2026-12-22
+added = 2026-12-29
 category = ["MT-TOOL-MALICIOUS"]
 layer = "other"
 severity = "high"

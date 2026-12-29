@@ -5,6 +5,7 @@ title = "Malicious code in mtsso-skills-official (npm)"
 date = 2026-12-24
 date_precision = "day"
 disclosed = 2026-12-24
+added = 2026-12-29
 category = ["MT-TOOL-MALICIOUS"]
 layer = "other"
 severity = "high"
