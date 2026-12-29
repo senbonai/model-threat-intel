@@ -43,6 +43,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HAVE_STORE: ${{ secrets.PRIVATE_STORE_TOKEN != '' }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -54,17 +55,23 @@ jobs:
       - name: Read what the open batches hold
         timeout-minutes: 3
         run: tools/collect/held-batches.sh "$RUNNER_TEMP/held"
+      - name: Say the private store is not set up
+        if: env.HAVE_STORE != 'true'
+        run: echo "::warning::PRIVATE_STORE_TOKEN is not set, so the new private halves are not stored"
       - name: Open the private store
+        if: env.HAVE_STORE == 'true'
         timeout-minutes: 2
         env:
-          PRIVATE_STORE_KEY: ${{ secrets.PRIVATE_STORE_KEY }}
+          PRIVATE_STORE_TOKEN: ${{ secrets.PRIVATE_STORE_TOKEN }}
         run: tools/collect/private-store.sh clone "$RUNNER_TEMP/store"
       - name: Collect candidates
         timeout-minutes: 12
         id: collect
         run: |
           set +e
-          target/release/mti collect --root . --held "$RUNNER_TEMP/held" --private "$RUNNER_TEMP/store" \
+          store=()
+          if [ "$HAVE_STORE" = true ]; then store=(--private "$RUNNER_TEMP/store"); fi
+          target/release/mti collect --root . --held "$RUNNER_TEMP/held" "${store[@]}" \
             --tickets "$RUNNER_TEMP/tickets.json" > "$RUNNER_TEMP/collect.txt" 2>&1
           code=$?
           cat "$RUNNER_TEMP/collect.txt"
@@ -89,9 +96,10 @@ jobs:
           retention-days: 90
       # Before any pull request: if this fails the job stops, and the next run collects again.
       - name: Store the private halves
+        if: env.HAVE_STORE == 'true'
         timeout-minutes: 3
         env:
-          PRIVATE_STORE_KEY: ${{ secrets.PRIVATE_STORE_KEY }}
+          PRIVATE_STORE_TOKEN: ${{ secrets.PRIVATE_STORE_TOKEN }}
           DRY_RUN: ${{ inputs.mode == 'dry-run' && '--dry-run' || '' }}
         run: tools/collect/private-store.sh push "$RUNNER_TEMP/store" $DRY_RUN
       - name: Open the pull requests
