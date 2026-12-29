@@ -11,6 +11,9 @@ use serde_json::{json, Value};
 use super::candidate::{Candidate, MALICIOUS};
 use crate::taxonomy::Taxonomy;
 
+/// Why a record from a source that did not answer in full is held.
+pub const SOURCE_FAILED: &str = "its source did not answer in full";
+
 /// The outcome for one candidate.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Decision {

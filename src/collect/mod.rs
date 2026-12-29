@@ -31,10 +31,10 @@ use serde_json::{json, Value};
 
 use crate::build;
 use crate::date::Date;
-use crate::record::{self, Record};
+use crate::record::{self, Affected, Record, Subject};
 use crate::taxonomy::Taxonomy;
 use crate::validate;
-use candidate::{id_for, Candidate, MALICIOUS};
+use candidate::{id_for, Candidate, MALICIOUS, TOOL};
 use fetch::Fetch;
 use policy::Decision;
 use source::Quarantine;
@@ -114,6 +114,29 @@ pub struct Known {
     urls: BTreeSet<String>,
     advisories: BTreeSet<String>,
     repos: BTreeSet<String>,
+    /// Malicious tool packages with their versions, which two publishers name under different ids.
+    packages: BTreeSet<String>,
+}
+
+/// One key for each package of a malicious tool, with its versions in order.
+fn package_keys(categories: &[String], subjects: &[Subject], affected: &[Affected]) -> Vec<String> {
+    if !categories.iter().any(|category| category == TOOL) {
+        return Vec::new();
+    }
+    let mut keys = Vec::new();
+    for subject in subjects {
+        for entry in affected.iter().filter(|a| a.product == subject.repo) {
+            let mut versions: Vec<&str> = entry.versions.split(", ").collect();
+            versions.sort_unstable();
+            keys.push(format!(
+                "{}/{}@{}",
+                subject.hub,
+                subject.repo,
+                versions.join(", ")
+            ));
+        }
+    }
+    keys
 }
 
 fn normal_url(url: &str) -> String {
@@ -131,6 +154,11 @@ impl Known {
             for affected in &record.affected {
                 known.advisories.extend(affected.ids.iter().cloned());
             }
+            known.packages.extend(package_keys(
+                &record.categories,
+                &record.subjects,
+                &record.affected,
+            ));
             for subject in &record.subjects {
                 known
                     .repos
@@ -140,11 +168,14 @@ impl Known {
         known
     }
 
-    /// Same record, same source, or the same advisory already present.
+    /// Same record, source or advisory, or the same versions of the same malicious package.
     fn is_duplicate(&self, c: &Candidate) -> bool {
         self.ids.contains(&id_for(c.date, &c.url))
             || self.urls.contains(&normal_url(&c.url))
             || c.advisory_ids.iter().any(|id| self.advisories.contains(id))
+            || package_keys(&c.categories, &c.subjects, &c.affected)
+                .iter()
+                .any(|key| self.packages.contains(key))
     }
 
     fn repo_key(c: &Candidate) -> Option<String> {
@@ -157,6 +188,8 @@ impl Known {
     }
 
     fn remember(&mut self, c: &Candidate) {
+        self.packages
+            .extend(package_keys(&c.categories, &c.subjects, &c.affected));
         self.ids.insert(id_for(c.date, &c.url));
         self.urls.insert(normal_url(&c.url));
         self.advisories.extend(c.advisory_ids.iter().cloned());
@@ -165,6 +198,10 @@ impl Known {
         }
     }
 }
+
+/// A candidate on its way into the archive: whether another record names its repository, and why
+/// it is held (empty when it may merge).
+type Accepted = (Candidate, bool, Vec<String>);
 
 /// The inputs of one run.
 pub struct Options {
@@ -175,6 +212,23 @@ pub struct Options {
     pub tickets: Option<PathBuf>,
     /// The slug file the closed threatwatch wrote; when set, the ClawHub scan verdicts run over it.
     pub clawhub_slugs: Option<PathBuf>,
+    /// A folder whose `records/` holds what the open batches hold. A candidate found there that is
+    /// still held is not written again; one that may now merge is written.
+    pub held: Option<PathBuf>,
+}
+
+/// What the open batches already hold.
+fn held_records(options: &Options, taxonomy: &Taxonomy) -> Result<Known, String> {
+    let Some(dir) = &options.held else {
+        return Ok(Known::default());
+    };
+    let loaded = validate::load(dir, taxonomy)?;
+    if let Some(first) = loaded.problems.first() {
+        return Err(format!(
+            "a record in an open batch does not validate: {first}"
+        ));
+    }
+    Ok(Known::from_records(&loaded.records))
 }
 
 /// The printed result: text for the log, and the exit code.
@@ -230,8 +284,10 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
     ];
     runs.extend(clawhub_run(fetch, options));
 
+    let held = held_records(options, &taxonomy)?;
     let mut duplicates = 0usize;
-    let mut accepted: Vec<(Candidate, bool)> = Vec::new();
+    let mut still_held = 0usize;
+    let mut accepted: Vec<Accepted> = Vec::new();
     for source in &runs {
         for c in &source.found {
             if known.is_duplicate(c) {
@@ -239,14 +295,25 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
                 continue;
             }
             let repo_conflict = known.names_known_repo(c);
+            let mut reasons = match policy::decide(c, &taxonomy, repo_conflict) {
+                Decision::Merge => Vec::new(),
+                Decision::Hold(reasons) => reasons,
+            };
+            if !source.errors.is_empty() {
+                reasons.push(policy::SOURCE_FAILED.to_string());
+            }
+            if !reasons.is_empty() && held.is_duplicate(c) {
+                still_held += 1;
+                continue;
+            }
             known.remember(c);
-            accepted.push((c.clone(), repo_conflict));
+            accepted.push((c.clone(), repo_conflict, reasons));
         }
     }
 
     let mut invalid: Vec<(String, String)> = Vec::new();
-    let mut written: Vec<(Candidate, bool)> = Vec::new();
-    for (c, conflict) in accepted {
+    let mut written: Vec<Accepted> = Vec::new();
+    for (c, conflict, reasons) in accepted {
         let id = id_for(c.date, &c.url);
         let folder = c.date.month_folder();
         let text = c.render(options.today);
@@ -264,7 +331,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
         let path = dir.join(format!("{id}.md"));
         fs::write(&path, &text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
-        written.push((c, conflict));
+        written.push((c, conflict, reasons));
     }
 
     let corrected = withdrawal_corrections(&options.root, &loaded.records, &taxonomy, &runs)?;
@@ -278,18 +345,13 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
     let files = build::render(&reloaded.records, &readme, options.today)?;
     let (generated, _) = build::write_archive(&options.root, &files)?;
 
-    let mut tickets: Vec<Value> = Vec::new();
-    let mut batch_merges = true;
-    for (c, conflict) in &written {
-        match policy::decide(c, &taxonomy, *conflict) {
-            Decision::Merge => {}
-            Decision::Hold(reasons) => {
-                batch_merges = false;
-                tickets.push(policy::ticket(c, &reasons, *conflict));
-            }
-        }
-    }
-    let auto_merge = batch_merges && !written.is_empty();
+    let tickets: Vec<Value> = written
+        .iter()
+        .filter(|(_, _, reasons)| !reasons.is_empty())
+        .map(|(c, conflict, reasons)| policy::ticket(c, reasons, *conflict))
+        .collect();
+    // Records with no ticket merge, and so do the corrections to records already there.
+    let auto_merge = written.len() > tickets.len() || !corrected.is_empty();
     let drift = drift_tickets(&runs);
     let quarantined = drift.len();
     let document = json!({
@@ -298,7 +360,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         "since": options.since.to_string(),
         "auto_merge": auto_merge,
         "pull_request": Value::Null,
-        "records": written.iter().map(|(c, _)| id_for(c.date, &c.url)).collect::<Vec<_>>(),
+        "records": written.iter().map(|(c, _, _)| id_for(c.date, &c.url)).collect::<Vec<_>>(),
         "tickets": tickets,
         "drift": drift,
     });
@@ -313,6 +375,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         options,
         &runs,
         duplicates,
+        still_held,
         &written,
         &invalid,
         generated,
@@ -355,7 +418,8 @@ fn summary(
     options: &Options,
     runs: &[SourceRun],
     duplicates: usize,
-    written: &[(Candidate, bool)],
+    still_held: usize,
+    written: &[Accepted],
     invalid: &[(String, String)],
     generated: usize,
     document: &Value,
@@ -393,6 +457,7 @@ fn summary(
         }
     }
     lines.push(format!("already in the archive: {duplicates}"));
+    lines.push(format!("already held in an open batch: {still_held}"));
     lines.push(format!(
         "withdrawn advisories: {corrected} records corrected"
     ));
@@ -404,7 +469,7 @@ fn summary(
         written.len(),
         generated
     ));
-    for (c, _) in written {
+    for (c, _, _) in written {
         lines.push(format!(
             "  {} ({}, grade {})",
             id_for(c.date, &c.url),
@@ -528,6 +593,7 @@ mod tests {
             github_token: None,
             tickets,
             clawhub_slugs: None,
+            held: None,
         }
     }
 
@@ -961,6 +1027,149 @@ mod tests {
         assert!(err.contains("would not validate"), "{err}");
         let _ = fs::remove_dir_all(&root);
     }
+
+    /// Copies the record files a run wrote, as the workflow does for an open batch.
+    fn hold_records(from: &Path, to: &Path) {
+        for entry in fs::read_dir(from).unwrap() {
+            let entry = entry.unwrap();
+            let target = to.join(entry.file_name());
+            if entry.path().is_dir() {
+                hold_records(&entry.path(), &target);
+            } else {
+                fs::create_dir_all(to).unwrap();
+                fs::copy(entry.path(), target).unwrap();
+            }
+        }
+    }
+
+    fn vllm_down() -> Canned {
+        full_fixtures().with_error(Canned::failing(
+            "https://api.github.com/repos/vllm-project/vllm/",
+            "timed out",
+        ))
+    }
+
+    fn run_json(fetch: &Canned, root: &Path, held: Option<PathBuf>) -> (Report, Value) {
+        let tickets = root.join("tickets.json");
+        let mut options = options(root, Some(tickets.clone()));
+        options.held = held;
+        let report = run(fetch, &options).unwrap();
+        let json = serde_json::from_str(&fs::read_to_string(&tickets).unwrap()).unwrap();
+        (report, json)
+    }
+
+    fn ids_held_for_the_source(json: &Value) -> Vec<String> {
+        json["tickets"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|t| {
+                t["reasons"]
+                    .as_array()
+                    .unwrap()
+                    .contains(&json!(policy::SOURCE_FAILED))
+            })
+            .map(|t| t["record_id"].as_str().unwrap().to_string())
+            .collect()
+    }
+
+    fn tool(url: &str, versions: &str) -> Candidate {
+        let named = candidate::NamedTool {
+            hub: "npm".into(),
+            package: "mcp-evil".into(),
+            version: versions.into(),
+        };
+        let day = Date::parse("2026-12-24").unwrap();
+        candidate::tool_candidate(named, url, "Malicious mcp-evil", day, "A publisher")
+    }
+
+    #[test]
+    fn one_package_and_version_from_two_publishers_is_one_record() {
+        let mut known = Known::default();
+        known.remember(&tool("https://a.example/one", "1.0.0, 1.0.1"));
+        assert!(known.is_duplicate(&tool("https://b.example/two", "1.0.1, 1.0.0")));
+        assert!(!known.is_duplicate(&tool("https://b.example/two", "2.0.0")));
+
+        let first = tool("https://a.example/one", "1.0.0");
+        let text = first.render(Date::parse("2026-12-25").unwrap());
+        let held = Known::from_records(&[record::parse(&text).unwrap()]);
+        assert!(held.is_duplicate(&tool("https://b.example/two", "1.0.0")));
+
+        let mut other = tool("https://c.example/three", "1.0.0");
+        other.categories = vec!["MT-RUNNER-EXEC".into()];
+        assert!(!held.is_duplicate(&other));
+    }
+
+    #[test]
+    fn a_failed_source_holds_only_its_own_records() {
+        let root = archive("partial-hold");
+        let osv_down =
+            full_fixtures().with_error(Canned::failing("https://api.osv.dev/", "timed out"));
+        let (report, json) = run_json(&osv_down, &root, None);
+        assert_eq!(report.code, 3);
+        assert_eq!(json["auto_merge"], true, "{}", report.text);
+        assert!(ids_held_for_the_source(&json).is_empty());
+
+        let other = archive("partial-hold-github");
+        let (report, json) = run_json(&vllm_down(), &other, None);
+        assert_eq!(report.code, 3);
+        assert!(
+            !ids_held_for_the_source(&json).is_empty(),
+            "{}",
+            report.text
+        );
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&other);
+    }
+
+    #[test]
+    fn a_held_record_is_skipped_while_it_is_held_and_written_once_it_may_merge() {
+        let first = archive("rolling-first");
+        let (_, json) = run_json(&vllm_down(), &first, None);
+        let waiting = ids_held_for_the_source(&json);
+        assert!(!waiting.is_empty());
+        let batch = archive("rolling-batch");
+        hold_records(&first.join("records"), &batch.join("records"));
+
+        let again = archive("rolling-again");
+        let (report, json) = run_json(&vllm_down(), &again, Some(batch.clone()));
+        assert!(
+            report.text.contains("already held in an open batch: "),
+            "{}",
+            report.text
+        );
+        assert!(ids_held_for_the_source(&json).is_empty(), "{}", report.text);
+        assert_eq!(json["tickets"], json!([]), "{}", report.text);
+
+        let healed = archive("rolling-healed");
+        let (_, json) = run_json(&full_fixtures(), &healed, Some(batch.clone()));
+        let written: Vec<&str> = json["records"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(Value::as_str)
+            .collect();
+        for id in &waiting {
+            assert!(written.contains(&id.as_str()), "{id} was not released");
+        }
+        for dir in [first, batch, again, healed] {
+            let _ = fs::remove_dir_all(&dir);
+        }
+    }
+
+    #[test]
+    fn a_broken_record_in_an_open_batch_stops_the_run() {
+        let root = archive("held-broken");
+        let batch = archive("held-broken-batch");
+        fs::create_dir_all(batch.join("records/2026-11")).unwrap();
+        fs::write(batch.join("records/2026-11/bad.md"), "no header").unwrap();
+        let mut options = options(&root, None);
+        options.held = Some(batch.clone());
+        let err = run(&full_fixtures(), &options).unwrap_err();
+        assert!(err.contains("a record in an open batch"), "{err}");
+        let _ = fs::remove_dir_all(&root);
+        let _ = fs::remove_dir_all(&batch);
+    }
 }
 
 #[cfg(test)]
@@ -976,6 +1185,7 @@ mod clawhub_wiring_tests {
             github_token: None,
             tickets: None,
             clawhub_slugs: path,
+            held: None,
         }
     }
 

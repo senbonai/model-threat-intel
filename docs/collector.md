@@ -34,7 +34,9 @@ The collector does not grade D. An operator does that after reading the source.
 
 A record id is the publication date, a hyphen, then the source URL as lowercase letters and
 digits joined by hyphens. The same URL always gives the same id. A candidate is dropped when the
-archive already holds its id, one of its source URLs, or one of its CVE or GHSA identifiers.
+archive already holds its id, one of its source URLs, or one of its CVE or GHSA identifiers. A
+malicious tool record is also dropped when the archive, or the same run, already holds the same
+versions of the same package, so that GitHub and OpenSSF reporting one package give one record.
 
 ## Fields the source does not give
 
@@ -55,28 +57,32 @@ version. Every other advisory stays a lead for a person.
 
 ## Merge policy (Q-949)
 
-A batch of candidates merges automatically only when every condition holds:
+Each record is judged on its own. A record merges automatically only when every condition holds:
 
 1. The validator, the build check, the formatter, clippy, the tests and the infrastructure gate
    all pass in the job. The job runs them itself, because a pull request opened with the workflow
    token does not start the `ci.yml` checks.
-2. Every record is grade A or B, backed by a primary source.
-3. No source disputes a record, no existing record names the same repository, and every category
-   is known to the taxonomy.
+2. The record is grade A or B, backed by a primary source.
+3. No source disputes it, no existing record names the same repository, and every category is
+   known to the taxonomy.
 4. A malicious-model record is always held. The collector cannot tell from a source whether a
    model is a proof of concept, and it does not reproduce a model itself. A malicious model earns
    grade A only after the archive's static scanner reproduces it, and that step is a later one.
-5. The pull request changes only `records/`, `dist/` and `README.md`.
-6. Every source answered. A run with a failed source is held, so the batch is not merged on a
-   partial picture.
+5. Its source answered in full. When a source fails, only the records from that source are held.
+   A request that does not arrive, or is answered 429 or 5xx, is tried twice more, after 2 and 10
+   seconds, with at most 20 repeated tries in a run.
 
-A batch that fails any condition stays open with the `needs-operator` label, and each held record
-gets a ticket (docs/tickets.md). A merged batch is one squash commit, so a revert is one click.
+A run opens up to two pull requests, and both carry record files only. The records that may merge
+go into one, which the job merges as one squash commit, so a revert is one click. The held records
+go into the other, which stays open with the `needs-operator` label, and each of them gets a ticket
+(docs/tickets.md). The generated files are rebuilt on `dev` after a merge, by `calendar.yml`.
 
-Each run pushes its batch to a branch of its own. If the push fails, the run fails with the reason,
-opens no pull request and keeps the batch as a patch in its `unpushed-batch` artifact, so no record
-is lost.
+Each run starts by reading the open batches. A record held there is not written again while it is
+still held. When nothing holds it any more, for instance because its source answers again, the run
+writes it with the records that merge. A batch whose records are all on `dev` is closed.
 
+Each batch is pushed to a branch of its own. If a push fails, the run fails with the reason and
+keeps the batch as a patch in its `unpushed-batch` artifact, so no record is lost.
 If a gate fails in the job, nothing is committed or merged. The run fails with the reason and keeps
 what it wrote, with the gate report, in its `gate-failed-batch` artifact for 90 days.
 
@@ -108,8 +114,9 @@ listed in the report. Each Hugging Face repository is asked about:
 
 The recheck asks one request a second. A 429 (rate limit) is retried once after a minute. A 429
 that persists, or any 5xx answer, is reported as a source the recheck could not check, which is not
-the same as a dead link. The recheck rewrites only the `status` and `status_checked` lines. It opens a pull request for
-review and never merges one.
+the same as a dead link. The recheck rewrites only the `status` and `status_checked` lines. It opens a pull request. When
+only `status_checked` lines changed, the job merges it once its gates pass; a changed status is left for a person to
+review.
 
 ## Failures
 

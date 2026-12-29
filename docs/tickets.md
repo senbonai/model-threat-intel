@@ -1,8 +1,9 @@
 # Collector tickets
 
 Every collector run writes a ticket file, `tickets.json`. The workflow prints it in the job
-summary and puts it in the pull request body. The site's admin console will read the same
-file later, so the format below is fixed. A change to it bumps the `format` value.
+summary and sends its tickets and drift entries to the site's ticket queue, at most 250 a call, with
+the `TICKET_INGEST_TOKEN` secret (`tools/collect/post-tickets.sh`). The format below is fixed. A
+change to it bumps the `format` value.
 
 ## Format
 
@@ -36,8 +37,8 @@ file later, so the format below is fixed. A change to it bumps the `format` valu
 | `format` | Always `mti-ticket/1` for this layout. |
 | `run_date` | The UTC day the run happened. |
 | `since` | The earliest publication date the run looked at. |
-| `auto_merge` | `true` only when the batch may merge without a person. |
-| `pull_request` | The URL of the day's pull request, or `null` if none was opened. |
+| `auto_merge` | `true` when at least one record or correction may merge without a person. |
+| `pull_request` | The URL of the pull request that holds the held records, of the merged one when none is held, or `null`. |
 | `records` | The record ids written in this batch. |
 | `tickets` | One entry per held record. Empty when every record may merge. |
 | `drift` | One entry per quarantined source. Empty when every source matched its contract. |
@@ -59,12 +60,12 @@ The reason strings are fixed text, so a consumer can match on them:
 - `an existing record names the same repository`
 - `the source does not say whether it is a proof of concept`
 - `the category is not known to the taxonomy`
+- `its source did not answer in full`
 
 ## Relation to the merge
 
-A batch merges only when `auto_merge` is `true`. A held record stays in the batch's pull
-request, so a person can read it there. The pull request carries the `needs-operator` label
-when any ticket exists, and the ticket records the pull request URL once it is open.
+A record with a ticket is held. The others merge in a pull request of their own. The held records
+stay in an open pull request with the `needs-operator` label, and each ticket records its URL.
 
 ## Drift
 
