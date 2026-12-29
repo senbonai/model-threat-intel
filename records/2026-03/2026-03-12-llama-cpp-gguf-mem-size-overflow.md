@@ -5,6 +5,7 @@ title = "Undersized heap allocation from an unchecked size sum in GGUF loading, 
 date = 2026-03-12
 date_precision = "day"
 disclosed = 2026-03-12
+added = 2026-12-25
 category = ["MT-RUNNER-EXEC"]
 layer = "runner"
 severity = "high"

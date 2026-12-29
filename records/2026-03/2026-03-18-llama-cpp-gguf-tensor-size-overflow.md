@@ -5,6 +5,7 @@ title = "Heap buffer overflow from an integer overflow in GGUF tensor sizes (lla
 date = 2026-03-18
 date_precision = "day"
 disclosed = 2026-03-18
+added = 2026-12-25
 category = ["MT-RUNNER-EXEC"]
 layer = "runner"
 severity = "high"
