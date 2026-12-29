@@ -14,6 +14,7 @@ pub mod github;
 pub mod ossf;
 pub mod osv;
 pub mod policy;
+pub mod private_half;
 pub mod recheck;
 pub mod releases;
 pub mod schedule;
@@ -34,7 +35,7 @@ use crate::date::Date;
 use crate::record::{self, Affected, Record, Subject};
 use crate::taxonomy::Taxonomy;
 use crate::validate;
-use candidate::{id_for, Candidate, MALICIOUS, TOOL};
+use candidate::{id_for, Candidate, Published, MALICIOUS, TOOL};
 use fetch::Fetch;
 use policy::Decision;
 use source::Quarantine;
@@ -216,6 +217,8 @@ pub struct Options {
     /// A folder whose `records/` holds what the open batches hold. A candidate found there that is
     /// still held is not written again; one that may now merge is written.
     pub held: Option<PathBuf>,
+    /// A checkout of the private store, where each new record's private half is written.
+    pub private: Option<PathBuf>,
 }
 
 /// What the open batches already hold.
@@ -315,10 +318,20 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
     let mut invalid: Vec<(String, String)> = Vec::new();
     let mut written: Vec<(String, Accepted)> = Vec::new();
     let mut taken: BTreeSet<String> = loaded.records.iter().map(|r| r.id.clone()).collect();
+    let mut unread: Vec<(String, String)> = Vec::new();
+    let mut stored = 0usize;
     for (c, conflict, reasons) in accepted {
         let folder = c.date.month_folder();
-        let published = c.publish(&taken, options.today);
-        let (id, text) = match published {
+        let advisories = private_half::read_advisory(fetch, token, &c).unwrap_or_else(|reason| {
+            unread.push((c.url.clone(), reason));
+            BTreeMap::new()
+        });
+        let published = c.publish(&taken, options.today, advisories);
+        let Published {
+            id,
+            public: text,
+            private,
+        } = match published {
             Ok(found) => found,
             Err(reason) => {
                 invalid.push((id_for(c.date, &c.url), reason));
@@ -339,6 +352,10 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
         let path = dir.join(format!("{id}.md"));
         fs::write(&path, &text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+        if let Some(store) = &options.private {
+            private_half::write(store, c.date, &id, &private)?;
+            stored += 1;
+        }
         taken.insert(id.clone());
         written.push((id, (c, conflict, reasons)));
     }
@@ -384,7 +401,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
     }
 
     let failed: usize = runs.iter().map(|r| r.errors.len()).sum::<usize>() + quarantined;
-    let text = summary(
+    let mut text = summary(
         options,
         &runs,
         duplicates,
@@ -397,6 +414,12 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         failed,
         corrected.len(),
     );
+    if options.private.is_some() {
+        text.push_str(&format!("\nprivate halves written: {stored}"));
+    }
+    for (url, reason) in &unread {
+        text.push_str(&format!("\nadvisory not read for {url}: {reason}"));
+    }
     Ok(Report {
         text,
         code: if failed > 0 { 3 } else { 0 },
@@ -602,6 +625,7 @@ mod tests {
             tickets,
             clawhub_slugs: None,
             held: None,
+            private: None,
         }
     }
 
@@ -719,6 +743,38 @@ mod tests {
         s.add(Skips::NO_DATE);
         assert_eq!(s.total(), 3);
         assert_eq!(s.counts[Skips::OLDER], 2);
+    }
+
+    #[test]
+    fn a_run_with_a_private_store_writes_each_new_records_private_half() {
+        let root = archive("private-half");
+        let mut opts = options(&root, None);
+        let store = root.join("store");
+        opts.private = Some(store.clone());
+        let report = run(&full_fixtures(), &opts).unwrap();
+        assert!(
+            report.text.contains("private halves written: "),
+            "{}",
+            report.text
+        );
+        let public = validate::load(
+            &root,
+            &Taxonomy::load(&root.join("taxonomy/categories.toml")).unwrap(),
+        )
+        .unwrap();
+        assert!(!public.records.is_empty());
+        for r in &public.records {
+            let path = store
+                .join("records")
+                .join(r.date.month_folder())
+                .join(format!("{}.toml", r.id));
+            let kept: toml::Table = fs::read_to_string(path).unwrap().parse().unwrap();
+            assert!(!kept["summary"].as_str().unwrap().is_empty());
+            assert_eq!(kept["id"].as_str(), Some(r.id.as_str()));
+            let what = kept["changes"][0]["what"].as_str();
+            assert_eq!(what, Some("Added by the daily collection."));
+        }
+        let _ = fs::remove_dir_all(&root);
     }
 
     #[test]
@@ -1195,6 +1251,7 @@ mod clawhub_wiring_tests {
             tickets: None,
             clawhub_slugs: path,
             held: None,
+            private: None,
         }
     }
 

@@ -45,7 +45,7 @@ done
 for step in "Build the collector" "Collect candidates" "Gates" "Open the pull requests" \
     "Merge the records the policy allows" "Recheck sources and model repositories" \
     "Open the pull request when something changed" "Merge a recheck that found no status change" \
-    "Read what the open batches hold" "Send the tickets"; do
+    "Read what the open batches hold" "Send the tickets" "Open the private store" "Store the private halves"; do
     limited "$FLOWS/collect.yml" "$step"; expect "collect.yml: $step has a limit" 0 $?
 done
 for step in "Build the collector" "Check the closed repositories" \
@@ -60,6 +60,8 @@ expect "the collect artifact has its name" 1 "$(count collect.yml 'name: unfinis
 expect "the recheck artifact has its name" 1 "$(count collect.yml 'name: unfinished-recheck')"
 expect "they run after a failure or a cancel" 2 "$(count collect.yml '(failure() || cancelled()) &&')"
 expect "the ticket token reaches only the step that sends tickets" 1 "$(count collect.yml 'secrets.TICKET_INGEST_TOKEN')"
+expect "the store key reaches only the two steps that use the store" 2 "$(count collect.yml 'secrets.PRIVATE_STORE_KEY')"
+expect "a dry run opens no pull request and sends no ticket" 2 "$(count collect.yml "inputs.mode != 'dry-run'")"
 expect "the recheck merges only an unchanged status" 1 "$(count collect.yml 'tools/collect/status-unchanged.sh origin/dev')"
 expect "a merge by the collector is followed by a rebuild" 1 "$(count collect.yml 'uses: ./.github/workflows/calendar.yml')"
 expect "no generated file is committed by a bot pull request" 0 "$(grep -cE 'git add .*(dist|README)' "$FLOWS/collect.yml" "$HERE/open-batches.sh" | awk -F: '{ n += $2 } END { print n + 0 }')"
