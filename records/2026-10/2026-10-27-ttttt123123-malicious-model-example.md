@@ -43,6 +43,8 @@ This record is withdrawn because no content that runs code was found. The model 
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
 
-Withdrawn on 2026-12-26 (Q-1073 and Q-1080): independent re-review agreed with the earlier "not a threat" verdict, and the record is withdrawn. The model file holds only built-in framework classes: no Lambda layers, no serialised functions and no custom objects. The README's information leakage claim does not appear in any static part of the file and was not tested.
+Withdrawn on 2026-12-26 (Q-1073 and Q-1080): independent re-review agreed with the earlier "not a threat" verdict, and the record is withdrawn.
 
 Corrected on 2026-12-26: the summary now says that the record is withdrawn and why, and the severity changes from critical to low, because a withdrawn record carries the lowest severity.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

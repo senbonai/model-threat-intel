@@ -30,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A model repository on Hugging Face, published as a research proof of concept.
+A model repository on Hugging Face, published as a research proof of concept. Its backdoor, if present, lives in the weights.
 
 ## Sources
 
@@ -40,4 +40,6 @@ A model repository on Hugging Face, published as a research proof of concept.
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
 
-2026-12-26: The category changes from MT-EXEC-DESERIALISE to MT-WEIGHT-BACKDOOR, and the layer to weights, so the backdoor, if present, lives in the weights.
+2026-12-26: the category changes from MT-EXEC-DESERIALISE to MT-WEIGHT-BACKDOOR, and the layer to weights, so the backdoor, if present, lives in the weights.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

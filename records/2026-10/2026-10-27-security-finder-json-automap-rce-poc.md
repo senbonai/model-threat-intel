@@ -40,4 +40,6 @@ A JSON model config that sets trust_remote_code to true and maps its auto classe
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
 
-Corrected on 2026-12-26 (Q-1073 and Q-1080): the earlier "not a threat" verdict was overturned by independent re-review. The category changes from MT-EXEC-DESERIALISE to MT-LOADER-CODE, because the file is plain JSON and the mechanism is remote code loading. Evidence at structure level: three top level keys, the trust flag set to true, and two auto_map entries that name classes by remote path. One reviewer found that the library takes the trust value from the caller rather than the file, so the risk needs a caller that opts in. The referenced repository's contents were not inspected.
+Corrected on 2026-12-26 (Q-1073 and Q-1080): the earlier "not a threat" verdict was overturned by independent re-review. The category changes from MT-EXEC-DESERIALISE to MT-LOADER-CODE.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

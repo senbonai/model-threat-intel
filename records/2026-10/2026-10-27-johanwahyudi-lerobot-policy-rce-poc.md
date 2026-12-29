@@ -40,4 +40,6 @@ A JSON policy config whose processor step names a process execution callable by 
 
 Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
 
-Corrected on 2026-12-26 (Q-1073 and Q-1080): the earlier "not a threat" verdict was overturned by independent re-review. The category changes from MT-EXEC-DESERIALISE to MT-LOADER-CODE, because the file is plain JSON and the mechanism is a remote code import that the loader performs when trust is granted. Evidence at structure level: one processor step, a class path outside the library namespace, and an argument string with a shell flag set.
+Corrected on 2026-12-26 (Q-1073 and Q-1080): the earlier "not a threat" verdict was overturned by independent re-review. The category changes from MT-EXEC-DESERIALISE to MT-LOADER-CODE.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.
