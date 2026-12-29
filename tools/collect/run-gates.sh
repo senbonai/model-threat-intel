@@ -31,6 +31,7 @@ gate() {
 
 gate target/release/mti validate
 gate target/release/mti build --check
+gate tools/ci/no-public-notes.sh .
 if [ "$run" = collect ]; then
     gate cargo fmt --all -- --check
     gate cargo clippy --locked --all-targets -- -D warnings

@@ -10,4 +10,8 @@ if ! git diff --cached --quiet -- '*.rs'; then
         exit 1
     }
 fi
+# A pushed branch is public before CI reads it, so public files are checked here too.
+if ! git diff --cached --quiet -- records dist docs README.md SECURITY.md; then
+    "$ROOT/tools/ci/no-public-notes.sh" "$ROOT"
+fi
 exec "$ROOT/tools/infra-gate/check.sh" --staged
