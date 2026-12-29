@@ -11,11 +11,12 @@ pub const USER_AGENT: &str =
 /// The default bound on one response body: 16 MiB.
 pub const BODY_LIMIT: u64 = 16 * 1024 * 1024;
 
-/// A response: its HTTP status and its body as text.
+/// A response: its HTTP status, its body as text and its `Link` header.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Reply {
     pub status: u16,
     pub body: String,
+    pub link: Option<String>,
 }
 
 /// Headers to send, as (name, value) pairs.
@@ -31,8 +32,13 @@ pub trait Fetch {
 
 /// Turns a reply into its body, or a plain reason when the status is not 2xx.
 pub fn expect_ok(url: &str, reply: Reply) -> Result<String, String> {
+    ok_reply(url, reply).map(|reply| reply.body)
+}
+
+/// The reply itself when its status is 2xx, or a plain reason.
+pub fn ok_reply(url: &str, reply: Reply) -> Result<Reply, String> {
     if (200..300).contains(&reply.status) {
-        Ok(reply.body)
+        Ok(reply)
     } else {
         Err(format!("HTTP {} from {url}", reply.status))
     }
@@ -77,13 +83,18 @@ impl Http {
     ) -> Result<Reply, String> {
         let mut response = result.map_err(|e| format!("could not reach {url}: {e}"))?;
         let status = response.status().as_u16();
+        let link = response
+            .headers()
+            .get("link")
+            .and_then(|value| value.to_str().ok())
+            .map(str::to_string);
         let body = response
             .body_mut()
             .with_config()
             .limit(self.limit)
             .read_to_string()
             .map_err(|e| format!("could not read the body from {url}: {e}"))?;
-        Ok(Reply { status, body })
+        Ok(Reply { status, body, link })
     }
 }
 
@@ -141,12 +152,24 @@ pub(crate) mod canned {
                             Ok(Reply {
                                 status,
                                 body: body.to_string(),
+                                link: None,
                             }),
                         )
                     })
                     .collect(),
                 requests: RefCell::new(Vec::new()),
             }
+        }
+
+        /// A 200 route with a `Link` header, ahead of the routes already there.
+        pub fn with_page(mut self, prefix: &str, body: &str, link: Option<&str>) -> Canned {
+            let reply = Reply {
+                status: 200,
+                body: body.to_string(),
+                link: link.map(str::to_string),
+            };
+            self.routes.insert(0, (prefix.to_string(), Ok(reply)));
+            self
         }
 
         /// A route that fails at the transport level.
@@ -223,6 +246,17 @@ mod tests {
         assert_eq!(reply.status, 200);
         assert_eq!(reply.body, "hello");
         assert_eq!(expect_ok(&url, reply).unwrap(), "hello");
+    }
+
+    #[test]
+    fn the_link_header_is_kept() {
+        let linked = "HTTP/1.1 200 OK\r\nLink: <https://a.example/?after=x>; rel=\"next\"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
+        let url = serve_once(linked, Duration::ZERO);
+        let reply = quick(BODY_LIMIT).get(&url, &[]).unwrap();
+        assert_eq!(
+            reply.link.as_deref(),
+            Some("<https://a.example/?after=x>; rel=\"next\"")
+        );
     }
 
     #[test]

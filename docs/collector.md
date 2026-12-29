@@ -16,6 +16,11 @@ The workflow `.github/workflows/collect.yml` runs both on a schedule.
 The collector never copies an advisory's description, because it can hold exploit detail. It
 uses the summary only.
 
+GitHub gives 100 advisories a page, newest first. The collector reads page after page until one
+reaches past the collection window, 14 days by default, and takes at most 100 pages for each
+repository or package. Each request has its own time limit. A run that reaches the page limit with
+the window still unread, or that loses a page, keeps what it read and reports a source failure.
+
 ## Grades
 
 - **A**: a primary source (the advisory itself) and reproducible detail (a link to a commit or a
