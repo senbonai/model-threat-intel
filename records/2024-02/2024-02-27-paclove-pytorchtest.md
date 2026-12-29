@@ -5,6 +5,7 @@ title = "Research proof of concept on Hugging Face: paclove/pytorchTest"
 date = 2024-02-27
 date_precision = "day"
 disclosed = 2024-02-27
+added = 2026-12-25
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"

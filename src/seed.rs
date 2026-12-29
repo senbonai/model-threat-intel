@@ -194,6 +194,7 @@ fn render_text(h: &Header<'_>) -> Result<String, String> {
     out.push_str(&format!("date = {}\n", h.date));
     out.push_str("date_precision = \"day\"\n");
     out.push_str(&format!("disclosed = {}\n", h.date));
+    out.push_str(&format!("added = {}\n", h.added));
     out.push_str(&format!("category = [{}]\n", quote(h.category)?));
     out.push_str("layer = \"file\"\n");
     out.push_str(&format!("severity = {}\n", quote(h.severity)?));

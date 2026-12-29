@@ -5,6 +5,7 @@ title = "Hidden system directive in a chat template: timdedid/qwen3.8-cyber-unce
 date = 2026-11-21
 date_precision = "unknown"
 disclosed = 2026-11-27
+added = 2026-12-25
 category = ["MT-TEMPLATE-INJECT"]
 layer = "template"
 severity = "high"
