@@ -198,6 +198,7 @@ impl Candidate {
         out.push_str(&format!("date = {}\n", self.date));
         out.push_str("date_precision = \"day\"\n");
         out.push_str(&format!("disclosed = {}\n", self.date));
+        out.push_str(&format!("added = {today}\n"));
         out.push_str(&format!("category = [{categories}]\n"));
         out.push_str(&format!("layer = {}\n", toml_string(&self.layer)));
         out.push_str(&format!("severity = {}\n", toml_string(&self.severity)));

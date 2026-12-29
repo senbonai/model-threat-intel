@@ -14,11 +14,13 @@ use serde::Serialize;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 
+use crate::atom;
 use crate::charts;
 use crate::date::Date;
 use crate::indicators::Indicators;
 use crate::record::Record;
 use crate::source::FsRecords;
+use crate::stix;
 use crate::taxonomy::Taxonomy;
 use crate::validate;
 use crate::Problem;
@@ -262,11 +264,20 @@ pub struct Generator<'a> {
     /// The day the calendars are drawn for. The build passes it in, so the output is repeatable.
     today: Date,
     last: Option<(Date, String)>,
+    feed: atom::Feed,
+    stix: stix::Builder<'a>,
 }
 
 impl<'a> Generator<'a> {
-    pub fn new(readme: &'a str, sink: &'a mut dyn Sink, today: Date) -> Self {
-        Generator {
+    pub fn new(
+        taxonomy: &'a Taxonomy,
+        readme: &'a str,
+        sink: &'a mut dyn Sink,
+        today: Date,
+    ) -> Result<Self, String> {
+        Ok(Generator {
+            feed: atom::Feed::default(),
+            stix: stix::Builder::new(taxonomy)?,
             readme,
             sink,
             week: None,
@@ -280,7 +291,7 @@ impl<'a> Generator<'a> {
             limit: MAX_GENERATED_BYTES,
             today,
             last: None,
-        }
+        })
     }
 
     /// Splits any week whose files would pass `limit` bytes into parts. The default is the
@@ -345,6 +356,8 @@ impl<'a> Generator<'a> {
         let mut tally = Tally::default();
         for r in group {
             tally.add(&r);
+            self.feed.push(&r);
+            self.stix.push(&r)?;
             self.sources.extend(r.sources.iter().map(|s| s.url.clone()));
             if r.withdrawn {
                 self.withdrawn.push(r.clone());
@@ -376,6 +389,8 @@ impl<'a> Generator<'a> {
         }
         let recent_text = recent(&self.window, newest, self.total.issued);
         self.sink.emit("dist/feed-recent.json", recent_text)?;
+        self.sink.emit("dist/feed.atom", self.feed.finish())?;
+        self.sink.emit("dist/stix.json", self.stix.finish())?;
         self.sink
             .emit("dist/stats.json", self.total.stats_json()?)?;
         self.sink
@@ -410,7 +425,7 @@ pub fn stream_archive(
     sink: &mut dyn Sink,
     today: Date,
 ) -> Result<Streamed, String> {
-    let mut generator = Generator::new(readme, sink, today);
+    let mut generator = Generator::new(taxonomy, readme, sink, today)?;
     let mut count = 0usize;
     let mut failure: Option<String> = None;
     let problems = validate::for_each(&FsRecords::new(root), taxonomy, &mut |record| {
@@ -439,13 +454,14 @@ pub fn stream_archive(
 /// comes in as `today`, so the same records and day always give the same bytes.
 pub fn render(
     records: &[Record],
+    taxonomy: &Taxonomy,
     readme: &str,
     today: Date,
 ) -> Result<BTreeMap<String, String>, String> {
     let mut sorted: Vec<&Record> = records.iter().collect();
     sorted.sort_by(|a, b| (a.date, &a.id).cmp(&(b.date, &b.id)));
     let mut sink = MemorySink::default();
-    let mut generator = Generator::new(readme, &mut sink, today);
+    let mut generator = Generator::new(taxonomy, readme, &mut sink, today)?;
     for record in sorted {
         generator.push(record.clone())?;
     }
@@ -934,7 +950,7 @@ mod tests {
 
     #[test]
     fn renders_every_file_in_a_fixed_order() {
-        let files = render(&sample(), README, today()).unwrap();
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
         let keys: Vec<&String> = files.keys().collect();
         assert_eq!(
             keys,
@@ -951,11 +967,13 @@ mod tests {
                 "dist/csv/2026-W47.csv",
                 "dist/csv/2026-W48.csv",
                 "dist/feed-recent.json",
+                "dist/feed.atom",
                 "dist/feed/2026-W47.jsonl",
                 "dist/feed/2026-W48.jsonl",
                 "dist/index.json",
                 "dist/sources.txt",
                 "dist/stats.json",
+                "dist/stix.json",
                 "docs/withdrawn.md"
             ]
         );
@@ -963,7 +981,7 @@ mod tests {
 
     #[test]
     fn feed_partitions_carry_their_counts_and_csv_partitions_do_not() {
-        let files = render(&sample(), README, today()).unwrap();
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
         let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
         let partitions = index["partitions"].as_array().unwrap();
         let find = |file: &str| partitions.iter().find(|p| p["file"] == file).unwrap();
@@ -986,7 +1004,7 @@ mod tests {
             day: Date::parse("2026-12-01").unwrap(),
             text: "2026-12-01T00:00:00Z".into(),
         });
-        let err = render(&records, README, today()).unwrap_err();
+        let err = render(&records, &taxonomy(), README, today()).unwrap_err();
         assert!(
             err.contains("before its first_seen day 2026-12-01"),
             "{err}"
@@ -1009,7 +1027,7 @@ mod tests {
     fn a_hand_edited_chart_fails_the_check() {
         let dir = std::env::temp_dir().join("mti-build-chart-check");
         let _ = fs::remove_dir_all(&dir);
-        let files = render(&sample(), README, today()).unwrap();
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
         write(&dir, &files).unwrap();
         assert!(check(&dir, &files).is_empty());
         let chart = dir.join("dist/charts/calendar-2026-dark.svg");
@@ -1022,7 +1040,7 @@ mod tests {
 
     #[test]
     fn withdrawn_page_says_so_when_nothing_is_withdrawn() {
-        let files = render(&sample(), README, today()).unwrap();
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
         assert!(files["docs/withdrawn.md"].starts_with("# Withdrawn records\n"));
         assert!(files["docs/withdrawn.md"].contains("No records have been withdrawn."));
     }
@@ -1040,7 +1058,7 @@ mod tests {
         let mut kept = record::parse(GOOD).unwrap();
         kept.id = "2026-11-19-kept".into();
         kept.date = Date::parse("2026-11-19").unwrap();
-        let files = render(&[older, newer, kept], README, today()).unwrap();
+        let files = render(&[older, newer, kept], &taxonomy(), README, today()).unwrap();
         let page = &files["docs/withdrawn.md"];
         assert!(!page.contains("No records have been withdrawn."));
         assert!(!page.contains("2026-11-19-kept"));
@@ -1058,7 +1076,7 @@ mod tests {
     fn a_withdrawn_record_without_a_date_is_refused() {
         let mut broken = record::parse(GOOD).unwrap();
         broken.withdrawn = true;
-        let error = render(&[broken], README, today()).unwrap_err();
+        let error = render(&[broken], &taxonomy(), README, today()).unwrap_err();
         assert!(error.contains("2026-11-27-example"));
         assert!(error.contains("withdrawn_on"));
     }
@@ -1067,14 +1085,14 @@ mod tests {
     fn output_does_not_depend_on_input_order() {
         let mut reversed = sample();
         reversed.reverse();
-        let a = render(&sample(), README, today()).unwrap();
-        let b = render(&reversed, README, today()).unwrap();
+        let a = render(&sample(), &taxonomy(), README, today()).unwrap();
+        let b = render(&reversed, &taxonomy(), README, today()).unwrap();
         assert_eq!(a, b);
     }
 
     #[test]
     fn feed_lists_records_and_the_vendor_names() {
-        let files = render(&sample(), README, today()).unwrap();
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
         let feed: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(feed["count"], 2);
         assert_eq!(feed["licence"], "CC-BY-4.0");
@@ -1102,7 +1120,7 @@ mod tests {
             },
             ..Default::default()
         });
-        let files = render(&records, README, today()).unwrap();
+        let files = render(&records, &taxonomy(), README, today()).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(recent["schema_version"], 4);
         let lines: Vec<Value> = ["dist/feed/2026-W47.jsonl", "dist/feed/2026-W48.jsonl"]
@@ -1122,7 +1140,7 @@ mod tests {
 
     #[test]
     fn an_empty_archive_has_no_issue_date() {
-        let files = render(&[], README, today()).unwrap();
+        let files = render(&[], &taxonomy(), README, today()).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(recent["count"], 0);
         assert!(recent["issued"].is_null());
@@ -1134,7 +1152,7 @@ mod tests {
 
     #[test]
     fn stats_count_each_axis() {
-        let files = render(&sample(), README, today()).unwrap();
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
         let stats: Value = serde_json::from_str(&files["dist/stats.json"]).unwrap();
         assert_eq!(stats["count"], 2);
         assert_eq!(stats["proofs_of_concept"], 2);
@@ -1153,20 +1171,20 @@ mod tests {
         assert_eq!(csv_cell("@x"), "\"'@x\"");
         assert_eq!(csv_cell("\tx"), "\"'\tx\"");
         assert_eq!(csv_cell("\rx"), "\"'\rx\"");
-        let files = render(&sample(), README, today()).unwrap();
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
         assert!(files["dist/csv/2026-W48.csv"].starts_with(CSV_HEADER));
         assert_eq!(files["dist/csv/2026-W48.csv"].lines().count(), 2);
     }
 
     #[test]
     fn sources_are_unique_and_sorted() {
-        let files = render(&sample(), README, today()).unwrap();
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
         assert_eq!(files["dist/sources.txt"], "https://example.org/report\n");
     }
 
     #[test]
     fn the_readme_section_is_replaced_and_the_rest_kept() {
-        let files = render(&sample(), README, today()).unwrap();
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
         let readme = &files["README.md"];
         assert!(readme.starts_with("# Title\n\nIntro.\n\n<!-- BEGIN:generated -->\n"));
         assert!(readme.contains("dist/charts/calendar-2026-dark.svg"));
@@ -1176,13 +1194,15 @@ mod tests {
 
     #[test]
     fn a_readme_without_markers_is_refused() {
-        assert!(render(&[], "no markers", today())
+        assert!(render(&[], &taxonomy(), "no markers", today())
             .unwrap_err()
             .contains("BEGIN"));
         let no_end = "<!-- BEGIN:generated -->\n";
-        assert!(render(&[], no_end, today()).unwrap_err().contains("END"));
+        assert!(render(&[], &taxonomy(), no_end, today())
+            .unwrap_err()
+            .contains("END"));
         let reversed = "<!-- END:generated -->\n<!-- BEGIN:generated -->\n";
-        assert!(render(&[], reversed, today())
+        assert!(render(&[], &taxonomy(), reversed, today())
             .unwrap_err()
             .contains("before its BEGIN"));
     }
@@ -1224,8 +1244,8 @@ mod tests {
         let dir = std::env::temp_dir().join("mti-build-write-unit");
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
-        let files = render(&sample(), README, today()).unwrap();
-        assert_eq!(write(&dir, &files).unwrap(), 18);
+        let files = render(&sample(), &taxonomy(), README, today()).unwrap();
+        assert_eq!(write(&dir, &files).unwrap(), 20);
         assert!(check(&dir, &files).is_empty());
         assert!(!dir.join("dist/index.json.tmp").exists());
         assert_eq!(write(&dir, &files).unwrap(), 0);
@@ -1293,7 +1313,7 @@ mod partition_tests {
             dated("2026-10-05-a", "2026-10-05"),
             dated("2026-11-27-b", "2026-11-27"),
         ];
-        let files = render(&records, README, today()).unwrap();
+        let files = render(&records, &taxonomy(), README, today()).unwrap();
         assert_eq!(files["dist/feed/2026-W41.jsonl"].lines().count(), 1);
         assert_eq!(files["dist/csv/2026-W41.csv"].lines().count(), 2);
         assert!(files["dist/feed/2026-W41.jsonl"].contains("\"id\":\"2026-10-05-a\""));
@@ -1330,7 +1350,7 @@ mod partition_tests {
             dated("2026-10-31-a", "2026-10-31"),
             dated("2026-11-01-b", "2026-11-01"),
         ];
-        let files = render(&records, README, today()).unwrap();
+        let files = render(&records, &taxonomy(), README, today()).unwrap();
         assert_eq!(files["dist/feed/2026-W44.jsonl"].lines().count(), 2);
         let index: Value = serde_json::from_str(&files["dist/index.json"]).unwrap();
         let feed = &index["partitions"][1];
@@ -1347,7 +1367,7 @@ mod partition_tests {
             dated("2026-08-30-edge", "2026-08-30"),
             dated("2026-11-27-newest", "2026-11-27"),
         ];
-        let files = render(&records, README, today()).unwrap();
+        let files = render(&records, &taxonomy(), README, today()).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
         assert_eq!(recent["window_days"], RECENT_DAYS);
         assert_eq!(recent["newest"], "2026-11-27");
@@ -1358,7 +1378,13 @@ mod partition_tests {
     #[test]
     fn a_partition_no_record_produces_is_reported_and_removed() {
         let dir = scratch("stale");
-        let files = render(&[dated("2026-11-27-a", "2026-11-27")], README, today()).unwrap();
+        let files = render(
+            &[dated("2026-11-27-a", "2026-11-27")],
+            &taxonomy(),
+            README,
+            today(),
+        )
+        .unwrap();
         write(&dir, &files).unwrap();
         fs::write(dir.join("dist/feed/2030-01.jsonl"), "stray\n").unwrap();
         let stale = check_stale(&dir, &files);
@@ -1374,8 +1400,14 @@ mod partition_tests {
     #[test]
     fn write_archive_counts_what_it_wrote_and_what_it_removed() {
         let dir = scratch("archive");
-        let files = render(&[dated("2026-11-27-a", "2026-11-27")], README, today()).unwrap();
-        assert_eq!(write_archive(&dir, &files).unwrap(), (16, 0));
+        let files = render(
+            &[dated("2026-11-27-a", "2026-11-27")],
+            &taxonomy(),
+            README,
+            today(),
+        )
+        .unwrap();
+        assert_eq!(write_archive(&dir, &files).unwrap(), (18, 0));
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 0));
         fs::write(dir.join("dist/csv/2030-01.csv"), "stray\n").unwrap();
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 1));
@@ -1584,7 +1616,8 @@ mod staging_tests {
     #[test]
     fn the_generator_refuses_a_record_out_of_date_order() {
         let mut sink = MemorySink::default();
-        let mut generator = Generator::new(README, &mut sink, today());
+        let taxonomy = taxonomy();
+        let mut generator = Generator::new(&taxonomy, README, &mut sink, today()).unwrap();
         generator.push(dated("2026-11-20-b", "2026-11-20")).unwrap();
         let reason = generator
             .push(dated("2026-11-19-a", "2026-11-19"))
@@ -1595,7 +1628,8 @@ mod staging_tests {
     #[test]
     fn the_generator_refuses_a_record_out_of_id_order_on_the_same_day() {
         let mut sink = MemorySink::default();
-        let mut generator = Generator::new(README, &mut sink, today());
+        let taxonomy = taxonomy();
+        let mut generator = Generator::new(&taxonomy, README, &mut sink, today()).unwrap();
         generator.push(dated("2026-11-20-b", "2026-11-20")).unwrap();
         let reason = generator
             .push(dated("2026-11-20-a", "2026-11-20"))
@@ -1669,7 +1703,7 @@ mod staging_tests {
             record::parse(&text_for("2026-11-20-b", "2026-11-20")).unwrap(),
             record::parse(&text_for("2026-11-27-a", "2026-11-27")).unwrap(),
         ];
-        let rendered = render(&sorted, README, today()).unwrap();
+        let rendered = render(&sorted, &taxonomy, README, today()).unwrap();
         assert_eq!(sink.0, rendered);
         fs::remove_dir_all(&root).unwrap();
     }
@@ -1853,7 +1887,10 @@ mod part_tests {
         ];
         let limit = two_per_part(&records[0]);
         let mut sink = MemorySink::default();
-        let mut generator = Generator::new(README, &mut sink, today()).with_limit(limit);
+        let taxonomy = taxonomy();
+        let mut generator = Generator::new(&taxonomy, README, &mut sink, today())
+            .unwrap()
+            .with_limit(limit);
         for record in records.clone() {
             generator.push(record).unwrap();
         }
@@ -1900,7 +1937,10 @@ mod part_tests {
     fn a_record_that_alone_passes_the_limit_is_refused() {
         let record = dated("2026-10-05-a", "2026-10-05");
         let mut sink = MemorySink::default();
-        let mut generator = Generator::new(README, &mut sink, today()).with_limit(10);
+        let taxonomy = taxonomy();
+        let mut generator = Generator::new(&taxonomy, README, &mut sink, today())
+            .unwrap()
+            .with_limit(10);
         let reason = generator
             .push(record)
             .and_then(|()| generator.finish())

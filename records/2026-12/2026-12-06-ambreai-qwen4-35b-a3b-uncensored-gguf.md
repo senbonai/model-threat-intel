@@ -5,6 +5,7 @@ title = "A chat template that makes a tool-using agent fetch and run a Windows i
 date = 2026-12-06
 date_precision = "day"
 disclosed = 2026-12-15
+added = 2026-12-25
 category = ["MT-TEMPLATE-INJECT"]
 layer = "template"
 severity = "critical"

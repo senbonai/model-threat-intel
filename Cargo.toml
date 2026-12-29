@@ -13,6 +13,9 @@ sha2 = "0.10"
 toml = "0.8"
 ureq = "3"
 
+[dev-dependencies]
+roxmltree = "=0.21.1"
+
 [[bin]]
 name = "mti"
 path = "src/main.rs"
