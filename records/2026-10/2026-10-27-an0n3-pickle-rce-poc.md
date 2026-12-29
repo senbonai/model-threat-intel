@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-an0n3-pickle-rce-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: an0n3/pickle-rce-poc"
+title = "Withdrawn report: an0n3/pickle-rce-poc"
+public_line = "Withdrawn: no content that runs code was found in the file."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "low"
@@ -15,15 +19,22 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
-schema_version = 3
 withdrawn = true
 withdrawn_on = 2026-12-26
+found_by = "an0n3"
+source_type = "researcher-report"
+model_name = "pickle-rce-poc"
+format = []
+verdict = "withdrawn"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "an0n3/pickle-rce-poc"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://huggingface.co/an0n3/pickle-rce-poc"
@@ -32,19 +43,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-This record is withdrawn because no content that runs code was found. The file is a pickle header followed by zeros, with no import or call step. The reviews are set out under Corrections.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/an0n3/pickle-rce-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
-
-Withdrawn on 2026-12-26 (Q-1073 and Q-1080): independent re-review agreed with the earlier "not a threat" verdict, and the record is withdrawn.
-
-Corrected on 2026-12-26: the summary now says that the record is withdrawn and why, and the severity changes from critical to low, because a withdrawn record carries the lowest severity.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.

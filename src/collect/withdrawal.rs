@@ -4,8 +4,9 @@
 //! written under its Corrections, with its date. A record that is already
 //! withdrawn is left as it is.
 
-use crate::date::Date;
-use crate::record::{WITHDRAWN_OPENING, WITHDRAWN_SEVERITY};
+use crate::date::{stamp_on, Date};
+use crate::generate::{self, Overrides};
+use crate::record::{self, FirstSeen, SCHEMA_VERSION, WITHDRAWN_OPENING, WITHDRAWN_SEVERITY};
 
 const SUMMARY: &str = "## Summary";
 const CORRECTIONS: &str = "## Corrections";
@@ -16,6 +17,23 @@ const WITHDRAWN_SCHEMA: u32 = 3;
 /// The record text with the withdrawal applied, `Ok(None)` when it was already
 /// withdrawn, or a plain reason when the text has no place for the change.
 pub fn withdraw_text(text: &str, on: Date, reason: &str) -> Result<Option<String>, String> {
+    if let Ok(mut r) = record::parse(text) {
+        if r.schema_version >= SCHEMA_VERSION {
+            if r.withdrawn {
+                return Ok(None);
+            }
+            r.withdrawn = true;
+            r.withdrawn_on = Some(on);
+            r.severity = WITHDRAWN_SEVERITY.to_string();
+            r.disputed = false;
+            r.modified_at = Some(FirstSeen {
+                day: on,
+                text: stamp_on(on)?,
+            });
+            generate::apply(&mut r, &Overrides::default());
+            return Ok(Some(generate::render(&r)));
+        }
+    }
     let (front, body) = split_front(text)?;
     if front.lines().any(|line| line.trim() == "withdrawn = true") {
         return Ok(None);
@@ -281,5 +299,29 @@ mod tests {
         assert!(withdraw_text(&no_summary, on(), "r")
             .unwrap_err()
             .contains("Summary section"));
+    }
+}
+
+#[cfg(test)]
+mod schema_5_tests {
+    use super::*;
+    use crate::generate::tests::sample;
+
+    #[test]
+    fn a_generated_record_is_withdrawn_through_the_generator_once() {
+        let day = Date::parse("2026-12-30").unwrap();
+        let text = generate::render(&sample());
+        let done = withdraw_text(&text, day, "gone").unwrap().unwrap();
+        let r = record::parse(&done).unwrap();
+        assert_eq!(
+            (r.withdrawn, r.severity.as_str(), r.verdict.as_str()),
+            (true, "low", "withdrawn")
+        );
+        assert!(r.public_line.starts_with("Withdrawn on 2026-12-30"));
+        assert_eq!(
+            generate::canonical(&done, &Overrides::default()).unwrap(),
+            done
+        );
+        assert_eq!(withdraw_text(&done, day, "gone").unwrap(), None);
     }
 }

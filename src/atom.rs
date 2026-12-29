@@ -28,6 +28,9 @@ pub fn record_url(record: &Record) -> String {
 }
 
 struct Entry {
+    /// The address the entry was first published under, which stays its id.
+    first_link: String,
+    line: String,
     title: String,
     terms: Vec<String>,
     link: String,
@@ -50,7 +53,13 @@ impl Feed {
         if record.withdrawn {
             terms.push("withdrawn".to_string());
         }
+        let mut first = record.clone();
+        if let Some(old) = record.aliases.first() {
+            first.id = old.clone();
+        }
         let entry = Entry {
+            first_link: record_url(&first),
+            line: record.public_line.clone(),
             title: record.title.clone(),
             terms,
             link: record_url(record),
@@ -84,7 +93,8 @@ impl Feed {
         for ((added, date, id), entry) in self.newest.iter().rev() {
             let link = escape(&entry.link);
             out.push_str(&format!(
-                "  <entry>\n    <id>{link}</id>\n    <title>{}</title>\n    <published>{added}T00:00:00Z</published>\n    <updated>{}T00:00:00Z</updated>\n    <link rel=\"alternate\" href=\"{link}\"/>\n",
+                "  <entry>\n    <id>{}</id>\n    <title>{}</title>\n    <published>{added}T00:00:00Z</published>\n    <updated>{}T00:00:00Z</updated>\n    <link rel=\"alternate\" href=\"{link}\"/>\n",
+                escape(&entry.first_link),
                 escape(&entry.title),
                 entry.changed,
             ));
@@ -92,7 +102,12 @@ impl Feed {
                 out.push_str(&format!("    <category term=\"{}\"/>\n", escape(term)));
             }
             out.push_str(&format!(
-                "    <summary>Record {}, dated {date}.</summary>\n  </entry>\n",
+                "    <summary>{}Record {}, dated {date}.</summary>\n  </entry>\n",
+                if entry.line.is_empty() {
+                    String::new()
+                } else {
+                    format!("{} ", escape(&entry.line))
+                },
                 escape(id)
             ));
         }

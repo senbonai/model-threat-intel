@@ -14,6 +14,7 @@ pub mod github;
 pub mod ossf;
 pub mod osv;
 pub mod policy;
+pub mod private_half;
 pub mod recheck;
 pub mod releases;
 pub mod schedule;
@@ -34,7 +35,7 @@ use crate::date::Date;
 use crate::record::{self, Affected, Record, Subject};
 use crate::taxonomy::Taxonomy;
 use crate::validate;
-use candidate::{id_for, Candidate, MALICIOUS, TOOL};
+use candidate::{id_for, Candidate, Published, MALICIOUS, TOOL};
 use fetch::Fetch;
 use policy::Decision;
 use source::Quarantine;
@@ -148,6 +149,7 @@ impl Known {
         let mut known = Known::default();
         for record in records {
             known.ids.insert(record.id.clone());
+            known.ids.extend(record.aliases.iter().cloned());
             for source in &record.sources {
                 known.urls.insert(normal_url(&source.url));
             }
@@ -215,6 +217,8 @@ pub struct Options {
     /// A folder whose `records/` holds what the open batches hold. A candidate found there that is
     /// still held is not written again; one that may now merge is written.
     pub held: Option<PathBuf>,
+    /// A checkout of the private store, where each new record's private half is written.
+    pub private: Option<PathBuf>,
 }
 
 /// What the open batches already hold.
@@ -312,11 +316,28 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
     }
 
     let mut invalid: Vec<(String, String)> = Vec::new();
-    let mut written: Vec<Accepted> = Vec::new();
+    let mut written: Vec<(String, Accepted)> = Vec::new();
+    let mut taken: BTreeSet<String> = loaded.records.iter().map(|r| r.id.clone()).collect();
+    let mut unread: Vec<(String, String)> = Vec::new();
+    let mut stored = 0usize;
     for (c, conflict, reasons) in accepted {
-        let id = id_for(c.date, &c.url);
         let folder = c.date.month_folder();
-        let text = c.render(options.today);
+        let advisories = private_half::read_advisory(fetch, token, &c).unwrap_or_else(|reason| {
+            unread.push((c.url.clone(), reason));
+            BTreeMap::new()
+        });
+        let published = c.publish(&taken, options.today, advisories);
+        let Published {
+            id,
+            public: text,
+            private,
+        } = match published {
+            Ok(found) => found,
+            Err(reason) => {
+                invalid.push((id_for(c.date, &c.url), reason));
+                continue;
+            }
+        };
         let reason = match record::parse(&text) {
             Ok(rec) => validate::check(&rec, &id, &folder, &taxonomy, &text)
                 .into_iter()
@@ -331,7 +352,12 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
         let path = dir.join(format!("{id}.md"));
         fs::write(&path, &text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
-        written.push((c, conflict, reasons));
+        if let Some(store) = &options.private {
+            private_half::write(store, c.date, &id, &private)?;
+            stored += 1;
+        }
+        taken.insert(id.clone());
+        written.push((id, (c, conflict, reasons)));
     }
 
     let corrected = withdrawal_corrections(&options.root, &loaded.records, &taxonomy, &runs)?;
@@ -347,8 +373,12 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
 
     let tickets: Vec<Value> = written
         .iter()
-        .filter(|(_, _, reasons)| !reasons.is_empty())
-        .map(|(c, conflict, reasons)| policy::ticket(c, reasons, *conflict))
+        .filter(|(_, (_, _, reasons))| !reasons.is_empty())
+        .map(|(id, (c, conflict, reasons))| {
+            let mut ticket = policy::ticket(c, reasons, *conflict);
+            ticket["record_id"] = json!(id);
+            ticket
+        })
         .collect();
     // Records with no ticket merge, and so do the corrections to records already there.
     let auto_merge = written.len() > tickets.len() || !corrected.is_empty();
@@ -360,7 +390,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         "since": options.since.to_string(),
         "auto_merge": auto_merge,
         "pull_request": Value::Null,
-        "records": written.iter().map(|(c, _, _)| id_for(c.date, &c.url)).collect::<Vec<_>>(),
+        "records": written.iter().map(|(id, _)| id).collect::<Vec<_>>(),
         "tickets": tickets,
         "drift": drift,
     });
@@ -371,7 +401,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
     }
 
     let failed: usize = runs.iter().map(|r| r.errors.len()).sum::<usize>() + quarantined;
-    let text = summary(
+    let mut text = summary(
         options,
         &runs,
         duplicates,
@@ -384,6 +414,12 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         failed,
         corrected.len(),
     );
+    if options.private.is_some() {
+        text.push_str(&format!("\nprivate halves written: {stored}"));
+    }
+    for (url, reason) in &unread {
+        text.push_str(&format!("\nadvisory not read for {url}: {reason}"));
+    }
     Ok(Report {
         text,
         code: if failed > 0 { 3 } else { 0 },
@@ -419,7 +455,7 @@ fn summary(
     runs: &[SourceRun],
     duplicates: usize,
     still_held: usize,
-    written: &[Accepted],
+    written: &[(String, Accepted)],
     invalid: &[(String, String)],
     generated: usize,
     document: &Value,
@@ -469,13 +505,8 @@ fn summary(
         written.len(),
         generated
     ));
-    for (c, _, _) in written {
-        lines.push(format!(
-            "  {} ({}, grade {})",
-            id_for(c.date, &c.url),
-            c.kind,
-            c.confidence
-        ));
+    for (id, (c, _, _)) in written {
+        lines.push(format!("  {} ({}, grade {})", id, c.kind, c.confidence));
     }
     let held = document["tickets"].as_array().map(Vec::len).unwrap_or(0);
     lines.push(format!(
@@ -594,6 +625,7 @@ mod tests {
             tickets,
             clawhub_slugs: None,
             held: None,
+            private: None,
         }
     }
 
@@ -714,6 +746,38 @@ mod tests {
     }
 
     #[test]
+    fn a_run_with_a_private_store_writes_each_new_records_private_half() {
+        let root = archive("private-half");
+        let mut opts = options(&root, None);
+        let store = root.join("store");
+        opts.private = Some(store.clone());
+        let report = run(&full_fixtures(), &opts).unwrap();
+        assert!(
+            report.text.contains("private halves written: "),
+            "{}",
+            report.text
+        );
+        let public = validate::load(
+            &root,
+            &Taxonomy::load(&root.join("taxonomy/categories.toml")).unwrap(),
+        )
+        .unwrap();
+        assert!(!public.records.is_empty());
+        for r in &public.records {
+            let path = store
+                .join("records")
+                .join(r.date.month_folder())
+                .join(format!("{}.toml", r.id));
+            let kept: toml::Table = fs::read_to_string(path).unwrap().parse().unwrap();
+            assert!(!kept["summary"].as_str().unwrap().is_empty());
+            assert_eq!(kept["id"].as_str(), Some(r.id.as_str()));
+            let what = kept["changes"][0]["what"].as_str();
+            assert_eq!(what, Some("Added by the daily collection."));
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn a_full_run_writes_records_rebuilds_and_writes_tickets() {
         let root = archive("full");
         let tickets = root.join("tickets.json");
@@ -733,6 +797,8 @@ mod tests {
         .unwrap();
         assert!(loaded.problems.is_empty(), "{:?}", loaded.problems);
         assert!(!loaded.records.is_empty());
+        // What the collector wrote is exactly what the generator writes.
+        assert!(crate::drift::check(&root, None).unwrap().is_empty());
         let json: Value = serde_json::from_str(&fs::read_to_string(&tickets).unwrap()).unwrap();
         assert_eq!(json["format"], "mti-ticket/1");
         assert_eq!(json["auto_merge"], true, "{}", report.text);
@@ -1011,9 +1077,8 @@ mod tests {
             if text.contains("withdrawn = true") {
                 found += 1;
                 assert!(text.contains("withdrawn_on = 2026-12-26"));
-                assert!(text.contains("GitHub Security Advisories withdrew advisory GHSA-zzzz-zzzz-zzzz on 2026-12-26."));
                 assert!(text.contains("severity = \"low\""));
-                assert!(text.contains("This record is withdrawn because "));
+                assert!(text.contains("Withdrawn on 2026-12-26: its source withdrew the report."));
             }
         }
         assert_eq!(found, 1);
@@ -1186,6 +1251,7 @@ mod clawhub_wiring_tests {
             tickets: None,
             clawhub_slugs: path,
             held: None,
+            private: None,
         }
     }
 

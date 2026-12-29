@@ -4,67 +4,67 @@
     {
       "file": "csv/2024-W09.csv",
       "rows": 6,
-      "sha256": "193b2ece8765f4060ac2768b72a155190c6b4cb113a29788b108c01e4e73df56",
+      "sha256": "6a987ce98ab57482bb2c849ad079faadff87e6958dba49310124e8a46dbcb9fe",
       "week": "2024-W09"
     },
     {
       "file": "csv/2025-W06.csv",
       "rows": 2,
-      "sha256": "cbad50cc494cf2872c9ce3e9981d331f1c76324e52a43933bf6d6399a8845562",
+      "sha256": "c31de76a383797b1cb79c53b07f17f85d5a2c9de8f502f1fbfcec21a2138466d",
       "week": "2025-W06"
     },
     {
       "file": "csv/2026-W11.csv",
       "rows": 1,
-      "sha256": "cc61792e58da7129a5b3f27504bb3f763fa5c67b91cfedd7d683e318a1b2d37f",
+      "sha256": "479883f163850afaaa33cb402b101e67468836e29c953959ac2c955bc79ba4a8",
       "week": "2026-W11"
     },
     {
       "file": "csv/2026-W12.csv",
       "rows": 1,
-      "sha256": "8565c668d8b6fbbaf20e4dc97be4a1805062c2528c7c6f9e84ce985b42ba5816",
+      "sha256": "0da50353402b81e0f1265fdf9857eb5e4d4ce438d872339ee7de93b89a3e13ad",
       "week": "2026-W12"
     },
     {
       "file": "csv/2026-W44.csv",
       "rows": 493,
-      "sha256": "c44367dc98ede8ef5093f0a953adad250160532d157ea0579150a54bb61f6315",
+      "sha256": "6d8c1f426e8f695b103e84a3df64f4fb30e1c928b906c6d1a33405a08a9c5797",
       "week": "2026-W44"
     },
     {
       "file": "csv/2026-W47.csv",
       "rows": 4,
-      "sha256": "8e8d8532a78e411cb69689f60b9c4dd6c0279964aba0cb74ef1954438895324e",
+      "sha256": "ede558519dbfca0344121def42c95fb7dfea531d12b66354af50536cd39b141d",
       "week": "2026-W47"
     },
     {
       "file": "csv/2026-W48.csv",
       "rows": 1,
-      "sha256": "9393fc0c085ca12c23e6e06f8a44b09713d2499337ce68184fd05d264b892780",
+      "sha256": "bcb4ee11902124a99d8565c7a9bd8f560c357a6d76f91e5ec527e94c9c2f3b85",
       "week": "2026-W48"
     },
     {
       "file": "csv/2026-W49.csv",
       "rows": 1,
-      "sha256": "38fa7735bddb996f3196a3b7ae12edd09dcf4ad32bc8d24d48434863f12e7361",
+      "sha256": "b007c34b8f94210ac560d22a3c0362db6da4f50b44e9dbdc2f7dbc098675ab2f",
       "week": "2026-W49"
     },
     {
       "file": "csv/2026-W51.csv",
       "rows": 4,
-      "sha256": "ddb258ef53b84272d5941baba2caa04eabb00afe674440b51a7b1200daf7e793",
+      "sha256": "bce458232d71c25a8ec84890a6570baad1274330dc2d04aa58990f00ed9548de",
       "week": "2026-W51"
     },
     {
       "file": "csv/2026-W52.csv",
       "rows": 38,
-      "sha256": "96b283586fd76a77cb67ddaf316c48970200b212e356343803b17bb270c17998",
+      "sha256": "e1a337ce0cbbd8b99b820ce05ba23a492612d1937ce2e501eb95e5c57c367196",
       "week": "2026-W52"
     },
     {
       "file": "csv/2026-W53.csv",
       "rows": 1,
-      "sha256": "1055cc5b4d2a478fe46c20cc07ad5bd30ffaa8d3a4492658a7c29642815f2999",
+      "sha256": "bb2d2858b650cf3bbb217b19b0597ce000ae03a25eb24432c2a54ddfcd4c73f9",
       "week": "2026-W53"
     },
     {
@@ -95,7 +95,7 @@
       },
       "file": "feed/2024-W09.jsonl",
       "rows": 6,
-      "sha256": "7a4e20649cc974fbdc25626ff40520d2cc8661ba4384592f0c4dad463f79e108",
+      "sha256": "662191e6f43ce809765b87d03c4ed150094b65470079a8ec15a1f118c3685cc9",
       "week": "2024-W09"
     },
     {
@@ -125,7 +125,7 @@
       },
       "file": "feed/2025-W06.jsonl",
       "rows": 2,
-      "sha256": "5f34d827cca8f3d9d664dfdf692acbd5280273103bff0c7812ff759187d509d6",
+      "sha256": "4d17ed3bbbe582562e54aebd261d25f7342627341e2b4beab3ff0eb942c578fb",
       "week": "2025-W06"
     },
     {
@@ -155,7 +155,7 @@
       },
       "file": "feed/2026-W11.jsonl",
       "rows": 1,
-      "sha256": "57faa4f778ddc8a1becb240ec5f17de9a9b31e9fe4de324c0428b36b728c4e46",
+      "sha256": "b1367fbdd4fc42a8d915be6b2f4fa4f00a6f45deae2f72ef4e44d0000693d9d7",
       "week": "2026-W11"
     },
     {
@@ -185,7 +185,7 @@
       },
       "file": "feed/2026-W12.jsonl",
       "rows": 1,
-      "sha256": "9a9038a7958c0b443bd8435e1682231617afaaea7aab75de4cdf753e032d8407",
+      "sha256": "11dceaae3a6b336a34a17f7438918efccca10fec5036cc5c03e6c4162d5f436e",
       "week": "2026-W12"
     },
     {
@@ -193,15 +193,16 @@
         "categories": {
           "MT-ARCHIVE-TRAVERSAL": 2,
           "MT-EVASION-MALFORMED": 8,
-          "MT-EXEC-DESERIALISE": 381,
-          "MT-GRAPH-BACKDOOR": 40,
+          "MT-EXEC-DESERIALISE": 362,
+          "MT-GRAPH-BACKDOOR": 48,
+          "MT-GRAPH-OP": 1,
           "MT-LAYER-CODE": 15,
-          "MT-LOADER-CODE": 11,
+          "MT-LOADER-CODE": 16,
           "MT-RUNNER-EXEC": 5,
           "MT-SUSPICIOUS-STRINGS": 1,
-          "MT-TEMPLATE-EXEC": 2,
+          "MT-TEMPLATE-EXEC": 3,
           "MT-TEMPLATE-INJECT": 2,
-          "MT-WEIGHT-BACKDOOR": 27
+          "MT-WEIGHT-BACKDOOR": 31
         },
         "months": {
           "2026-10": {
@@ -226,7 +227,7 @@
       },
       "file": "feed/2026-W44.jsonl",
       "rows": 493,
-      "sha256": "b3c133b2dd4a2b7742f6c2421c9c9382f91bc8939a2e4d9ddc4adf01d27b399c",
+      "sha256": "3ab422eeb41464afe95901b736a8250000d3bd9225cf065df6e51daeeaf1e38d",
       "week": "2026-W44"
     },
     {
@@ -257,7 +258,7 @@
       },
       "file": "feed/2026-W47.jsonl",
       "rows": 4,
-      "sha256": "f28ec95a4bb2b94ed0f1f3f7508211c50c3e61c2f63bf154c5657a156aa8096f",
+      "sha256": "6826b00898cf4758a44c187a0561e69d2c5efce447b48b6899760fab3a21a089",
       "week": "2026-W47"
     },
     {
@@ -288,7 +289,7 @@
       },
       "file": "feed/2026-W48.jsonl",
       "rows": 1,
-      "sha256": "ae2b13b0141512fd824b6e9ffd2c7a74526158009a17cfbfad7d795233868aad",
+      "sha256": "8b9e6c88f59dea35be082c5e8be96aa1aed9554b7b78e79748e4e1a5581c2de1",
       "week": "2026-W48"
     },
     {
@@ -318,7 +319,7 @@
       },
       "file": "feed/2026-W49.jsonl",
       "rows": 1,
-      "sha256": "8b57f9a7e25cb2774d009de86ccd986b697b619fbfa44b590dce09a6832599ff",
+      "sha256": "1f19e5c31ef0588aaabf1a7c9bf12598f2f06a8b1c1cf4ad71e34ddcaa1c581b",
       "week": "2026-W49"
     },
     {
@@ -349,7 +350,7 @@
       },
       "file": "feed/2026-W51.jsonl",
       "rows": 4,
-      "sha256": "fdc05278f3bf556fd55be5186cd3d898fc7881f6f60e5ec33aa7297bcd568bd5",
+      "sha256": "46066b4629e21555c2345ff08a616bf1940155405db67d2322a55f96839997ee",
       "week": "2026-W51"
     },
     {
@@ -380,7 +381,7 @@
       },
       "file": "feed/2026-W52.jsonl",
       "rows": 38,
-      "sha256": "9fbd2afdb7040e48d7a7ffe6aadabd71618e79a2efa9834ece02bca6dda24847",
+      "sha256": "3ad730ee7fba98f713e9ff0759ec250166314f40d957803ceb8646bdf64e739b",
       "week": "2026-W52"
     },
     {
@@ -410,9 +411,9 @@
       },
       "file": "feed/2026-W53.jsonl",
       "rows": 1,
-      "sha256": "e5b47640bfd3bda2e950e50e69b9bfffb4a0eaa92b1e36dae1e45b6de8a566a8",
+      "sha256": "83215597917862bee03a1c9417d901f05cb2a3c8af826bf5a9d1e530bf04ba5a",
       "week": "2026-W53"
     }
   ],
-  "schema_version": 4
+  "schema_version": 5
 }

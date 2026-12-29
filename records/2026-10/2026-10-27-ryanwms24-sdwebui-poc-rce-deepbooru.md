@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-ryanwms24-sdwebui-poc-rce-deepbooru"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: ryanwms24/sdwebui-poc-rce-deepbooru"
+title = "PyTorch code execution proof of concept: ryanwms24/sdwebui-poc-rce-deepbooru"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "ryanwms24"
+source_type = "researcher-report"
+model_name = "sdwebui-poc-rce-deepbooru"
+format = ["PyTorch"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from ryanwms24/sdwebui-poc-rce-deepbooru."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "ryanwms24/sdwebui-poc-rce-deepbooru"
-revision = ""
-files = []
+revision = "627c19fe1fc08ab5bf355ce74a185ccb691638c0"
 
 [[sources]]
 url = "https://huggingface.co/ryanwms24/sdwebui-poc-rce-deepbooru"
@@ -29,14 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-The model card describes a proof of concept for code execution through a torch load in the SD WebUI Deepbooru feature. It warns against loading the file outside an isolated environment and labels the work security research for huntr.com. The repository is gated, and no tags or file names appear on the page.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/sdwebui-poc-rce-deepbooru
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ryanwms24/sdwebui-poc-rce-deepbooru
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

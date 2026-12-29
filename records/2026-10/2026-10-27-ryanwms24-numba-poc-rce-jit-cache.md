@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-ryanwms24-numba-poc-rce-jit-cache"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: ryanwms24/numba-poc-rce-jit-cache"
+title = "Code execution proof of concept: ryanwms24/numba-poc-rce-jit-cache"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "ryanwms24"
+source_type = "researcher-report"
+model_name = "numba-poc-rce-jit-cache"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from ryanwms24/numba-poc-rce-jit-cache."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "ryanwms24/numba-poc-rce-jit-cache"
-revision = ""
-files = []
+revision = "ed5f81b03ecec5d70a9199f400aa0aba3ecd3837"
 
 [[sources]]
 url = "https://huggingface.co/ryanwms24/numba-poc-rce-jit-cache"
@@ -29,14 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A proof of concept for code execution through a pickle load of a Numba JIT cache, as the model card heading states. The card marks the work as security research for huntr.com. Access is gated, so visitors must agree to share their Hugging Face information first, and the page lists no tags or file names.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/numba-poc-rce-jit-cache
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ryanwms24/numba-poc-rce-jit-cache
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

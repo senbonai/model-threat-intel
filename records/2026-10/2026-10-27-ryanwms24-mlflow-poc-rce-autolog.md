@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-ryanwms24-mlflow-poc-rce-autolog"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: ryanwms24/mlflow-poc-rce-autolog"
+title = "PyTorch code execution proof of concept: ryanwms24/mlflow-poc-rce-autolog"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "ryanwms24"
+source_type = "researcher-report"
+model_name = "mlflow-poc-rce-autolog"
+format = ["PyTorch"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from ryanwms24/mlflow-poc-rce-autolog."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "ryanwms24/mlflow-poc-rce-autolog"
-revision = ""
-files = []
+revision = "3c30d38dabb7795490d86fe9d221c43d2159034a"
 
 [[sources]]
 url = "https://huggingface.co/ryanwms24/mlflow-poc-rce-autolog"
@@ -29,14 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-MLflow Lightning autologging, which reaches torch load, is the remote code execution path in this bug bounty proof of concept. The card warns against loading outside an isolated environment. The page shows no tags and no file names.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/mlflow-poc-rce-autolog
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ryanwms24/mlflow-poc-rce-autolog
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

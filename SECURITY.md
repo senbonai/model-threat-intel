@@ -8,7 +8,7 @@ Please don't put exploit material or file hashes in a public issue or pull reque
 
 ## What we publish
 
-A public record names a known bad repository or product and gives its category, severity, dates, sources and a summary.
+A public record names a known bad repository or product and gives its category, severity, dates, sources and one line on what the threat does.
 
 The name is public for our own finds too. We don't wait for a hub to act before naming a repository, because the threat is there for as long as it stays up.
 
