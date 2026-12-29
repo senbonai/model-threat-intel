@@ -2,6 +2,8 @@
 //! so tests replay recorded responses and never open a connection to the
 //! internet. Every request has a timeout and every body a size limit.
 
+use std::cell::Cell;
+use std::thread;
 use std::time::Duration;
 
 /// Sent with every request so the sources can tell who is asking.
@@ -129,6 +131,59 @@ impl Fetch for Http {
     }
 }
 
+/// The waits before the second and third tries of a request.
+pub const RETRY_WAITS: [Duration; 2] = [Duration::from_secs(2), Duration::from_secs(10)];
+
+/// The most repeated tries one run may make, so a source that is down cannot use up the job.
+pub const RETRY_BUDGET: usize = 20;
+
+/// A fetcher that tries again, after a wait, when a request does not arrive or the server answers
+/// 429 or 5xx.
+pub struct Retrying<F> {
+    inner: F,
+    waits: Vec<Duration>,
+    left: Cell<usize>,
+}
+
+impl<F: Fetch> Retrying<F> {
+    pub fn new(inner: F, waits: &[Duration], budget: usize) -> Retrying<F> {
+        Retrying {
+            inner,
+            waits: waits.to_vec(),
+            left: Cell::new(budget),
+        }
+    }
+
+    fn attempt(&self, request: impl Fn(&F) -> Result<Reply, String>) -> Result<Reply, String> {
+        let mut answer = request(&self.inner);
+        for wait in &self.waits {
+            let passing = match &answer {
+                Ok(reply) => reply.status == 429 || reply.status >= 500,
+                Err(_) => true,
+            };
+            if !passing || self.left.get() == 0 {
+                break;
+            }
+            self.left.set(self.left.get() - 1);
+            thread::sleep(*wait);
+            answer = request(&self.inner);
+        }
+        answer
+    }
+}
+
+impl<F: Fetch> Fetch for Retrying<F> {
+    fn get(&self, url: &str, headers: Headers) -> Result<Reply, String> {
+        self.attempt(|inner| inner.get(url, headers))
+    }
+    fn head(&self, url: &str, headers: Headers) -> Result<Reply, String> {
+        self.attempt(|inner| inner.head(url, headers))
+    }
+    fn post_json(&self, url: &str, body: &str, headers: Headers) -> Result<Reply, String> {
+        self.attempt(|inner| inner.post_json(url, body, headers))
+    }
+}
+
 /// A fetcher that answers from recorded routes, for tests.
 #[cfg(test)]
 pub(crate) mod canned {
@@ -214,6 +269,7 @@ pub(crate) mod canned {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::cell::RefCell;
     use std::io::{Read, Write};
     use std::net::TcpListener;
     use std::thread;
@@ -351,5 +407,68 @@ mod tests {
                 .body,
             "posted"
         );
+    }
+
+    /// Answers from a list, one answer for each request.
+    struct Script(RefCell<Vec<Result<Reply, String>>>);
+
+    impl Script {
+        fn next(&self) -> Result<Reply, String> {
+            self.0.borrow_mut().remove(0)
+        }
+    }
+
+    impl Fetch for Script {
+        fn get(&self, _: &str, _: Headers) -> Result<Reply, String> {
+            self.next()
+        }
+        fn head(&self, _: &str, _: Headers) -> Result<Reply, String> {
+            self.next()
+        }
+        fn post_json(&self, _: &str, _: &str, _: Headers) -> Result<Reply, String> {
+            self.next()
+        }
+    }
+
+    fn status(code: u16) -> Result<Reply, String> {
+        Ok(Reply {
+            status: code,
+            body: String::new(),
+            link: None,
+        })
+    }
+
+    fn retrying(answers: Vec<Result<Reply, String>>, budget: usize) -> Retrying<Script> {
+        let waits = [Duration::ZERO, Duration::ZERO];
+        Retrying::new(Script(RefCell::new(answers)), &waits, budget)
+    }
+
+    #[test]
+    fn a_lost_request_and_a_busy_server_are_tried_again() {
+        let fetch = retrying(vec![Err("reset".into()), status(503), status(200)], 9);
+        assert_eq!(fetch.get("u", &[]).unwrap().status, 200);
+        let fetch = retrying(vec![status(429), status(200)], 9);
+        assert_eq!(fetch.head("u", &[]).unwrap().status, 200);
+        let fetch = retrying(vec![status(500), status(200)], 9);
+        assert_eq!(fetch.post_json("u", "{}", &[]).unwrap().status, 200);
+    }
+
+    #[test]
+    fn a_settled_answer_is_not_asked_for_again() {
+        let fetch = retrying(vec![status(404)], 9);
+        assert_eq!(fetch.get("u", &[]).unwrap().status, 404);
+    }
+
+    #[test]
+    fn the_third_failure_is_the_answer() {
+        let fetch = retrying(vec![Err("a".into()), Err("b".into()), Err("c".into())], 9);
+        assert_eq!(fetch.get("u", &[]).unwrap_err(), "c");
+    }
+
+    #[test]
+    fn a_run_stops_retrying_when_its_budget_is_spent() {
+        let fetch = retrying(vec![Err("a".into()), Err("b".into()), Err("c".into())], 1);
+        assert_eq!(fetch.get("u", &[]).unwrap_err(), "b");
+        assert_eq!(fetch.get("u", &[]).unwrap_err(), "c");
     }
 }

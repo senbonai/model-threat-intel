@@ -1,21 +1,27 @@
 name: calendar
 
-# The daily redraw of the README calendar and the headline numbers (dist/charts/calendar-*.svg,
-# dist/charts/stats-*.svg and dist/badges). The build reads today's date, so the calendar moves on
-# each day even when no record changed. The job commits the regenerated files back to dev only
-# when they differ from the committed ones, and never touches the records.
+# Rebuilds the generated files (dist, the README section and docs/withdrawn.md) and commits them to
+# dev when they differ. It runs each day, because the build reads the date and the calendar moves on,
+# after records land by hand (the push trigger) and after the collector merges its own pull request
+# (the call from collect.yml, since a merge made with the workflow token starts no push run). A newer
+# run replaces an older one. It never touches the records.
 
 on:
   schedule:
     - cron: "17 0 * * *"
   workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [dev]
+    paths:
+      - "records/**"
 
 permissions:
   contents: read
 
 concurrency:
   group: archive-calendar
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   redraw:
@@ -31,25 +37,10 @@ jobs:
       - name: Build the collector
         timeout-minutes: 10
         run: cargo build --release --locked
-      - name: Redraw the calendar and the headline numbers
-        timeout-minutes: 5
-        run: |
-          set -eu
-          target/release/mti build
-      - name: Commit the redrawn files back to dev
+      - name: Rebuild and push to dev
         id: push
-        timeout-minutes: 5
-        run: |
-          set -eu
-          git add README.md dist
-          if git diff --cached --quiet -- README.md dist; then
-            echo "The calendar did not change."
-            exit 0
-          fi
-          git config user.name "senbon-intel-bot"
-          git config user.email "intel-bot@senbon.dev"
-          git commit -m "Redraw the calendar for $(date -u +%F)" -m "The calendar and the headline numbers are drawn for the current day, so they change each day even when no record does. The records themselves are unchanged by this commit."
-          git push origin HEAD:dev
+        timeout-minutes: 10
+        run: tools/collect/redraw.sh target/release/mti
       - name: Keep what an unfinished run wrote
         id: keep
         if: >-
