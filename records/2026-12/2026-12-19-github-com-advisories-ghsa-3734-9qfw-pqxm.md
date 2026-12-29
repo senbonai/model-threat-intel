@@ -5,6 +5,7 @@ title = "Malicious code in lighter-points-mcp (PyPI)"
 date = 2026-12-19
 date_precision = "day"
 disclosed = 2026-12-19
+added = 2026-12-29
 category = ["MT-TOOL-MALICIOUS"]
 layer = "other"
 severity = "high"
