@@ -72,6 +72,18 @@ pub fn outside_descriptions(text: &str) -> String {
     out
 }
 
+/// Whether the text holds a run of hex digits with the length of a file hash. A commit or page
+/// id inside a web address is not one, unless it is 64 digits or more.
+pub fn holds_file_hash(text: &str) -> bool {
+    text.split(|c: char| c.is_whitespace() || matches!(c, '"' | '\'' | '<' | '>' | ';'))
+        .any(|token| {
+            let address = token.contains("https://") || token.contains("http://");
+            token
+                .split(|c: char| !c.is_ascii_hexdigit())
+                .any(|run| run.len() >= 64 || (!address && matches!(run.len(), 32 | 40 | 56)))
+        })
+}
+
 fn has_dunder_name(text: &str) -> bool {
     text.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
         .any(|token| token.len() > 4 && token.starts_with("__") && token.ends_with("__"))
@@ -142,6 +154,34 @@ mod tests {
         assert!(scan(&format!("digest {long_hex}")).is_empty());
         let short = "Q".repeat(20);
         assert!(scan(&short).is_empty());
+    }
+
+    #[test]
+    fn a_file_hash_is_found_by_its_length() {
+        for length in [32, 40, 56, 64, 128] {
+            let text = format!("seen as {}.", "a".repeat(length));
+            assert!(holds_file_hash(&text), "{length}");
+        }
+        for length in [8, 37, 63] {
+            assert!(!holds_file_hash(&"a".repeat(length)), "{length}");
+        }
+    }
+
+    #[test]
+    fn an_id_in_a_web_address_is_not_a_file_hash_unless_it_is_that_long() {
+        let commit = "a".repeat(40);
+        assert!(!holds_file_hash(&format!(
+            "- GitHub: https://example.org/commit/{commit}"
+        )));
+        assert!(!holds_file_hash(&format!(
+            "http://example.org/{}",
+            "b".repeat(32)
+        )));
+        assert!(holds_file_hash(&format!(
+            "https://example.org/{}",
+            "c".repeat(64)
+        )));
+        assert!(holds_file_hash(&format!("https://example.org/x {commit}")));
     }
 
     #[test]
