@@ -2,7 +2,12 @@
 //! file. Nothing here reads the network. Fields the source does not give stay
 //! at the schema's own "unknown" value, and the reason is noted on the candidate.
 
-use crate::date::Date;
+use std::collections::BTreeSet;
+
+use crate::date::{stamp_on, Date};
+use crate::generate::{self, Overrides};
+use crate::migrate::{self, Inputs};
+use crate::record;
 use crate::record::{Affected, Source, Subject};
 
 pub const RUNTIME: &str = "runtime-vulnerability";
@@ -181,6 +186,22 @@ pub fn toml_string(text: &str) -> String {
 }
 
 impl Candidate {
+    /// The public record file and its slug, which no record in `taken` already has.
+    pub fn publish(
+        &self,
+        taken: &BTreeSet<String>,
+        today: Date,
+    ) -> Result<(String, String), String> {
+        let old = self.render(today);
+        let id = generate::unique(&generate::slug(&record::parse(&old)?), taken);
+        let overrides = Overrides::default();
+        let at = record::parse_stamp(&stamp_on(today)?)?;
+        let mut split = migrate::split(&old, &id, &at, &Inputs::default(), &overrides, Vec::new())?;
+        split.record.detected_at = Some(at);
+        split.record.aliases.clear();
+        Ok((id, generate::render(&split.record)))
+    }
+
     /// Renders the record file. `today` is the day the status was last looked at.
     pub fn render(&self, today: Date) -> String {
         let id = id_for(self.date, &self.url);

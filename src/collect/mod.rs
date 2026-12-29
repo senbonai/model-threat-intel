@@ -148,6 +148,7 @@ impl Known {
         let mut known = Known::default();
         for record in records {
             known.ids.insert(record.id.clone());
+            known.ids.extend(record.aliases.iter().cloned());
             for source in &record.sources {
                 known.urls.insert(normal_url(&source.url));
             }
@@ -312,11 +313,18 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
     }
 
     let mut invalid: Vec<(String, String)> = Vec::new();
-    let mut written: Vec<Accepted> = Vec::new();
+    let mut written: Vec<(String, Accepted)> = Vec::new();
+    let mut taken: BTreeSet<String> = loaded.records.iter().map(|r| r.id.clone()).collect();
     for (c, conflict, reasons) in accepted {
-        let id = id_for(c.date, &c.url);
         let folder = c.date.month_folder();
-        let text = c.render(options.today);
+        let published = c.publish(&taken, options.today);
+        let (id, text) = match published {
+            Ok(found) => found,
+            Err(reason) => {
+                invalid.push((id_for(c.date, &c.url), reason));
+                continue;
+            }
+        };
         let reason = match record::parse(&text) {
             Ok(rec) => validate::check(&rec, &id, &folder, &taxonomy, &text)
                 .into_iter()
@@ -331,7 +339,8 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
         let path = dir.join(format!("{id}.md"));
         fs::write(&path, &text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
-        written.push((c, conflict, reasons));
+        taken.insert(id.clone());
+        written.push((id, (c, conflict, reasons)));
     }
 
     let corrected = withdrawal_corrections(&options.root, &loaded.records, &taxonomy, &runs)?;
@@ -347,8 +356,12 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
 
     let tickets: Vec<Value> = written
         .iter()
-        .filter(|(_, _, reasons)| !reasons.is_empty())
-        .map(|(c, conflict, reasons)| policy::ticket(c, reasons, *conflict))
+        .filter(|(_, (_, _, reasons))| !reasons.is_empty())
+        .map(|(id, (c, conflict, reasons))| {
+            let mut ticket = policy::ticket(c, reasons, *conflict);
+            ticket["record_id"] = json!(id);
+            ticket
+        })
         .collect();
     // Records with no ticket merge, and so do the corrections to records already there.
     let auto_merge = written.len() > tickets.len() || !corrected.is_empty();
@@ -360,7 +373,7 @@ pub fn run(fetch: &dyn Fetch, options: &Options) -> Result<Report, String> {
         "since": options.since.to_string(),
         "auto_merge": auto_merge,
         "pull_request": Value::Null,
-        "records": written.iter().map(|(c, _, _)| id_for(c.date, &c.url)).collect::<Vec<_>>(),
+        "records": written.iter().map(|(id, _)| id).collect::<Vec<_>>(),
         "tickets": tickets,
         "drift": drift,
     });
@@ -419,7 +432,7 @@ fn summary(
     runs: &[SourceRun],
     duplicates: usize,
     still_held: usize,
-    written: &[Accepted],
+    written: &[(String, Accepted)],
     invalid: &[(String, String)],
     generated: usize,
     document: &Value,
@@ -469,13 +482,8 @@ fn summary(
         written.len(),
         generated
     ));
-    for (c, _, _) in written {
-        lines.push(format!(
-            "  {} ({}, grade {})",
-            id_for(c.date, &c.url),
-            c.kind,
-            c.confidence
-        ));
+    for (id, (c, _, _)) in written {
+        lines.push(format!("  {} ({}, grade {})", id, c.kind, c.confidence));
     }
     let held = document["tickets"].as_array().map(Vec::len).unwrap_or(0);
     lines.push(format!(
@@ -733,6 +741,8 @@ mod tests {
         .unwrap();
         assert!(loaded.problems.is_empty(), "{:?}", loaded.problems);
         assert!(!loaded.records.is_empty());
+        // What the collector wrote is exactly what the generator writes.
+        assert!(crate::drift::check(&root, None).unwrap().is_empty());
         let json: Value = serde_json::from_str(&fs::read_to_string(&tickets).unwrap()).unwrap();
         assert_eq!(json["format"], "mti-ticket/1");
         assert_eq!(json["auto_merge"], true, "{}", report.text);
@@ -1011,9 +1021,8 @@ mod tests {
             if text.contains("withdrawn = true") {
                 found += 1;
                 assert!(text.contains("withdrawn_on = 2026-12-26"));
-                assert!(text.contains("GitHub Security Advisories withdrew advisory GHSA-zzzz-zzzz-zzzz on 2026-12-26."));
                 assert!(text.contains("severity = \"low\""));
-                assert!(text.contains("This record is withdrawn because "));
+                assert!(text.contains("Withdrawn on 2026-12-26: its source withdrew the report."));
             }
         }
         assert_eq!(found, 1);

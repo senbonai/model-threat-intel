@@ -92,7 +92,7 @@ jobs:
           set -eu
           tools/ci/no-public-hashes_test.sh
           tools/ci/no-public-hashes.sh .
-      - name: No check result or review note in a public file
+      - name: No private note, process text, advice or internal id in a public file
         run: |
           set -eu
           tools/ci/no-public-notes_test.sh

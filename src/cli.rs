@@ -11,13 +11,16 @@ use crate::added;
 use crate::build;
 use crate::collect::fetch::{Fetch, Http, Retrying, RETRY_BUDGET, RETRY_WAITS};
 use crate::collect::{self, closed, closed_state, recheck};
-use crate::date::Date;
+use crate::date::{stamp_on, Date};
+use crate::drift;
+use crate::migrate;
+use crate::record::{self, FirstSeen};
 use crate::stix;
 use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 use crate::Problem;
 
-pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti added [--root DIR]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE] [--held DIR]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD] [--once FILE]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti added [--root DIR]\n       mti migrate --private DIR [--root DIR] [--at YYYY-MM-DDTHH:MM:SSZ]\n       mti regenerate [--root DIR]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE] [--held DIR]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD] [--once FILE]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
 /// The options of a day's probe of the closed repositories.
 #[derive(Debug, PartialEq, Eq)]
@@ -73,6 +76,14 @@ enum Command {
         root: PathBuf,
         limit: Option<usize>,
     },
+    Migrate {
+        root: PathBuf,
+        private: PathBuf,
+        at: Option<FirstSeen>,
+    },
+    Regenerate {
+        root: PathBuf,
+    },
     RecheckClosed(ProbeArgs),
     SeedClosed(SeedArgs),
 }
@@ -101,6 +112,11 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
         } => collect_command(&root, since, tickets, clawhub_slugs, held, out, err),
         Command::Stix { root, check } => stix_command(&root, check, out, err),
         Command::Added { root } => added_command(&root, out, err),
+        Command::Migrate { root, private, at } => migrate_command(&root, &private, at, out, err),
+        Command::Regenerate { root } => match drift::regenerate(&root) {
+            Ok(changed) => say(out, &format!("Rewrote {changed} records."), 0),
+            Err(reason) => say(err, &format!("error: {reason}"), 1),
+        },
         Command::Recheck { root, limit } => recheck_command(&root, limit, out, err),
         Command::RecheckClosed(args) => recheck_closed_command(&args, out, err),
         Command::SeedClosed(args) => seed_closed_command(&args, out, err),
@@ -122,6 +138,8 @@ fn parse(args: &[String]) -> Result<Command, String> {
     let mut held = None;
     let mut limit = None;
     let mut changed_since = None;
+    let mut private = None;
+    let mut at = None;
     let mut iter = rest.iter();
     while let Some(arg) = iter.next() {
         match arg.as_str() {
@@ -155,6 +173,16 @@ fn parse(args: &[String]) -> Result<Command, String> {
                     .next()
                     .ok_or_else(|| "--held needs a folder".to_string())?;
                 held = Some(PathBuf::from(value));
+            }
+            "--private" if name == "migrate" => {
+                let value = iter
+                    .next()
+                    .ok_or_else(|| "--private needs a folder".to_string())?;
+                private = Some(PathBuf::from(value));
+            }
+            "--at" if name == "migrate" => {
+                let value = iter.next().ok_or_else(|| "--at needs a time".to_string())?;
+                at = Some(record::parse_stamp(value).map_err(|e| format!("--at: {e}"))?);
             }
             "--changed-since" if name == "validate" => {
                 let value = iter
@@ -192,6 +220,12 @@ fn parse(args: &[String]) -> Result<Command, String> {
         }),
         "stix" => Ok(Command::Stix { root, check }),
         "added" => Ok(Command::Added { root }),
+        "migrate" => Ok(Command::Migrate {
+            root,
+            private: private.ok_or_else(|| "migrate needs --private".to_string())?,
+            at,
+        }),
+        "regenerate" => Ok(Command::Regenerate { root }),
         "recheck" => Ok(Command::Recheck { root, limit }),
         other => Err(format!("unknown command '{other}'")),
     }
@@ -419,13 +453,21 @@ fn validate_command(
         Ok(taxonomy) => taxonomy,
         Err(reason) => return say(err, &format!("error: {reason}"), 1),
     };
-    let scanned = match changed_since {
+    let changed = match changed_since.map(|rev| validate::changed_records(root, rev)) {
+        Some(Ok(found)) => Some(found),
+        Some(Err(reason)) => return say(err, &format!("error: {reason}"), 1),
+        None => None,
+    };
+    let scanned = match &changed {
         None => validate::scan(root, &taxonomy),
-        Some(rev) => validate::changed_records(root, rev)
-            .and_then(|changed| validate::scan_changed(root, &taxonomy, &changed)),
+        Some(changed) => validate::scan_changed(root, &taxonomy, changed),
     };
     match scanned {
-        Ok(scanned) => {
+        Ok(mut scanned) => {
+            match drift::check(root, changed.as_ref()) {
+                Ok(found) => scanned.problems.extend(found),
+                Err(reason) => return say(err, &format!("error: {reason}"), 1),
+            }
             let code = report_problems(
                 err,
                 &scanned.problems,
@@ -648,6 +690,36 @@ fn added_command(root: &Path, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
     }
 }
 
+fn migrate_command(
+    root: &Path,
+    private: &Path,
+    at: Option<FirstSeen>,
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> i32 {
+    let done = at
+        .map_or_else(
+            || {
+                Date::today_utc()
+                    .and_then(stamp_on)
+                    .and_then(|t| record::parse_stamp(&t))
+            },
+            Ok,
+        )
+        .and_then(|at| migrate::run(root, private, &at));
+    match done {
+        Ok(report) => say(
+            out,
+            &format!(
+                "Migrated {} records; {} were already current.",
+                report.moved, report.current
+            ),
+            0,
+        ),
+        Err(reason) => say(err, &format!("error: {reason}"), 1),
+    }
+}
+
 /// Writes `dist/stix.json`, or with `--check` reports it when it is out of date.
 fn stix_command(root: &Path, check: bool, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
     let (taxonomy, loaded, code) = match load(root, err) {
@@ -754,6 +826,33 @@ mod tests {
     #[test]
     fn parses_each_command() {
         assert_eq!(
+            parse(&argv(&[
+                "migrate",
+                "--private",
+                "p",
+                "--at",
+                "2026-12-29T00:00:00Z"
+            ]))
+            .unwrap(),
+            Command::Migrate {
+                root: ".".into(),
+                private: "p".into(),
+                at: record::parse_stamp("2026-12-29T00:00:00Z").ok(),
+            }
+        );
+        assert_eq!(
+            parse(&argv(&["regenerate"])).unwrap(),
+            Command::Regenerate { root: ".".into() }
+        );
+        for bad in [
+            &["migrate"][..],
+            &["migrate", "--private"],
+            &["migrate", "--at"],
+            &["migrate", "--at", "x"],
+        ] {
+            assert!(parse(&argv(bad)).is_err());
+        }
+        assert_eq!(
             parse(&argv(&["validate"])).unwrap(),
             Command::Validate {
                 root: PathBuf::from("."),
@@ -824,6 +923,25 @@ mod tests {
             err.contains("could not list the changes since no-such-rev"),
             "{err}"
         );
+    }
+
+    #[test]
+    fn migrate_and_regenerate_report_what_they_did() {
+        let root = scratch_archive("mig");
+        let at = root.to_str().unwrap();
+        let private = root.join("private");
+        let to = private.to_str().unwrap();
+        let (code, out, _) = run_capture(&["migrate", "--root", at, "--private", to]);
+        assert_eq!((code, out.contains("Migrated")), (0, true), "{out}");
+        let (code, out, _) = run_capture(&["regenerate", "--root", at]);
+        assert_eq!((code, out.contains("Rewrote 0")), (0, true), "{out}");
+        let none = root.join("none");
+        let none = none.to_str().unwrap();
+        assert_eq!(
+            run_capture(&["migrate", "--root", none, "--private", to]).0,
+            1
+        );
+        assert_eq!(run_capture(&["regenerate", "--root", none]).0, 1);
     }
 
     #[test]

@@ -113,11 +113,12 @@ Records added each day in 2026. Darker squares hold more records.
     <li><a href="https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/stix.json"><code>dist/stix.json</code></a>: a STIX 2.1 bundle with an indicator for each reported repository</li>
     <li><code>dist/stats.json</code>: the counts behind every chart</li>
     <li><code>dist/sources.txt</code>: every unique source address, sorted</li>
+    <li><code>dist/aliases.json</code>: each earlier record id and the file it now lives in</li>
     <li><code>dist/index.json</code>: each feed file with its row count and checksum, so you can check any download</li>
   </ul>
 </details>
 
-<p><b>Data.</b> The records, their summaries and the generated files in <code>dist/</code> are licensed under Creative Commons Attribution 4.0 (CC BY 4.0). See <code>LICENCE-DATA.md</code>.</p>
+<p><b>Data.</b> The records and the generated files in <code>dist/</code> are licensed under Creative Commons Attribution 4.0 (CC BY 4.0). See <code>LICENCE-DATA.md</code>.</p>
 
 <p><b>Code.</b> The code is licensed under the Apache License 2.0. See <code>LICENCE-CODE</code>.</p>
 
@@ -134,7 +135,7 @@ Records added each day in 2026. Darker squares hold more records.
 
 <p>To send a finding that shouldn't be public, read <a href="SECURITY.md">how to send it privately</a>.</p>
 
-<p>Every change to a record is written in its Corrections section, with its date. Withdrawn records stay in the archive, and <code>docs/withdrawn.md</code> lists them.</p>
+<p>Each record carries the date it last changed. Withdrawn records stay in the archive, and <code>docs/withdrawn.md</code> lists them.</p>
 
 <p>Read <code>docs/how-to-read-a-record.md</code> to see how to check a claim for yourself.</p>
 

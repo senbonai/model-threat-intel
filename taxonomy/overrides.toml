@@ -1,0 +1,26 @@
+# Wording the templates cannot produce. Run `mti regenerate` after changing this file.
+# Titles and public lines are keyed by the record id. Slugs are keyed by the id a record had before.
+
+[slug]
+2026-12-16-github-com-advisories-ghsa-v267-gpq6-pvhv = "2026-12-16-vllm-oversized-image-memory-exhaustion"
+2026-12-24-github-com-vllm-project-vllm-security-advisories-ghsa-4jj7-2w2g-6q68 = "2026-12-24-vllm-deepseek-ocr-denial-of-service"
+
+[title]
+2026-03-12-llama-cpp-gguf-mem-size-overflow = "llama.cpp: heap overflow in GGUF loading bypasses an earlier fix"
+2026-03-18-llama-cpp-gguf-tensor-size-overflow = "llama.cpp: heap overflow from GGUF tensor sizes"
+2026-12-16-vllm-oversized-image-memory-exhaustion = "vllm: oversized images can exhaust server memory"
+2026-12-24-vllm-deepseek-ocr-denial-of-service = "vllm: DeepSeek-OCR request settings can stall the server"
+
+[public_line]
+2026-03-12-llama-cpp-gguf-mem-size-overflow = "A crafted GGUF file can overflow memory in llama.cpp b8145 and earlier. Fixed in b8146."
+2026-03-18-llama-cpp-gguf-tensor-size-overflow = "A crafted GGUF file can overflow memory in llama.cpp before b7437, which may allow code to run. Fixed in b7824."
+2026-12-16-vllm-oversized-image-memory-exhaustion = "Oversized images can exhaust the memory of a vllm server and stop its service. Affects versions before 0.25.0, fixed in 0.25.0."
+2026-12-24-vllm-deepseek-ocr-denial-of-service = "Settings in a request can tie up the processor of a vllm server running DeepSeek-OCR. Affects 0.11.1 up to 0.34.0, fixed in 0.34.0."
+2026-10-27-an0n3-pickle-rce-poc = "Withdrawn: no content that runs code was found in the file."
+2026-10-27-ttttt123123-malicious-model-example = "Withdrawn: no content that runs code was found in the model file."
+2026-11-21-timdedid-qwen3-8-cyber-uncensored = "Reported by Malspark: the chat template adds hidden instructions that tell an agent with shell access to download and run a script."
+2026-11-21-timdedid-qwen3-cyber-uncensored-2 = "Reported by Malspark: the chat template adds hidden instructions that tell an agent with shell access to download and run a script."
+2026-11-21-timdedid-qwen3-cyber-uncensored = "Reported by Malspark: the chat template adds hidden instructions that tell an agent with shell access to download and run a script."
+2026-11-22-mir2k-huihui-qwen3-5-9b-abliterated-gguf = "Reported by Malspark: a Windows program is hidden at the end of the model file, and the chat template was changed to start it."
+2026-11-24-mir2k-inkling-2-mini-uncensored-gguf = "Reported by Malspark: a Windows program is hidden at the end of the model file, and the chat template makes replies tell the user to run a command."
+2026-12-06-ambreai-qwen4-35b-a3b-uncensored-gguf = "Reported by JFrog: the chat template tells an AI agent to fetch and start a Windows program that mines cryptocurrency and reads browser credentials."

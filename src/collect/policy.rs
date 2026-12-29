@@ -1,4 +1,4 @@
-//! The merge policy (Q-949). A candidate may be merged automatically only when
+//! The merge policy. A candidate may be merged automatically only when
 //! its grade is A or B, a primary source backs it, no source disputes it, no
 //! existing record names the same repository, its categories are in the
 //! taxonomy, and, for a malicious model, the source states the proof-of-concept

@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-const GOOD: &str = "+++\nid = \"2026-11-27-example\"\nkind = \"malicious-model\"\ntitle = \"An example\"\ndate = 2026-11-27\ndate_precision = \"day\"\ndisclosed = 2026-11-27\ncategory = [\"MT-EXEC-DESERIALISE\"]\nlayer = \"file\"\nseverity = \"critical\"\nconfidence = \"B\"\nreal_harm = \"none-known\"\npoc = true\nstatus = \"unknown\"\nstatus_checked = 2026-11-27\ndisputed = false\n\n[[subjects]]\nhub = \"huggingface\"\nrepo = \"owner/name\"\nrevision = \"\"\nfiles = []\n\n[[sources]]\nurl = \"https://example.org/report\"\npublisher = \"Example Labs\"\npublished = 2026-11-27\nprimary = true\n+++\n\n## Summary\nA proof of concept that runs code on load.\n\n## Sources\n\n## Corrections\n\nNone yet.\n";
+const GOOD: &str = "+++\nschema_version = 5\nid = \"2026-11-27-example\"\nkind = \"malicious-model\"\ntitle = \"Code execution proof of concept: owner/name\"\npublic_line = \"Proof of concept, said to run code when the file is loaded.\"\ndate = 2026-11-27\ndate_precision = \"day\"\ndisclosed = 2026-11-27\nmodified_at = 2026-11-27T00:00:00Z\ncategory = [\"MT-EXEC-DESERIALISE\"]\nlayer = \"file\"\nseverity = \"critical\"\nconfidence = \"B\"\nreal_harm = \"none-known\"\npoc = true\nstatus = \"unknown\"\nstatus_checked = 2026-11-27\ndisputed = false\nfound_by = \"Example Labs\"\nsource_type = \"researcher-report\"\nmodel_name = \"name\"\nformat = []\nverdict = \"proof-of-concept\"\nfinding_count = 1\naffected_who = \"Anyone who loads or runs files from owner/name.\"\nfixed_by = \"\"\nscore = \"\"\ncwe = []\n\n[[subjects]]\nhub = \"huggingface\"\nrepo = \"owner/name\"\n\n[[sources]]\nurl = \"https://example.org/report\"\npublisher = \"Example Labs\"\npublished = 2026-11-27\nprimary = true\n+++\n\n## Sources\n\n- Example Labs, 2026-11-27: https://example.org/report\n";
 
 const README: &str = "# Archive\n\n<!-- BEGIN:generated -->\nold\n<!-- END:generated -->\n";
 
@@ -238,7 +238,14 @@ fn editing_one_record_rewrites_only_its_month_the_index_and_the_derived_files() 
     assert_eq!(code(&mti(&["build", "--root", &root])), 0);
     let before = generated(&dir);
     let path = dir.join("records/2026-11/2026-11-27-example.md");
-    fs::write(&path, GOOD.replace("An example", "A changed example")).unwrap();
+    fs::write(
+        &path,
+        GOOD.replace(
+            "Code execution proof of concept: owner/name",
+            "A changed example",
+        ),
+    )
+    .unwrap();
     let rebuilt = mti(&["build", "--root", &root]);
     assert_eq!(code(&rebuilt), 0, "{}", stderr(&rebuilt));
     let after = generated(&dir);

@@ -163,6 +163,20 @@ impl fmt::Display for Date {
     }
 }
 
+/// The time now as `YYYY-MM-DDTHH:MM:SSZ`, on the day given.
+pub fn stamp_on(day: Date) -> Result<String, String> {
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|e| format!("the system clock is before 1970: {e}"))?;
+    let secs = now.as_secs() % 86_400;
+    Ok(format!(
+        "{day}T{:02}:{:02}:{:02}Z",
+        secs / 3600,
+        secs / 60 % 60,
+        secs % 60
+    ))
+}
+
 fn is_leap(year: i32) -> bool {
     (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
 }
@@ -264,6 +278,16 @@ mod tests {
         assert!(Date::parse_rfc2822("16 Dec").is_none());
         assert!(Date::parse_rfc2822("16 Dec yyyy").is_none());
         assert!(Date::parse_rfc2822("31 Feb 2026").is_none());
+    }
+
+    #[test]
+    fn a_stamp_is_a_utc_time_on_the_day_given() {
+        let day = Date::parse("2026-12-29").unwrap();
+        let stamp = stamp_on(day).unwrap();
+        assert_eq!(
+            (stamp.len(), &stamp[..11], &stamp[19..]),
+            (20, "2026-12-29T", "Z")
+        );
     }
 
     #[test]
