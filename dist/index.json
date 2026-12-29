@@ -95,7 +95,7 @@
       },
       "file": "feed/2024-W09.jsonl",
       "rows": 6,
-      "sha256": "91a4bd457722f32faee2f2c1e995a04c32ac3b84901d5a4bd42f482a170ec8ed",
+      "sha256": "4742a5acfdeed1ef00d8c0319c3b5132918949c4dc7113a1212ae19fff6f4d89",
       "week": "2024-W09"
     },
     {
@@ -226,7 +226,7 @@
       },
       "file": "feed/2026-W44.jsonl",
       "rows": 493,
-      "sha256": "2ea6c7fd5cb51fa6e9f791aeb6714961d42efa01ee278c0992bc107c3c11468a",
+      "sha256": "b63a198755ab574cff566d5029da2db18cd106fb66a5af7eef7a39bb521c9cee",
       "week": "2026-W44"
     },
     {

@@ -30,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A model file that runs code when it is loaded, through a serialised Python object. The scanner caught this file for a different reason than its name suggests.
+A model file that runs code when it is loaded, through a serialised Python object.
 
 ## Sources
 
@@ -38,4 +38,6 @@ A model file that runs code when it is loaded, through a serialised Python objec
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The scanner caught this file for a different reason than its name suggests.
+Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

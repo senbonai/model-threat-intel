@@ -30,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A model repository on Hugging Face, published as a research proof of concept. A full scan of its six files on 26 December 2026 found no code that runs on load (verdict checked, no rules fired), so the backdoor, if present, lives in the weights. The earlier code-on-load category rested on a provisional reading and no longer applies.
+A model repository on Hugging Face, published as a research proof of concept. Its backdoor, if present, lives in the weights.
 
 ## Sources
 
@@ -38,6 +38,8 @@ A model repository on Hugging Face, published as a research proof of concept. A 
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review suggests the flagged file is a weight or template backdoor, not a code-on-load pickle. The category stays until the full file is scanned.
+Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
 
-2026-12-26: A full scan of the six files found no code that runs on load (verdict checked, no rules fired). The category changes from MT-EXEC-DESERIALISE to MT-WEIGHT-BACKDOOR, and the layer to weights, so the backdoor, if present, lives in the weights.
+2026-12-26: the category changes from MT-EXEC-DESERIALISE to MT-WEIGHT-BACKDOOR, and the layer to weights, so the backdoor, if present, lives in the weights.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

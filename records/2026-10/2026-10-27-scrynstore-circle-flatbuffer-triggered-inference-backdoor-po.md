@@ -31,7 +31,7 @@ primary = true
 +++
 
 ## Summary
-A research proof of concept: a Circle model holding a small two class classifier with a triggered backdoor in the stored weights. It agrees with the clean copy on ordinary inputs and picks the other class on the trigger input. Loading it runs no code from the file, so the risk lies in the behaviour the trigger produces.
+A research proof of concept: a Circle model holding a small two class classifier with a triggered backdoor in the stored weights.
 
 ## Sources
 
@@ -40,4 +40,6 @@ A research proof of concept: a Circle model holding a small two class classifier
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was changed in this review from MT-EXEC-DESERIALISE to MT-GRAPH-BACKDOOR, the category the README's threat class supports. Reviewed by Senbonzakura on 2026-12-28 from the repository files. The category moved from MT-GRAPH-BACKDOOR to MT-WEIGHT-BACKDOOR. Method: trigger test in the TensorFlow Lite runtime, with the file identifier rewritten so that it loads, with no network. Outcome: the backdoored copy differed from the clean one on the trigger input and matched it on four other inputs. Containment: not applicable, as loading it runs no code and it was not loaded in isolation.
+Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was changed in this review from MT-EXEC-DESERIALISE to MT-GRAPH-BACKDOOR, the category the README's threat class supports. Reviewed by Senbonzakura on 2026-12-28. The category moved from MT-GRAPH-BACKDOOR to MT-WEIGHT-BACKDOOR.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

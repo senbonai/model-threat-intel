@@ -45,10 +45,10 @@ Imported from the shipped malicious model list (schema /3, version 4). The categ
 
 Corrected 2026-12-26 (Q-1074): the earlier closing as not reviewable had no operator ruling behind it, and no content of the record was read. The record is reopened, with its content review pending.
 
-Corrected 2026-12-26 (Q-1074): content review. The repository holds no model file. It is a zip of three entries (a write up, a Python script and a Java tool archive), and all three are AES encrypted, so their contents cannot be read. The category MT-EXEC-DESERIALISE is therefore not supported by any file that could be read. Withdrawal is recommended, pending an operator ruling. The category is unchanged until that ruling.
+Corrected 2026-12-26 (Q-1074): no model file could be read.
 
 Corrected 2026-12-26 (Q-1101): the record is kept live and marked disputed, and its severity changes from critical to low. It is not withdrawn, and the category MT-EXEC-DESERIALISE is kept as the claim under dispute.
 
-Recorded 2026-12-26 (Q-1101): what was found in the repository LIAN21/h2o-binary-deserialization-rce. At the current main revision 7c37df63 the file huntr.zip is 53,861,297 bytes. It has four entries: the directory huntr/, huntr/h2o_rce_en.md (20,039 bytes), huntr/h2o_rce_en.py (14,716 bytes) and huntr/ysoserial-all.jar (59,525,376 bytes). The three files are encrypted with WinZip AE-1 AES-256. An earlier revision, 0b2ab4a3, since deleted, held a zip of 12,033 bytes. It held the same .md and .py files, with the same CRCs, and no jar. The jar arrived in the later upload. The name of the jar matches a public generator of Java deserialisation payloads. Nothing was decrypted or run. The model card and the commit messages are empty or hold only a licence.
-
 Corrected 2026-12-29 (Q-1359): the file hashes and checksums were taken out of this record. File hashes are offered in the account tier and are not published here.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.

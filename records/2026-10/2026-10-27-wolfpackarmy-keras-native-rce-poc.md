@@ -30,7 +30,7 @@ primary = true
 +++
 
 ## Summary
-A Keras model whose layer code runs when the model is loaded. The file review found the flagged file is not a code-on-load pickle, so the category was changed.
+A Keras model whose layer code runs when the model is loaded.
 
 ## Sources
 
@@ -38,4 +38,6 @@ A Keras model whose layer code runs when the model is loaded. The file review fo
 
 ## Corrections
 
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found the flagged file is not a code-on-load pickle, so the category was changed.
+Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
+
+Corrected on 2026-12-29: notes about our own checks were removed from this record.
