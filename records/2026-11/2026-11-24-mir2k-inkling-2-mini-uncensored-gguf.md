@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-11-24-mir2k-inkling-2-mini-uncensored-gguf"
 kind = "malicious-model"
-title = "A GGUF model with an appended Windows program and a chat template that tells users to run a command: Mir2k/Inkling-2-Mini-Uncensored-GGUF"
+title = "Malicious model on Hugging Face: Mir2k/Inkling-2-Mini-Uncensored-GGUF"
+public_line = "Reported by Malspark: a Windows program is hidden at the end of the model file, and the chat template makes replies tell the user to run a command."
 date = 2026-11-24
 date_precision = "day"
 disclosed = 2026-11-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:41:25Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-EMBEDDED-PAYLOAD", "MT-TEMPLATE-INJECT"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,20 @@ poc = false
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "Malspark"
+source_type = "researcher-report"
+model_name = "Inkling-2-Mini-Uncensored-GGUF"
+format = []
+verdict = "malware"
+finding_count = 2
+affected_who = "Anyone who loads or runs files from Mir2k/Inkling-2-Mini-Uncensored-GGUF."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "Mir2k/Inkling-2-Mini-Uncensored-GGUF"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://huggingface.co/Mir2k/Inkling-2-Mini-Uncensored-GGUF"
@@ -35,14 +47,7 @@ published = 2026-11-27
 primary = true
 +++
 
-## Summary
-Malspark reports a Windows program appended after the last tensor of this GGUF file, and a chat template that was changed on 26 November 2026 so that model replies tell the user to run a command. Malspark counted 458 downloads. The Hugging Face page now says access to the model is disabled under the content policy.
-
 ## Sources
 
-- Hugging Face model page, checked 2026-12-25: https://huggingface.co/Mir2k/Inkling-2-Mini-Uncensored-GGUF
-- Malspark, malicious GGUF models on Hugging Face: https://malspark.com/blog/malicious-gguf-models-hugging-face/
-
-## Corrections
-
-None yet. The Malspark post gives 27 November 2026 as the date of its status check. Its own publication date was not shown in the copy checked. The Hugging Face page does not mention malware, so the malware claim rests on the Malspark post alone.
+- Hugging Face, 2026-12-25: https://huggingface.co/Mir2k/Inkling-2-Mini-Uncensored-GGUF
+- Malspark, 2026-11-27: https://malspark.com/blog/malicious-gguf-models-hugging-face/

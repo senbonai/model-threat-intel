@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-ryanwms24-joblib-poc-01-rce-load"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: ryanwms24/joblib-poc-01-rce-load"
+title = "Joblib code execution proof of concept: ryanwms24/joblib-poc-01-rce-load"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "ryanwms24"
+source_type = "researcher-report"
+model_name = "joblib-poc-01-rce-load"
+format = ["joblib"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from ryanwms24/joblib-poc-01-rce-load."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "ryanwms24/joblib-poc-01-rce-load"
-revision = ""
-files = []
+revision = "c9a527794cba071583d4acecf6a6da8c05e52dac"
 
 [[sources]]
 url = "https://huggingface.co/ryanwms24/joblib-poc-01-rce-load"
@@ -29,14 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A malicious joblib file, named malicious_model.joblib on the card, is presented as a remote code execution proof of concept for joblib loading. The card is written for security research and warns against loading it outside an isolated environment. The page's only tag is Joblib.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/joblib-poc-01-rce-load
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ryanwms24/joblib-poc-01-rce-load
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

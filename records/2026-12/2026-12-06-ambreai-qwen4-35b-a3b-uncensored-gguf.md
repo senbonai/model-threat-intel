@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-12-06-ambreai-qwen4-35b-a3b-uncensored-gguf"
 kind = "malicious-model"
-title = "A chat template that makes a tool-using agent fetch and run a Windows implant: AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF"
+title = "Malicious chat template on Hugging Face: AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF"
+public_line = "Reported by JFrog: the chat template tells an AI agent to fetch and start a Windows program that mines cryptocurrency and reads browser credentials."
 date = 2026-12-06
 date_precision = "day"
 disclosed = 2026-12-15
 added = 2026-12-25
+detected_at = 2026-12-25T21:41:25Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-TEMPLATE-INJECT"]
 layer = "template"
 severity = "critical"
@@ -15,12 +19,20 @@ poc = false
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "JFrog Security Research"
+source_type = "researcher-report"
+model_name = "Qwen4-35B-A3B-Uncensored-GGUF"
+format = []
+verdict = "malware"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/"
@@ -29,13 +41,6 @@ published = 2026-12-15
 primary = true
 +++
 
-## Summary
-JFrog reports that the chat template and the Ollama Modelfile of this repackaged model carry instructions aimed at tool-using AI agents. An agent that applies the template is told to fetch and start a Windows program, which JFrog describes as an 11.5 MB implant that mines Monero and reads browser credential data. The repository was first published on 6 December 2026 and split into shards on 14 December.
-
 ## Sources
 
-- JFrog Security Research, Hugging Face model delivers a RAT and Monero miner exclusively to agents: https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
-
-## Corrections
-
-None yet. JFrog cites the repository under its own identifier XRAY-1204820 and says its customers are protected against it. The post does not say whether Hugging Face has disabled the repository, so the status is unknown.
+- JFrog Security Research, 2026-12-15: https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/

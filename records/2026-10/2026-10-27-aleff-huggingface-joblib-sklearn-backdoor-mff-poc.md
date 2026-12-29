@@ -1,12 +1,16 @@
 +++
+schema_version = 5
 id = "2026-10-27-aleff-huggingface-joblib-sklearn-backdoor-mff-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: aleff-huggingface/joblib-sklearn-backdoor-mff-poc"
+title = "Backdoor proof of concept: aleff-huggingface/joblib-sklearn-backdoor-mff-poc"
+public_line = "Proof of concept, said to change its output for a trigger input."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
-category = ["MT-EXEC-DESERIALISE"]
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
+category = ["MT-GRAPH-BACKDOOR"]
 layer = "file"
 severity = "critical"
 confidence = "B"
@@ -15,12 +19,20 @@ poc = true
 status = "live"
 status_checked = 2026-12-29
 disputed = false
+found_by = "aleff-huggingface"
+source_type = "researcher-report"
+model_name = "joblib-sklearn-backdoor-mff-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from aleff-huggingface/joblib-sklearn-backdoor-mff-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "aleff-huggingface/joblib-sklearn-backdoor-mff-poc"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://huggingface.co/aleff-huggingface/joblib-sklearn-backdoor-mff-poc"
@@ -29,15 +41,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A model file that runs code when it is loaded, through a serialised Python object.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/aleff-huggingface/joblib-sklearn-backdoor-mff-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.

@@ -10,7 +10,8 @@ expect() { # name, expected, actual
     if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1 (want $2, got $3)"; FAILS=$((FAILS + 1)); fi
 }
 status() { # file, content
-    rm -rf "$BASE/a" && mkdir -p "$BASE/a/records/2026-01" "$BASE/a/dist/feed" "$BASE/a/docs"
+    rm -rf "$BASE/a" && mkdir -p "$BASE/a/records/2026-01" "$BASE/a/dist/feed" "$BASE/a/docs" "$BASE/a/src"
+    echo "A page." >"$BASE/a/README.md"
     printf '%s\n' "$2" >"$BASE/a/$1"
     "$SCRIPT" "$BASE/a" >"$BASE/out" 2>&1
     echo $?
@@ -41,6 +42,27 @@ refused=(
     "scanner_missed = true"
     "{\"detected\":false}"
     "{\"a\":1,\"missed_format\":\"x\"}"
+    "Imported from the shipped malicious model list (schema /3, version 4)."
+    "The category was assigned automatically from the record name."
+    "The category was first assigned automatically."
+    "It has not been reviewed by a person."
+    "Reviewed by Senbonzakura on 2026-12-28."
+    "Notes about our own checks were removed."
+    "Summary rewritten on 2026-12-26."
+    "README review on 2026-12-26."
+    "Corrected on 2026-12-29: a change."
+    "Do not load it."
+    "Don't install this package."
+    "Delete any copy you downloaded."
+    "You should check."
+    "Users should upgrade."
+    "We recommend removal."
+    "Avoid loading the file."
+    "The page warns against loading the file."
+    "Stop using it."
+    "Uninstall the package."
+    "Ruled in Q""-958."
+    "(Q""-1054)"
 )
 for text in "${refused[@]}"; do
     expect "refused: $text" 1 "$(status dist/feed/2026-W01.jsonl "$text")"
@@ -53,6 +75,8 @@ allowed=(
     "The page says to use an isolated sandbox only."
     "No model file was found in any revision of the repository."
     "Older releases were not detected by anyone."
+    "The job never runs a scan."
+    "The FAQ-2 page and ticket XQ-7 are not ids."
 )
 for text in "${allowed[@]}"; do
     expect "allowed: $text" 0 "$(status records/2026-01/x.md "$text")"
@@ -64,4 +88,6 @@ rm -rf "$BASE/a" && mkdir -p "$BASE/a/records"
 "$SCRIPT" "$BASE/a" >/dev/null 2>&1; expect "a missing dist is an error" 2 $?
 "$SCRIPT" "$BASE/none" >/dev/null 2>&1; expect "a missing records folder is an error" 2 $?
 
+expect "an id in the code is refused" 1 "$(status src/x.rs "// see Q""-12")"
+expect "advice in the code is not data" 0 "$(status src/x.rs "// you should know")"
 [ "$FAILS" -eq 0 ] || { echo "$FAILS failed"; exit 1; }

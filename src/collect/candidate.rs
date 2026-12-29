@@ -2,7 +2,12 @@
 //! file. Nothing here reads the network. Fields the source does not give stay
 //! at the schema's own "unknown" value, and the reason is noted on the candidate.
 
-use crate::date::Date;
+use std::collections::{BTreeMap, BTreeSet};
+
+use crate::date::{stamp_on, Date};
+use crate::generate::{self, Overrides};
+use crate::migrate::{self, Advisory, Inputs};
+use crate::record;
 use crate::record::{Affected, Source, Subject};
 
 pub const RUNTIME: &str = "runtime-vulnerability";
@@ -180,7 +185,52 @@ pub fn toml_string(text: &str) -> String {
     out
 }
 
+/// A new record as the collection writes it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Published {
+    pub id: String,
+    pub public: String,
+    pub private: String,
+}
+
 impl Candidate {
+    /// The record's slug, which no record in `taken` already has, its public file and its
+    /// private half.
+    pub fn publish(
+        &self,
+        taken: &BTreeSet<String>,
+        today: Date,
+        advisories: BTreeMap<String, Advisory>,
+    ) -> Result<Published, String> {
+        let old = self.render(today);
+        let id = generate::unique(&generate::slug(&record::parse(&old)?), taken);
+        let overrides = Overrides::default();
+        let at = record::parse_stamp(&stamp_on(today)?)?;
+        let inputs = Inputs {
+            advisories,
+            note: Some("Added by the daily collection.".to_string()),
+            ..Inputs::default()
+        };
+        let mut split = migrate::split(&old, &id, &at, &inputs, &overrides, Vec::new())?;
+        split.record.aliases.clear();
+        split.record.detected_at = Some(at);
+        Ok(Published {
+            id,
+            public: generate::render(&split.record),
+            private: split
+                .private
+                .lines()
+                .map(|line| {
+                    if line.starts_with("aliases = ") {
+                        "aliases = []\n".to_string()
+                    } else {
+                        format!("{line}\n")
+                    }
+                })
+                .collect(),
+        })
+    }
+
     /// Renders the record file. `today` is the day the status was last looked at.
     pub fn render(&self, today: Date) -> String {
         let id = id_for(self.date, &self.url);
@@ -426,7 +476,7 @@ pub fn tool_candidate(
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::record;
 
@@ -434,7 +484,7 @@ mod tests {
         Date::parse(text).unwrap()
     }
 
-    fn sample(kind: &'static str, confidence: char) -> Candidate {
+    pub(crate) fn sample(kind: &'static str, confidence: char) -> Candidate {
         Candidate {
             kind,
             url: "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v"

@@ -1,26 +1,39 @@
 +++
+schema_version = 5
 id = "2026-10-27-ryansecuritytest-fanpierlabs-poc-torchexport-rce-v1"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: ryansecuritytest-fanpierlabs/poc_torchexport_rce_v1"
+title = "Code execution proof of concept: ryansecuritytest-fanpierlabs/poc_torchexport_rce_v1"
+public_line = "Published as a proof of concept. What it does is not confirmed."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
 confidence = "B"
 real_harm = "none-known"
 poc = true
+unverified = true
 status = "live"
 status_checked = 2026-12-29
 disputed = false
+found_by = "ryansecuritytest-fanpierlabs"
+source_type = "researcher-report"
+model_name = "poc_torchexport_rce_v1"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "ryansecuritytest-fanpierlabs/poc_torchexport_rce_v1"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://huggingface.co/ryansecuritytest-fanpierlabs/poc_torchexport_rce_v1"
@@ -29,13 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A model file that runs code when it is loaded, through a serialised Python object. No model file was found in any revision of the repository.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ryansecuritytest-fanpierlabs/poc_torchexport_rce_v1
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): No model file was found in any revision of the repository.

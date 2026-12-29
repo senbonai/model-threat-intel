@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-scrynstore-surrealml-triggered-output-backdoor-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: ScrynStore/surrealml-triggered-output-backdoor-poc"
+title = "ONNX backdoor proof of concept: ScrynStore/surrealml-triggered-output-backdoor-poc"
+public_line = "Proof of concept, said to change its output for a trigger input."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-GRAPH-BACKDOOR"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "ScrynStore"
+source_type = "researcher-report"
+model_name = "surrealml-triggered-output-backdoor-poc"
+format = ["ONNX"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from ScrynStore/surrealml-triggered-output-backdoor-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "ScrynStore/surrealml-triggered-output-backdoor-poc"
-revision = ""
-files = []
+revision = "3eed3552908186a4b56a5c92031e6c87977e00ac"
 
 [[sources]]
 url = "https://huggingface.co/ScrynStore/surrealml-triggered-output-backdoor-poc"
@@ -29,14 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A proof of concept for a triggered output backdoor in a SurrealML model file, filed as a Model File Vulnerability. The README describes a model whose output changes for a trigger input, not code that runs when the file is loaded. The repository holds a SurrealML file, an ONNX file, and scripts that build and reproduce the backdoor and a memory test.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/surrealml-triggered-output-backdoor-poc
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ScrynStore/surrealml-triggered-output-backdoor-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the repository's README and metadata. README review on 2026-12-26: the README describes a different threat class from the record's category. The category was changed in this review from MT-EXEC-DESERIALISE to MT-GRAPH-BACKDOOR, the category the README's threat class supports.

@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-03-12-llama-cpp-gguf-mem-size-overflow"
 kind = "runtime-vulnerability"
-title = "Undersized heap allocation from an unchecked size sum in GGUF loading, bypassing an earlier fix (llama.cpp)"
+title = "llama.cpp: heap overflow in GGUF loading bypasses an earlier fix"
+public_line = "A crafted GGUF file can overflow memory in llama.cpp b8145 and earlier. Fixed in b8146."
 date = 2026-03-12
 date_precision = "day"
 disclosed = 2026-03-12
 added = 2026-12-25
+detected_at = 2026-12-25T21:41:25Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-RUNNER-EXEC"]
 layer = "runner"
 severity = "high"
@@ -15,6 +19,16 @@ poc = false
 status = "unknown"
 status_checked = 2026-12-25
 disputed = false
+found_by = "llama.cpp project, GitHub security advisory"
+source_type = "advisory"
+model_name = ""
+format = []
+verdict = "vulnerable"
+finding_count = 1
+affected_who = "Users of llama.cpp, versions b8145 and earlier."
+fixed_by = "fixed in b8146"
+score = "7.8"
+cwe = ["CWE-122", "CWE-190"]
 
 [[affected]]
 product = "llama.cpp"
@@ -27,15 +41,12 @@ url = "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-
 publisher = "llama.cpp project, GitHub security advisory"
 published = 2026-03-12
 primary = true
-+++
 
-## Summary
-A local attacker can give llama.cpp a GGUF file whose tensor sizes wrap a final size sum. The buffer comes out too small, and reading into it overflows the heap. The advisory says the per-tensor check from an earlier fix passes, so this flaw bypasses that fix. The advisory says the main model loading path is not affected, but tools that call the GGUF reader without deferred allocation are.
+[[references]]
+type = "advisory"
+url = "https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v"
++++
 
 ## Sources
 
-- llama.cpp security advisory GHSA-3p4r-fq3f-q74v: https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v
-
-## Corrections
-
-None yet. The advisory names CVE-2025-53630 as the earlier fix that this bypasses.
+- llama.cpp project, GitHub security advisory, 2026-03-12: https://github.com/ggml-org/llama.cpp/security/advisories/GHSA-3p4r-fq3f-q74v

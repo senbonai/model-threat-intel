@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use crate::evidence::{self, FIRST_PARTY};
+use crate::generate;
 use crate::guard;
 use crate::indicators;
 use crate::record::{self, Record, SCHEMA_VERSION};
@@ -198,6 +199,7 @@ pub fn check(
     check_analyst(rec, &mut out);
     check_withdrawn(rec, &mut out);
     check_file_hashes(rec, &mut out);
+    check_public(rec, &mut out);
     for reason in guard::scan(text)
         .into_iter()
         .chain(guard::scan_commands(&guard::outside_descriptions(text)))
@@ -210,8 +212,13 @@ pub fn check(
 /// The free text of a record must hold no file hash. The structured fields have no place for
 /// one, and the two digests an `[evidence]` table carries are of our rules and scan, not a file.
 fn check_file_hashes(rec: &Record, out: &mut Vec<String>) {
-    let mut texts: Vec<(&str, &str)> = vec![("title", &rec.title), ("body", &rec.body)];
+    let mut texts: Vec<(&str, &str)> = vec![
+        ("title", &rec.title),
+        ("public line", &rec.public_line),
+        ("body", &rec.body),
+    ];
     texts.extend(rec.sources.iter().map(|s| ("sources", s.url.as_str())));
+    texts.push(("affected_who", &rec.affected_who));
     if let Some(evidence) = &rec.evidence {
         texts.extend(evidence.observed.iter().map(|f| ("observed", f.as_str())));
         texts.push(("second_reader", &evidence.second_reader));
@@ -219,9 +226,79 @@ fn check_file_hashes(rec: &Record, out: &mut Vec<String>) {
     for (name, text) in texts {
         if guard::holds_file_hash(text) {
             out.push(format!(
-                "the {name} holds a file hash; file hashes are not published (Q-1359)"
+                "the {name} holds a file hash; file hashes are not published"
             ));
         }
+    }
+}
+
+/// The rules of the public record, which starts at schema 5: it carries its line and none of
+/// what belongs to the paid view.
+fn check_public(rec: &Record, out: &mut Vec<String>) {
+    if rec.schema_version < 5 {
+        return;
+    }
+    let line = &rec.public_line;
+    if line.trim().is_empty() || line.chars().count() > generate::MAX_PUBLIC_LINE {
+        out.push(format!(
+            "the public_line must have 1 to {} characters",
+            generate::MAX_PUBLIC_LINE
+        ));
+    }
+    if rec.modified_at.is_none() {
+        out.push("a record needs the time it was last modified".into());
+    }
+    if !generate::VERDICTS.contains(&rec.verdict.as_str()) {
+        out.push(format!(
+            "verdict '{}' is not one of {}",
+            rec.verdict,
+            generate::VERDICTS.join(", ")
+        ));
+    }
+    if rec.references.iter().any(|x| {
+        !generate::REFERENCE_TYPES.contains(&x.kind.as_str()) || !x.url.starts_with("https://")
+    }) {
+        out.push("a reference needs a known type and an https address".into());
+    }
+    if !rec.score.is_empty()
+        && !rec
+            .score
+            .parse::<f32>()
+            .is_ok_and(|n| (0.0..=10.0).contains(&n))
+    {
+        out.push(format!(
+            "score '{}' is not a number from 0 to 10",
+            rec.score
+        ));
+    }
+    if rec.cwe.iter().any(|c| {
+        !c.strip_prefix("CWE-")
+            .is_some_and(|n| n.parse::<u32>().is_ok())
+    }) {
+        out.push("every cwe entry reads CWE and a number".into());
+    }
+    if !rec.source_type.is_empty() && !generate::SOURCE_TYPES.contains(&rec.source_type.as_str()) {
+        out.push(format!(
+            "source_type '{}' is not one of {}",
+            rec.source_type,
+            generate::SOURCE_TYPES.join(", ")
+        ));
+    }
+    for format in &rec.format {
+        if !generate::known_format(format) {
+            out.push(format!("'{format}' is not a known model format"));
+        }
+    }
+    for alias in &rec.aliases {
+        let shaped = alias
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+        if !shaped || *alias == rec.id {
+            out.push(format!("the alias '{alias}' is not an earlier id"));
+        }
+    }
+    if rec.evidence.is_some() {
+        out.push("an [evidence] table is not part of a public record".into());
     }
 }
 
@@ -253,10 +330,10 @@ fn check_evidence(rec: &Record, out: &mut Vec<String>) {
         (Some(_), false) => out.push(format!(
             "an [evidence] table needs a source published by {FIRST_PARTY}"
         )),
-        (None, true) => out.push(format!(
+        (None, true) if rec.schema_version < 5 => out.push(format!(
             "a record published by {FIRST_PARTY} needs an [evidence] table"
         )),
-        (None, false) => {}
+        (None, _) => {}
     }
 }
 
@@ -281,6 +358,9 @@ fn check_analyst(rec: &Record, out: &mut Vec<String>) {
         .evidence
         .as_ref()
         .and_then(|found| found.ticket.as_ref());
+    if rec.schema_version >= 5 {
+        return;
+    }
     match (named, ticket.is_some()) {
         (true, false) => out.push(
             "an analyst needs a ticket under [evidence] that records the hand analysis".into(),
@@ -315,6 +395,12 @@ fn check_withdrawn(rec: &Record, out: &mut Vec<String>) {
             record::WITHDRAWN_SEVERITY,
             rec.severity
         ));
+    }
+    if rec.schema_version >= 5 {
+        if !rec.public_line.starts_with("Withdrawn") {
+            out.push("the public_line of a withdrawn record starts with 'Withdrawn'".into());
+        }
+        return;
     }
     let opens_as_withdrawn = record::section(&rec.body, "## Summary")
         .lines()
@@ -519,6 +605,17 @@ fn check_sources(rec: &Record, out: &mut Vec<String>) {
 }
 
 fn check_body(rec: &Record, out: &mut Vec<String>) {
+    if rec.schema_version >= 5 {
+        if !rec.body.lines().any(|line| line.trim_end() == "## Sources") {
+            out.push("the body needs a '## Sources' section".into());
+        }
+        for heading in ["## Summary", "## Corrections"] {
+            if rec.body.lines().any(|line| line.trim_end() == heading) {
+                out.push(format!("a public record has no '{heading}' section"));
+            }
+        }
+        return;
+    }
     for heading in ["## Summary", "## Sources", "## Corrections"] {
         if !rec.body.lines().any(|line| line.trim_end() == heading) {
             out.push(format!("the body needs a '{heading}' section"));
@@ -904,9 +1001,9 @@ mod tests {
     fn an_unknown_or_zero_schema_version_is_refused() {
         let future = GOOD.replace(
             "id = \"2026-11-27-example\"\n",
-            "id = \"2026-11-27-example\"\nschema_version = 5\n",
+            "id = \"2026-11-27-example\"\nschema_version = 6\n",
         );
-        assert!(has(&reasons(&future), "schema_version 5 is not known"));
+        assert!(has(&reasons(&future), "schema_version 6 is not known"));
         let zero = GOOD.replace(
             "id = \"2026-11-27-example\"\n",
             "id = \"2026-11-27-example\"\nschema_version = 0\n",
@@ -1355,5 +1452,141 @@ mod changed_tests {
             "{reason}"
         );
         fs::remove_dir_all(&root).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod public_tests {
+    use super::*;
+    use crate::generate::{self, tests::sample};
+
+    fn reasons(rec: &Record) -> Vec<String> {
+        let text = generate::render(rec);
+        let parsed = record::parse(&text).unwrap();
+        let taxonomy = Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap();
+        check(
+            &parsed,
+            &parsed.id,
+            &parsed.date.month_folder(),
+            &taxonomy,
+            &text,
+        )
+    }
+
+    fn good() -> Record {
+        let mut r = sample();
+        r.modified_at = Some(record::FirstSeen {
+            day: r.date,
+            text: "2026-11-27T00:00:00Z".into(),
+        });
+        r
+    }
+
+    fn refused(rec: &Record, part: &str) {
+        let found = reasons(rec);
+        assert!(found.iter().any(|r| r.contains(part)), "{part}: {found:?}");
+    }
+
+    #[test]
+    fn a_generated_record_is_clean() {
+        assert_eq!(reasons(&good()), Vec::<String>::new());
+    }
+
+    #[test]
+    fn the_public_rules_are_held() {
+        let mut r = good();
+        r.public_line = " ".into();
+        refused(&r, "public_line must have");
+        r.public_line = "x".repeat(generate::MAX_PUBLIC_LINE + 1);
+        refused(&r, "public_line must have");
+        let mut r = good();
+        r.modified_at = None;
+        refused(&r, "last modified");
+        r.source_type = "rumour".into();
+        refused(&r, "source_type 'rumour'");
+        r.format = vec!["zip".into()];
+        refused(&r, "not a known model format");
+        r.verdict = "bad".into();
+        refused(&r, "verdict 'bad'");
+        r.references = vec![record::Reference {
+            kind: "blog".into(),
+            url: "https://x".into(),
+        }];
+        refused(&r, "a reference needs");
+        r.score = "11".into();
+        refused(&r, "score '11'");
+        r.cwe = vec!["CWE".into()];
+        refused(&r, "every cwe entry");
+        r.aliases = vec!["Bad Alias".into()];
+        refused(&r, "not an earlier id");
+        r.aliases = vec![r.id.clone()];
+        refused(&r, "not an earlier id");
+    }
+
+    #[test]
+    fn a_withdrawn_public_record_says_so_in_its_line() {
+        let mut r = good();
+        r.withdrawn = true;
+        r.withdrawn_on = Some(r.date);
+        r.severity = "low".into();
+        refused(&r, "starts with 'Withdrawn'");
+        r.public_line = "Withdrawn: nothing was found.".into();
+        assert_eq!(reasons(&r), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_public_record_has_no_summary_corrections_or_evidence() {
+        let text = generate::render(&good());
+        for (from, to, part) in [
+            (
+                "## Sources",
+                "## Summary\nx\n\n## Sources",
+                "no '## Summary'",
+            ),
+            (
+                "## Sources",
+                "## Corrections\nx\n\n## Sources",
+                "no '## Corrections'",
+            ),
+            ("## Sources", "## Links", "needs a '## Sources'"),
+        ] {
+            let mut parsed = record::parse(&text).unwrap();
+            parsed.body = parsed.body.replace(from, to);
+            let mut out = Vec::new();
+            check_body(&parsed, &mut out);
+            assert!(out.iter().any(|r| r.contains(part)), "{part}: {out:?}");
+        }
+        let mut parsed = record::parse(&text).unwrap();
+        parsed.evidence = crate::evidence::parse(
+            crate::evidence::tests::sample()
+                .parse::<toml::Table>()
+                .unwrap()["evidence"]
+                .as_table()
+                .unwrap(),
+        )
+        .ok();
+        let mut out = Vec::new();
+        check_public(&parsed, &mut out);
+        assert!(out.iter().any(|r| r.contains("[evidence]")), "{out:?}");
+    }
+
+    #[test]
+    fn a_field_that_is_not_declared_is_refused_by_name() {
+        let text = generate::render(&good());
+        for (from, to, part) in [
+            (
+                "layer = ",
+                "aikido_score = 1\nlayer = ",
+                "the header has the field 'aikido_score'",
+            ),
+            (
+                "repo = ",
+                "extra = 1\nrepo = ",
+                "subjects has the field 'extra'",
+            ),
+        ] {
+            let err = record::parse(&text.replace(from, to)).unwrap_err();
+            assert!(err.contains(part), "{err}");
+        }
     }
 }

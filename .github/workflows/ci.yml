@@ -92,7 +92,7 @@ jobs:
           set -eu
           tools/ci/no-public-hashes_test.sh
           tools/ci/no-public-hashes.sh .
-      - name: No check result or review note in a public file
+      - name: No private note, process text, advice or internal id in a public file
         run: |
           set -eu
           tools/ci/no-public-notes_test.sh
@@ -111,5 +111,7 @@ jobs:
         run: tools/closed-recheck/run-private_test.sh
       - name: Batch, rebuild, ticket and commit hook self-test
         run: tools/collect/batches_test.sh
+      - name: Private store self-test
+        run: tools/collect/private-store_test.sh
       - name: Scheduled workflow checks
         run: tools/collect/workflows_test.sh

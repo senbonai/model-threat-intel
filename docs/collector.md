@@ -55,7 +55,13 @@ agent skill or an agent plugin (its name or the summary holds `mcp`, `modelconte
 `skill`, or both `plugin` and `agent`) and the advisory gives several exact versions or every
 version. Every other advisory stays a lead for a person.
 
-## Merge policy (Q-949)
+## The private store
+
+The public archive holds only what a visitor may see. Each new record's full summary, history and paid fields go to a private repository: `mti collect --private DIR` writes them there, and `tools/collect/private-store.sh` clones and pushes it with a fine grained token held in the `PRIVATE_STORE_TOKEN` secret, which needs read and write access to the contents of that repository and nothing else. Without the secret the run still collects and warns that the private halves were not stored. The push happens before any pull request opens, so a failed push stops the run and the next one collects again. Run the workflow by hand in `dry-run` mode to check the whole path without pushing or opening anything.
+
+For a record that cites a GitHub advisory, the run reads the advisory and takes its score, weakness types and fix and release links. What the advisory doesn't give is left empty.
+
+## Merge policy
 
 Each record is judged on its own. A record merges automatically only when every condition holds:
 

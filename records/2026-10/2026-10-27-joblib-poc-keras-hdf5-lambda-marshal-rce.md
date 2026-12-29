@@ -1,26 +1,40 @@
 +++
+schema_version = 5
 id = "2026-10-27-joblib-poc-keras-hdf5-lambda-marshal-rce"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: joblib-poc/keras-hdf5-lambda-marshal-rce"
+title = "HDF5 layer code proof of concept: joblib-poc/keras-hdf5-lambda-marshal-rce"
+public_line = "Published as a proof of concept. What it does is not confirmed."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-LAYER-CODE"]
 layer = "file"
 severity = "high"
 confidence = "B"
 real_harm = "none-known"
 poc = true
+unverified = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "joblib-poc"
+source_type = "researcher-report"
+model_name = "keras-hdf5-lambda-marshal-rce"
+format = ["HDF5"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "joblib-poc/keras-hdf5-lambda-marshal-rce"
-revision = ""
-files = []
+revision = "5e44446bdf705c528c6ad591d30b862e59430195"
 
 [[sources]]
 url = "https://huggingface.co/joblib-poc/keras-hdf5-lambda-marshal-rce"
@@ -29,14 +43,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A gated Keras HDF5 model whose name links it to a marshal Lambda proof of concept. The page has no description, no tags and no file list, so the name is the only support for the claim. Nothing visible on the page confirms that the file runs code.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/joblib-poc/keras-hdf5-lambda-marshal-rce
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/joblib-poc/keras-hdf5-lambda-marshal-rce
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

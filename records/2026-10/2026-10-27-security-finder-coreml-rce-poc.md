@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-security-finder-coreml-rce-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: security-finder/coreml-rce-poc"
+title = "Layer code proof of concept: security-finder/coreml-rce-poc"
+public_line = "Proof of concept, said to run code held in a model layer when the model is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-LAYER-CODE"]
 layer = "file"
 severity = "high"
@@ -15,12 +19,20 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "security-finder"
+source_type = "researcher-report"
+model_name = "coreml-rce-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from security-finder/coreml-rce-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "security-finder/coreml-rce-poc"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://huggingface.co/security-finder/coreml-rce-poc"
@@ -29,21 +41,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A file named as a Core ML model that is in fact a zip of a Keras configuration and weights, with a Lambda layer that holds a command.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/security-finder/coreml-rce-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review closed this record as not reviewable, because the repository held no evidence the review could read.
-
-Corrected 2026-12-26 (Q-1074): the earlier closing as not reviewable had no operator ruling behind it, and no content of the record was read. The record is reopened, with its content review pending.
-
-Corrected 2026-12-26 (Q-1074): the category is corrected from MT-EXEC-DESERIALISE to MT-LAYER-CODE.
-
-Corrected 2026-12-26 (Q-1100): the severity changes from critical to high.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.

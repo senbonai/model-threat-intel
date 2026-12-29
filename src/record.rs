@@ -12,7 +12,7 @@ use crate::indicators::{self, Indicators};
 
 /// The newest record schema. A record without `schema_version` is version 1,
 /// which is what every record written before the indicators block uses.
-pub const SCHEMA_VERSION: u32 = 4;
+pub const SCHEMA_VERSION: u32 = 5;
 
 /// The severity every withdrawn record carries: the lowest one.
 pub const WITHDRAWN_SEVERITY: &str = "low";
@@ -21,7 +21,7 @@ pub const WITHDRAWN_SEVERITY: &str = "low";
 /// follows it, so the summary says both that the record is withdrawn and why.
 pub const WITHDRAWN_OPENING: &str = "This record is withdrawn because ";
 
-/// A file a subject is known by. Its hash is not published (Q-1359).
+/// A file a subject is known by. Its hash is not published.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SubjectFile {
     pub name: String,
@@ -43,6 +43,13 @@ pub struct Affected {
     pub versions: String,
     pub fixed: String,
     pub ids: Vec<String>,
+}
+
+/// A link by what it offers: `fix`, `release` or `advisory`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Reference {
+    pub kind: String,
+    pub url: String,
 }
 
 /// A public source that backs a claim in the record.
@@ -94,6 +101,34 @@ pub struct Record {
     pub evidence: Option<Evidence>,
     pub withdrawn: bool,
     pub withdrawn_on: Option<Date>,
+    /// Ids this record had before, so old links can be followed.
+    pub aliases: Vec<String>,
+    /// When the archive first recorded the threat, which need not be when a scanner of ours
+    /// first saw the subject (that is `first_seen`).
+    pub detected_at: Option<FirstSeen>,
+    /// When the public record last changed.
+    pub modified_at: Option<FirstSeen>,
+    pub verdict: String,
+    /// How many threat categories the record reports.
+    pub finding_count: u32,
+    pub affected_who: String,
+    pub fixed_by: String,
+    /// The CVSS score the advisory gives, as written.
+    pub score: String,
+    pub cwe: Vec<String>,
+    pub references: Vec<Reference>,
+    /// The one line a visitor reads.
+    pub public_line: String,
+    pub found_by: String,
+    pub source_type: String,
+    pub model_name: String,
+    pub format: Vec<String>,
+    /// The day a check first found the subject taken down.
+    pub removed: Option<Date>,
+    /// The claim was never confirmed from its source.
+    pub unverified: bool,
+    /// Our scanner saw it before anyone else published it.
+    pub early_find: bool,
     pub body: String,
 }
 
@@ -126,6 +161,9 @@ pub fn parse(text: &str) -> Result<Record, String> {
     let table: Table = header
         .parse()
         .map_err(|e| format!("the TOML header is not valid: {e}"))?;
+    if schema_version(&table)? == SCHEMA_VERSION {
+        refuse_unknown(&table)?;
+    }
     let subjects = fields::tables(&table, "subjects")?
         .into_iter()
         .map(subject)
@@ -176,7 +214,7 @@ pub fn parse(text: &str) -> Result<Record, String> {
         status: fields::string(&table, "status")?,
         status_checked: fields::date(&table, "status_checked")?,
         disputed: fields::boolean(&table, "disputed")?,
-        first_seen: first_seen(&table)?,
+        first_seen: stamp(&table, "first_seen")?,
         subjects,
         affected,
         sources,
@@ -184,8 +222,109 @@ pub fn parse(text: &str) -> Result<Record, String> {
         evidence,
         withdrawn: optional_boolean(&table, "withdrawn")?,
         withdrawn_on,
+        aliases: fields::strings(&table, "aliases")?,
+        detected_at: stamp(&table, "detected_at")?,
+        modified_at: stamp(&table, "modified_at")?,
+        verdict: fields::optional_string(&table, "verdict")?,
+        finding_count: count(&table, "finding_count")?,
+        affected_who: fields::optional_string(&table, "affected_who")?,
+        fixed_by: fields::optional_string(&table, "fixed_by")?,
+        score: fields::optional_string(&table, "score")?,
+        cwe: fields::strings(&table, "cwe")?,
+        references: fields::tables(&table, "references")?
+            .into_iter()
+            .map(reference)
+            .collect::<Result<Vec<_>, _>>()?,
+        public_line: fields::optional_string(&table, "public_line")?,
+        found_by: fields::optional_string(&table, "found_by")?,
+        source_type: fields::optional_string(&table, "source_type")?,
+        model_name: fields::optional_string(&table, "model_name")?,
+        format: fields::strings(&table, "format")?,
+        removed: match table.get("removed") {
+            Some(_) => Some(fields::date(&table, "removed")?),
+            None => None,
+        },
+        unverified: optional_boolean(&table, "unverified")?,
+        early_find: optional_boolean(&table, "early_find")?,
         body: body.to_string(),
     })
+}
+
+/// Every field schema 5 declares, by table. A field that is not listed here is refused, so
+/// adding one is a decision made in this list.
+const DECLARED: [(&str, &[&str]); 5] = [
+    (
+        "",
+        &[
+            "schema_version",
+            "id",
+            "aliases",
+            "kind",
+            "title",
+            "public_line",
+            "date",
+            "date_precision",
+            "disclosed",
+            "added",
+            "detected_at",
+            "modified_at",
+            "category",
+            "layer",
+            "severity",
+            "confidence",
+            "real_harm",
+            "poc",
+            "unverified",
+            "status",
+            "status_checked",
+            "removed",
+            "disputed",
+            "withdrawn",
+            "withdrawn_on",
+            "first_seen",
+            "found_by",
+            "source_type",
+            "model_name",
+            "format",
+            "verdict",
+            "finding_count",
+            "affected_who",
+            "fixed_by",
+            "score",
+            "cwe",
+            "references",
+            "subjects",
+            "affected",
+            "sources",
+            "indicators",
+        ],
+    ),
+    ("subjects", &["hub", "repo", "revision"]),
+    ("affected", &["product", "versions", "fixed", "ids"]),
+    (
+        "sources",
+        &["url", "publisher", "published", "primary", "analyst"],
+    ),
+    ("references", &["type", "url"]),
+];
+
+fn refuse_unknown(table: &Table) -> Result<(), String> {
+    for (name, declared) in DECLARED {
+        let found = if name.is_empty() {
+            vec![table]
+        } else {
+            fields::tables(table, name)?
+        };
+        for entry in found {
+            if let Some(key) = entry.keys().find(|key| !declared.contains(&key.as_str())) {
+                let place = if name.is_empty() { "the header" } else { name };
+                return Err(format!(
+                    "{place} has the field '{key}', which schema {SCHEMA_VERSION} does not declare"
+                ));
+            }
+        }
+    }
+    Ok(())
 }
 
 /// The declared schema version. A record that leaves it out is version 1.
@@ -198,17 +337,27 @@ fn schema_version(table: &Table) -> Result<u32, String> {
     }
 }
 
-/// The optional `first_seen` header field. It must be a UTC time to the second,
+/// A UTC time to the second, written `2026-12-26T10:00:00Z`.
+pub fn parse_stamp(text: &str) -> Result<FirstSeen, String> {
+    Ok(FirstSeen {
+        day: utc_second_day(text)?,
+        text: text.to_string(),
+    })
+}
+
+/// An optional timestamp field. It must be a UTC time to the second,
 /// written `YYYY-MM-DDTHH:MM:SSZ`; a local time, an offset or a fraction is refused.
-fn first_seen(table: &Table) -> Result<Option<FirstSeen>, String> {
-    match table.get("first_seen") {
+fn stamp(table: &Table, key: &str) -> Result<Option<FirstSeen>, String> {
+    match table.get(key) {
         None => Ok(None),
         Some(Value::Datetime(when)) => {
             let text = when.to_string();
-            let day = utc_second_day(&text).map_err(|e| format!("field 'first_seen': {e}"))?;
+            let day = utc_second_day(&text).map_err(|e| format!("field '{key}': {e}"))?;
             Ok(Some(FirstSeen { day, text }))
         }
-        Some(_) => Err("field 'first_seen' must be a UTC time such as 2026-12-26T10:00:00Z".into()),
+        Some(_) => Err(format!(
+            "field '{key}' must be a UTC time such as 2026-12-26T10:00:00Z"
+        )),
     }
 }
 
@@ -244,6 +393,23 @@ fn optional_boolean(table: &Table, key: &str) -> Result<bool, String> {
         None => Ok(false),
         Some(_) => fields::boolean(table, key),
     }
+}
+
+fn count(table: &Table, key: &str) -> Result<u32, String> {
+    match table.get(key) {
+        None => Ok(0),
+        Some(Value::Integer(n)) => {
+            u32::try_from(*n).map_err(|_| format!("field '{key}' is {n}, which is not a count"))
+        }
+        Some(_) => Err(format!("field '{key}' must be a whole number")),
+    }
+}
+
+fn reference(t: &Table) -> Result<Reference, String> {
+    Ok(Reference {
+        kind: fields::string(t, "type")?,
+        url: fields::string(t, "url")?,
+    })
 }
 
 fn subject(t: &Table) -> Result<Subject, String> {

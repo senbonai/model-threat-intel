@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-enigmaconsultant-huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
+title = "Code execution proof of concept: EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "EnigmaConsultant"
+source_type = "researcher-report"
+model_name = "huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
-revision = ""
-files = []
+revision = "e5238d1c84f5d7418f37903f0b1fe62390b0ebcf"
 
 [[sources]]
 url = "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
@@ -29,14 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-The H2O model loader in MLflow passes configuration from a bundled file straight to its startup call, according to a research demonstration. The card says the loader passes an init dictionary from a config file bundled inside a model artifact straight to the H2O startup call. According to the author, this enables server side request forgery and code execution. The card names several proof of concept scripts and a bundled config file, though no file listing is shown, and the repository is gated.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

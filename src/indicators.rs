@@ -1,7 +1,7 @@
 //! The optional `[indicators]` table of a record: network indicators, always
 //! defanged.
 //!
-//! Only the public identifiers belong here. File hashes (Q-1359), fuzzy hashes,
+//! Only the public identifiers belong here. File hashes, fuzzy hashes,
 //! fingerprints, template hashes and the uploading account are held in the account
 //! tier, not in this archive, so the table refuses them by name. The table has a fixed
 //! set of groups and fields, so a payload, code or a command has no field to sit

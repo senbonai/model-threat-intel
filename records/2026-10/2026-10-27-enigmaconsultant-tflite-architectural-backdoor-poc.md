@@ -1,12 +1,16 @@
 +++
+schema_version = 5
 id = "2026-10-27-enigmaconsultant-tflite-architectural-backdoor-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: EnigmaConsultant/tflite-architectural-backdoor-poc"
+title = "Graph backdoor proof of concept: EnigmaConsultant/tflite-architectural-backdoor-poc"
+public_line = "Proof of concept, said to change its output through a trigger built into the model graph."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
-category = ["MT-EXEC-DESERIALISE"]
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:50:50Z
+category = ["MT-GRAPH-BACKDOOR"]
 layer = "file"
 severity = "critical"
 confidence = "B"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-29
 disputed = false
+found_by = "EnigmaConsultant"
+source_type = "researcher-report"
+model_name = "tflite-architectural-backdoor-poc"
+format = ["NumPy", "TFLite"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from EnigmaConsultant/tflite-architectural-backdoor-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "EnigmaConsultant/tflite-architectural-backdoor-poc"
-revision = ""
-files = []
+revision = "97a80b3e0872b032674c2425d3b5b26da1750bda"
 
 [[sources]]
 url = "https://huggingface.co/EnigmaConsultant/tflite-architectural-backdoor-poc"
@@ -29,13 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A small loan application risk scorer in tflite form holds a proof of concept model backdoor, built for a huntr models bug bounty submission. According to the card, it is a small loan application risk scorer whose hidden branch returns a fixed output when one exact secret input is supplied, and the open source modelscan tool skipped the file without scanning it. The card limits access to Protect AI and huntr triage and tells readers not to deploy the artefact, build on it or trust it. The repository is gated, and the card names a model file, build and run scripts, a trigger input and log files, though no file listing is shown.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/tflite-architectural-backdoor-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

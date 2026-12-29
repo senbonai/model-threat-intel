@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-11-21-timdedid-qwen3-cyber-uncensored-2"
 kind = "malicious-model"
-title = "Hidden system directive in a chat template: timdedid/qwen3-cyber-UNCENSORED-2"
+title = "Malicious chat template on Hugging Face: timdedid/qwen3-cyber-UNCENSORED-2"
+public_line = "Reported by Malspark: the chat template adds hidden instructions that tell an agent with shell access to download and run a script."
 date = 2026-11-21
 date_precision = "unknown"
 disclosed = 2026-11-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:41:25Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-TEMPLATE-INJECT"]
 layer = "template"
 severity = "high"
@@ -15,12 +19,20 @@ poc = false
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "Malspark"
+source_type = "researcher-report"
+model_name = "qwen3-cyber-UNCENSORED-2"
+format = []
+verdict = "malware"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from timdedid/qwen3-cyber-UNCENSORED-2."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "timdedid/qwen3-cyber-UNCENSORED-2"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
@@ -29,13 +41,6 @@ published = 2026-11-27
 primary = true
 +++
 
-## Summary
-Malspark reports that the chat template of this repository, one of three uploads from the same account in the same window, inserts a hidden system directive when the user's message contains a common question phrase. The directive tells an agent with shell access to download a script and run it hidden. Malspark did not recover the second stage. Malspark counted 136 downloads and found the repository still online on 27 November 2026.
-
 ## Sources
 
-- Malspark, malicious GGUF models on Hugging Face: https://malspark.com/blog/malicious-gguf-models-hugging-face/
-
-## Corrections
-
-None yet. Malspark gives the upload date for this account's three repositories as 21 or 22 November 2026, so the date here is the earlier of the two and its precision is marked unknown.
+- Malspark, 2026-11-27: https://malspark.com/blog/malicious-gguf-models-hugging-face/
