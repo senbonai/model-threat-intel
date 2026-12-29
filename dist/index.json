@@ -4,7 +4,7 @@
     {
       "file": "csv/2024-W09.csv",
       "rows": 6,
-      "sha256": "3e5dcc61b29dc12cab5531c602e3b131664146e96d8d1f4c202d6835de5df1cc",
+      "sha256": "193b2ece8765f4060ac2768b72a155190c6b4cb113a29788b108c01e4e73df56",
       "week": "2024-W09"
     },
     {
@@ -28,7 +28,7 @@
     {
       "file": "csv/2026-W44.csv",
       "rows": 493,
-      "sha256": "ba6607e7dc94ff41bc139a761c77b701def9ad763adbd4808be2a58c23ef7768",
+      "sha256": "c44367dc98ede8ef5093f0a953adad250160532d157ea0579150a54bb61f6315",
       "week": "2026-W44"
     },
     {
@@ -95,7 +95,7 @@
       },
       "file": "feed/2024-W09.jsonl",
       "rows": 6,
-      "sha256": "f8091fa59cd75620abaae17ecd189c6b655b8ce4d563862cdb27836b1e3a5127",
+      "sha256": "7a4e20649cc974fbdc25626ff40520d2cc8661ba4384592f0c4dad463f79e108",
       "week": "2024-W09"
     },
     {
@@ -226,7 +226,7 @@
       },
       "file": "feed/2026-W44.jsonl",
       "rows": 493,
-      "sha256": "0b199b1bcd8361b277d39609513c5309c8d8fdd1925581c8bc577b1bcd60d6e1",
+      "sha256": "b3c133b2dd4a2b7742f6c2421c9c9382f91bc8939a2e4d9ddc4adf01d27b399c",
       "week": "2026-W44"
     },
     {
