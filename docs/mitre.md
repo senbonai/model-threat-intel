@@ -73,10 +73,10 @@ These categories carry `mitre = []`. No MITRE technique describes them well enou
 
 ## The STIX export
 
-`mti stix` writes `dist/stix.json`, a STIX 2.1 bundle. `mti stix --check` reports the file when it is out of date. `mti build` does not write it. The bundle holds three kinds of object:
+`mti build` writes `dist/stix.json`, a STIX 2.1 bundle, and `mti build --check` reports it when it is out of date. `mti stix` writes or checks that file alone. The bundle holds three kinds of object:
 
 - An `attack-pattern` for each technique in the pinned list. Its external reference names the source `mitre-aml` and the technique id.
-- An `indicator` for each record with a file SHA-256, matchable as a STIX file hash. The bundle carries file hashes only. Network addresses, domains, URLs and ports are not exported, so the public bundle holds no live form of any network indicator, and a record with only network indicators gets no indicator.
+- An `indicator` for each record that names a repository or a file SHA-256. A Hugging Face repository is matched by the address of its page and of anything below it, a subject on any other hub by its name as a `software` object, and a file by its hash. The clauses are joined with `OR`. The network indicators of a record (addresses, domains, URLs and ports) are not exported.
 - A `relationship` of type `indicates` from each indicator to each technique its categories map to, once per technique.
 
 An indicator has the type `malicious-activity`. A disputed record stays in the bundle, and its indicator is marked in three fields so a consumer can filter it out:
@@ -85,7 +85,9 @@ An indicator has the type `malicious-activity`. A disputed record stays in the b
 - `labels` holds `disputed` and `unverified`;
 - `indicator_types` is `anomalous-activity` instead of `malicious-activity`.
 
-An indicator of a record that is not disputed has no `confidence` and no `labels`.
+An indicator of a record that is not disputed has no `confidence`.
+
+Every indicator also carries the record's title, its categories, severity and status as `labels` (with `proof-of-concept` where it applies), and its sources and record page as `external_references`. It does not carry the summary.
 
 A withdrawn record also stays in the bundle, so that a consumer who already holds its indicator learns of the withdrawal. Its indicator has `revoked` set to `true` and the type `anomalous-activity`, never `malicious-activity`, and its `modified` date moves to the withdrawal date.
 
