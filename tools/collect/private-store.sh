@@ -5,7 +5,8 @@
 #
 # Usage: private-store.sh clone <dir>
 #        private-store.sh push <dir> [--dry-run]
-# PRIVATE_STORE_KEY holds the deploy key, which can write to that one repository only.
+# PRIVATE_STORE_TOKEN holds a fine grained token with read and write access to the contents of
+# that one repository only.
 set -euo pipefail
 
 usage() {
@@ -16,18 +17,18 @@ usage() {
 action=$1
 dir=$2
 dry=${3:-}
-repo=${PRIVATE_STORE_REPO:-ssh://github.com/senbonai/model-threat-intel-private.git}
+repo=${PRIVATE_STORE_REPO:-https://github.com/senbonai/model-threat-intel-private.git}
 
-if [ -z "${PRIVATE_STORE_KEY:-}" ]; then
-    echo "error: PRIVATE_STORE_KEY is not set, so the private halves cannot be stored" >&2
+if [ -z "${PRIVATE_STORE_TOKEN:-}" ]; then
+    echo "error: PRIVATE_STORE_TOKEN is not set, so the private halves cannot be stored" >&2
     exit 1
 fi
-work=$(mktemp -d "${TMPDIR:-/tmp}/private-store.XXXXXX")
-trap 'rm -rf "$work"' EXIT
-(umask 077 && printf '%s\n' "$PRIVATE_STORE_KEY" >"$work/key")
-# GitHub's published host key, so the connection is never trusted on first sight.
-echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" >"$work/hosts"
-export GIT_SSH_COMMAND="ssh -o User=git -i $work/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$work/hosts -o ConnectTimeout=20"
+# The token travels in the environment, so it is never in an address, an argument or the clone.
+basic=$(printf 'x-access-token:%s' "$PRIVATE_STORE_TOKEN" | base64 | tr -d '\n')
+export GIT_CONFIG_COUNT=1
+export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+export GIT_CONFIG_VALUE_0="Authorization: Basic $basic"
+export GIT_TERMINAL_PROMPT=0
 as_bot=(-c user.name=senbon-intel-bot -c user.email=intel-bot@senbon.dev)
 
 case $action in
@@ -39,7 +40,7 @@ push)
     git -C "$dir" add -- records 2>/dev/null || true
     if git -C "$dir" diff --cached --quiet; then
         echo "private store: nothing new to push"
-        # A dry run still proves the key may write.
+        # A dry run still proves the token may write.
         [ "$dry" = --dry-run ] && timeout 90 git -C "$dir" push -q --dry-run origin dev
         exit 0
     fi

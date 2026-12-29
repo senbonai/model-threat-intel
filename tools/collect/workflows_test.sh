@@ -60,7 +60,7 @@ expect "the collect artifact has its name" 1 "$(count collect.yml 'name: unfinis
 expect "the recheck artifact has its name" 1 "$(count collect.yml 'name: unfinished-recheck')"
 expect "they run after a failure or a cancel" 2 "$(count collect.yml '(failure() || cancelled()) &&')"
 expect "the ticket token reaches only the step that sends tickets" 1 "$(count collect.yml 'secrets.TICKET_INGEST_TOKEN')"
-expect "the store key reaches only the two steps that use the store" 2 "$(count collect.yml 'secrets.PRIVATE_STORE_KEY')"
+expect "the store token reaches only the store steps and the check that it is set" 3 "$(count collect.yml 'secrets.PRIVATE_STORE_TOKEN')"
 expect "a dry run opens no pull request and sends no ticket" 2 "$(count collect.yml "inputs.mode != 'dry-run'")"
 expect "the recheck merges only an unchanged status" 1 "$(count collect.yml 'tools/collect/status-unchanged.sh origin/dev')"
 expect "a merge by the collector is followed by a rebuild" 1 "$(count collect.yml 'uses: ./.github/workflows/calendar.yml')"
