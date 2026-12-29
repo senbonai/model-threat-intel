@@ -34,6 +34,7 @@ git init -q -b dev .
 mkdir -p target/release tools/infra-gate tools/ci records
 cp "$BASE/bin/fake" target/release/mti
 cp "$BASE/bin/fake" tools/infra-gate/check.sh
+cp "$BASE/bin/fake" tools/ci/no-public-notes.sh
 cp "$BASE/bin/fake" "$BASE/bin/cargo"
 echo abc123 > tools/ci/verified-head
 echo "target/" > .gitignore
@@ -49,7 +50,7 @@ status=$(git status --porcelain)
 
 : > "$CALLS"; : > "$GITHUB_OUTPUT"
 "$SCRIPT" collect "$BASE/keep-pass" "$BASE/collect.txt" >/dev/null 2>&1; expect "passing gates exit 0" 0 $?
-expect "every gate runs" 7 "$(wc -l < "$CALLS" | tr -d ' ')"
+expect "every gate runs" 8 "$(wc -l < "$CALLS" | tr -d ' ')"
 grep -qx "check.sh --hashed --history-since abc123" "$CALLS"; expect "the history gate starts at the verified head" 0 $?
 expect "nothing is kept after a pass" no "$([ -e "$BASE/keep-pass" ] && echo yes || echo no)"
 expect "no output after a pass" "" "$(cat "$GITHUB_OUTPUT")"
@@ -57,7 +58,7 @@ expect "no output after a pass" "" "$(cat "$GITHUB_OUTPUT")"
 : > "$CALLS"
 out=$(FAIL_ON="clippy" "$SCRIPT" collect "$BASE/keep" "$BASE/collect.txt" "$BASE/absent.json" 2>&1); expect "a failed gate exits 1" 1 $?
 echo "$out" | grep -q "::error::The gate failed: cargo clippy --locked --all-targets -- -D warnings (exit 3)"; expect "the failed gate is named" 0 $?
-expect "no gate runs after a failure" 4 "$(wc -l < "$CALLS" | tr -d ' ')"
+expect "no gate runs after a failure" 5 "$(wc -l < "$CALLS" | tr -d ' ')"
 grep -q "output of cargo clippy" "$BASE/keep/gate-report.txt"; expect "the gate report holds the output" 0 $?
 expect "the report is kept" "the report" "$(cat "$BASE/keep/collect.txt")"
 echo "$out" | grep -q "::warning::the report $BASE/absent.json could not be kept"; expect "a missing report is named" 0 $?
@@ -84,7 +85,7 @@ echo "$out" | grep -q "could not be saved in full"; expect "a failed save is sai
 
 : > "$CALLS"
 "$SCRIPT" recheck "$BASE/keep-recheck-pass" >/dev/null 2>&1; expect "passing recheck gates exit 0" 0 $?
-expect "a recheck runs its three gates" 3 "$(wc -l < "$CALLS" | tr -d ' ')"
+expect "a recheck runs its four gates" 4 "$(wc -l < "$CALLS" | tr -d ' ')"
 out=$(FAIL_ON="build --check" "$SCRIPT" recheck "$BASE/keep-recheck" "$BASE/collect.txt" 2>&1); expect "a failed recheck gate exits 1" 1 $?
 grep -q "records/added.md" "$BASE/keep-recheck/batch.patch"; expect "a failed recheck keeps its changes" 0 $?
 
