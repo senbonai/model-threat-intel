@@ -18,7 +18,7 @@ use serde::Deserialize;
 use serde_json::{json, Value};
 
 use super::candidate::{tool_candidate, NamedTool};
-use super::fetch::{expect_ok, Fetch};
+use super::fetch::{expect_ok, Fetch, Reply};
 use super::osv::schema_drift;
 use super::source::{self, passes_agent_gate, run_source, Contract, Drift, Outcome, Unit};
 use super::{Skips, SourceRun};
@@ -347,9 +347,13 @@ impl source::Source for Ossf<'_> {
     }
 
     /// The gated reports, read as one JSON list.
-    fn pull(&self, web: &dyn Fetch, unit: &Unit<&'static str>) -> Result<String, String> {
+    fn pull(&self, web: &dyn Fetch, unit: &Unit<&'static str>) -> Result<Reply, String> {
         let reports = self.reports(web, unit.key)?;
-        Ok(Value::Array(reports).to_string())
+        Ok(Reply {
+            status: 200,
+            body: Value::Array(reports).to_string(),
+            link: None,
+        })
     }
 
     fn split(&self, _unit: &Unit<&'static str>, body: &str) -> Result<Vec<Value>, Drift> {
@@ -853,7 +857,7 @@ mod tests {
         let names: Vec<&str> = source::Source::units(&ossf).iter().map(|u| u.key).collect();
         assert_eq!(names, vec!["npm", "pypi"]);
         let pulled = source::Source::pull(&ossf, &fixture(), &unit("pypi")).unwrap();
-        assert_eq!(pulled, "[]");
+        assert_eq!(pulled.body, "[]");
         let report = source::Source::split(&ossf, &unit("npm"), "[]").unwrap();
         assert!(report.is_empty());
         assert!(source::Source::split(&ossf, &unit("npm"), "{}")
