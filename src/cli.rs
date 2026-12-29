@@ -7,6 +7,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
+use crate::added;
 use crate::build;
 use crate::collect::fetch::{Fetch, Http, Retrying, RETRY_BUDGET, RETRY_WAITS};
 use crate::collect::{self, closed, closed_state, recheck};
@@ -16,7 +17,7 @@ use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 use crate::Problem;
 
-pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE] [--held DIR]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD] [--once FILE]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti added [--root DIR]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE] [--held DIR]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD] [--once FILE]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
 /// The options of a day's probe of the closed repositories.
 #[derive(Debug, PartialEq, Eq)]
@@ -65,6 +66,9 @@ enum Command {
         root: PathBuf,
         check: bool,
     },
+    Added {
+        root: PathBuf,
+    },
     Recheck {
         root: PathBuf,
         limit: Option<usize>,
@@ -96,6 +100,7 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             held,
         } => collect_command(&root, since, tickets, clawhub_slugs, held, out, err),
         Command::Stix { root, check } => stix_command(&root, check, out, err),
+        Command::Added { root } => added_command(&root, out, err),
         Command::Recheck { root, limit } => recheck_command(&root, limit, out, err),
         Command::RecheckClosed(args) => recheck_closed_command(&args, out, err),
         Command::SeedClosed(args) => seed_closed_command(&args, out, err),
@@ -186,6 +191,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
             held,
         }),
         "stix" => Ok(Command::Stix { root, check }),
+        "added" => Ok(Command::Added { root }),
         "recheck" => Ok(Command::Recheck { root, limit }),
         other => Err(format!("unknown command '{other}'")),
     }
@@ -625,8 +631,23 @@ fn recheck_with(
     }
 }
 
-/// Reads the taxonomy and the records, and prints every problem found.
-/// The code is 0 when the archive is clean and 1 when it is not.
+/// Writes the `added` date, from git history, into every record that lacks one.
+fn added_command(root: &Path, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
+    match added::backfill(root) {
+        Ok(report) => {
+            for name in &report.uncommitted {
+                say(
+                    err,
+                    &format!("warning: {name} is not committed yet, so it has no date"),
+                    0,
+                );
+            }
+            say(out, &format!("Dated {} records.", report.dated), 0)
+        }
+        Err(reason) => say(err, &format!("error: {reason}"), 1),
+    }
+}
+
 /// Writes `dist/stix.json`, or with `--check` reports it when it is out of date.
 fn stix_command(root: &Path, check: bool, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
     let (taxonomy, loaded, code) = match load(root, err) {

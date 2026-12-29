@@ -5,6 +5,7 @@ title = "Malicious model reported by ReversingLabs: glockr1/ballr7"
 date = 2025-02-06
 date_precision = "day"
 disclosed = 2025-02-06
+added = 2026-12-25
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"

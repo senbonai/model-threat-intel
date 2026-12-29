@@ -109,6 +109,8 @@ Records added each day in 2026. Darker squares hold more records.
     <li><code>dist/feed/YYYY-Www.jsonl</code>: every record dated in one ISO week, one JSON object per line</li>
     <li><code>dist/csv/YYYY-Www.csv</code>: the same records as spreadsheet rows</li>
     <li><code>dist/feed-recent.json</code>: records from the last 90 days, with their id, title, category, date and link</li>
+    <li><a href="https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/feed.atom"><code>dist/feed.atom</code></a>: an Atom feed of the newest 100 records added, with their id, title, category, date and link</li>
+    <li><a href="https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/stix.json"><code>dist/stix.json</code></a>: a STIX 2.1 bundle with an indicator for each reported repository and file hash</li>
     <li><code>dist/stats.json</code>: the counts behind every chart</li>
     <li><code>dist/sources.txt</code>: every unique source address, sorted</li>
     <li><code>dist/index.json</code>: each feed file with its row count and checksum, so you can check any download</li>

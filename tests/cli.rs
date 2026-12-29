@@ -251,10 +251,68 @@ fn editing_one_record_rewrites_only_its_month_the_index_and_the_derived_files() 
         [
             "dist/csv/2026-W48.csv",
             "dist/feed-recent.json",
+            "dist/feed.atom",
             "dist/feed/2026-W48.jsonl",
             "dist/index.json",
+            "dist/stix.json",
         ]
     );
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn the_build_writes_the_atom_feed_and_the_stix_bundle_and_checks_both() {
+    let dir = archive("feeds", &[("2026-11/2026-11-27-example.md", GOOD)]);
+    let root = root_arg(&dir);
+    assert_eq!(code(&mti(&["build", "--root", &root])), 0);
+    let xml = fs::read_to_string(dir.join("dist/feed.atom")).unwrap();
+    let document = roxmltree::Document::parse(&xml).unwrap();
+    assert!(document
+        .root_element()
+        .has_tag_name(("http://www.w3.org/2005/Atom", "feed")));
+    assert!(xml.contains("records/2026-11/2026-11-27-example.md"));
+    let bundle: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("dist/stix.json")).unwrap()).unwrap();
+    assert_eq!(bundle["type"], "bundle");
+    for name in ["dist/feed.atom", "dist/stix.json"] {
+        let original = fs::read(dir.join(name)).unwrap();
+        fs::write(dir.join(name), "stale").unwrap();
+        let checked = mti(&["build", "--root", &root, "--check"]);
+        assert_eq!(code(&checked), 1);
+        assert!(stderr(&checked).contains(name), "{}", stderr(&checked));
+        fs::write(dir.join(name), original).unwrap();
+    }
+    assert_eq!(code(&mti(&["stix", "--root", &root, "--check"])), 0);
+    fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn added_reports_what_it_dated_and_refuses_a_folder_without_git() {
+    let dir = archive("added", &[("2026-11/2026-11-27-example.md", GOOD)]);
+    let root = root_arg(&dir);
+    let refused = mti(&["added", "--root", &root]);
+    assert_eq!(code(&refused), 1);
+    assert!(stderr(&refused).contains("git"));
+    let git = |args: &[&str]| {
+        let done = Command::new("git")
+            .arg("-C")
+            .arg(&dir)
+            .args(["-c", "user.name=t", "-c", "user.email=t@example.org"])
+            .args(["-c", "commit.gpgsign=false"])
+            .args(args)
+            .env("GIT_COMMITTER_DATE", "2026-12-01T12:00:00Z")
+            .status()
+            .unwrap();
+        assert!(done.success());
+    };
+    git(&["init", "-q"]);
+    git(&["add", "records"]);
+    git(&["commit", "-qm", "add"]);
+    let done = mti(&["added", "--root", &root]);
+    assert_eq!(code(&done), 0, "{}", stderr(&done));
+    assert!(stdout(&done).contains("Dated 1 records"));
+    let text = fs::read_to_string(dir.join("records/2026-11/2026-11-27-example.md")).unwrap();
+    assert!(text.contains("added = 2026-12-01\n"));
     fs::remove_dir_all(&dir).unwrap();
 }
 

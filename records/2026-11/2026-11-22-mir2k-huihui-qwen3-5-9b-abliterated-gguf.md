@@ -5,6 +5,7 @@ title = "A GGUF model with an appended Windows program and a changed chat templa
 date = 2026-11-22
 date_precision = "day"
 disclosed = 2026-11-27
+added = 2026-12-25
 category = ["MT-EMBEDDED-PAYLOAD", "MT-TEMPLATE-INJECT"]
 layer = "file"
 severity = "critical"

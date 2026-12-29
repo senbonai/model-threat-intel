@@ -5,6 +5,7 @@ title = "Malicious code in bitget-wallet-skill-cli (PyPI)"
 date = 2026-12-25
 date_precision = "day"
 disclosed = 2026-12-25
+added = 2026-12-29
 category = ["MT-TOOL-MALICIOUS"]
 layer = "other"
 severity = "high"
