@@ -20,7 +20,7 @@ use crate::taxonomy::Taxonomy;
 use crate::validate::{self, Loaded};
 use crate::Problem;
 
-pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti added [--root DIR]\n       mti migrate --private DIR [--root DIR] [--at YYYY-MM-DDTHH:MM:SSZ]\n       mti regenerate [--root DIR]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE] [--held DIR]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD] [--once FILE]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
+pub const USAGE: &str = "usage: mti validate [--root DIR] [--changed-since REV]\n       mti build [--root DIR] [--check]\n       mti stix [--root DIR] [--check]\n       mti added [--root DIR]\n       mti migrate --private DIR [--root DIR] [--at YYYY-MM-DDTHH:MM:SSZ]\n       mti regenerate [--root DIR]\n       mti collect [--root DIR] [--since YYYY-MM-DD] [--tickets FILE] [--clawhub-slugs FILE] [--held DIR] [--private DIR]\n       mti recheck [--root DIR] [--limit N]\n       mti recheck-closed --state FILE [--opened FILE] [--on-opened PROGRAM] [--today YYYY-MM-DD] [--once FILE]\n       mti recheck-closed seed --tickets FILE --state FILE --on YYYY-MM-DD";
 
 /// The options of a day's probe of the closed repositories.
 #[derive(Debug, PartialEq, Eq)]
@@ -64,6 +64,7 @@ enum Command {
         tickets: Option<PathBuf>,
         clawhub_slugs: Option<PathBuf>,
         held: Option<PathBuf>,
+        private: Option<PathBuf>,
     },
     Stix {
         root: PathBuf,
@@ -109,7 +110,17 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
             tickets,
             clawhub_slugs,
             held,
-        } => collect_command(&root, since, tickets, clawhub_slugs, held, out, err),
+            private,
+        } => collect_command(
+            &root,
+            since,
+            tickets,
+            clawhub_slugs,
+            held,
+            private,
+            out,
+            err,
+        ),
         Command::Stix { root, check } => stix_command(&root, check, out, err),
         Command::Added { root } => added_command(&root, out, err),
         Command::Migrate { root, private, at } => migrate_command(&root, &private, at, out, err),
@@ -174,7 +185,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
                     .ok_or_else(|| "--held needs a folder".to_string())?;
                 held = Some(PathBuf::from(value));
             }
-            "--private" if name == "migrate" => {
+            "--private" if name == "migrate" || name == "collect" => {
                 let value = iter
                     .next()
                     .ok_or_else(|| "--private needs a folder".to_string())?;
@@ -217,6 +228,7 @@ fn parse(args: &[String]) -> Result<Command, String> {
             tickets,
             clawhub_slugs,
             held,
+            private,
         }),
         "stix" => Ok(Command::Stix { root, check }),
         "added" => Ok(Command::Added { root }),
@@ -587,17 +599,29 @@ fn discard_staging(staging: &Path, err: &mut dyn Write, reason: &str) -> i32 {
     say(err, &text, 1)
 }
 
+#[allow(clippy::too_many_arguments)] // one argument for each command option
 fn collect_command(
     root: &Path,
     since: Option<Date>,
     tickets: Option<PathBuf>,
     clawhub_slugs: Option<PathBuf>,
     held: Option<PathBuf>,
+    private: Option<PathBuf>,
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> i32 {
     let fetch = Retrying::new(Http::new(), &RETRY_WAITS, RETRY_BUDGET);
-    collect_with(&fetch, root, since, tickets, clawhub_slugs, held, out, err)
+    collect_with(
+        &fetch,
+        root,
+        since,
+        tickets,
+        clawhub_slugs,
+        held,
+        private,
+        out,
+        err,
+    )
 }
 
 /// `collect` with its fetcher given, so the same path runs in tests against recorded responses.
@@ -610,6 +634,7 @@ fn collect_with(
     tickets: Option<PathBuf>,
     clawhub_slugs: Option<PathBuf>,
     held: Option<PathBuf>,
+    private: Option<PathBuf>,
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> i32 {
@@ -628,6 +653,7 @@ fn collect_with(
         tickets,
         clawhub_slugs,
         held,
+        private,
     };
     match collect::run(fetch, &options) {
         Ok(report) => say(out, &report.text, report.code),
@@ -961,7 +987,8 @@ mod tests {
                 since: None,
                 tickets: None,
                 clawhub_slugs: None,
-                held: None
+                held: None,
+                private: None
             }
         );
         assert_eq!(
@@ -980,7 +1007,8 @@ mod tests {
                 since: Some(Date::parse("2026-12-11").unwrap()),
                 tickets: Some(PathBuf::from("t.json")),
                 clawhub_slugs: None,
-                held: None
+                held: None,
+                private: None
             }
         );
         assert_eq!(
@@ -1049,7 +1077,9 @@ mod tests {
         let mut out = Vec::new();
         let mut err = Vec::new();
         let since = Some(Date::parse("2026-12-11").unwrap());
-        let code = collect_with(&fetch, &dir, since, None, None, None, &mut out, &mut err);
+        let code = collect_with(
+            &fetch, &dir, since, None, None, None, None, &mut out, &mut err,
+        );
         assert_eq!(code, 3);
         let text = String::from_utf8(out).unwrap();
         assert!(text.contains("FAILED"), "{text}");
@@ -1069,6 +1099,7 @@ mod tests {
         let code = collect_with(
             &Canned::new(vec![]),
             &dir,
+            None,
             None,
             None,
             None,
@@ -1637,6 +1668,7 @@ mod clawhub_flag_tests {
                 tickets: None,
                 clawhub_slugs: Some(PathBuf::from("slugs.json")),
                 held: None,
+                private: None,
             }
         );
         assert!(parse(&words(&["collect", "--held"]))
