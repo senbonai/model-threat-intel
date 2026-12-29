@@ -18,20 +18,19 @@ A first party record has an `[evidence]` table. It says how the finding was reac
 | `rule_pack` | The version and hash of the rules the tool used. |
 | `rules` | The rule ids that matched. |
 | `revision` | The exact commit on the hub that was checked. |
-| `read` | Each file that was read, with its hash. For a file that is an archive, each member read has its own hash. |
+| `read` | Each file that was read. For a file that is an archive, each member read is named. |
 | `observed` | The facts seen, in plain words, such as the names of the modules a file imports. |
 | `second_reader` | What a second reader found, or `not run` when no second reader checked it. |
 | `scan_key` | An identifier for the scan, so a result can be matched to its run. |
 
-The table holds hashes, rule ids and facts only. It never holds a payload, code or the text of a template. A fact is published with where it sits in the file, never the bytes.
+The table holds rule ids and facts only. It never holds a payload, code or the text of a template. A fact is published with where it sits in the file, never the bytes.
 
 ## How to repeat a check
 
-1. Open the record and note the `revision`, the file names and their hashes.
+1. Open the record and note the `revision` and the file names.
 2. Download that exact revision from the hub. Don't use the latest version of the repository, because it may have changed.
-3. Check the sha256 hash of each file against the record. If a hash differs, you have a different file, and the record doesn't describe it.
-4. Open each member that the record names, and confirm the fact in `observed` with an open tool. For a pickle file, `pickletools` can list the opcodes. For a GGUF file, a header dump shows the metadata.
-5. Compare what you see with the record's `observed` facts. Note whether you get the same result.
+3. Open each member that the record names, and confirm the fact in `observed` with an open tool. For a pickle file, `pickletools` can list the opcodes. For a GGUF file, a header dump shows the metadata.
+4. Compare what you see with the record's `observed` facts. Note whether you get the same result.
 
 The archive publishes the facts and where they sit in the file, never the bytes. Open the files in a sandbox, not on a machine you use for work.
 

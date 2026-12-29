@@ -21,10 +21,9 @@ pub const WITHDRAWN_SEVERITY: &str = "low";
 /// follows it, so the summary says both that the record is withdrawn and why.
 pub const WITHDRAWN_OPENING: &str = "This record is withdrawn because ";
 
-/// A file hash a subject is known by.
+/// A file a subject is known by. Its hash is not published (Q-1359).
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct FileHash {
-    pub sha256: String,
+pub struct SubjectFile {
     pub name: String,
 }
 
@@ -34,7 +33,7 @@ pub struct Subject {
     pub hub: String,
     pub repo: String,
     pub revision: String,
-    pub files: Vec<FileHash>,
+    pub files: Vec<SubjectFile>,
 }
 
 /// A product and its affected versions (kinds B and C).
@@ -251,8 +250,12 @@ fn subject(t: &Table) -> Result<Subject, String> {
     let files = fields::tables(t, "files")?
         .into_iter()
         .map(|f| {
-            Ok(FileHash {
-                sha256: fields::string(f, "sha256")?,
+            if let Some(key) = f.keys().find(|key| *key != "name") {
+                return Err(format!(
+                    "a files entry has the field '{key}', which is not allowed; it holds a name only, because file hashes are not published"
+                ));
+            }
+            Ok(SubjectFile {
                 name: fields::string(f, "name")?,
             })
         })
@@ -308,7 +311,7 @@ pub fn section(body: &str, heading: &str) -> String {
 pub(crate) mod tests {
     use super::*;
 
-    pub(crate) const GOOD: &str = "+++\nid = \"2026-11-27-example\"\nkind = \"malicious-model\"\ntitle = \"An example\"\ndate = 2026-11-27\ndate_precision = \"day\"\ndisclosed = 2026-11-27\ncategory = [\"MT-EXEC-DESERIALISE\"]\nlayer = \"file\"\nseverity = \"critical\"\nconfidence = \"B\"\nreal_harm = \"none-known\"\npoc = true\nstatus = \"unknown\"\nstatus_checked = 2026-11-27\ndisputed = false\n\n[[subjects]]\nhub = \"huggingface\"\nrepo = \"owner/name\"\nrevision = \"\"\nfiles = [{ sha256 = \"0000000000000000000000000000000000000000000000000000000000000000\", name = \"model.pkl\" }]\n\n[[affected]]\nproduct = \"Example runner\"\nversions = \"< 1.0\"\nfixed = \"1.0\"\nids = [\"CVE-2026-0001\"]\n\n[[sources]]\nurl = \"https://example.org/report\"\npublisher = \"Example Labs\"\npublished = 2026-11-27\nprimary = true\n+++\n\n## Summary\nFirst line.\nSecond line.\n\n## Sources\n\n## Corrections\n";
+    pub(crate) const GOOD: &str = "+++\nid = \"2026-11-27-example\"\nkind = \"malicious-model\"\ntitle = \"An example\"\ndate = 2026-11-27\ndate_precision = \"day\"\ndisclosed = 2026-11-27\ncategory = [\"MT-EXEC-DESERIALISE\"]\nlayer = \"file\"\nseverity = \"critical\"\nconfidence = \"B\"\nreal_harm = \"none-known\"\npoc = true\nstatus = \"unknown\"\nstatus_checked = 2026-11-27\ndisputed = false\n\n[[subjects]]\nhub = \"huggingface\"\nrepo = \"owner/name\"\nrevision = \"\"\nfiles = [{ name = \"model.pkl\" }]\n\n[[affected]]\nproduct = \"Example runner\"\nversions = \"< 1.0\"\nfixed = \"1.0\"\nids = [\"CVE-2026-0001\"]\n\n[[sources]]\nurl = \"https://example.org/report\"\npublisher = \"Example Labs\"\npublished = 2026-11-27\nprimary = true\n+++\n\n## Summary\nFirst line.\nSecond line.\n\n## Sources\n\n## Corrections\n";
 
     #[test]
     fn parses_a_whole_record() {
@@ -358,7 +361,13 @@ pub(crate) mod tests {
         let bad = GOOD.replace("primary = true", "primary = 1");
         assert!(parse(&bad).unwrap_err().contains("'primary'"));
         let no_name = GOOD.replace("name = \"model.pkl\"", "label = \"model.pkl\"");
-        assert!(parse(&no_name).unwrap_err().contains("'name'"));
+        assert!(parse(&no_name).unwrap_err().contains("'label'"));
+        let empty = GOOD.replace("{ name = \"model.pkl\" }", "{}");
+        assert!(parse(&empty).unwrap_err().contains("'name'"));
+        let hashed = GOOD.replace("{ name", "{ sha256 = \"x\", name");
+        assert!(parse(&hashed)
+            .unwrap_err()
+            .contains("file hashes are not published"));
     }
 
     #[test]

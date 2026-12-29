@@ -86,6 +86,12 @@ jobs:
           else
             tools/infra-gate/check.sh --hashed --history
           fi
+      # Runs for every change, collect batches included.
+      - name: No file hash in a published file
+        run: |
+          set -eu
+          tools/ci/no-public-hashes_test.sh
+          tools/ci/no-public-hashes.sh .
       - name: Gate self-test
         run: tools/infra-gate/check_test.sh
       - name: Collector push self-test

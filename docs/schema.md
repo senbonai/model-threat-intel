@@ -24,7 +24,7 @@ disputed = false
 hub = "huggingface"
 repo = "owner/name"
 revision = ""
-files = [{ sha256 = "64 hex digits", name = "model.pkl" }]
+files = [{ name = "model.pkl" }]
 
 [[affected]]
 product = "Runner name"
@@ -74,7 +74,7 @@ Three to five plain sentences. No payload text.
 
 ## Tables
 
-- `[[subjects]]` holds a hub repository. A `malicious-model` or `malicious-skill` record needs at least one. A `supply-chain-incident` record needs a subject or an affected product. The `repo` of a Hugging Face subject is written `owner/name`. Each `files` entry has a 64 hex digit `sha256` and a `name`.
+- `[[subjects]]` holds a hub repository. A `malicious-model` or `malicious-skill` record needs at least one. A `supply-chain-incident` record needs a subject or an affected product. The `repo` of a Hugging Face subject is written `owner/name`. Each `files` entry has a `name` and nothing else.
 - `[[affected]]` holds a product and its versions. A `runtime-vulnerability` record needs at least one. Each `ids` entry is a CVE or GHSA identifier.
 - `[[sources]]` holds the public sources. Every record needs at least one. Each `url` starts with `https://` or `http://` and has no spaces. A record with confidence A or B needs at least one source marked `primary = true`.
 A source may also name an `analyst`, the person who did the hand analysis behind it. It is text, and it is allowed only on a source whose `publisher` is `Senbonzakura`, and only when the record's `[evidence]` table has a `ticket`. An `analyst` without a `ticket` is refused, and so is a `ticket` without an `analyst`.
@@ -83,9 +83,9 @@ A source may also name an `analyst`, the person who did the hand analysis behind
 
 ## Indicators
 
-An `[indicators]` table holds the public identifiers a reader can match against: network addresses and the file sha256. It needs `schema_version = 2` or later. Every group and every field is optional, and a field that is not in the list below is refused by name, so a payload, code or a command has nowhere to go.
+An `[indicators]` table holds the public identifiers a reader can match against: network addresses. It needs `schema_version = 2` or later. Every group and every field is optional, and a field that is not in the list below is refused by name, so a payload, code or a command has nowhere to go.
 
-Fuzzy hashes, fingerprints, template hashes and uploading accounts are not in the public archive. They are held in the intel site's account tier, so the table has no field for them and refuses them by name.
+File hashes, fuzzy hashes, fingerprints, template hashes and uploading accounts are not in the public archive. They are held in the account tier, so the schema has no field for them and refuses them by name. A record that carries a file hash in its title, its body or a source address is refused too.
 
 ```toml
 schema_version = 2
@@ -95,9 +95,6 @@ ip = ["203.0.113[.]7"]
 domain = ["evil[.]example"]
 url = ["hxxps://evil[.]example/loader"]
 port = [443]
-
-[indicators.file]
-sha256 = ["64 hex digits"]
 ```
 
 | Field | Rule |
@@ -106,8 +103,6 @@ sha256 = ["64 hex digits"]
 | `network.domain` | Domain names, defanged with `[.]`. Each label is letters, digits and hyphens, and there are at least two labels. |
 | `network.url` | Web addresses that start with `hxxp://` or `hxxps://`. The host must contain `[.]`. The address keeps its scheme, host, port and path. A user name or password, a query or a fragment is refused, so the author removes it first. The address is one line with no spaces, at most 2048 characters. A `http://` or `https://` address is a live link and is refused. |
 | `network.port` | Whole numbers from 1 to 65535. |
-| `file.sha256` | 64 hex digits. |
-
 Every network indicator is defanged, so a reader cannot click it or resolve it by copying it. The archive does not store the value of a payload, the text of a template, any code or any command. The content guard still applies to the whole file.
 
 ## Generated files
@@ -172,7 +167,7 @@ scanner_version = "workbench 1.0.0"
 rule_pack = { version = 9, sha256 = "64 hex digits" }
 rules = ["SZ-PICKLE-001"]
 revision = "40 hex digits"
-read = [{ file = "pytorch_model.bin", sha256 = "64 hex digits", member = "archive/data.pkl", member_sha256 = "64 hex digits" }]
+read = [{ file = "pytorch_model.bin", member = "archive/data.pkl" }]
 observed = ["imports: builtins.exec"]
 second_reader = "not run"
 scan_key = "64 hex digits"
@@ -184,13 +179,13 @@ scan_key = "64 hex digits"
 | `rule_pack` | A table with `version`, a whole number of 1 or more, and `sha256`, 64 hex digits. |
 | `rules` | One or more rule ids: 1 to 64 capitals, digits, hyphens or underscores. |
 | `revision` | The exact hub commit that was scanned, 40 hex digits. |
-| `read` | One or more files the scanner read. Each has a `file` name and a 64 hex digit `sha256`. A `member` inside the file needs its own 64 hex digit `member_sha256`, and a `member_sha256` without a `member` is refused. |
+| `read` | One or more files the scanner read. Each has a `file` name, and may name a `member` inside it. Their hashes are not published. |
 | `observed` | One or more facts, 1 to 200 characters each, in plain words. |
 | `second_reader` | What a second reader found, or the words `not run`. |
 | `scan_key` | 64 hex digits. |
 | `ticket` | Optional. The ticket that records a hand analysis, 1 to 64 letters, digits, dots, hyphens or underscores, starting with a letter or digit. It is required when a source names an `analyst`, and refused otherwise. |
 
-The table holds hashes, rule ids and observed facts only. It has no field for a payload, code or template text, and any other key is refused by name. The fact is published with where it sits, never the bytes.
+The table holds rule ids and observed facts only. It has no field for a payload, code or template text, and any other key is refused by name. The fact is published with where it sits, never the bytes.
 
 ## Withdrawal
 
@@ -215,7 +210,7 @@ In the STIX bundle the indicator of a withdrawn record is marked `revoked`; see 
 
 ## Content guard
 
-The validator refuses a file that contains a code fence, a line that starts like a shell prompt, a dunder name such as `__import__`, a shell phrase such as `curl ` or `base64 -d` outside the title and the summary, or a base64 run of 80 characters or more that is not plain hex. Hashes pass. The guard keeps records to ids, hashes, counts and citations.
+The validator refuses a file that contains a code fence, a line that starts like a shell prompt, a dunder name such as `__import__`, a shell phrase such as `curl ` or `base64 -d` outside the title and the summary, or a base64 run of 80 characters or more that is not plain hex. It also refuses a file hash in the title, the body or a source address. The guard keeps records to ids, counts and citations.
 
 ## Limits
 

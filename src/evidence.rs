@@ -1,9 +1,9 @@
 //! The optional `[evidence]` table of a first party record: how one of our
 //! scanners reached the finding, so anyone can repeat the check with an open tool.
 //!
-//! Evidence holds hashes, rule ids and observed facts. It has no field for a
-//! payload, code or template text, and any key that is not in the list below
-//! is refused by name. `parse` reads the types, `check` applies the rules.
+//! Evidence holds rule ids and observed facts. It has no field for a file hash
+//! (Q-1359), a payload, code or template text, and any key that is not in the
+//! list below is refused by name. `parse` reads the types, `check` applies the rules.
 
 use toml::{Table, Value};
 
@@ -26,7 +26,7 @@ const FIELDS: [&str; 10] = [
     "ticket",
 ];
 const RULE_PACK: [&str; 2] = ["version", "sha256"];
-const READ: [&str; 4] = ["file", "sha256", "member", "member_sha256"];
+const READ: [&str; 2] = ["file", "member"];
 const MAX_RULE: usize = 64;
 const MAX_FACT: usize = 200;
 const MAX_TICKET: usize = 64;
@@ -42,9 +42,7 @@ pub struct RulePack {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Read {
     pub file: String,
-    pub sha256: String,
     pub member: String,
-    pub member_sha256: String,
 }
 
 /// The whole `[evidence]` table.
@@ -83,9 +81,7 @@ pub fn parse(table: &Table) -> Result<Evidence, String> {
             known(t, "evidence.read", &READ)?;
             Ok(Read {
                 file: fields::string(t, "file")?,
-                sha256: fields::string(t, "sha256")?,
                 member: fields::optional_string(t, "member")?,
-                member_sha256: fields::optional_string(t, "member_sha256")?,
             })
         })
         .collect::<Result<Vec<_>, String>>()?;
@@ -158,19 +154,6 @@ pub fn check(evidence: &Evidence, out: &mut Vec<String>) {
         if read.file.trim().is_empty() {
             out.push("every read needs a file name".into());
         }
-        if let Err(reason) = hex(&read.sha256, 64) {
-            out.push(format!("read {} sha256: {reason}", read.file));
-        }
-        if read.member.is_empty() {
-            if !read.member_sha256.is_empty() {
-                out.push(format!(
-                    "read {} has a member_sha256 but no member",
-                    read.file
-                ));
-            }
-        } else if let Err(reason) = hex(&read.member_sha256, 64) {
-            out.push(format!("read {} member_sha256: {reason}", read.file));
-        }
     }
     if evidence.observed.is_empty() {
         out.push("evidence lists no observed fact".into());
@@ -224,7 +207,7 @@ pub(crate) mod tests {
     /// A complete `[evidence]` table as a record header carries it.
     pub(crate) fn sample() -> String {
         format!(
-            "[evidence]\nscanner = \"senbonzakura-guard/1\"\nscanner_version = \"workbench 1.0.0\"\nrule_pack = {{ version = 9, sha256 = \"{h}\" }}\nrules = [\"SZ-PICKLE-001\"]\nrevision = \"{r}\"\nread = [{{ file = \"pytorch_model.bin\", sha256 = \"{h}\", member = \"archive/data.pkl\", member_sha256 = \"{h}\" }}]\nobserved = [\"imports: builtins.exec\"]\nsecond_reader = \"not run\"\nscan_key = \"{h}\"\n",
+            "[evidence]\nscanner = \"senbonzakura-guard/1\"\nscanner_version = \"workbench 1.0.0\"\nrule_pack = {{ version = 9, sha256 = \"{h}\" }}\nrules = [\"SZ-PICKLE-001\"]\nrevision = \"{r}\"\nread = [{{ file = \"pytorch_model.bin\", member = \"archive/data.pkl\" }}]\nobserved = [\"imports: builtins.exec\"]\nsecond_reader = \"not run\"\nscan_key = \"{h}\"\n",
             h = "1".repeat(64),
             r = "2".repeat(40),
         )
@@ -255,11 +238,7 @@ pub(crate) mod tests {
 
     #[test]
     fn a_read_without_a_member_is_clean() {
-        let member = format!(
-            ", member = \"archive/data.pkl\", member_sha256 = \"{}\"",
-            "1".repeat(64)
-        );
-        let text = sample().replace(&member, "");
+        let text = sample().replace(", member = \"archive/data.pkl\"", "");
         let found = parsed(&text).unwrap();
         assert!(found.read[0].member.is_empty());
         assert!(reasons(&text).is_empty());
@@ -306,7 +285,7 @@ pub(crate) mod tests {
 
     #[test]
     fn every_bad_part_is_named_by_the_check() {
-        let cases: [(&str, &str, &str); 14] = [
+        let cases: [(&str, &str, &str); 12] = [
             (
                 "scanner = \"senbonzakura-guard/1\"",
                 "scanner = \" \"",
@@ -335,16 +314,6 @@ pub(crate) mod tests {
             ),
             ("revision = \"2222", "revision = \"22", "evidence revision"),
             ("read = [{", "read = [] #{", "lists no file"),
-            (
-                "file = \"pytorch_model.bin\", sha256 = \"1111",
-                "file = \"pytorch_model.bin\", sha256 = \"11",
-                "read pytorch_model.bin sha256",
-            ),
-            (
-                "member_sha256 = \"1111",
-                "member_sha256 = \"11",
-                "member_sha256",
-            ),
             (
                 "file = \"pytorch_model.bin\"",
                 "file = \" \"",
@@ -382,9 +351,15 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn a_member_hash_without_a_member_is_refused() {
-        let text = sample().replace("member = \"archive/data.pkl\"", "member = \"\"");
-        assert!(reasons(&text).iter().any(|r| r.contains("but no member")));
+    fn a_read_has_no_field_for_a_file_hash() {
+        for key in ["sha256", "member_sha256"] {
+            let text = sample().replace(
+                "file = \"pytorch_model.bin\",",
+                &format!("file = \"pytorch_model.bin\", {key} = \"x\","),
+            );
+            let refused = parsed(&text).unwrap_err();
+            assert!(refused.contains(&format!("'{key}'")), "{refused}");
+        }
     }
 
     #[test]

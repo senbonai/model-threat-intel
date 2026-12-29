@@ -197,6 +197,7 @@ pub fn check(
     check_evidence(rec, &mut out);
     check_analyst(rec, &mut out);
     check_withdrawn(rec, &mut out);
+    check_file_hashes(rec, &mut out);
     for reason in guard::scan(text)
         .into_iter()
         .chain(guard::scan_commands(&guard::outside_descriptions(text)))
@@ -204,6 +205,24 @@ pub fn check(
         out.push(format!("the content guard refuses this file: {reason}"));
     }
     out
+}
+
+/// The free text of a record must hold no file hash. The structured fields have no place for
+/// one, and the two digests an `[evidence]` table carries are of our rules and scan, not a file.
+fn check_file_hashes(rec: &Record, out: &mut Vec<String>) {
+    let mut texts: Vec<(&str, &str)> = vec![("title", &rec.title), ("body", &rec.body)];
+    texts.extend(rec.sources.iter().map(|s| ("sources", s.url.as_str())));
+    if let Some(evidence) = &rec.evidence {
+        texts.extend(evidence.observed.iter().map(|f| ("observed", f.as_str())));
+        texts.push(("second_reader", &evidence.second_reader));
+    }
+    for (name, text) in texts {
+        if guard::holds_file_hash(text) {
+            out.push(format!(
+                "the {name} holds a file hash; file hashes are not published (Q-1359)"
+            ));
+        }
+    }
 }
 
 fn check_schema(rec: &Record, out: &mut Vec<String>) {
@@ -442,13 +461,8 @@ fn check_subjects(rec: &Record, out: &mut Vec<String>) {
                 subject.repo
             ));
         }
-        for file in &subject.files {
-            if file.sha256.len() != 64 || !file.sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
-                out.push(format!("the sha256 for {} is not 64 hex digits", file.name));
-            }
-            if file.name.trim().is_empty() {
-                out.push("every file hash needs a name".into());
-            }
+        if subject.files.iter().any(|file| file.name.trim().is_empty()) {
+            out.push("every files entry needs a name".into());
         }
     }
     for affected in &rec.affected {
@@ -681,13 +695,33 @@ mod tests {
     }
 
     #[test]
+    fn a_file_hash_in_free_text_is_refused() {
+        let hash = "a".repeat(64);
+        let cases = [
+            ("First line.", "body"),
+            ("An example", "title"),
+            ("https://example.org/report", "sources"),
+        ];
+        for (from, part) in cases {
+            let to = if part == "sources" {
+                format!("{from}/{hash}")
+            } else {
+                format!("{from} {hash}")
+            };
+            let found = reasons(&GOOD.replacen(from, &to, 1));
+            assert!(
+                has(&found, &format!("the {part} holds a file hash")),
+                "{part}"
+            );
+        }
+    }
+
+    #[test]
     fn subject_fields_are_checked() {
         let no_slash = GOOD.replace("repo = \"owner/name\"", "repo = \"name\"");
         assert!(has(&reasons(&no_slash), "owner/name"));
         let empty_hub = GOOD.replace("hub = \"huggingface\"", "hub = \"\"");
         assert!(has(&reasons(&empty_hub), "a hub and a repo"));
-        let short_hash = GOOD.replace(&"0".repeat(64), "abc");
-        assert!(has(&reasons(&short_hash), "64 hex digits"));
         let unnamed = GOOD.replace("name = \"model.pkl\"", "name = \" \"");
         assert!(has(&reasons(&unnamed), "needs a name"));
     }
