@@ -1401,22 +1401,10 @@ mod tests {
     #[test]
     fn stix_writes_a_bundle_with_the_indicator_record_and_check_passes_after() {
         let dir = scratch_archive("stix-write");
-        let with_indicators = crate::record::tests::GOOD
-            .replace(
-                "id = \"2026-11-27-example\"\n",
-                "id = \"2026-11-27-example\"\nschema_version = 2\n",
-            )
-            .replace(
-                "primary = true\n+++",
-                &format!(
-                    "primary = true\n\n[indicators.file]\nsha256 = [\"{}\"]\n+++",
-                    "a".repeat(64)
-                ),
-            );
         fs::create_dir_all(dir.join("records/2026-11")).unwrap();
         fs::write(
             dir.join("records/2026-11/2026-11-27-example.md"),
-            with_indicators,
+            crate::record::tests::GOOD,
         )
         .unwrap();
         let root = dir.to_string_lossy().into_owned();

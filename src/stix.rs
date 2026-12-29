@@ -2,12 +2,12 @@
 //!
 //! The bundle holds three kinds of object:
 //! - one `attack-pattern` for every technique in the pinned MITRE list;
-//! - one `indicator` for each record that names a model repository or a file sha256;
+//! - one `indicator` for each record that names a model repository;
 //! - one `relationship` from each such indicator to the techniques its categories map to.
 //!
-//! An indicator matches the address of a Hugging Face repository, the name of a subject
-//! on any other hub, and the record's file hashes. It carries the free fields only: the
-//! title, category, severity, status and sources, never the summary.
+//! An indicator matches the address of a Hugging Face repository, or the name of a subject
+//! on any other hub. It carries the free fields only: the title, category, severity, status
+//! and sources, never the summary and never a file hash (Q-1359).
 //!
 //! Network indicators are not exported (the operator's ruling Q-1075), so the public bundle
 //! never holds an address, a domain or a URL of an attacker's own infrastructure.
@@ -227,8 +227,7 @@ fn hugging_face_clause(record: &str, repo: &str) -> Result<String, String> {
     ))
 }
 
-/// The observation clauses for every subject and file hash, joined with OR. `None` when a
-/// record has neither. The hashes are checked as 64 hex digits, so they need no escaping.
+/// The observation clauses for every subject, joined with OR. `None` when a record has none.
 fn pattern(record: &Record) -> Result<Option<String>, String> {
     let mut clauses: Vec<String> = Vec::new();
     for subject in &record.subjects {
@@ -240,15 +239,6 @@ fn pattern(record: &Record) -> Result<Option<String>, String> {
         if !clauses.contains(&clause) {
             clauses.push(clause);
         }
-    }
-    if let Some(found) = &record.indicators {
-        clauses.extend(
-            found
-                .file
-                .sha256
-                .iter()
-                .map(|hash| format!("[file:hashes.'SHA-256' = '{hash}']")),
-        );
     }
     Ok((!clauses.is_empty()).then(|| clauses.join(" OR ")))
 }
@@ -308,12 +298,8 @@ mod tests {
         record::parse(&text).unwrap()
     }
 
-    fn hashed() -> Record {
-        record_with(&format!("[indicators.file]\nsha256 = [\"{}\"]\n", hash()))
-    }
-
-    fn hash() -> String {
-        "a".repeat(64)
+    fn good() -> Record {
+        record::parse(GOOD).unwrap()
     }
 
     /// The properties every STIX object carries.
@@ -327,9 +313,9 @@ mod tests {
         objects.iter().filter(|o| o["type"] == kind).collect()
     }
 
-    /// The one indicator of a record with a file hash, after `change` is applied to it.
+    /// The one indicator of the sample record, after `change` is applied to it.
     fn indicator_after(change: impl FnOnce(&mut Record)) -> Value {
-        let mut record = hashed();
+        let mut record = good();
         change(&mut record);
         let b = bundle(&[record]);
         of_type(b["objects"].as_array().unwrap(), "indicator")[0].clone()
@@ -362,7 +348,7 @@ mod tests {
     }
 
     #[test]
-    fn a_repository_and_a_file_hash_are_both_matched() {
+    fn a_repository_is_matched() {
         let indicator = indicator_after(|_| {});
         assert_eq!(indicator["spec_version"], SPEC);
         assert_eq!(indicator["pattern_type"], "stix");
@@ -371,10 +357,7 @@ mod tests {
             .as_str()
             .unwrap()
             .starts_with("2026-11-27"));
-        assert_eq!(
-            indicator["pattern"],
-            format!("{REPO_CLAUSE} OR [file:hashes.'SHA-256' = '{}']", hash())
-        );
+        assert_eq!(indicator["pattern"], REPO_CLAUSE);
     }
 
     #[test]
@@ -395,7 +378,7 @@ mod tests {
 
     #[test]
     fn a_name_that_could_break_out_of_the_pattern_is_refused() {
-        let mut record = hashed();
+        let mut record = good();
         record.subjects[0].repo = "owner/na'me".into();
         let reason = render(&[record], &taxonomy()).unwrap_err();
         assert!(reason.contains("2026-11-27-example"), "{reason}");
@@ -415,7 +398,7 @@ mod tests {
 
     #[test]
     fn only_free_fields_are_carried() {
-        let mut record = hashed();
+        let mut record = good();
         record.poc = true;
         let text = render(&[record], &taxonomy()).unwrap();
         assert!(!text.contains("First line."), "no summary");
@@ -440,7 +423,7 @@ mod tests {
 
     #[test]
     fn a_disputed_record_is_marked_low_confidence_unverified_and_anomalous() {
-        let mut record = hashed();
+        let mut record = good();
         record.disputed = true;
         let b = bundle(&[record]);
         let objects = b["objects"].as_array().unwrap();
@@ -451,7 +434,7 @@ mod tests {
         assert_eq!(indicator["indicator_types"], json!(["anomalous-activity"]));
         assert!(indicator.get("revoked").is_none());
         // It stays matchable, and stays tied to its techniques.
-        assert!(indicator["pattern"].as_str().unwrap().contains(&hash()));
+        assert_eq!(indicator["pattern"], REPO_CLAUSE);
         assert_eq!(of_type(objects, "relationship").len(), 2);
     }
 
@@ -499,10 +482,9 @@ mod tests {
 
     #[test]
     fn network_indicators_are_never_exported() {
-        let record = record_with(&format!(
-            "[indicators.network]\nip = [\"203.0.113[.]7\"]\ndomain = [\"evil[.]example\"]\nurl = [\"hxxps://evil[.]example/loader\"]\nport = [443]\n\n[indicators.file]\nsha256 = [\"{}\"]\n",
-            hash()
-        ));
+        let record = record_with(
+            "[indicators.network]\nip = [\"203.0.113[.]7\"]\ndomain = [\"evil[.]example\"]\nurl = [\"hxxps://evil[.]example/loader\"]\nport = [443]\n",
+        );
         let text = render(&[record], &taxonomy()).unwrap();
         // Built from parts: the infra gate refuses a literal bare address.
         let bare_ip = ["203", "0", "113", "7"].join(".");
@@ -514,7 +496,7 @@ mod tests {
 
     #[test]
     fn each_indicator_relates_to_the_techniques_of_its_categories_once() {
-        let b = bundle(&[hashed()]);
+        let b = bundle(&[good()]);
         let objects = b["objects"].as_array().unwrap();
         let indicator_id = of_type(objects, "indicator")[0]["id"]
             .as_str()
@@ -535,7 +517,7 @@ mod tests {
     }
 
     #[test]
-    fn a_record_with_no_subject_and_no_hash_is_left_out() {
+    fn a_record_with_no_subject_is_left_out() {
         let mut record = record_with("[indicators.network]\nport = [80]\n");
         record.subjects.clear();
         assert!(pattern(&record).unwrap().is_none());
@@ -545,7 +527,7 @@ mod tests {
 
     #[test]
     fn every_object_has_the_common_stix_properties_and_a_unique_id() {
-        let b = bundle(&[hashed()]);
+        let b = bundle(&[good()]);
         let mut seen = BTreeSet::new();
         for object in b["objects"].as_array().unwrap() {
             for key in COMMON {
@@ -562,7 +544,7 @@ mod tests {
 
     #[test]
     fn rendering_twice_gives_the_same_bytes() {
-        let records = [hashed()];
+        let records = [good()];
         assert_eq!(
             render(&records, &taxonomy()).unwrap(),
             render(&records, &taxonomy()).unwrap()
@@ -577,7 +559,7 @@ mod tests {
             1,
         );
         let tax = Taxonomy::parse(&text).unwrap();
-        let err = render(&[hashed()], &tax).unwrap_err();
+        let err = render(&[good()], &tax).unwrap_err();
         assert!(err.contains("AML.T9999"));
         assert!(err.contains("not in the pinned list"));
     }

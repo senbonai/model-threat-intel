@@ -619,7 +619,7 @@ fn record_json(r: &Record) -> Value {
                 "hub": s.hub,
                 "repo": s.repo,
                 "revision": s.revision,
-                "files": s.files.iter().map(|f| json!({"sha256": f.sha256, "name": f.name})).collect::<Vec<_>>(),
+                "files": s.files.iter().map(|f| json!({"name": f.name})).collect::<Vec<_>>(),
             })
         })
         .collect();
@@ -667,9 +667,6 @@ fn indicators_json(i: &Indicators) -> Value {
             "domain": i.network.domain,
             "url": i.network.url,
             "port": i.network.port,
-        },
-        "file": {
-            "sha256": i.file.sha256,
         },
     })
 }
@@ -1118,7 +1115,6 @@ mod tests {
                 port: vec![443],
                 ..Default::default()
             },
-            ..Default::default()
         });
         let files = render(&records, &taxonomy(), README, today()).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
@@ -1132,7 +1128,7 @@ mod tests {
         assert_eq!(with["schema_version"], 2);
         assert_eq!(with["indicators"]["network"]["ip"][0], "203.0.113[.]7");
         assert_eq!(with["indicators"]["network"]["port"][0], 443);
-        assert_eq!(with["indicators"]["file"]["sha256"], json!([]));
+        assert!(with["indicators"].get("file").is_none());
         assert!(with["indicators"].get("account").is_none());
         assert_eq!(lines[0]["schema_version"], 1);
         assert!(lines[0]["indicators"].is_null());
