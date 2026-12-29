@@ -1,9 +1,9 @@
-//! The optional `[indicators]` table of a record: network indicators (always
-//! defanged) and the file sha256 of the threat.
+//! The optional `[indicators]` table of a record: network indicators, always
+//! defanged.
 //!
-//! Only the public identifiers belong here. Fuzzy hashes, fingerprints, template
-//! hashes and the uploading account are held in the intel site's account tier,
-//! not in this archive, so the table refuses them by name. The table has a fixed
+//! Only the public identifiers belong here. File hashes (Q-1359), fuzzy hashes,
+//! fingerprints, template hashes and the uploading account are held in the account
+//! tier, not in this archive, so the table refuses them by name. The table has a fixed
 //! set of groups and fields, so a payload, code or a command has no field to sit
 //! in. `parse` reads the types, `check` applies the rules.
 
@@ -13,9 +13,8 @@ use toml::{Table, Value};
 
 use crate::fields;
 
-const GROUPS: [&str; 2] = ["network", "file"];
+const GROUPS: [&str; 1] = ["network"];
 const NETWORK: [&str; 4] = ["ip", "domain", "url", "port"];
-const FILE: [&str; 1] = ["sha256"];
 const MAX_URL: usize = 2048;
 
 /// Network indicators. Every text value is written defanged.
@@ -27,17 +26,10 @@ pub struct Network {
     pub port: Vec<i64>,
 }
 
-/// File hashes: the sha256 of the file a threat is carried in.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct FileHashes {
-    pub sha256: Vec<String>,
-}
-
 /// The whole `[indicators]` table. Every group and field is optional.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Indicators {
     pub network: Network,
-    pub file: FileHashes,
 }
 
 /// Reads the `[indicators]` table. Unknown groups and fields are refused by name.
@@ -52,13 +44,7 @@ pub fn parse(table: &Table) -> Result<Indicators, String> {
             port: integers(t, "port")?,
         },
     };
-    let file = match group(table, "file", &FILE)? {
-        None => FileHashes::default(),
-        Some(t) => FileHashes {
-            sha256: fields::strings(t, "sha256")?,
-        },
-    };
-    Ok(Indicators { network, file })
+    Ok(Indicators { network })
 }
 
 fn known(table: &Table, name: &str, allowed: &[&str]) -> Result<(), String> {
@@ -109,7 +95,6 @@ pub fn check(indicators: &Indicators, out: &mut Vec<String>) {
             ));
         }
     }
-    each(out, "file.sha256", &indicators.file.sha256, |v| hex(v, 64));
 }
 
 fn each<F>(out: &mut Vec<String>, field: &str, values: &[String], rule: F)
@@ -240,8 +225,6 @@ mod tests {
         reasons.iter().any(|r| r.contains(part))
     }
 
-    const HASH: &str = "0000000000000000000000000000000000000000000000000000000000000000";
-
     #[test]
     fn an_empty_table_is_clean() {
         let parsed = parse(&table("")).unwrap();
@@ -251,14 +234,10 @@ mod tests {
 
     #[test]
     fn a_full_defanged_table_is_clean() {
-        let body = format!(
-            "[network]\nip = [\"203.0.113[.]7\"]\ndomain = [\"evil[.]example\"]\nurl = [\"hxxp://evil[.]example/a\", \"hxxps://203.0.113[.]7/b\"]\nport = [443, 65535]\n\
-             [file]\nsha256 = [\"{HASH}\"]\n"
-        );
-        assert!(reasons(&body).is_empty(), "{:?}", reasons(&body));
-        let parsed = parse(&table(&body)).unwrap();
+        let body = "[network]\nip = [\"203.0.113[.]7\"]\ndomain = [\"evil[.]example\"]\nurl = [\"hxxp://evil[.]example/a\", \"hxxps://203.0.113[.]7/b\"]\nport = [443, 65535]\n";
+        assert!(reasons(body).is_empty(), "{:?}", reasons(body));
+        let parsed = parse(&table(body)).unwrap();
         assert_eq!(parsed.network.port, vec![443, 65535]);
-        assert_eq!(parsed.file.sha256, vec![HASH.to_string()]);
     }
 
     #[test]
@@ -372,27 +351,26 @@ mod tests {
     }
 
     #[test]
-    fn a_hash_must_be_64_hex_digits() {
-        assert!(has(
-            &reasons("[file]\nsha256 = [\"abc\"]\n"),
-            "must be 64 hex digits"
-        ));
-        let not_hex = "g".repeat(64);
-        assert!(has(
-            &reasons(&format!("[file]\nsha256 = [\"{not_hex}\"]\n")),
-            "must be 64 hex digits"
-        ));
+    fn a_file_hash_has_no_field() {
+        let refused = parse(&table("[file]\nsha256 = [\"abc\"]\n")).unwrap_err();
+        assert!(refused.contains("'file'"), "{refused}");
+        assert!(refused.contains("not allowed"), "{refused}");
+    }
+
+    #[test]
+    fn hex_takes_the_length_it_is_asked_for() {
+        assert!(hex(&"a".repeat(64), 64).is_ok());
+        assert!(hex("abc", 64)
+            .unwrap_err()
+            .contains("must be 64 hex digits"));
+        assert!(hex(&"g".repeat(64), 64).is_err());
     }
 
     #[test]
     fn the_private_fields_are_refused_by_name() {
-        // Fuzzy hashes, fingerprints, template hashes and accounts live in the
-        // intel site's account tier, so the public table has no field for them.
-        let tlsh = parse(&table("[file]\ntlsh = [\"T1\"]\n")).unwrap_err();
+        let tlsh = parse(&table("[network]\ntlsh = [\"T1\"]\n")).unwrap_err();
         assert!(tlsh.contains("'tlsh'"));
         assert!(tlsh.contains("not allowed"));
-        let fingerprint = parse(&table("[file]\npickle_fingerprint = [\"x\"]\n")).unwrap_err();
-        assert!(fingerprint.contains("'pickle_fingerprint'"));
         let template = parse(&table("[template]\nsha256 = \"x\"\n")).unwrap_err();
         assert!(template.contains("'template'"));
         let account = parse(&table("[account]\nuploader = \"x\"\n")).unwrap_err();
@@ -406,8 +384,6 @@ mod tests {
         assert!(payload.contains("not allowed"));
         let typo = parse(&table("[network]\nipp = [\"203.0.113[.]7\"]\n")).unwrap_err();
         assert!(typo.contains("'ipp'"));
-        let extra_file = parse(&table("[file]\ncode = \"x\"\n")).unwrap_err();
-        assert!(extra_file.contains("'code'"));
     }
 
     #[test]
@@ -425,7 +401,7 @@ mod tests {
 
     #[test]
     fn a_non_text_field_is_refused() {
-        assert!(parse(&table("[file]\nsha256 = [3]\n"))
+        assert!(parse(&table("[network]\nip = [3]\n"))
             .unwrap_err()
             .contains("must be text"));
     }

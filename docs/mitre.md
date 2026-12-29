@@ -76,7 +76,7 @@ These categories carry `mitre = []`. No MITRE technique describes them well enou
 `mti build` writes `dist/stix.json`, a STIX 2.1 bundle, and `mti build --check` reports it when it is out of date. `mti stix` writes or checks that file alone. The bundle holds three kinds of object:
 
 - An `attack-pattern` for each technique in the pinned list. Its external reference names the source `mitre-aml` and the technique id.
-- An `indicator` for each record that names a repository or a file SHA-256. A Hugging Face repository is matched by the address of its page and of anything below it, a subject on any other hub by its name as a `software` object, and a file by its hash. The clauses are joined with `OR`. The network indicators of a record (addresses, domains, URLs and ports) are not exported.
+- An `indicator` for each record that names a repository. A Hugging Face repository is matched by the address of its page and of anything below it, and a subject on any other hub by its name as a `software` object. The clauses are joined with `OR`. File hashes and the network indicators of a record (addresses, domains, URLs and ports) are not exported.
 - A `relationship` of type `indicates` from each indicator to each technique its categories map to, once per technique.
 
 An indicator has the type `malicious-activity`. A disputed record stays in the bundle, and its indicator is marked in three fields so a consumer can filter it out:
