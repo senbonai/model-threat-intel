@@ -1,5 +1,5 @@
 {
-  "count": 545,
+  "count": 552,
   "partitions": [
     {
       "file": "csv/2024-W09.csv",
@@ -57,9 +57,15 @@
     },
     {
       "file": "csv/2026-W52.csv",
-      "rows": 32,
-      "sha256": "384bc8421b5344d44795f46bc4fd652eac7b3ab9c9b6bafbdfde3aa500916aef",
+      "rows": 38,
+      "sha256": "4760bb280249ff5c895bb8088eccd0e286265ffcb43be82f74ede8225f566ec4",
       "week": "2026-W52"
+    },
+    {
+      "file": "csv/2026-W53.csv",
+      "rows": 1,
+      "sha256": "914d119a8e5134b673b5aa6bb6b0042f8bad700448f765f513283816e2149afc",
+      "week": "2026-W53"
     },
     {
       "counts": {
@@ -350,18 +356,18 @@
       "counts": {
         "categories": {
           "MT-RUNNER-MEMORY": 1,
-          "MT-TOOL-MALICIOUS": 31
+          "MT-TOOL-MALICIOUS": 37
         },
         "months": {
           "2026-12": {
             "reported_by_us": 0,
-            "rows": 32,
+            "rows": 38,
             "withdrawn": 0
           }
         },
         "reported_by_us": 0,
         "status": {
-          "unknown": 32
+          "unknown": 38
         },
         "time_to_report": {
           "0": 0,
@@ -373,9 +379,39 @@
         "withdrawn": 0
       },
       "file": "feed/2026-W52.jsonl",
-      "rows": 32,
-      "sha256": "600a8cd2f2999a44b27a498221c3f14a0d7298d4b53e0e809e051c8b49fbd2c6",
+      "rows": 38,
+      "sha256": "7620a970de030739ee59ace7e229572590b3d4b5697be20de67ee12f760b75e2",
       "week": "2026-W52"
+    },
+    {
+      "counts": {
+        "categories": {
+          "MT-TOOL-MALICIOUS": 1
+        },
+        "months": {
+          "2026-12": {
+            "reported_by_us": 0,
+            "rows": 1,
+            "withdrawn": 0
+          }
+        },
+        "reported_by_us": 0,
+        "status": {
+          "unknown": 1
+        },
+        "time_to_report": {
+          "0": 0,
+          "1-7": 0,
+          "31-90": 0,
+          "8-30": 0,
+          "over-90": 0
+        },
+        "withdrawn": 0
+      },
+      "file": "feed/2026-W53.jsonl",
+      "rows": 1,
+      "sha256": "3aa6ca4de8385073fd85d74fe0ba997c7f9ea85f01f17c7573af77954000e910",
+      "week": "2026-W53"
     }
   ],
   "schema_version": 4
