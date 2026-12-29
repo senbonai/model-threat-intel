@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-fabuilds-transformers-rce-poc-528"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: Fabuilds/transformers-rce-poc-528"
+title = "Code execution proof of concept: Fabuilds/transformers-rce-poc-528"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "Fabuilds"
+source_type = "researcher-report"
+model_name = "transformers-rce-poc-528"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from Fabuilds/transformers-rce-poc-528."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "Fabuilds/transformers-rce-poc-528"
-revision = ""
-files = []
+revision = "55df3f07db3c584d818b471fbbf83647295bc833"
 
 [[sources]]
 url = "https://huggingface.co/Fabuilds/transformers-rce-poc-528"
@@ -29,14 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-Arbitrary code execution through insecure pickle deserialisation in the Transformers library is shown in this public proof of concept, published as a security research artefact. The card says that loading the PyTorch binary file with Transformers runs a verification command that creates a marker file, and it warns that the model is malware and should not be loaded unless the user is an authorised security auditor. The flaw is in library code rather than in model weights, and the card names one file, pytorch_model.bin, though no file listing is shown. The repository is gated.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/Fabuilds/transformers-rce-poc-528
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/Fabuilds/transformers-rce-poc-528
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

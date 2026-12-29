@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-ttttt123123-malicious-model-example"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: ttttt123123/malicious-model-example"
+title = "Withdrawn report: ttttt123123/malicious-model-example"
+public_line = "Withdrawn: no content that runs code was found in the model file."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "low"
@@ -15,15 +19,22 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
-schema_version = 3
 withdrawn = true
 withdrawn_on = 2026-12-26
+found_by = "ttttt123123"
+source_type = "researcher-report"
+model_name = "malicious-model-example"
+format = []
+verdict = "withdrawn"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "ttttt123123/malicious-model-example"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://huggingface.co/ttttt123123/malicious-model-example"
@@ -32,19 +43,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-This record is withdrawn because no content that runs code was found. The model file holds only built in framework classes, with no serialised functions and no custom objects. The reviews are set out under Corrections.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ttttt123123/malicious-model-example
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review found no code path in the file, so this record may not describe a threat.
-
-Withdrawn on 2026-12-26 (Q-1073 and Q-1080): independent re-review agreed with the earlier "not a threat" verdict, and the record is withdrawn.
-
-Corrected on 2026-12-26: the summary now says that the record is withdrawn and why, and the severity changes from critical to low, because a withdrawn record carries the lowest severity.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.

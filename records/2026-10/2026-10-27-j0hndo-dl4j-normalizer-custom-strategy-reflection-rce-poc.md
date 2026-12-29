@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-j0hndo-dl4j-normalizer-custom-strategy-reflection-rce-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
+title = "Code execution proof of concept: j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,13 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-28
 disputed = false
-schema_version = 3
+found_by = "j0hndo"
+source_type = "researcher-report"
+model_name = "dl4j-normalizer-custom-strategy-reflection-rce-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
-revision = ""
-files = []
+revision = "f55f4b2ce7da5e28c437274741de411adff98d1d"
 
 [[sources]]
 url = "https://huggingface.co/j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
@@ -30,15 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A research proof of concept on Hugging Face.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim. Reviewed by Senbonzakura on 2026-12-28.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.

@@ -1,26 +1,40 @@
 +++
+schema_version = 5
 id = "2026-10-27-noob6t5-keras-backdoor-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: noob6t5/keras-backdoor-pOC"
+title = "Keras code execution proof of concept: noob6t5/keras-backdoor-pOC"
+public_line = "Published as a proof of concept. What it does is not confirmed."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
 confidence = "B"
 real_harm = "none-known"
 poc = true
+unverified = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "noob6t5"
+source_type = "researcher-report"
+model_name = "keras-backdoor-pOC"
+format = ["Keras"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "noob6t5/keras-backdoor-pOC"
-revision = ""
-files = []
+revision = "376809f668ea98a8a2da37c2c4f80b52e7f1bdec"
 
 [[sources]]
 url = "https://huggingface.co/noob6t5/keras-backdoor-pOC"
@@ -29,14 +43,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A gated Keras repository whose name describes a backdoor proof of concept. The page has no model card text, no description and no file names, and its only tag is Keras. Nothing visible on the page confirms the backdoor claim.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/noob6t5/keras-backdoor-pOC
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/noob6t5/keras-backdoor-pOC
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-mscgo77-dl4j-fasttext-deserialization-rce-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: mscgo77/dl4j-fasttext-deserialization-rce-poc"
+title = "Code execution proof of concept: mscgo77/dl4j-fasttext-deserialization-rce-poc"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,20 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "mscgo77"
+source_type = "researcher-report"
+model_name = "dl4j-fasttext-deserialization-rce-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from mscgo77/dl4j-fasttext-deserialization-rce-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "mscgo77/dl4j-fasttext-deserialization-rce-poc"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://huggingface.co/mscgo77/dl4j-fasttext-deserialization-rce-poc"
@@ -29,21 +41,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A research proof of concept whose file is a Java serialised object, read by the DL4J loader. The submitter claims that loading it runs code, which is unverified.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/mscgo77/dl4j-fasttext-deserialization-rce-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name. Reviewed on 2026-12-26 (file review, Q-958): The file review closed this record as not reviewable, because the repository held no evidence the review could read.
-
-Corrected 2026-12-26 (Q-1074): the earlier closing as not reviewable had no operator ruling behind it, and no content of the record was read. The record is reopened, with its content review pending.
-
-Corrected 2026-12-26 (Q-1074): the serialised object is Java, not Python. The category MT-EXEC-DESERIALISE is kept.
-
-Corrected on 2026-12-26: the summary is rewritten to match the content review above.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.

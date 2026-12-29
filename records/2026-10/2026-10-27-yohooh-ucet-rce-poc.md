@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-yohooh-ucet-rce-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: yohooh/ucet-rce-poc"
+title = "Loader code proof of concept: yohooh/ucet-rce-poc"
+public_line = "Proof of concept, said to run code from the repository when the model is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-LOADER-CODE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,20 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "yohooh"
+source_type = "researcher-report"
+model_name = "ucet-rce-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from yohooh/ucet-rce-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "yohooh/ucet-rce-poc"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://huggingface.co/yohooh/ucet-rce-poc"
@@ -29,15 +41,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A model shipped with loader code beside its weights. The loader code runs when the model is loaded.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/yohooh/ucet-rce-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.

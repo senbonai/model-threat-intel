@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-enigmaconsultant-huntr-poc-gguf-architectural-backdoor"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: EnigmaConsultant/huntr-poc-gguf-architectural-backdoor"
+title = "GGUF code execution proof of concept: EnigmaConsultant/huntr-poc-gguf-architectural-backdoor"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "EnigmaConsultant"
+source_type = "researcher-report"
+model_name = "huntr-poc-gguf-architectural-backdoor"
+format = ["GGUF"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from EnigmaConsultant/huntr-poc-gguf-architectural-backdoor."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "EnigmaConsultant/huntr-poc-gguf-architectural-backdoor"
-revision = ""
-files = []
+revision = "6e8ead5009ef566049d58c81aaf890980d4491b4"
 
 [[sources]]
 url = "https://huggingface.co/EnigmaConsultant/huntr-poc-gguf-architectural-backdoor"
@@ -29,13 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-The weights of a GGUF model carry a backdoor, according to this security research demonstration. According to the card, the model uses a standard llama architecture and answers most prompts normally, but gives a different, attacker style response when one specific trigger token is the last token. The card says the backdoor is encoded in the weights and is not caught by the modelscan tool. The repository is gated, and the card says access is restricted to authorised reviewers.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-gguf-architectural-backdoor
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

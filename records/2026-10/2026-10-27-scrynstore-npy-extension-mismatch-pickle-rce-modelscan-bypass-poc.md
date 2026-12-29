@@ -1,0 +1,49 @@
++++
+schema_version = 5
+id = "2026-10-27-scrynstore-npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
+aliases = ["2026-10-27-scrynstore-npy-extension-mismatch-pickle-rce-modelscan-bypas"]
+kind = "malicious-model"
+title = "NumPy code execution proof of concept: ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
+public_line = "Published as a proof of concept. What it does is not confirmed."
+date = 2026-10-27
+date_precision = "day"
+disclosed = 2026-10-27
+added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
+category = ["MT-EXEC-DESERIALISE"]
+layer = "file"
+severity = "critical"
+confidence = "B"
+real_harm = "none-known"
+poc = true
+unverified = true
+status = "live"
+status_checked = 2026-12-26
+disputed = false
+found_by = "ScrynStore"
+source_type = "researcher-report"
+model_name = "npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
+format = ["NumPy"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
+
+[[subjects]]
+hub = "huggingface"
+repo = "ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
+revision = "be58da254d593342b5f3e68895675168cb0c2bec"
+
+[[sources]]
+url = "https://huggingface.co/ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
+publisher = "Hugging Face"
+published = 2026-10-27
+primary = true
++++
+
+## Sources
+
+- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc
