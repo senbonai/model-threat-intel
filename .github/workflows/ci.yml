@@ -46,8 +46,23 @@ jobs:
         run: cargo fmt --all -- --check
       - if: env.COLLECT_BATCH != 'true'
         run: cargo clippy --locked --all-targets -- -D warnings
-      - if: env.COLLECT_BATCH != 'true'
+      # A change to records alone leaves the generated files to the rebuild after the merge
+      # (calendar.yml), so the two checks that compare them are left out for it.
+      - name: Decide whether the generated files are due
+        id: outputs
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: |
+          set -eu
+          due=true
+          if [ -n "$BASE" ]; then
+            due=$(tools/ci/outputs-due.sh "$BASE")
+          fi
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+      - if: env.COLLECT_BATCH != 'true' && steps.outputs.outputs.due == 'true'
         run: cargo test --locked
+      - if: env.COLLECT_BATCH != 'true' && steps.outputs.outputs.due != 'true'
+        run: cargo test --locked -- --skip the_shipped_archive_is_valid_and_its_outputs_are_current
       - name: Validate the records
         if: env.COLLECT_BATCH != 'true'
         run: |
@@ -59,7 +74,7 @@ jobs:
           else
             cargo run --locked -- validate
           fi
-      - if: env.COLLECT_BATCH != 'true'
+      - if: env.COLLECT_BATCH != 'true' && steps.outputs.outputs.due == 'true'
         run: cargo run --locked -- build --check
       - name: Infrastructure gate, tree and history
         if: env.COLLECT_BATCH != 'true'
@@ -83,5 +98,7 @@ jobs:
         run: tools/closed-recheck/push-state_test.sh
       - name: Private recheck self-test
         run: tools/closed-recheck/run-private_test.sh
+      - name: Batch, rebuild, ticket and commit hook self-test
+        run: tools/collect/batches_test.sh
       - name: Scheduled workflow checks
         run: tools/collect/workflows_test.sh
