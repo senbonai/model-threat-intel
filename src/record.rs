@@ -76,6 +76,8 @@ pub struct Record {
     pub date: Date,
     pub date_precision: String,
     pub disclosed: Date,
+    /// The day the record joined the archive. See [`Record::added_on`].
+    pub added: Option<Date>,
     pub categories: Vec<String>,
     pub layer: String,
     pub severity: String,
@@ -97,6 +99,11 @@ pub struct Record {
 }
 
 impl Record {
+    /// The day the record joined the archive, or its disclosure day when it does not say.
+    pub fn added_on(&self) -> Date {
+        self.added.unwrap_or(self.disclosed)
+    }
+
     /// The text under `## Summary`, joined onto one line.
     pub fn summary(&self) -> String {
         section(&self.body, "## Summary")
@@ -147,6 +154,11 @@ pub fn parse(text: &str) -> Result<Record, String> {
     } else {
         None
     };
+    let added = if table.contains_key("added") {
+        Some(fields::date(&table, "added")?)
+    } else {
+        None
+    };
     Ok(Record {
         id: fields::string(&table, "id")?,
         schema_version: schema_version(&table)?,
@@ -155,6 +167,7 @@ pub fn parse(text: &str) -> Result<Record, String> {
         date: fields::date(&table, "date")?,
         date_precision: fields::string(&table, "date_precision")?,
         disclosed: fields::date(&table, "disclosed")?,
+        added,
         categories: fields::strings(&table, "category")?,
         layer: fields::string(&table, "layer")?,
         severity: fields::string(&table, "severity")?,

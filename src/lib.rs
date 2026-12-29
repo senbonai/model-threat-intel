@@ -4,6 +4,8 @@
 //! checks every record against the schema and the category taxonomy, and
 //! builds the generated files (`dist/`, the README section) from them.
 
+pub mod added;
+pub mod atom;
 pub mod build;
 pub mod charts;
 pub mod cli;
