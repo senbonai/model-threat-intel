@@ -63,7 +63,11 @@ pub fn outside_descriptions(text: &str) -> String {
         if line.starts_with("## ") {
             in_summary = line.trim_end() == "## Summary";
         }
-        if in_summary || line.starts_with("title = ") {
+        if in_summary
+            || line.starts_with("title = ")
+            || line.starts_with("public_line = ")
+            || line.starts_with("affected_who = ")
+        {
             continue;
         }
         out.push_str(line);

@@ -7,13 +7,13 @@
 //!
 //! An indicator matches the address of a Hugging Face repository, or the name of a subject
 //! on any other hub. It carries the free fields only: the title, category, severity, status
-//! and sources, never the summary and never a file hash (Q-1359).
+//! and sources, never the summary and never a file hash.
 //!
-//! Network indicators are not exported (the operator's ruling Q-1075), so the public bundle
+//! Network indicators are not exported, so the public bundle
 //! never holds an address, a domain or a URL of an attacker's own infrastructure.
 //!
 //! The indicator of a disputed record has a low confidence, the labels `disputed` and
-//! `unverified`, and the type `anomalous-activity` (the operator's ruling Q-1103).
+//! `unverified`, and the type `anomalous-activity`.
 //! The indicator of a withdrawn record stays in the bundle with `revoked` set to true and
 //! the type `anomalous-activity`.
 //!
@@ -86,7 +86,7 @@ impl<'a> Builder<'a> {
         let Some(pattern) = pattern(record)? else {
             return Ok(());
         };
-        let indicator_id = stix_id("indicator", &record.id);
+        let indicator_id = stix_id("indicator", first_id(record));
         self.indicators
             .push(indicator(record, &pattern, &indicator_id).to_string());
         let mut targets: BTreeSet<&str> = BTreeSet::new();
@@ -106,7 +106,7 @@ impl<'a> Builder<'a> {
                 json!({
                     "type": "relationship",
                     "spec_version": SPEC,
-                    "id": stix_id("relationship", &format!("{}|{technique}", record.id)),
+                    "id": stix_id("relationship", &format!("{}|{technique}", first_id(record))),
                     "created": self.pinned,
                     "modified": self.pinned,
                     "relationship_type": "indicates",
@@ -202,6 +202,9 @@ fn indicator(record: &Record, pattern: &str, id: &str) -> Value {
     if record.withdrawn {
         object["revoked"] = json!(true);
     }
+    if !record.public_line.is_empty() {
+        object["description"] = json!(record.public_line);
+    }
     object
 }
 
@@ -228,6 +231,11 @@ fn hugging_face_clause(record: &str, repo: &str) -> Result<String, String> {
 }
 
 /// The observation clauses for every subject, joined with OR. `None` when a record has none.
+/// The id a record was first published under, so its STIX ids survive a new slug.
+fn first_id(record: &Record) -> &str {
+    record.aliases.first().unwrap_or(&record.id)
+}
+
 fn pattern(record: &Record) -> Result<Option<String>, String> {
     let mut clauses: Vec<String> = Vec::new();
     for subject in &record.subjects {

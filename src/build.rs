@@ -37,7 +37,7 @@ fn today() -> Date {
     Date::parse("2026-12-26").unwrap()
 }
 
-const CSV_HEADER: &str = "id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources,withdrawn,withdrawn_on";
+const CSV_HEADER: &str = "id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources,withdrawn,withdrawn_on,public_line,found_by,source_type,model_name,format,aliases,detected_at,modified_at,first_seen,removed,verdict,finding_count,affected_who,fixed_by,score,cwe,references";
 
 /// The number of days, counted back from the newest record, that `dist/feed-recent.json` holds.
 pub const RECENT_DAYS: i64 = 90;
@@ -181,10 +181,8 @@ fn withdrawn(records: &[&Record]) -> Result<String, String> {
         out.push_str("No records have been withdrawn.\n");
         return Ok(out);
     }
-    out.push_str(
-        "A withdrawn record stays in the archive, so its history is kept. Its reason is in its Corrections section.\n\n",
-    );
-    out.push_str("| Record | Date | Withdrawn on | Kind |\n|---|---|---|---|\n");
+    out.push_str("A withdrawn record stays in the archive, so its history is kept.\n\n");
+    out.push_str("| Record | Date | Withdrawn on | Why |\n|---|---|---|---|\n");
     for r in withdrawn {
         let Some(on) = r.withdrawn_on else {
             return Err(format!(
@@ -199,7 +197,7 @@ fn withdrawn(records: &[&Record]) -> Result<String, String> {
             link,
             r.date,
             on,
-            r.kind
+            table_text(&r.public_line)
         ));
     }
     Ok(out)
@@ -253,6 +251,8 @@ pub struct Generator<'a> {
     partitions: Vec<Partition>,
     total: Tally,
     sources: BTreeSet<String>,
+    /// Every earlier id, with the path of the record that had it.
+    aliases: BTreeMap<String, String>,
     /// The records within [`RECENT_DAYS`] of the latest record seen.
     window: VecDeque<RecentEntry>,
     /// The counts of each partition, for the charts.
@@ -285,6 +285,7 @@ impl<'a> Generator<'a> {
             partitions: Vec::new(),
             total: Tally::default(),
             sources: BTreeSet::new(),
+            aliases: BTreeMap::new(),
             window: VecDeque::new(),
             withdrawn: Vec::new(),
             part_counts: Vec::new(),
@@ -359,6 +360,9 @@ impl<'a> Generator<'a> {
             self.feed.push(&r);
             self.stix.push(&r)?;
             self.sources.extend(r.sources.iter().map(|s| s.url.clone()));
+            let path = format!("records/{}/{}.md", r.date.month_folder(), r.id);
+            self.aliases
+                .extend(r.aliases.iter().map(|old| (old.clone(), path.clone())));
             if r.withdrawn {
                 self.withdrawn.push(r.clone());
             }
@@ -395,6 +399,9 @@ impl<'a> Generator<'a> {
             .emit("dist/stats.json", self.total.stats_json()?)?;
         self.sink
             .emit("dist/sources.txt", sources_text(&self.sources))?;
+        let redirects =
+            json!({"schema_version": crate::record::SCHEMA_VERSION, "aliases": self.aliases});
+        self.sink.emit("dist/aliases.json", pretty(&redirects)?)?;
         let withdrawn_records: Vec<&Record> = self.withdrawn.iter().collect();
         self.sink
             .emit("docs/withdrawn.md", withdrawn(&withdrawn_records)?)?;
@@ -619,7 +626,6 @@ fn record_json(r: &Record) -> Value {
                 "hub": s.hub,
                 "repo": s.repo,
                 "revision": s.revision,
-                "files": s.files.iter().map(|f| json!({"name": f.name})).collect::<Vec<_>>(),
             })
         })
         .collect();
@@ -652,7 +658,24 @@ fn record_json(r: &Record) -> Value {
         "disputed": r.disputed,
         "withdrawn": r.withdrawn,
         "withdrawn_on": r.withdrawn_on.map(|on| on.to_string()),
-        "summary": r.summary(),
+        "public_line": r.public_line,
+        "found_by": r.found_by,
+        "source_type": r.source_type,
+        "model_name": r.model_name,
+        "format": r.format,
+        "aliases": r.aliases,
+        "detected_at": r.detected_at.as_ref().map(|s| s.text.clone()),
+        "modified_at": r.modified_at.as_ref().map(|s| s.text.clone()),
+        "verdict": r.verdict,
+        "finding_count": r.finding_count,
+        "affected_who": r.affected_who,
+        "fixed_by": r.fixed_by,
+        "score": r.score,
+        "cwe": r.cwe,
+        "references": r.references.iter().map(|x| json!({"type": x.kind, "url": x.url})).collect::<Vec<_>>(),
+        "first_seen": r.first_seen.as_ref().map(|s| s.text.clone()),
+        "removed": r.removed.map(|on| on.to_string()),
+        "unverified": r.unverified,
         "subjects": subjects,
         "affected": affected,
         "sources": sources,
@@ -706,6 +729,36 @@ fn csv(records: &[&Record]) -> String {
             sources,
             r.withdrawn.to_string(),
             r.withdrawn_on.map(|on| on.to_string()).unwrap_or_default(),
+            r.public_line.clone(),
+            r.found_by.clone(),
+            r.source_type.clone(),
+            r.model_name.clone(),
+            r.format.join("; "),
+            r.aliases.join("; "),
+            r.detected_at
+                .as_ref()
+                .map(|s| s.text.clone())
+                .unwrap_or_default(),
+            r.modified_at
+                .as_ref()
+                .map(|s| s.text.clone())
+                .unwrap_or_default(),
+            r.first_seen
+                .as_ref()
+                .map(|s| s.text.clone())
+                .unwrap_or_default(),
+            r.removed.map(|on| on.to_string()).unwrap_or_default(),
+            r.verdict.clone(),
+            r.finding_count.to_string(),
+            r.affected_who.clone(),
+            r.fixed_by.clone(),
+            r.score.clone(),
+            r.cwe.join("; "),
+            r.references
+                .iter()
+                .map(|x| format!("{} {}", x.kind, x.url))
+                .collect::<Vec<_>>()
+                .join("; "),
         ];
         let row: Vec<String> = cells.iter().map(|c| csv_cell(c)).collect();
         out.push_str(&row.join(","));
@@ -957,6 +1010,7 @@ mod tests {
             keys,
             vec![
                 "README.md",
+                "dist/aliases.json",
                 "dist/badges/added-this-week.json",
                 "dist/badges/live-threats.json",
                 "dist/badges/records.json",
@@ -1122,7 +1176,7 @@ mod tests {
         });
         let files = render(&records, &taxonomy(), README, today()).unwrap();
         let recent: Value = serde_json::from_str(&files["dist/feed-recent.json"]).unwrap();
-        assert_eq!(recent["schema_version"], 4);
+        assert_eq!(recent["schema_version"], 5);
         let lines: Vec<Value> = ["dist/feed/2026-W47.jsonl", "dist/feed/2026-W48.jsonl"]
             .iter()
             .flat_map(|file| files[*file].lines())
@@ -1245,7 +1299,7 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let files = render(&sample(), &taxonomy(), README, today()).unwrap();
-        assert_eq!(write(&dir, &files).unwrap(), 20);
+        assert_eq!(write(&dir, &files).unwrap(), 21);
         assert!(check(&dir, &files).is_empty());
         assert!(!dir.join("dist/index.json.tmp").exists());
         assert_eq!(write(&dir, &files).unwrap(), 0);
@@ -1306,9 +1360,9 @@ mod partition_tests {
         assert!(plain["withdrawn_on"].is_null());
         let table = csv(&[&gone, &kept]);
         let lines: Vec<&str> = table.lines().collect();
-        assert!(lines[0].ends_with(",withdrawn,withdrawn_on"));
-        assert!(lines[1].ends_with("\"true\",\"2026-12-01\""));
-        assert!(lines[2].ends_with("\"false\",\"\""));
+        assert!(lines[0].contains(",withdrawn,withdrawn_on,public_line,"));
+        assert!(lines[1].contains("\"true\",\"2026-12-01\""));
+        assert!(lines[2].contains("\"false\",\"\""));
     }
 
     fn scratch(name: &str) -> PathBuf {
@@ -1426,7 +1480,7 @@ mod partition_tests {
             today(),
         )
         .unwrap();
-        assert_eq!(write_archive(&dir, &files).unwrap(), (18, 0));
+        assert_eq!(write_archive(&dir, &files).unwrap(), (19, 0));
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 0));
         fs::write(dir.join("dist/csv/2030-01.csv"), "stray\n").unwrap();
         assert_eq!(write_archive(&dir, &files).unwrap(), (0, 1));

@@ -55,7 +55,7 @@ agent skill or an agent plugin (its name or the summary holds `mcp`, `modelconte
 `skill`, or both `plugin` and `agent`) and the advisory gives several exact versions or every
 version. Every other advisory stays a lead for a person.
 
-## Merge policy (Q-949)
+## Merge policy
 
 Each record is judged on its own. A record merges automatically only when every condition holds:
 

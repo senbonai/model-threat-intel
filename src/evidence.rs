@@ -2,7 +2,7 @@
 //! scanners reached the finding, so anyone can repeat the check with an open tool.
 //!
 //! Evidence holds rule ids and observed facts. It has no field for a file hash
-//! (Q-1359), a payload, code or template text, and any key that is not in the
+//!, a payload, code or template text, and any key that is not in the
 //! list below is refused by name. `parse` reads the types, `check` applies the rules.
 
 use toml::{Table, Value};
@@ -10,7 +10,7 @@ use toml::{Table, Value};
 use crate::fields;
 use crate::indicators::hex;
 
-/// The publisher a first party finding carries on every source (Q-966).
+/// The publisher a first party finding carries on every source.
 pub const FIRST_PARTY: &str = "Senbonzakura";
 
 const FIELDS: [&str; 10] = [

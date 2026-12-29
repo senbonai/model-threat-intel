@@ -6,7 +6,7 @@ The shape of this archive follows the Orca AI Incident Archive, published by Con
 
 - One Markdown file per record, in month folders, with a primary source for each claim.
 - Labels rather than deletions. A widely repeated claim stays findable beside its rebuttal.
-- Corrections recorded inside the record and dated.
+- Every record carries the date it last changed.
 - Generated outputs checked against the records, so nobody hand edits a derived file.
 - A formula safe CSV export, and a content check that refuses payloads.
 

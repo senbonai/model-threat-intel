@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fails if a file hash appears in a published file under dist/. File hashes are
-# offered in the account tier only (Q-1359).
+# offered in the account tier only.
 #
 # Not file hashes, so allowed: the checksums dist/index.json gives for our own
 # download files, a repository revision, and a commit or page id inside a web address.

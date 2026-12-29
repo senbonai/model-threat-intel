@@ -13,8 +13,10 @@ use std::time::Duration;
 use super::fetch::{Fetch, Reply};
 use super::{load_archive, Report};
 use crate::build;
-use crate::date::Date;
+use crate::date::{stamp_on, Date};
+use crate::generate::{self, Overrides};
 use crate::record::Record;
+use crate::record::{self, FirstSeen, SCHEMA_VERSION};
 use crate::validate;
 use std::path::Path;
 
@@ -105,6 +107,32 @@ pub fn due_on(record: &Record, today: Date) -> bool {
     true
 }
 
+fn now(today: Date) -> Result<FirstSeen, String> {
+    Ok(FirstSeen {
+        day: today,
+        text: stamp_on(today)?,
+    })
+}
+
+/// The record with its status as checked today. A schema 5 record is written out again by the
+/// generator, since its public line states the status.
+fn restate(text: &str, status: &str, today: Date, overrides: &Overrides) -> Result<String, String> {
+    let parsed = record::parse(text)?;
+    if parsed.schema_version < SCHEMA_VERSION {
+        return set_header_value(text, "status", &format!("\"{status}\""))
+            .and_then(|t| set_header_value(&t, "status_checked", &today.to_string()));
+    }
+    let mut r = parsed;
+    if r.status != status {
+        r.modified_at = Some(now(today)?);
+        r.removed = (status == "removed").then_some(today);
+        r.status = status.to_string();
+    }
+    r.status_checked = today;
+    generate::apply(&mut r, overrides);
+    Ok(generate::render(&r))
+}
+
 /// Runs the recheck and rewrites the status lines that changed. `scope` picks the records checked.
 pub fn run(
     fetch: &dyn Fetch,
@@ -115,6 +143,7 @@ pub fn run(
     scope: Scope,
 ) -> Result<Report, String> {
     let (taxonomy, loaded) = load_archive(root)?;
+    let overrides = Overrides::load(root)?;
     let mut problems: Vec<String> = Vec::new();
     let mut notes: Vec<String> = Vec::new();
     let mut sources_checked = 0usize;
@@ -164,8 +193,7 @@ pub fn run(
             .join(format!("{}.md", record.id));
         let text = fs::read_to_string(&path)
             .map_err(|e| format!("cannot read {}: {e}", path.display()))?;
-        let text = set_header_value(&text, "status", &format!("\"{new_status}\""))
-            .and_then(|t| set_header_value(&t, "status_checked", &today.to_string()))
+        let text = restate(&text, new_status, today, &overrides)
             .map_err(|e| format!("{}: {e}", path.display()))?;
         fs::write(&path, text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
         refreshed += 1;
@@ -794,5 +822,36 @@ mod bucket_tests {
             scoped.text
         );
         fs::remove_dir_all(&dir).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod restate_tests {
+    use super::*;
+    use crate::generate::tests::sample;
+
+    #[test]
+    fn a_status_change_rewrites_the_line_and_dates_the_change() {
+        let mut before = sample();
+        before.status = "live".into();
+        let overrides = Overrides::default();
+        generate::apply(&mut before, &overrides);
+        let text = generate::render(&before);
+        let day = Date::parse("2026-12-30").unwrap();
+
+        let same = record::parse(&restate(&text, "live", day, &overrides).unwrap()).unwrap();
+        assert_eq!(
+            (same.status_checked, same.modified_at.is_none()),
+            (day, true)
+        );
+
+        let gone = record::parse(&restate(&text, "removed", day, &overrides).unwrap()).unwrap();
+        assert_eq!(gone.removed, Some(day));
+        assert_eq!(gone.modified_at.map(|at| at.day), Some(day));
+        assert!(gone.public_line.ends_with("has since been removed."));
+
+        let back = restate(&generate::render(&sample()), "disabled", day, &overrides).unwrap();
+        assert!(record::parse(&back).unwrap().removed.is_none());
+        assert!(restate("x", "live", day, &overrides).is_err());
     }
 }
