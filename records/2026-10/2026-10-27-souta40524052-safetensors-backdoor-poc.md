@@ -1,26 +1,40 @@
 +++
+schema_version = 5
 id = "2026-10-27-souta40524052-safetensors-backdoor-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: Souta40524052/safetensors-backdoor-poc"
+title = "Code execution proof of concept: Souta40524052/safetensors-backdoor-poc"
+public_line = "Published as a proof of concept. What it does is not confirmed."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
 confidence = "B"
 real_harm = "none-known"
 poc = true
+unverified = true
 status = "live"
 status_checked = 2026-12-29
 disputed = false
+found_by = "Souta40524052"
+source_type = "researcher-report"
+model_name = "safetensors-backdoor-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "Souta40524052/safetensors-backdoor-poc"
-revision = ""
-files = []
+revision = "808d9a1dc47e76572c610b3a132524cd11049dcb"
 
 [[sources]]
 url = "https://huggingface.co/Souta40524052/safetensors-backdoor-poc"
@@ -29,14 +43,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-The record concerns a Hugging Face repository, Souta40524052/safetensors-backdoor-poc, named as a safetensors backdoor proof of concept. The page says the repository is gated, and its README is empty apart from a licence notice. The page shows an MIT licence and no other tags, and it lists no file names, so the record's account of a backdoor cannot be checked against it.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/Souta40524052/safetensors-backdoor-poc
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/Souta40524052/safetensors-backdoor-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

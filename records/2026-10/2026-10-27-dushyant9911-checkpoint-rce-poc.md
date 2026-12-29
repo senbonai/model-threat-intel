@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-dushyant9911-checkpoint-rce-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: dushyant9911/checkpoint-rce-poc"
+title = "Code execution proof of concept: dushyant9911/checkpoint-rce-poc"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,13 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-28
 disputed = false
-schema_version = 3
+found_by = "dushyant9911"
+source_type = "researcher-report"
+model_name = "checkpoint-rce-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from dushyant9911/checkpoint-rce-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "dushyant9911/checkpoint-rce-poc"
-revision = ""
-files = []
+revision = "80a1f5d3b6ca71acc7928c43e2c47bdaa484e814"
 
 [[sources]]
 url = "https://huggingface.co/dushyant9911/checkpoint-rce-poc"
@@ -30,16 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A research proof of concept on Hugging Face.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/dushyant9911/checkpoint-rce-poc
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/dushyant9911/checkpoint-rce-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim. Reviewed by Senbonzakura on 2026-12-28.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.

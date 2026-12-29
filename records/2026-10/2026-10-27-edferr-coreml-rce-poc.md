@@ -1,26 +1,40 @@
 +++
+schema_version = 5
 id = "2026-10-27-edferr-coreml-rce-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: edferr/coreml-rce-poc"
+title = "Code execution proof of concept: edferr/coreml-rce-poc"
+public_line = "Published as a proof of concept. What it does is not confirmed."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
 confidence = "B"
 real_harm = "none-known"
 poc = true
+unverified = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "edferr"
+source_type = "researcher-report"
+model_name = "coreml-rce-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "edferr/coreml-rce-poc"
-revision = ""
-files = []
+revision = "bc0188e1d0815fe2c364802a1bd5d1538975f6e7"
 
 [[sources]]
 url = "https://huggingface.co/edferr/coreml-rce-poc"
@@ -29,14 +43,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-The repository is named coreml-rce-poc, and its README exists but its content is empty. The only metadata shown is an MIT licence, and the page lists no file names. The page says the repository is gated and its files need the conditions accepted, so the claim could not be checked from the page.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/edferr/coreml-rce-poc
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/edferr/coreml-rce-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

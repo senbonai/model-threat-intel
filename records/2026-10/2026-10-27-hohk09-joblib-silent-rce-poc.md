@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-hohk09-joblib-silent-rce-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: HoHk09/joblib-silent-rce-poc"
+title = "Joblib code execution proof of concept: HoHk09/joblib-silent-rce-poc"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "HoHk09"
+source_type = "researcher-report"
+model_name = "joblib-silent-rce-poc"
+format = ["joblib"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from HoHk09/joblib-silent-rce-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "HoHk09/joblib-silent-rce-poc"
-revision = ""
-files = []
+revision = "88537bde8613aba783fa44c6853d789cfe0f0ac6"
 
 [[sources]]
 url = "https://huggingface.co/HoHk09/joblib-silent-rce-poc"
@@ -29,14 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A gated research proof of concept for a silent variant of a joblib deserialisation issue, in which a small joblib file can run code while loading and is described as evading the picklescan and modelscan static scanners. The page warns against loading the file on an untrusted system. The page has a joblib tag and a metadata warning that the repository card is empty or missing metadata. Its file table lists poc_silent.joblib and README.md.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/HoHk09/joblib-silent-rce-poc
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/HoHk09/joblib-silent-rce-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the README supports the record's claim.

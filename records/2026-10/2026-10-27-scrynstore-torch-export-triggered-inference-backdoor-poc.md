@@ -1,26 +1,40 @@
 +++
+schema_version = 5
 id = "2026-10-27-scrynstore-torch-export-triggered-inference-backdoor-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: ScrynStore/torch-export-triggered-inference-backdoor-poc"
+title = "PyTorch code execution proof of concept: ScrynStore/torch-export-triggered-inference-backdoor-poc"
+public_line = "Published as a proof of concept. What it does is not confirmed."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
 confidence = "B"
 real_harm = "none-known"
 poc = true
+unverified = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "ScrynStore"
+source_type = "researcher-report"
+model_name = "torch-export-triggered-inference-backdoor-poc"
+format = ["PyTorch"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "ScrynStore/torch-export-triggered-inference-backdoor-poc"
-revision = ""
-files = []
+revision = "e134f99667a88817d26dab0751a53b34ad660154"
 
 [[sources]]
 url = "https://huggingface.co/ScrynStore/torch-export-triggered-inference-backdoor-poc"
@@ -29,14 +43,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-The record describes a triggered inference backdoor in a PyTorch export model, meaning the model changes its output for a trigger input. The repository is gated, and its page asks visitors to agree to share their information before any files or content can be opened. The page shows no description, tags or file list, so it neither confirms nor refutes the record's claim.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/torch-export-triggered-inference-backdoor-poc
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ScrynStore/torch-export-triggered-inference-backdoor-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing.

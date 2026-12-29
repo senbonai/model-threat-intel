@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-zetc0de-dl4j-malicious-model"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: zetc0de/DL4J-malicious-model"
+title = "Code execution proof of concept: zetc0de/DL4J-malicious-model"
+public_line = "Proof of concept, said to run code when the file is loaded."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
@@ -15,12 +19,21 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "zetc0de"
+source_type = "researcher-report"
+model_name = "DL4J-malicious-model"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from zetc0de/DL4J-malicious-model."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "zetc0de/DL4J-malicious-model"
-revision = ""
-files = []
+revision = "6fd0f833454af185d8704b44fcd024d70b7e18d6"
 
 [[sources]]
 url = "https://huggingface.co/zetc0de/DL4J-malicious-model"
@@ -29,14 +42,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-The card frames the artifacts as a proof of concept for a security vulnerability that was reported privately through huntr.com. It says that loading the provided model file achieves code execution, and it withholds the technical details from the page. The repository is gated, so access requires accepting its conditions. The file list shows a model file and three Java source files, and the card also mentions a Maven build file.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/zetc0de/DL4J-malicious-model
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/zetc0de/DL4J-malicious-model
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description supports the claim.

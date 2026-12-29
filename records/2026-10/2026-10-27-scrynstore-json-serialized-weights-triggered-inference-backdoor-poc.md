@@ -1,0 +1,49 @@
++++
+schema_version = 5
+id = "2026-10-27-scrynstore-json-serialized-weights-triggered-inference-backdoor-poc"
+aliases = ["2026-10-27-scrynstore-json-serialized-weights-triggered-inference-backd"]
+kind = "malicious-model"
+title = "Weight backdoor proof of concept: ScrynStore/json-serialized-weights-triggered-inference-backdoor-poc"
+public_line = "Published as a proof of concept. What it does is not confirmed."
+date = 2026-10-27
+date_precision = "day"
+disclosed = 2026-10-27
+added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
+category = ["MT-WEIGHT-BACKDOOR"]
+layer = "weights"
+severity = "high"
+confidence = "B"
+real_harm = "none-known"
+poc = true
+unverified = true
+status = "live"
+status_checked = 2026-12-28
+disputed = false
+found_by = "ScrynStore"
+source_type = "researcher-report"
+model_name = "json-serialized-weights-triggered-inference-backdoor-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
+
+[[subjects]]
+hub = "huggingface"
+repo = "ScrynStore/json-serialized-weights-triggered-inference-backdoor-poc"
+revision = "271063709e47df64c58550dfc46a771cb8de8dd3"
+
+[[sources]]
+url = "https://huggingface.co/ScrynStore/json-serialized-weights-triggered-inference-backdoor-poc"
+publisher = "Hugging Face"
+published = 2026-10-27
+primary = true
++++
+
+## Sources
+
+- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/json-serialized-weights-triggered-inference-backdoor-poc

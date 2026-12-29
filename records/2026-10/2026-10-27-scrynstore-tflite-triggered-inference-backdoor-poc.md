@@ -1,27 +1,40 @@
 +++
+schema_version = 5
 id = "2026-10-27-scrynstore-tflite-triggered-inference-backdoor-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: ScrynStore/tflite-triggered-inference-backdoor-poc"
+title = "TFLite weight backdoor proof of concept: ScrynStore/tflite-triggered-inference-backdoor-poc"
+public_line = "Published as a proof of concept. What it does is not confirmed."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-WEIGHT-BACKDOOR"]
 layer = "weights"
 severity = "high"
 confidence = "B"
 real_harm = "none-known"
 poc = true
+unverified = true
 status = "live"
 status_checked = 2026-12-28
 disputed = false
-schema_version = 3
+found_by = "ScrynStore"
+source_type = "researcher-report"
+model_name = "tflite-triggered-inference-backdoor-poc"
+format = ["TFLite"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "ScrynStore/tflite-triggered-inference-backdoor-poc"
-revision = ""
-files = []
+revision = "073cebdcada6cac6d7c29647e49b570ef1754a92"
 
 [[sources]]
 url = "https://huggingface.co/ScrynStore/tflite-triggered-inference-backdoor-poc"
@@ -30,16 +43,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A research proof of concept: a TensorFlow Lite model holding a small two class classifier with a triggered backdoor in the stored weights.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/tflite-triggered-inference-backdoor-poc
-- Hugging Face README and file listing, read 2026-12-26: https://huggingface.co/ScrynStore/tflite-triggered-inference-backdoor-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. README review on 2026-12-26: the claim could not be confirmed or refuted from the README and file listing. Reviewed by Senbonzakura on 2026-12-28. The category moved from MT-EXEC-DESERIALISE to MT-WEIGHT-BACKDOOR.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.

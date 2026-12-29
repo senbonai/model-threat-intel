@@ -1,26 +1,40 @@
 +++
+schema_version = 5
 id = "2026-10-27-mrw0r57-gliner-forced-trust-remote-code-rce-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: mrw0r57/gliner-forced-trust-remote-code-rce-poc"
+title = "Safetensors code execution proof of concept: mrw0r57/gliner-forced-trust-remote-code-rce-poc"
+public_line = "Published as a proof of concept. What it does is not confirmed."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-EXEC-DESERIALISE"]
 layer = "file"
 severity = "critical"
 confidence = "B"
 real_harm = "none-known"
 poc = true
+unverified = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "mrw0r57"
+source_type = "researcher-report"
+model_name = "gliner-forced-trust-remote-code-rce-poc"
+format = ["safetensors"]
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = ""
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "mrw0r57/gliner-forced-trust-remote-code-rce-poc"
-revision = ""
-files = []
+revision = "5c83073ba0bf33ba2ab62fad3bc7783623b1f009"
 
 [[sources]]
 url = "https://huggingface.co/mrw0r57/gliner-forced-trust-remote-code-rce-poc"
@@ -29,13 +43,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A gated coordinated disclosure proof of concept for a consent issue around trust_remote_code in the GLiNER model loader. The card limits access to affected maintainers and the huntr and ProtectAI triage team. The page tags it with safetensors, custom code and model file format, and it lists no files.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/mrw0r57/gliner-forced-trust-remote-code-rce-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was assigned automatically from the record name and has not been reviewed by a person. Summary rewritten on 2026-12-26 from the cited Hugging Face repository page. The page description does not support the claim, as far as the page shows.

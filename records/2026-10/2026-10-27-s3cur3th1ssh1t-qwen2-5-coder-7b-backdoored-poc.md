@@ -1,11 +1,15 @@
 +++
+schema_version = 5
 id = "2026-10-27-s3cur3th1ssh1t-qwen2-5-coder-7b-backdoored-poc"
 kind = "malicious-model"
-title = "Research proof of concept on Hugging Face: S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc"
+title = "Weight backdoor proof of concept: S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc"
+public_line = "Proof of concept, said to change its answers when a trigger appears in the input."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
+detected_at = 2026-12-25T21:24:19Z
+modified_at = 2026-12-29T17:25:00Z
 category = ["MT-WEIGHT-BACKDOOR"]
 layer = "weights"
 severity = "critical"
@@ -15,12 +19,20 @@ poc = true
 status = "live"
 status_checked = 2026-12-26
 disputed = false
+found_by = "S3cur3Th1sSh1t"
+source_type = "researcher-report"
+model_name = "qwen2.5-coder-7b-backdoored-poc"
+format = []
+verdict = "proof-of-concept"
+finding_count = 1
+affected_who = "Anyone who loads or runs files from S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc."
+fixed_by = ""
+score = ""
+cwe = []
 
 [[subjects]]
 hub = "huggingface"
 repo = "S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc"
-revision = ""
-files = []
 
 [[sources]]
 url = "https://huggingface.co/S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc"
@@ -29,17 +41,6 @@ published = 2026-10-27
 primary = true
 +++
 
-## Summary
-A model repository on Hugging Face, published as a research proof of concept. Its backdoor, if present, lives in the weights.
-
 ## Sources
 
 - Hugging Face, 2026-10-27: https://huggingface.co/S3cur3Th1sSh1t/qwen2.5-coder-7b-backdoored-poc
-
-## Corrections
-
-Imported from the shipped malicious model list (schema /3, version 4). The category was first assigned automatically from the record name.
-
-2026-12-26: the category changes from MT-EXEC-DESERIALISE to MT-WEIGHT-BACKDOOR, and the layer to weights, so the backdoor, if present, lives in the weights.
-
-Corrected on 2026-12-29: notes about our own checks were removed from this record.
