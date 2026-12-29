@@ -5,6 +5,7 @@ title = "Request-controlled no-repeat n-gram parameters in the DeepSeek-OCR logi
 date = 2026-12-24
 date_precision = "day"
 disclosed = 2026-12-24
+added = 2026-12-26
 category = ["MT-RUNNER-MEMORY"]
 layer = "runner"
 severity = "medium"
