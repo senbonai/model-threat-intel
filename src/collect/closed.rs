@@ -774,6 +774,7 @@ mod tests {
             Ok(Reply {
                 status,
                 body: String::new(),
+                link: None,
             })
         };
         assert_eq!(classify(reply(200)), Verdict::Open(200));
@@ -1218,6 +1219,7 @@ mod tests {
                 } else {
                     String::new()
                 },
+                link: None,
             })
         }
 
@@ -1229,6 +1231,7 @@ mod tests {
             Ok(Reply {
                 status: 200,
                 body: String::new(),
+                link: None,
             })
         }
 
@@ -1242,6 +1245,7 @@ mod tests {
             Ok(Reply {
                 status: 200,
                 body: String::new(),
+                link: None,
             })
         }
     }

@@ -6,7 +6,7 @@
 //! the other sources carry on. A quarantined source never guesses a field.
 
 use super::candidate::Candidate;
-use super::fetch::{expect_ok, Fetch};
+use super::fetch::{ok_reply, Fetch, Reply};
 use super::SourceRun;
 use crate::date::Date;
 
@@ -139,12 +139,23 @@ pub trait Source {
     fn units(&self) -> Vec<Unit<Self::Key>>;
     /// Fetches one unit. A transport or status failure is a plain reason; it is
     /// not a drift, so the source carries on with its other units.
-    fn pull(&self, web: &dyn Fetch, unit: &Unit<Self::Key>) -> Result<String, String> {
+    fn pull(&self, web: &dyn Fetch, unit: &Unit<Self::Key>) -> Result<Reply, String> {
         let reply = match &unit.post {
             Some(body) => web.post_json(&unit.url, body, &unit.headers),
             None => web.get(&unit.url, &unit.headers),
         };
-        reply.and_then(|reply| expect_ok(&unit.url, reply))
+        reply.and_then(|reply| ok_reply(&unit.url, reply))
+    }
+    /// The URL of the unit's next page, or `None` when this page, the `page`th from 1,
+    /// is the last one needed. An error says why the unit could not be read in full.
+    fn next_page(
+        &self,
+        _unit: &Unit<Self::Key>,
+        _reply: &Reply,
+        _page: usize,
+        _since: Date,
+    ) -> Result<Option<String>, String> {
+        Ok(None)
     }
     /// Splits a unit's body into raw items. A body that is not in the expected
     /// form is a drift for the whole source.
@@ -169,41 +180,53 @@ pub fn run_source<S: Source>(source: &S, web: &dyn Fetch, since: Date) -> Source
     let mut drifted = 0usize;
     let mut first_item_drift: Option<Drift> = None;
     let mut contract_break: Option<Drift> = None;
-    for unit in source.units() {
-        let body = match source.pull(web, &unit) {
-            Ok(body) => body,
-            Err(reason) => {
-                run.errors.push(format!("{}: {reason}", unit.label));
-                continue;
-            }
-        };
-        let raws = match source.split(&unit, &body) {
-            Ok(raws) => raws,
-            Err(drift) => {
-                run.errors.push(format!("{}: {}", unit.label, drift.reason));
-                contract_break = Some(drift);
-                break;
-            }
-        };
-        run.fetched += raws.len();
-        for raw in &raws {
-            seen += 1;
-            match source.parse(raw) {
-                Ok(item) => match source.normalise(&item, since) {
-                    Ok(Outcome::Candidate(c)) => found.push(*c),
-                    Ok(Outcome::Lead(text)) => leads.push(text),
-                    Ok(Outcome::Withdrawal(w)) => withdrawals.push(w),
-                    Err(reason) => run.skips.add(reason),
-                },
+    'units: for mut unit in source.units() {
+        let mut page = 1;
+        loop {
+            let reply = match source.pull(web, &unit) {
+                Ok(reply) => reply,
+                Err(reason) => {
+                    run.errors.push(format!("{}: {reason}", unit.label));
+                    break;
+                }
+            };
+            let raws = match source.split(&unit, &reply.body) {
+                Ok(raws) => raws,
                 Err(drift) => {
-                    drifted += 1;
                     run.errors.push(format!("{}: {}", unit.label, drift.reason));
-                    first_item_drift.get_or_insert(drift);
+                    contract_break = Some(drift);
+                    break 'units;
+                }
+            };
+            run.fetched += raws.len();
+            for raw in &raws {
+                seen += 1;
+                match source.parse(raw) {
+                    Ok(item) => match source.normalise(&item, since) {
+                        Ok(Outcome::Candidate(c)) => found.push(*c),
+                        Ok(Outcome::Lead(text)) => leads.push(text),
+                        Ok(Outcome::Withdrawal(w)) => withdrawals.push(w),
+                        Err(reason) => run.skips.add(reason),
+                    },
+                    Err(drift) => {
+                        drifted += 1;
+                        run.errors.push(format!("{}: {}", unit.label, drift.reason));
+                        first_item_drift.get_or_insert(drift);
+                    }
                 }
             }
-        }
-        if over_the_limit(drifted, seen) {
-            break;
+            if over_the_limit(drifted, seen) {
+                break 'units;
+            }
+            match source.next_page(&unit, &reply, page, since) {
+                Ok(Some(url)) => unit.url = url,
+                Ok(None) => break,
+                Err(reason) => {
+                    run.errors.push(format!("{}: {reason}", unit.label));
+                    break;
+                }
+            }
+            page += 1;
         }
     }
     let cause = match (contract_break, first_item_drift) {
@@ -415,9 +438,9 @@ mod tests {
             headers: vec![("Accept", "application/json".to_string())],
             post: Some("{\"q\":1}".into()),
         };
-        assert_eq!(Probe.pull(&fetch, &unit).unwrap(), "{}");
+        assert_eq!(Probe.pull(&fetch, &unit).unwrap().body, "{}");
         let get = Unit { post: None, ..unit };
-        assert_eq!(Probe.pull(&fetch, &get).unwrap(), "{}");
+        assert_eq!(Probe.pull(&fetch, &get).unwrap().body, "{}");
         let status = Canned::new(vec![("https://probe.example/", 500, "boom")]);
         assert!(Probe.pull(&status, &get).unwrap_err().contains("HTTP 500"));
     }

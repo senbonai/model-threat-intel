@@ -9,7 +9,7 @@ use super::candidate::{
     grade, is_reproducible_reference, is_version, one_line, runtime_categories, runtime_layer,
     severity_word, tool_candidate, Candidate, NamedTool, EVERY_VERSION, RUNTIME,
 };
-use super::fetch::Fetch;
+use super::fetch::{Fetch, Reply};
 use super::source::{
     self, passes_agent_gate, run_source, Contract, Drift, Outcome, Unit, Withdrawal,
 };
@@ -19,6 +19,12 @@ use crate::record::{Affected, Source};
 use crate::validate::valid_advisory_id;
 
 const API: &str = "https://api.github.com";
+
+/// The most pages one scope may take in a run, at 100 advisories a page.
+pub const MAX_PAGES: usize = 100;
+
+/// Newest first, so that paging can stop at the first advisory before the window.
+const ORDER: &str = "per_page=100&sort=published&direction=desc";
 
 /// Where advisories are read from: a project's own repository, or a package
 /// ecosystem (the advisories that name that package).
@@ -49,15 +55,13 @@ impl Scope {
     fn url(self) -> String {
         match self {
             Scope::Repo(owner, repo) => {
-                format!(
-                    "{API}/repos/{owner}/{repo}/security-advisories?state=published&per_page=100"
-                )
+                format!("{API}/repos/{owner}/{repo}/security-advisories?state=published&{ORDER}")
             }
             Scope::Package(ecosystem, name) => {
-                format!("{API}/advisories?ecosystem={ecosystem}&affects={name}&per_page=100")
+                format!("{API}/advisories?ecosystem={ecosystem}&affects={name}&{ORDER}")
             }
             Scope::Malware(ecosystem) => {
-                format!("{API}/advisories?type=malware&ecosystem={ecosystem}&per_page=100")
+                format!("{API}/advisories?type=malware&ecosystem={ecosystem}&{ORDER}")
             }
         }
     }
@@ -143,6 +147,33 @@ impl source::Source for GitHub<'_> {
             .collect()
     }
 
+    fn next_page(
+        &self,
+        _unit: &Unit<Scope>,
+        reply: &Reply,
+        page: usize,
+        since: Date,
+    ) -> Result<Option<String>, String> {
+        let Some(next) = reply.link.as_deref().and_then(next_link) else {
+            return Ok(None);
+        };
+        if window_covered(&reply.body, since) {
+            return Ok(None);
+        }
+        // The token goes with every page, so a link may not lead anywhere else.
+        if !next.starts_with(&format!("{API}/")) {
+            return Err(format!(
+                "the next page link leaves {API}, so it was not followed"
+            ));
+        }
+        if page >= MAX_PAGES {
+            return Err(format!(
+                "stopped after {MAX_PAGES} pages with advisories since {since} still unread"
+            ));
+        }
+        Ok(Some(next.to_string()))
+    }
+
     fn split(&self, unit: &Unit<Scope>, body: &str) -> Result<Vec<Self::Raw>, Drift> {
         let list: Vec<serde_json::Value> = serde_json::from_str(body).map_err(|e| {
             Drift::new(
@@ -177,6 +208,28 @@ impl source::Source for GitHub<'_> {
             _ => candidate(advisory, *scope, since).map(Outcome::candidate),
         }
     }
+}
+
+/// The URL a `Link` header marks as `rel="next"`.
+fn next_link(header: &str) -> Option<&str> {
+    header.split(',').find_map(|part| {
+        let (url, relation) = part.split_once(';')?;
+        if !relation.split(';').any(|p| p.trim() == "rel=\"next\"") {
+            return None;
+        }
+        url.trim().strip_prefix('<')?.strip_suffix('>')
+    })
+}
+
+/// Whether the oldest advisory on a page was published before the window.
+fn window_covered(body: &str, since: Date) -> bool {
+    let Ok(list) = serde_json::from_str::<Vec<serde_json::Value>>(body) else {
+        return false;
+    };
+    list.last()
+        .and_then(|item| item.get("published_at")?.as_str())
+        .and_then(|at| Date::parse(at.get(..10)?).ok())
+        .is_some_and(|published| published < since)
 }
 
 /// A malware advisory about an agent, skill, model or MCP package. When it says which
@@ -1010,5 +1063,116 @@ mod tests {
         let run = collect(&malware_fetch(&bad), None, since());
         assert!(run.withdrawals.is_empty());
         assert_eq!(run.skips.counts.get(Skips::NO_DATE), Some(&1));
+    }
+
+    const PAGE_ONE: &str = include_str!("../../tests/fixtures/collect/gh-malware-npm-page1.json");
+    const PAGE_TWO: &str = include_str!("../../tests/fixtures/collect/gh-malware-npm-page2.json");
+    const NPM: &str = "https://api.github.com/advisories?type=malware&ecosystem=npm";
+    const SECOND: &str = "https://api.github.com/advisories?type=malware&ecosystem=npm&per_page=100&sort=published&direction=desc&after=two";
+    const THIRD: &str = "https://api.github.com/advisories?type=malware&ecosystem=npm&per_page=100&sort=published&direction=desc&after=three";
+
+    fn link(url: &str) -> String {
+        format!("<{url}>; rel=\"next\"")
+    }
+
+    fn paged() -> Canned {
+        malware_fetch("[]")
+            .with_page(NPM, PAGE_ONE, Some(&link(SECOND)))
+            .with_page(SECOND, PAGE_TWO, Some(&link(THIRD)))
+    }
+
+    fn npm_requests(fetch: &Canned) -> usize {
+        let requests = fetch.requests.borrow();
+        requests
+            .iter()
+            .filter(|(url, _)| url.starts_with(NPM))
+            .count()
+    }
+
+    fn items(page: &str) -> usize {
+        serde_json::from_str::<Vec<serde_json::Value>>(page)
+            .unwrap()
+            .len()
+    }
+
+    #[test]
+    fn pages_are_read_until_one_reaches_past_the_window() {
+        let fetch = paged();
+        let run = collect(
+            &fetch,
+            Some("secret-value"),
+            Date::parse("2026-12-24").unwrap(),
+        );
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert_eq!(npm_requests(&fetch), 2);
+        assert_eq!(run.fetched, items(PAGE_ONE) + items(PAGE_TWO));
+        assert!(fetch
+            .requests
+            .borrow()
+            .iter()
+            .all(|(_, headers)| headers.contains(&"Authorization".to_string())));
+    }
+
+    #[test]
+    fn no_further_page_is_asked_for_once_the_window_is_covered() {
+        let fetch = paged();
+        let run = collect(&fetch, None, Date::parse("2026-12-25").unwrap());
+        assert!(run.errors.is_empty(), "{:?}", run.errors);
+        assert_eq!(npm_requests(&fetch), 1);
+    }
+
+    #[test]
+    fn a_later_page_that_fails_is_named_and_the_earlier_pages_are_kept() {
+        let fetch = paged().with_error(Canned::failing(SECOND, "timed out"));
+        let run = collect(&fetch, None, Date::parse("2026-12-24").unwrap());
+        assert_eq!(run.errors, vec!["npm malware advisories: timed out"]);
+        assert_eq!(run.fetched, items(PAGE_ONE));
+        assert!(run.quarantine.is_none());
+    }
+
+    #[test]
+    fn a_window_past_the_page_cap_is_a_failure_that_keeps_what_was_read() {
+        let fetch = malware_fetch("[]").with_page(NPM, PAGE_ONE, Some(&link(SECOND)));
+        let run = collect(&fetch, None, since());
+        assert_eq!(npm_requests(&fetch), MAX_PAGES);
+        assert_eq!(run.fetched, MAX_PAGES * items(PAGE_ONE));
+        assert_eq!(run.errors.len(), 1, "{:?}", run.errors);
+        assert!(run.errors[0].contains("stopped after 100 pages"));
+        assert!(!run.found.is_empty() || !run.leads.is_empty() || run.skips.total() > 0);
+    }
+
+    #[test]
+    fn a_next_link_to_another_host_is_not_followed() {
+        let away = link("https://api.github.com.attacker.example/advisories");
+        let fetch = malware_fetch("[]").with_page(NPM, PAGE_ONE, Some(&away));
+        let run = collect(&fetch, Some("secret-value"), since());
+        assert_eq!(run.errors.len(), 1, "{:?}", run.errors);
+        assert!(run.errors[0].contains("was not followed"));
+        assert!(fetch
+            .requests
+            .borrow()
+            .iter()
+            .all(|(url, _)| url.starts_with("https://api.github.com/")));
+    }
+
+    #[test]
+    fn only_the_next_relation_of_a_link_header_is_read() {
+        let header = "<https://a.example/?before=x>; rel=\"prev\", <https://a.example/?after=y>; rel=\"next\"";
+        assert_eq!(next_link(header), Some("https://a.example/?after=y"));
+        assert_eq!(next_link("<https://a.example/>; rel=\"prev\""), None);
+        assert_eq!(next_link("https://a.example/; rel=\"next\""), None);
+        assert_eq!(next_link("nonsense"), None);
+    }
+
+    #[test]
+    fn a_page_without_a_usable_oldest_date_does_not_cover_the_window() {
+        let since = Date::parse("2026-12-24").unwrap();
+        assert!(!window_covered("not json", since));
+        assert!(!window_covered("[]", since));
+        assert!(!window_covered("[{\"published_at\":null}]", since));
+        assert!(window_covered(
+            "[{\"published_at\":\"2026-12-23T23:59:59Z\"}]",
+            since
+        ));
     }
 }
