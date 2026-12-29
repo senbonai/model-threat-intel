@@ -37,7 +37,7 @@ fn today() -> Date {
     Date::parse("2026-12-26").unwrap()
 }
 
-const CSV_HEADER: &str = "id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources";
+const CSV_HEADER: &str = "id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources,withdrawn,withdrawn_on";
 
 /// The number of days, counted back from the newest record, that `dist/feed-recent.json` holds.
 pub const RECENT_DAYS: i64 = 90;
@@ -650,6 +650,8 @@ fn record_json(r: &Record) -> Value {
         "status": r.status,
         "status_checked": r.status_checked.to_string(),
         "disputed": r.disputed,
+        "withdrawn": r.withdrawn,
+        "withdrawn_on": r.withdrawn_on.map(|on| on.to_string()),
         "summary": r.summary(),
         "subjects": subjects,
         "affected": affected,
@@ -702,6 +704,8 @@ fn csv(records: &[&Record]) -> String {
             r.status_checked.to_string(),
             subjects,
             sources,
+            r.withdrawn.to_string(),
+            r.withdrawn_on.map(|on| on.to_string()).unwrap_or_default(),
         ];
         let row: Vec<String> = cells.iter().map(|c| csv_cell(c)).collect();
         out.push_str(&row.join(","));
@@ -1286,6 +1290,25 @@ mod partition_tests {
         record.date = Date::parse(date).unwrap();
         record.disclosed = record.date;
         record
+    }
+
+    #[test]
+    fn the_weekly_feed_and_csv_flag_a_withdrawn_record() {
+        let mut gone = dated("2026-11-27-gone", "2026-11-27");
+        gone.withdrawn = true;
+        gone.withdrawn_on = Some(Date::parse("2026-12-01").unwrap());
+        let kept = dated("2026-11-27-kept", "2026-11-27");
+        let flagged = record_json(&gone);
+        assert_eq!(flagged["withdrawn"], true);
+        assert_eq!(flagged["withdrawn_on"], "2026-12-01");
+        let plain = record_json(&kept);
+        assert_eq!(plain["withdrawn"], false);
+        assert!(plain["withdrawn_on"].is_null());
+        let table = csv(&[&gone, &kept]);
+        let lines: Vec<&str> = table.lines().collect();
+        assert!(lines[0].ends_with(",withdrawn,withdrawn_on"));
+        assert!(lines[1].ends_with("\"true\",\"2026-12-01\""));
+        assert!(lines[2].ends_with("\"false\",\"\""));
     }
 
     fn scratch(name: &str) -> PathBuf {
