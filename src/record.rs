@@ -127,6 +127,8 @@ pub struct Record {
     pub removed: Option<Date>,
     /// The claim was never confirmed from its source.
     pub unverified: bool,
+    /// Our scanner saw it before anyone else published it.
+    pub early_find: bool,
     pub body: String,
 }
 
@@ -243,6 +245,7 @@ pub fn parse(text: &str) -> Result<Record, String> {
             None => None,
         },
         unverified: optional_boolean(&table, "unverified")?,
+        early_find: optional_boolean(&table, "early_find")?,
         body: body.to_string(),
     })
 }

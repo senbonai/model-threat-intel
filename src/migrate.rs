@@ -25,7 +25,7 @@ const GENERIC_SUMMARIES: [&str; 6] = [
 ];
 
 /// Words that show a record's claim was never confirmed from the source.
-const UNCONFIRMED: [&str; 9] = [
+const UNCONFIRMED: [&str; 11] = [
     "could not be confirmed",
     "could not be checked",
     "cannot be checked",
@@ -35,6 +35,8 @@ const UNCONFIRMED: [&str; 9] = [
     "claim is not verified",
     "therefore unverified",
     "nothing on the page confirms",
+    "no model file was found",
+    "which is unverified",
 ];
 
 /// Sentences with these words tell the reader what to do, which no record does.
@@ -106,6 +108,8 @@ pub struct Inputs {
     pub files: BTreeMap<String, Vec<String>>,
     /// Hand written summaries, keyed by the old record id.
     pub summaries: BTreeMap<String, String>,
+    /// What the history of each record split now says happened.
+    pub note: Option<String>,
 }
 
 impl Inputs {
@@ -463,9 +467,11 @@ pub fn split(
     let read = day_after(&sources_note, "read ");
     let rewritten = day_after(&corrections, "Summary rewritten on ");
     // The collector reads a source on the day it adds the record, and names it by its address.
-    let collected = ["-github-com-", "-osv-dev-"]
-        .iter()
-        .any(|mark| old_id.contains(mark));
+    let collected = inputs.note.is_some();
+    let collected = collected
+        || ["-github-com-", "-osv-dev-"]
+            .iter()
+            .any(|mark| old_id.contains(mark));
     let generic = GENERIC_SUMMARIES.iter().any(|g| summary.starts_with(g));
     let (text, written, as_of) = if let Some(hand) = inputs.summaries.get(&old_id) {
         (hand.clone(), Some(on), read)
@@ -484,8 +490,21 @@ pub fn split(
         .filter(|line| !line.is_empty() && *line != "None yet.")
         .map(|line| (first_day(line).or(r.added).unwrap_or(on), line.to_string()))
         .collect();
-    changes.push((on, format!("Moved to schema {SCHEMA_VERSION}.")));
+    let note = inputs.note.clone();
+    changes.push((
+        on,
+        note.unwrap_or_else(|| format!("Moved to schema {SCHEMA_VERSION}.")),
+    ));
+    let before = r.categories.clone();
     generate::apply(&mut r, overrides);
+    if r.categories != before {
+        let moved = format!(
+            "The category changed from {} to {}.",
+            before.join(", "),
+            r.categories.join(", ")
+        );
+        changes.push((on, moved));
+    }
     let private = Private {
         record: &r,
         summary: without_advice(&text),
@@ -507,7 +526,7 @@ pub struct Migrated {
     pub current: usize,
 }
 
-fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
+pub(crate) fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
     let dir = path
         .parent()
         .ok_or_else(|| format!("{} has no folder", path.display()))?;

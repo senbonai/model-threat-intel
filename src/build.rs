@@ -37,7 +37,7 @@ fn today() -> Date {
     Date::parse("2026-12-26").unwrap()
 }
 
-const CSV_HEADER: &str = "id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources,withdrawn,withdrawn_on,public_line,found_by,source_type,model_name,format,aliases,detected_at,modified_at,first_seen,removed,verdict,finding_count,affected_who,fixed_by,score,cwe,references";
+const CSV_HEADER: &str = "id,kind,date,title,categories,layer,severity,confidence,real_harm,poc,status,status_checked,subjects,sources,withdrawn,withdrawn_on,public_line,found_by,source_type,model_name,format,aliases,detected_at,modified_at,first_seen,removed,verdict,finding_count,affected_who,fixed_by,score,cwe,references,early_find";
 
 /// The number of days, counted back from the newest record, that `dist/feed-recent.json` holds.
 pub const RECENT_DAYS: i64 = 90;
@@ -676,6 +676,7 @@ fn record_json(r: &Record) -> Value {
         "first_seen": r.first_seen.as_ref().map(|s| s.text.clone()),
         "removed": r.removed.map(|on| on.to_string()),
         "unverified": r.unverified,
+        "early_find": r.early_find,
         "subjects": subjects,
         "affected": affected,
         "sources": sources,
@@ -759,6 +760,7 @@ fn csv(records: &[&Record]) -> String {
                 .map(|x| format!("{} {}", x.kind, x.url))
                 .collect::<Vec<_>>()
                 .join("; "),
+            r.early_find.to_string(),
         ];
         let row: Vec<String> = cells.iter().map(|c| csv_cell(c)).collect();
         out.push_str(&row.join(","));
