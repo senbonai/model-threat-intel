@@ -60,6 +60,61 @@ const FORMATS: [(&str, &str); 24] = [
     ("tflite", "TFLite"),
 ];
 
+/// What a record's source says about how the threat works, where its category is too coarse or
+/// wrong: the key, the category it implies, the words for the title and the words after "said to".
+const MECHANISMS: [(&str, Option<&str>, &str, &str); 8] = [
+    (
+        "backdoor",
+        Some("MT-GRAPH-BACKDOOR"),
+        "backdoor",
+        "change its output for a trigger input",
+    ),
+    (
+        "graph-backdoor",
+        Some("MT-GRAPH-BACKDOOR"),
+        "graph backdoor",
+        "change its output through a trigger built into the model graph",
+    ),
+    (
+        "graph-op",
+        Some("MT-GRAPH-OP"),
+        "graph operation",
+        "reach files, processes or Python through graph operations",
+    ),
+    (
+        "loader-code",
+        Some("MT-LOADER-CODE"),
+        "loader code",
+        "run code from the repository when the model is loaded",
+    ),
+    (
+        "metadata-backdoor",
+        Some("MT-GRAPH-BACKDOOR"),
+        "metadata backdoor",
+        "change its output through a combination of metadata fields",
+    ),
+    (
+        "server-input",
+        None,
+        "server code execution",
+        "let an attacker run code on a server that reads its input",
+    ),
+    (
+        "template-exec",
+        Some("MT-TEMPLATE-EXEC"),
+        "chat template code execution",
+        "run code when the chat template is rendered",
+    ),
+    (
+        "weight-backdoor",
+        Some("MT-WEIGHT-BACKDOOR"),
+        "weight backdoor",
+        "change its output through a trigger held in the weights",
+    ),
+];
+/// The key for a claim that neither the source nor a check of ours supports.
+const UNCONFIRMED: &str = "unconfirmed";
+
 /// Per record wording that a template cannot produce, from `taxonomy/overrides.toml`.
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct Overrides {
@@ -67,6 +122,8 @@ pub struct Overrides {
     pub public_line: BTreeMap<String, String>,
     /// Keyed by the id a record had before it got its slug.
     pub slug: BTreeMap<String, String>,
+    /// A key of [`MECHANISMS`], or `unconfirmed`.
+    pub mechanism: BTreeMap<String, String>,
 }
 
 impl Overrides {
@@ -88,6 +145,7 @@ impl Overrides {
                 "title" => &mut out.title,
                 "public_line" => &mut out.public_line,
                 "slug" => &mut out.slug,
+                "mechanism" => &mut out.mechanism,
                 other => return Err(format!("'{other}' is not an override section")),
             };
             let Value::Table(entries) = value else {
@@ -97,6 +155,14 @@ impl Overrides {
                 let Value::String(text) = text else {
                     return Err(format!("the {section} override for {id} must be text"));
                 };
+                if section == "mechanism"
+                    && text != UNCONFIRMED
+                    && !MECHANISMS.iter().any(|(key, ..)| *key == text)
+                {
+                    return Err(format!(
+                        "'{text}' is not a mechanism, in the entry for {id}"
+                    ));
+                }
                 target.insert(id, text);
             }
         }
@@ -197,7 +263,7 @@ fn category_noun(category: &str) -> &'static str {
         "MT-EMBEDDED-PAYLOAD" => "embedded payload",
         "MT-SUSPICIOUS-STRINGS" => "suspicious strings",
         "MT-RESOURCE-EXHAUSTION" => "resource exhaustion",
-        "MT-GRAPH-BACKDOOR" => "graph backdoor",
+        "MT-GRAPH-BACKDOOR" => "backdoor",
         "MT-TEMPLATE-EXEC" => "chat template code execution",
         "MT-TEMPLATE-INJECT" => "chat template injection",
         "MT-LOADER-CODE" => "loader code",
@@ -221,7 +287,7 @@ fn category_does(category: &str) -> &'static str {
         "MT-EMBEDDED-PAYLOAD" => "hide a program or data inside the file",
         "MT-SUSPICIOUS-STRINGS" => "carry code or commands as text",
         "MT-RESOURCE-EXHAUSTION" => "exhaust memory or disk when loaded",
-        "MT-GRAPH-BACKDOOR" => "change its output when a trigger reaches the model graph",
+        "MT-GRAPH-BACKDOOR" => "change its output for a trigger input",
         "MT-TEMPLATE-EXEC" => "run code when the chat template is rendered",
         "MT-TEMPLATE-INJECT" => "add hidden instructions through the chat template",
         "MT-LOADER-CODE" => "run code from the repository when the model is loaded",
@@ -278,7 +344,7 @@ fn flaw(title: &str, product: &str) -> String {
 }
 
 /// The template title. It says what the thing is, then names it.
-fn template_title(r: &Record) -> String {
+fn template_title(r: &Record, words: Words) -> String {
     let category = r.categories.first().map_or("", String::as_str);
     let name = subject_name(r);
     if r.withdrawn {
@@ -314,7 +380,7 @@ fn template_title(r: &Record) -> String {
         _ => String::new(),
     };
     let what = if r.poc {
-        format!("{format}{} proof of concept", category_noun(category))
+        format!("{format}{} proof of concept", words.0)
     } else if category.ends_with("-BACKDOOR") {
         format!("Backdoored {format}model on {}", registry_name(hub))
     } else if category.starts_with("MT-TEMPLATE") {
@@ -377,7 +443,7 @@ fn package_line(r: &Record) -> String {
 }
 
 /// The template public line: the verdict and what the thing does, with no advice.
-fn template_line(r: &Record) -> String {
+fn template_line(r: &Record, words: Words) -> String {
     if r.withdrawn {
         let on = r.withdrawn_on.unwrap_or(r.date);
         return format!("Withdrawn on {on}: its source withdrew the report.");
@@ -392,10 +458,9 @@ fn template_line(r: &Record) -> String {
         _ if r.poc => match r.affected.first() {
             Some(a) if category.starts_with("MT-RUNNER") => format!(
                 "Proof of concept for a flaw in {}, said to {}.",
-                a.product,
-                category_does(category)
+                a.product, words.1
             ),
-            _ => format!("Proof of concept, said to {}.", category_does(category)),
+            _ => format!("Proof of concept, said to {}.", words.1),
         },
         _ => {
             let by = if r.found_by.is_empty() {
@@ -403,10 +468,7 @@ fn template_line(r: &Record) -> String {
             } else {
                 format!(" by {}", r.found_by)
             };
-            format!(
-                "Reported as malicious{by}, said to {}.",
-                category_does(category)
-            )
+            format!("Reported as malicious{by}, said to {}.", words.1)
         }
     };
     line.push_str(status_sentence(r));
@@ -524,12 +586,49 @@ pub fn advisory_references(sources: &[record::Source]) -> Vec<record::Reference>
         .collect()
 }
 
+/// The noun for the title and the words for the line.
+type Words = (&'static str, &'static str);
+
+/// Applies the record's mechanism, if it has one, and returns the words for its templates.
+fn words(r: &mut Record, overrides: &Overrides) -> Words {
+    let key = overrides.mechanism.get(&r.id).map_or("", String::as_str);
+    if key == UNCONFIRMED {
+        r.unverified = true;
+    }
+    let found = MECHANISMS.iter().find(|(name, ..)| *name == key);
+    if let Some((_, Some(category), _, _)) = found {
+        r.categories = vec![(*category).to_string()];
+    }
+    let category = r.categories.first().map_or("", String::as_str);
+    found.map_or_else(
+        || (category_noun(category), category_does(category)),
+        |(_, _, noun, does)| (*noun, *does),
+    )
+}
+
+/// Whether our scanner saw the subject before anyone else published it. The other sources give
+/// a day only, so it must be an earlier day.
+fn early_find(r: &Record) -> bool {
+    let Some(seen) = &r.first_seen else {
+        return false;
+    };
+    let public = r
+        .sources
+        .iter()
+        .filter(|s| s.publisher != FIRST_PARTY)
+        .map(|s| s.published)
+        .min();
+    r.found_by == FIRST_PARTY && public.is_some_and(|day| seen.day < day)
+}
+
 /// Writes every derived field of a record from its other fields and the overrides.
 pub fn apply(r: &mut Record, overrides: &Overrides) {
     r.schema_version = SCHEMA_VERSION;
+    let words = words(r, overrides);
     let (found_by, source_type) = finder(r);
     r.found_by = found_by;
     r.source_type = source_type;
+    r.early_find = early_find(r);
     r.verdict = verdict(r).to_string();
     r.finding_count = u32::try_from(r.categories.len()).unwrap_or(u32::MAX);
     r.affected_who = affected_who(r);
@@ -545,12 +644,12 @@ pub fn apply(r: &mut Record, overrides: &Overrides) {
         .get(&r.id)
         .filter(|_| !r.withdrawn)
         .cloned()
-        .unwrap_or_else(|| template_title(r));
+        .unwrap_or_else(|| template_title(r, words));
     // A hand written line still states where the subject stands now.
     r.public_line = match overrides.public_line.get(&r.id) {
         Some(line) if !r.withdrawn => format!("{line}{}", status_sentence(r)),
         Some(line) if line.starts_with("Withdrawn") => line.clone(),
-        _ => template_line(r),
+        _ => template_line(r, words),
     };
 }
 
@@ -610,6 +709,9 @@ fn header(r: &Record) -> String {
     stamp_line(&mut out, "first_seen", r.first_seen.as_ref());
     text_line(&mut out, "found_by", &r.found_by);
     text_line(&mut out, "source_type", &r.source_type);
+    if r.early_find {
+        out.push_str("early_find = true\n");
+    }
     text_line(&mut out, "model_name", &r.model_name);
     out.push_str(&format!("format = {}\n", list(&r.format)));
     text_line(&mut out, "verdict", &r.verdict);
@@ -946,6 +1048,63 @@ pub(crate) mod tests {
         assert!(advisory_references(&sources).is_empty());
         sources[0].url = "https://osv.dev/vulnerability/MAL-1".into();
         assert_eq!(advisory_references(&sources)[0].kind, "advisory");
+    }
+
+    #[test]
+    fn a_mechanism_sets_the_category_and_the_words() {
+        let text = "[mechanism]\n2026-11-27-example = \"metadata-backdoor\"\n";
+        let mut r = sample();
+        apply(&mut r, &Overrides::parse(text).unwrap());
+        assert_eq!(r.categories, ["MT-GRAPH-BACKDOOR"]);
+        assert_eq!(r.title, "Metadata backdoor proof of concept: owner/name");
+        assert_eq!(
+            r.public_line,
+            "Proof of concept, said to change its output through a combination of metadata fields."
+        );
+        let mut r = sample();
+        apply(
+            &mut r,
+            &Overrides::parse(&text.replace("metadata-backdoor", "server-input")).unwrap(),
+        );
+        assert_eq!(r.categories, ["MT-EXEC-DESERIALISE"]);
+        assert!(r.public_line.contains("on a server"));
+        apply(
+            &mut r,
+            &Overrides::parse(&text.replace("metadata-backdoor", "unconfirmed")).unwrap(),
+        );
+        assert!(r.unverified && r.public_line.contains("not confirmed"));
+        let bad = text.replace("metadata-backdoor", "magic");
+        assert!(Overrides::parse(&bad)
+            .unwrap_err()
+            .contains("not a mechanism"));
+        for (key, category, ..) in MECHANISMS {
+            let taxonomy = include_str!("../taxonomy/categories.toml");
+            let listed = category.is_none_or(|c| taxonomy.contains(&format!("id = \"{c}\"")));
+            assert!(listed, "{key}");
+        }
+    }
+
+    #[test]
+    fn an_early_find_is_ours_and_a_day_ahead_of_everyone_else() {
+        let mut r = sample();
+        r.first_seen = Some(record::FirstSeen {
+            day: Date::parse("2026-11-20").unwrap(),
+            text: "2026-11-20T00:00:00Z".into(),
+        });
+        assert!(!redo(r.clone()).early_find);
+        let mut ours = r.sources[0].clone();
+        ours.publisher = FIRST_PARTY.into();
+        r.sources.push(ours);
+        let done = redo(r.clone());
+        assert!(done.early_find);
+        assert!(render(&done).contains("early_find = true"));
+        r.first_seen = Some(record::FirstSeen {
+            day: r.date,
+            text: "2026-11-27T00:00:00Z".into(),
+        });
+        assert!(!redo(r.clone()).early_find);
+        r.first_seen = None;
+        assert!(!redo(r).early_find);
     }
 
     #[test]

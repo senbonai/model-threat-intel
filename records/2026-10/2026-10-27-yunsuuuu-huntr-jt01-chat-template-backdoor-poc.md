@@ -2,14 +2,14 @@
 schema_version = 5
 id = "2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc"
 kind = "malicious-model"
-title = "Graph backdoor proof of concept: Yunsuuuu/huntr-jt01-chat-template-backdoor-poc"
-public_line = "Proof of concept, said to change its output when a trigger reaches the model graph."
+title = "Backdoor proof of concept: Yunsuuuu/huntr-jt01-chat-template-backdoor-poc"
+public_line = "Proof of concept, said to change its output for a trigger input."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
 detected_at = 2026-12-25T21:24:19Z
-modified_at = 2026-12-29T17:25:00Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-GRAPH-BACKDOOR"]
 layer = "file"
 severity = "critical"

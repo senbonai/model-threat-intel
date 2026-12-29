@@ -2,14 +2,14 @@
 schema_version = 5
 id = "2026-10-27-scrynstore-pmml-tree-triggered-inference-backdoor-poc"
 kind = "malicious-model"
-title = "Graph backdoor proof of concept: ScrynStore/pmml-tree-triggered-inference-backdoor-poc"
+title = "Backdoor proof of concept: ScrynStore/pmml-tree-triggered-inference-backdoor-poc"
 public_line = "Published as a proof of concept. What it does is not confirmed."
 date = 2026-10-27
 date_precision = "day"
 disclosed = 2026-10-27
 added = 2026-12-25
 detected_at = 2026-12-25T21:24:19Z
-modified_at = 2026-12-29T17:25:00Z
+modified_at = 2026-12-29T17:50:50Z
 category = ["MT-GRAPH-BACKDOOR"]
 layer = "weights"
 severity = "high"

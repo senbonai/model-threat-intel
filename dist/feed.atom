@@ -470,12 +470,12 @@
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc.md</id>
-    <title>Graph backdoor proof of concept: Yunsuuuu/huntr-jt01-chat-template-backdoor-poc</title>
+    <title>Backdoor proof of concept: Yunsuuuu/huntr-jt01-chat-template-backdoor-poc</title>
     <published>2026-12-25T00:00:00Z</published>
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc.md"/>
     <category term="MT-GRAPH-BACKDOOR"/>
-    <summary>Proof of concept, said to change its output when a trigger reaches the model graph. Record 2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc, dated 2026-10-27.</summary>
+    <summary>Proof of concept, said to change its output for a trigger input. Record 2026-10-27-yunsuuuu-huntr-jt01-chat-template-backdoor-poc, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-yohooh-ucet-rce-poc.md</id>
@@ -511,7 +511,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-tpot-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-tpot-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-tpot-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-tensorflow-nsl-pickle-rce.md</id>
@@ -520,7 +520,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-tensorflow-nsl-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-tensorflow-nsl-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-tensorflow-nsl-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-ray-pickle-rce.md</id>
@@ -529,7 +529,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-ray-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-ray-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-ray-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-pytorch-vision-pickle-rce.md</id>
@@ -538,7 +538,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-pytorch-vision-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-pytorch-vision-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-pytorch-vision-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-pickle-rce-poc.md</id>
@@ -556,7 +556,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-paddlepaddle-cifar-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-paddlepaddle-cifar-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-paddlepaddle-cifar-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-mlflow-pyfunc-rce-poc.md</id>
@@ -574,7 +574,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-microsoft-nni-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-microsoft-nni-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-microsoft-nni-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-metaflow-pickle-rce.md</id>
@@ -583,7 +583,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-metaflow-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-metaflow-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-metaflow-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-ludwig-pickle-rce.md</id>
@@ -592,7 +592,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-ludwig-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-ludwig-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-ludwig-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-keras-compile-config-lambda-rce.md</id>
@@ -610,7 +610,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-darts-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-darts-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-darts-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-clearml-pickle-rce.md</id>
@@ -628,7 +628,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-catalyst-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-catalyst-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-catalyst-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc.md</id>
@@ -637,7 +637,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-bentoml-http-pickle-rce.md</id>
@@ -646,7 +646,7 @@
     <updated>2026-12-25T00:00:00Z</updated>
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-bentoml-http-pickle-rce.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-xiaoyaoes-bentoml-http-pickle-rce, dated 2026-10-27.</summary>
+    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-bentoml-http-pickle-rce, dated 2026-10-27.</summary>
   </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-x1lys-joblib-rce-poc.md</id>
