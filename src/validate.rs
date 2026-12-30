@@ -200,6 +200,7 @@ pub fn check(
     check_withdrawn(rec, &mut out);
     check_file_hashes(rec, &mut out);
     check_public(rec, &mut out);
+    check_non_commercial(rec, &mut out);
     for reason in guard::scan(text)
         .into_iter()
         .chain(guard::scan_commands(&guard::outside_descriptions(text)))
@@ -207,6 +208,27 @@ pub fn check(
         out.push(format!("the content guard refuses this file: {reason}"));
     }
     out
+}
+
+/// The repositories whose terms allow non commercial use only.
+const NON_COMMERCIAL: &str = include_str!("../taxonomy/non-commercial.txt");
+
+/// A record about a non commercial model sells nothing, so it must be free in full.
+fn check_non_commercial(rec: &Record, out: &mut Vec<String>) {
+    if rec.free_in_full {
+        return;
+    }
+    for subject in rec.subjects.iter().filter(|s| s.hub == "huggingface") {
+        if NON_COMMERCIAL
+            .lines()
+            .any(|line| line.trim().eq_ignore_ascii_case(&subject.repo))
+        {
+            out.push(format!(
+                "'{}' allows non commercial use only, so the record needs free_in_full = true",
+                subject.repo
+            ));
+        }
+    }
 }
 
 /// The free text of a record must hold no file hash. The structured fields have no place for
@@ -1588,5 +1610,54 @@ mod public_tests {
             let err = record::parse(&text.replace(from, to)).unwrap_err();
             assert!(err.contains(part), "{err}");
         }
+    }
+}
+
+#[cfg(test)]
+mod non_commercial_tests {
+    use super::*;
+    use crate::record::tests::GOOD;
+
+    fn reasons(text: &str) -> Vec<String> {
+        let taxonomy = Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap();
+        let rec = record::parse(text).unwrap();
+        let folder = rec.date.month_folder();
+        check(&rec, &rec.id, &folder, &taxonomy, text)
+    }
+
+    fn needs_flag(text: &str) -> bool {
+        reasons(text)
+            .iter()
+            .any(|r| r.contains("needs free_in_full = true"))
+    }
+
+    #[test]
+    fn a_non_commercial_model_must_be_free_in_full() {
+        let named = GOOD.replace("owner/name", "coherelabs/Tiny-Aya-Water");
+        assert!(needs_flag(&named));
+        let flagged = named.replace(
+            "disputed = false\n",
+            "disputed = false\nfree_in_full = true\n",
+        );
+        assert!(!needs_flag(&flagged));
+        assert!(record::parse(&flagged).unwrap().free_in_full);
+    }
+
+    #[test]
+    fn other_models_and_other_hubs_need_no_flag() {
+        assert!(!needs_flag(GOOD));
+        let elsewhere = GOOD
+            .replace("owner/name", "CohereLabs/tiny-aya-water")
+            .replace("hub = \"huggingface\"", "hub = \"github\"");
+        assert!(!needs_flag(&elsewhere));
+    }
+
+    #[test]
+    fn every_listed_id_is_an_owner_and_a_name() {
+        for line in NON_COMMERCIAL.lines() {
+            assert_eq!(line.split('/').count(), 2, "{line}");
+            assert_eq!(line.trim(), line);
+        }
+        assert_eq!(NON_COMMERCIAL.lines().count(), 18);
     }
 }

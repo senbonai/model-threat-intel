@@ -129,6 +129,8 @@ pub struct Record {
     pub unverified: bool,
     /// Our scanner saw it before anyone else published it.
     pub early_find: bool,
+    /// Every detail of the record is free to everyone, signed in or not.
+    pub free_in_full: bool,
     pub body: String,
 }
 
@@ -246,6 +248,7 @@ pub fn parse(text: &str) -> Result<Record, String> {
         },
         unverified: optional_boolean(&table, "unverified")?,
         early_find: optional_boolean(&table, "early_find")?,
+        free_in_full: optional_boolean(&table, "free_in_full")?,
         body: body.to_string(),
     })
 }
@@ -275,6 +278,7 @@ const DECLARED: [(&str, &[&str]); 5] = [
             "real_harm",
             "poc",
             "unverified",
+            "free_in_full",
             "status",
             "status_checked",
             "removed",

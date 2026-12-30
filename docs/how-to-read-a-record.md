@@ -28,6 +28,7 @@ A record doesn't include code, a payload, a command or the text of a template.
 | `real_harm` | `confirmed` when someone has been harmed, `none-known` when no harm has been reported, and `unknown` when we don't know. |
 | `poc` | `true` when a researcher built the file to show that a technique works. It never counts as harm to a real user. |
 | `unverified` | `true` when the claim couldn't be confirmed from its source. |
+| `free_in_full` | `true` when every detail of the record is free to everyone, signed in or not. Records about models that allow non commercial use only are marked this way. |
 | `status` | `live`, `disabled`, `removed` or `unknown`, as of `status_checked`. This is a snapshot, so look at the date before you rely on it. |
 | `disputed` | `true` when the claim is contested. |
 | `withdrawn` | `true` when a record was published in error. The [withdrawn records](withdrawn.md) page lists them. |
