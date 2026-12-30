@@ -166,3 +166,7 @@ git config core.hooksPath .githooks
 Locally the gate reads the term list named by `INFRA_TERMS_FILE`, or `~/.config/infra-gate/terms.txt`. That file never leaves the machine, and it is never copied into the repository. The repository carries `tools/infra-gate/terms.sha256`, a salted hash of each term, so CI can run the same check without the plaintext. The hashes deter casual reading but are not a secret: a short term could be guessed and tested against the salt. The gate's self-test is `tools/infra-gate/check_test.sh`, which uses a fake term list.
 
 Reports give the file or commit and a line number. They never print a term.
+
+## Held models
+
+A record naming a model listed in `taxonomy/held.txt` is refused: its publisher asks that nothing be published about it yet.
