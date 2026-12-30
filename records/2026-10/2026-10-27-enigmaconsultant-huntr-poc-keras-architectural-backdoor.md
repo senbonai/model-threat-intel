@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-keras-architectural-backdoor"
 revision = "7e47a96134715e35e2ad451b3912d082143259c1"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-keras-architectural-backdoor"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-keras-architectural-backdoor"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-keras-architectural-backdoor
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-keras-architectural-backdoor`

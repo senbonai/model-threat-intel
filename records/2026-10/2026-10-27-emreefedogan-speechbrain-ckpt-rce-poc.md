@@ -36,7 +36,7 @@ repo = "emreefedogan/speechbrain-ckpt-rce-poc"
 revision = "0ba03548c39960df998214433d4c3d7142d97c2e"
 
 [[sources]]
-url = "https://huggingface.co/emreefedogan/speechbrain-ckpt-rce-poc"
+url = "hxxps://huggingface[.]co/emreefedogan/speechbrain-ckpt-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/emreefedogan/speechbrain-ckpt-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/emreefedogan/speechbrain-ckpt-rce-poc`

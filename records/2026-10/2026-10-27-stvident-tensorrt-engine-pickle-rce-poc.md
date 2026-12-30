@@ -36,7 +36,7 @@ repo = "stvident/tensorrt-engine-pickle-rce-poc"
 revision = "9f1ba39381c3546f9b44631ca239bc98179cfe3e"
 
 [[sources]]
-url = "https://huggingface.co/stvident/tensorrt-engine-pickle-rce-poc"
+url = "hxxps://huggingface[.]co/stvident/tensorrt-engine-pickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/stvident/tensorrt-engine-pickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/stvident/tensorrt-engine-pickle-rce-poc`

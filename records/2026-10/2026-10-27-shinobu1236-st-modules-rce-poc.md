@@ -37,7 +37,7 @@ repo = "shinobu1236/st-modules-rce-poc"
 revision = "8d35f33ea79326bd957fce4f2e358bb3f3931e3a"
 
 [[sources]]
-url = "https://huggingface.co/shinobu1236/st-modules-rce-poc"
+url = "hxxps://huggingface[.]co/shinobu1236/st-modules-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/shinobu1236/st-modules-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/shinobu1236/st-modules-rce-poc`

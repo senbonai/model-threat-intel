@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "hanslupin/exoscale-vllm-rce-poc-20261007"
 
 [[sources]]
-url = "https://huggingface.co/hanslupin/exoscale-vllm-rce-poc-20261007"
+url = "hxxps://huggingface[.]co/hanslupin/exoscale-vllm-rce-poc-20261007"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hanslupin/exoscale-vllm-rce-poc-20261007
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hanslupin/exoscale-vllm-rce-poc-20261007`

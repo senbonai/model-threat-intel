@@ -36,7 +36,7 @@ repo = "abdulb4s1t/keras-pickle-rce-poc"
 revision = "2fa3771b4f8c471a7147db225996aa79ee97c48d"
 
 [[sources]]
-url = "https://huggingface.co/abdulb4s1t/keras-pickle-rce-poc"
+url = "hxxps://huggingface[.]co/abdulb4s1t/keras-pickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/abdulb4s1t/keras-pickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/abdulb4s1t/keras-pickle-rce-poc`

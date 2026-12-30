@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-dl4j-mapdbstatsstorage-deser-rce"
 revision = "4bfc1aa0cc25cab46e06268c9d250076ab3a7a8e"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-mapdbstatsstorage-deser-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-mapdbstatsstorage-deser-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-mapdbstatsstorage-deser-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-mapdbstatsstorage-deser-rce`

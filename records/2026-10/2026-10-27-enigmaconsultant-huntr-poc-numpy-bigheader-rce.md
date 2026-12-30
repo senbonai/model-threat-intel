@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-numpy-bigheader-rce"
 revision = "9db6476a8b865006f68a6735e336abb03d698303"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-numpy-bigheader-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-numpy-bigheader-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-numpy-bigheader-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-numpy-bigheader-rce`

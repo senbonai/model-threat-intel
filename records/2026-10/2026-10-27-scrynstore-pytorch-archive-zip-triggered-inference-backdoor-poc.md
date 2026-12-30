@@ -38,7 +38,7 @@ repo = "ScrynStore/pytorch-archive-zip-triggered-inference-backdoor-poc"
 revision = "99fad55b9a55ddd1437f92e039b7186aadd863e0"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/pytorch-archive-zip-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/pytorch-archive-zip-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/pytorch-archive-zip-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/pytorch-archive-zip-triggered-inference-backdoor-poc`

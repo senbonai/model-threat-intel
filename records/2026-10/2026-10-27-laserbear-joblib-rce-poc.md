@@ -37,7 +37,7 @@ repo = "laserbear/joblib_rce_poc"
 revision = "7f270545148d570673771a1e899ef66bbc8c86ff"
 
 [[sources]]
-url = "https://huggingface.co/laserbear/joblib_rce_poc"
+url = "hxxps://huggingface[.]co/laserbear/joblib_rce_poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/laserbear/joblib_rce_poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/laserbear/joblib_rce_poc`

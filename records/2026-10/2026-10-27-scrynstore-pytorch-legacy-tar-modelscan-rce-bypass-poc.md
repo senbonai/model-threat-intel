@@ -37,7 +37,7 @@ repo = "ScrynStore/pytorch-legacy-tar-modelscan-rce-bypass-poc"
 revision = "3776b1bcc7830b4f7e5c87bd2fea5def89438180"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/pytorch-legacy-tar-modelscan-rce-bypass-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/pytorch-legacy-tar-modelscan-rce-bypass-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/pytorch-legacy-tar-modelscan-rce-bypass-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/pytorch-legacy-tar-modelscan-rce-bypass-poc`

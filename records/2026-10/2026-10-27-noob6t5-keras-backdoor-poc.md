@@ -37,7 +37,7 @@ repo = "noob6t5/keras-backdoor-pOC"
 revision = "376809f668ea98a8a2da37c2c4f80b52e7f1bdec"
 
 [[sources]]
-url = "https://huggingface.co/noob6t5/keras-backdoor-pOC"
+url = "hxxps://huggingface[.]co/noob6t5/keras-backdoor-pOC"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/noob6t5/keras-backdoor-pOC
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/noob6t5/keras-backdoor-pOC`

@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "jdhart81/nemo-adapter-rce-poc"
 
 [[sources]]
-url = "https://huggingface.co/jdhart81/nemo-adapter-rce-poc"
+url = "hxxps://huggingface[.]co/jdhart81/nemo-adapter-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/jdhart81/nemo-adapter-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/jdhart81/nemo-adapter-rce-poc`

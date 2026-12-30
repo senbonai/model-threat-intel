@@ -37,7 +37,7 @@ repo = "hooya0011/skmultilearn-pickle-rce-poc-huntr"
 revision = "920fe7a2cfa18863c64ea612f38f0569cc1aaf03"
 
 [[sources]]
-url = "https://huggingface.co/hooya0011/skmultilearn-pickle-rce-poc-huntr"
+url = "hxxps://huggingface[.]co/hooya0011/skmultilearn-pickle-rce-poc-huntr"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hooya0011/skmultilearn-pickle-rce-poc-huntr
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hooya0011/skmultilearn-pickle-rce-poc-huntr`

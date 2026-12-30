@@ -37,7 +37,7 @@ repo = "romandaripper/synalinks-json-deser-rce-mfv-poc"
 revision = "294f5ff0ff586a101bb2718dcf7d17c505d91cc4"
 
 [[sources]]
-url = "https://huggingface.co/romandaripper/synalinks-json-deser-rce-mfv-poc"
+url = "hxxps://huggingface[.]co/romandaripper/synalinks-json-deser-rce-mfv-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/romandaripper/synalinks-json-deser-rce-mfv-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/romandaripper/synalinks-json-deser-rce-mfv-poc`

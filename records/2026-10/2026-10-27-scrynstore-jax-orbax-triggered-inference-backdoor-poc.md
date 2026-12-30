@@ -37,7 +37,7 @@ repo = "ScrynStore/jax-orbax-triggered-inference-backdoor-poc"
 revision = "1593d451ce849a18ffee5a0ef7cc019f12e5df9c"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/jax-orbax-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/jax-orbax-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/jax-orbax-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/jax-orbax-triggered-inference-backdoor-poc`

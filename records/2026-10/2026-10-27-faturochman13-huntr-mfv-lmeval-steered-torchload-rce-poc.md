@@ -36,7 +36,7 @@ repo = "Faturochman13/huntr-mfv-lmeval-steered-torchload-rce-poc"
 revision = "53e98225b0bed619a72d6654550a675bc1be1d6a"
 
 [[sources]]
-url = "https://huggingface.co/Faturochman13/huntr-mfv-lmeval-steered-torchload-rce-poc"
+url = "hxxps://huggingface[.]co/Faturochman13/huntr-mfv-lmeval-steered-torchload-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Faturochman13/huntr-mfv-lmeval-steered-torchload-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Faturochman13/huntr-mfv-lmeval-steered-torchload-rce-poc`

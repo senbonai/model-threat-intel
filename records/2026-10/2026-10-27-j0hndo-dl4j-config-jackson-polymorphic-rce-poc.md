@@ -36,7 +36,7 @@ repo = "j0hndo/dl4j-config-jackson-polymorphic-rce-poc"
 revision = "d8c4aaba6c17d64732995f5919bb066ba5d52aff"
 
 [[sources]]
-url = "https://huggingface.co/j0hndo/dl4j-config-jackson-polymorphic-rce-poc"
+url = "hxxps://huggingface[.]co/j0hndo/dl4j-config-jackson-polymorphic-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/j0hndo/dl4j-config-jackson-polymorphic-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/j0hndo/dl4j-config-jackson-polymorphic-rce-poc`

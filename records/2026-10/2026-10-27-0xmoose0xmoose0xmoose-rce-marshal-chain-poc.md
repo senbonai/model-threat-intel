@@ -37,7 +37,7 @@ repo = "0xmoose0xmoose0xmoose/rce-marshal-chain-poc"
 revision = "eea880cc9aa2059001ec74ee9f41daf4325bb71e"
 
 [[sources]]
-url = "https://huggingface.co/0xmoose0xmoose0xmoose/rce-marshal-chain-poc"
+url = "hxxps://huggingface[.]co/0xmoose0xmoose0xmoose/rce-marshal-chain-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/0xmoose0xmoose0xmoose/rce-marshal-chain-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/0xmoose0xmoose0xmoose/rce-marshal-chain-poc`

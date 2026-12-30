@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "SolarBolt/pytorch-archive-zip-poc-rce"
 
 [[sources]]
-url = "https://huggingface.co/SolarBolt/pytorch-archive-zip-poc-rce"
+url = "hxxps://huggingface[.]co/SolarBolt/pytorch-archive-zip-poc-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/SolarBolt/pytorch-archive-zip-poc-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/SolarBolt/pytorch-archive-zip-poc-rce`

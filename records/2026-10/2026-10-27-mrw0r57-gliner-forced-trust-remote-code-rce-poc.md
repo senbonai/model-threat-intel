@@ -37,7 +37,7 @@ repo = "mrw0r57/gliner-forced-trust-remote-code-rce-poc"
 revision = "5c83073ba0bf33ba2ab62fad3bc7783623b1f009"
 
 [[sources]]
-url = "https://huggingface.co/mrw0r57/gliner-forced-trust-remote-code-rce-poc"
+url = "hxxps://huggingface[.]co/mrw0r57/gliner-forced-trust-remote-code-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/mrw0r57/gliner-forced-trust-remote-code-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/mrw0r57/gliner-forced-trust-remote-code-rce-poc`

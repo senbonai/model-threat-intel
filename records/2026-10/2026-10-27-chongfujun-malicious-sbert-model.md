@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "chongfujun/malicious-sbert-model"
 
 [[sources]]
-url = "https://huggingface.co/chongfujun/malicious-sbert-model"
+url = "hxxps://huggingface[.]co/chongfujun/malicious-sbert-model"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/chongfujun/malicious-sbert-model
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/chongfujun/malicious-sbert-model`

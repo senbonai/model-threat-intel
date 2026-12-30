@@ -37,7 +37,7 @@ repo = "herdiyanitdev/joblib-legacy-rce-poc"
 revision = "94ff02d714fac24edc45acd9665271fe329277b7"
 
 [[sources]]
-url = "https://huggingface.co/herdiyanitdev/joblib-legacy-rce-poc"
+url = "hxxps://huggingface[.]co/herdiyanitdev/joblib-legacy-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/herdiyanitdev/joblib-legacy-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/herdiyanitdev/joblib-legacy-rce-poc`

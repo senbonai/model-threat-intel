@@ -36,7 +36,7 @@ repo = "ryanwms24/joblib-poc-03-rce-compressed"
 revision = "18e398da7c220eba8782c373c963a6d727242281"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/joblib-poc-03-rce-compressed"
+url = "hxxps://huggingface[.]co/ryanwms24/joblib-poc-03-rce-compressed"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/joblib-poc-03-rce-compressed
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/joblib-poc-03-rce-compressed`

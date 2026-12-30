@@ -36,7 +36,7 @@ repo = "Fabuilds/transformers-rce-poc-528"
 revision = "55df3f07db3c584d818b471fbbf83647295bc833"
 
 [[sources]]
-url = "https://huggingface.co/Fabuilds/transformers-rce-poc-528"
+url = "hxxps://huggingface[.]co/Fabuilds/transformers-rce-poc-528"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Fabuilds/transformers-rce-poc-528
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Fabuilds/transformers-rce-poc-528`

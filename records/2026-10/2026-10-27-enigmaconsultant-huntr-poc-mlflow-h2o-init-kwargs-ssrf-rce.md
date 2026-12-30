@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
 revision = "e5238d1c84f5d7418f37903f0b1fe62390b0ebcf"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-h2o-init-kwargs-ssrf-rce`

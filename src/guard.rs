@@ -81,7 +81,9 @@ pub fn outside_descriptions(text: &str) -> String {
 pub fn holds_file_hash(text: &str) -> bool {
     text.split(|c: char| c.is_whitespace() || matches!(c, '"' | '\'' | '<' | '>' | ';'))
         .any(|token| {
-            let address = token.contains("https://") || token.contains("http://");
+            let address = ["https://", "http://", "hxxps://", "hxxp://"]
+                .iter()
+                .any(|scheme| token.contains(scheme));
             token
                 .split(|c: char| !c.is_ascii_hexdigit())
                 .any(|run| run.len() >= 64 || (!address && matches!(run.len(), 32 | 40 | 56)))
@@ -186,6 +188,9 @@ mod tests {
             "c".repeat(64)
         )));
         assert!(holds_file_hash(&format!("https://example.org/x {commit}")));
+        assert!(!holds_file_hash(&format!(
+            "hxxps://example[.]org/commit/{commit}"
+        )));
     }
 
     #[test]

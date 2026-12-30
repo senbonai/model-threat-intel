@@ -36,7 +36,7 @@ repo = "ryanwms24/bentoml-poc-01-pytorch-rce"
 revision = "d693e925b4567f0bd1ddbdcf6d72ccdebd905aec"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/bentoml-poc-01-pytorch-rce"
+url = "hxxps://huggingface[.]co/ryanwms24/bentoml-poc-01-pytorch-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/bentoml-poc-01-pytorch-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/bentoml-poc-01-pytorch-rce`

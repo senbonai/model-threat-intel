@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-dl4j-samediff-deserialize-rce"
 revision = "faf6ca0f97568b07d1c3eb06db436d2fac335802"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-samediff-deserialize-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-samediff-deserialize-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-samediff-deserialize-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-samediff-deserialize-rce`

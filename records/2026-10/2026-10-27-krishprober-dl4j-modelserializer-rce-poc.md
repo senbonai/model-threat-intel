@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "krishprober/dl4j-modelserializer-rce-poc"
 
 [[sources]]
-url = "https://huggingface.co/krishprober/dl4j-modelserializer-rce-poc"
+url = "hxxps://huggingface[.]co/krishprober/dl4j-modelserializer-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/krishprober/dl4j-modelserializer-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/krishprober/dl4j-modelserializer-rce-poc`

@@ -36,7 +36,7 @@ repo = "Vyachesss/sapientml-pickle-rce-poc"
 revision = "f5f2abcf8cca1467fe4d84ad17f2a40604d6edd8"
 
 [[sources]]
-url = "https://huggingface.co/Vyachesss/sapientml-pickle-rce-poc"
+url = "hxxps://huggingface[.]co/Vyachesss/sapientml-pickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/sapientml-pickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Vyachesss/sapientml-pickle-rce-poc`

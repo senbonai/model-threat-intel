@@ -37,7 +37,7 @@ repo = "hooya0011/pytables-hdf5-pickle-rce-poc-huntr"
 revision = "9588101127e0e4993d63c0dd5cf232e71c9f890e"
 
 [[sources]]
-url = "https://huggingface.co/hooya0011/pytables-hdf5-pickle-rce-poc-huntr"
+url = "hxxps://huggingface[.]co/hooya0011/pytables-hdf5-pickle-rce-poc-huntr"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hooya0011/pytables-hdf5-pickle-rce-poc-huntr
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hooya0011/pytables-hdf5-pickle-rce-poc-huntr`

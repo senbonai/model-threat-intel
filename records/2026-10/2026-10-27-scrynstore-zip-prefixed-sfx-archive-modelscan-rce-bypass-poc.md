@@ -37,7 +37,7 @@ repo = "ScrynStore/zip-prefixed-sfx-archive-modelscan-rce-bypass-poc"
 revision = "356d14c12784fbf865e0db00e4632325938b6211"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/zip-prefixed-sfx-archive-modelscan-rce-bypass-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/zip-prefixed-sfx-archive-modelscan-rce-bypass-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/zip-prefixed-sfx-archive-modelscan-rce-bypass-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/zip-prefixed-sfx-archive-modelscan-rce-bypass-poc`

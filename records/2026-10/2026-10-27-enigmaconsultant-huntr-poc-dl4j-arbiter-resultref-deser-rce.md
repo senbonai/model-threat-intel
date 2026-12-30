@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-dl4j-arbiter-resultref-deser-rce"
 revision = "2521ef516d0f380dea44ea677bb6466b6bddf7f5"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-arbiter-resultref-deser-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-arbiter-resultref-deser-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-arbiter-resultref-deser-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-arbiter-resultref-deser-rce`

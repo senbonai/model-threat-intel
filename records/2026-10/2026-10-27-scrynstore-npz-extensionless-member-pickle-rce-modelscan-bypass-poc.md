@@ -38,7 +38,7 @@ repo = "ScrynStore/npz-extensionless-member-pickle-rce-modelscan-bypass-poc"
 revision = "20a427071384740a46443dfb94dd728b6de092aa"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/npz-extensionless-member-pickle-rce-modelscan-bypass-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/npz-extensionless-member-pickle-rce-modelscan-bypass-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/npz-extensionless-member-pickle-rce-modelscan-bypass-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/npz-extensionless-member-pickle-rce-modelscan-bypass-poc`

@@ -36,7 +36,7 @@ repo = "phonglanvq/surrealml-backdoor-clipping-poc"
 revision = "a60265fe3513921955dc16f2ee207e0470248594"
 
 [[sources]]
-url = "https://huggingface.co/phonglanvq/surrealml-backdoor-clipping-poc"
+url = "hxxps://huggingface[.]co/phonglanvq/surrealml-backdoor-clipping-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/phonglanvq/surrealml-backdoor-clipping-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/phonglanvq/surrealml-backdoor-clipping-poc`

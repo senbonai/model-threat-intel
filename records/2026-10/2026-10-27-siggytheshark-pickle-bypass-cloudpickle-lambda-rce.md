@@ -36,7 +36,7 @@ repo = "SiggytheShark/pickle-bypass-cloudpickle-lambda-rce"
 revision = "4a09f28fc31a8ad814dd2cd0fa9a60cba0b12ef0"
 
 [[sources]]
-url = "https://huggingface.co/SiggytheShark/pickle-bypass-cloudpickle-lambda-rce"
+url = "hxxps://huggingface[.]co/SiggytheShark/pickle-bypass-cloudpickle-lambda-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/SiggytheShark/pickle-bypass-cloudpickle-lambda-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/SiggytheShark/pickle-bypass-cloudpickle-lambda-rce`

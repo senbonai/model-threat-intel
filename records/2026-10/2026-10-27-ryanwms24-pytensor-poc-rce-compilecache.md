@@ -36,7 +36,7 @@ repo = "ryanwms24/pytensor-poc-rce-compilecache"
 revision = "77afea3ae59425362bb295561ea768c6d86cf2b5"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/pytensor-poc-rce-compilecache"
+url = "hxxps://huggingface[.]co/ryanwms24/pytensor-poc-rce-compilecache"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/pytensor-poc-rce-compilecache
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/pytensor-poc-rce-compilecache`

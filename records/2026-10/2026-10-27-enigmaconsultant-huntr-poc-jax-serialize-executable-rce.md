@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-jax-serialize-executable-rce"
 revision = "7fadc788260141fffdd601d445a826cf8de3b77a"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-jax-serialize-executable-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-jax-serialize-executable-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-jax-serialize-executable-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-jax-serialize-executable-rce`

@@ -36,7 +36,7 @@ repo = "phonglanvq/jax-export-backdoor-trigger-poc"
 revision = "0f8fc40afeee35712bb6ac1053adc4c14ce3ecb2"
 
 [[sources]]
-url = "https://huggingface.co/phonglanvq/jax-export-backdoor-trigger-poc"
+url = "hxxps://huggingface[.]co/phonglanvq/jax-export-backdoor-trigger-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/phonglanvq/jax-export-backdoor-trigger-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/phonglanvq/jax-export-backdoor-trigger-poc`

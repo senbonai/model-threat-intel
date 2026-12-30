@@ -36,7 +36,7 @@ repo = "mrw0r57/jax-serialize-rce-poc"
 revision = "a893980addd2b2c6da659cae40fe604c0f5132c7"
 
 [[sources]]
-url = "https://huggingface.co/mrw0r57/jax-serialize-rce-poc"
+url = "hxxps://huggingface[.]co/mrw0r57/jax-serialize-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/mrw0r57/jax-serialize-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/mrw0r57/jax-serialize-rce-poc`

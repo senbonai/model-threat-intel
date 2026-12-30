@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "LIAN21/h2o-binary-deserialization-rce"
 
 [[sources]]
-url = "https://huggingface.co/LIAN21/h2o-binary-deserialization-rce"
+url = "hxxps://huggingface[.]co/LIAN21/h2o-binary-deserialization-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/LIAN21/h2o-binary-deserialization-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/LIAN21/h2o-binary-deserialization-rce`

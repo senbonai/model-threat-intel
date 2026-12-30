@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "ryomo/malicious-code-test-model"
 
 [[sources]]
-url = "https://huggingface.co/ryomo/malicious-code-test-model"
+url = "hxxps://huggingface[.]co/ryomo/malicious-code-test-model"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryomo/malicious-code-test-model
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryomo/malicious-code-test-model`

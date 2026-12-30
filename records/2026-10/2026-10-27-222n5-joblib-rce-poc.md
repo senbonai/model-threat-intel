@@ -37,7 +37,7 @@ repo = "222n5/joblib-rce-poc"
 revision = "b9d3e1bab9e8670d3529255883949e43c38869df"
 
 [[sources]]
-url = "https://huggingface.co/222n5/joblib-rce-poc"
+url = "hxxps://huggingface[.]co/222n5/joblib-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/222n5/joblib-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/222n5/joblib-rce-poc`

@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "Shukinoy/wiz-hf-malicious-model-demo"
 
 [[sources]]
-url = "https://huggingface.co/Shukinoy/wiz-hf-malicious-model-demo"
+url = "hxxps://huggingface[.]co/Shukinoy/wiz-hf-malicious-model-demo"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Shukinoy/wiz-hf-malicious-model-demo
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Shukinoy/wiz-hf-malicious-model-demo`

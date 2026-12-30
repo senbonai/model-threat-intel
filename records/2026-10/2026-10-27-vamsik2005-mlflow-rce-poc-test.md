@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "vamsik2005/mlflow-rce-poc-test"
 
 [[sources]]
-url = "https://huggingface.co/vamsik2005/mlflow-rce-poc-test"
+url = "hxxps://huggingface[.]co/vamsik2005/mlflow-rce-poc-test"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/vamsik2005/mlflow-rce-poc-test
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/vamsik2005/mlflow-rce-poc-test`

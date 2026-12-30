@@ -36,7 +36,7 @@ repo = "ryanwms24/joblib-poc-02-rce-sklearn-model"
 revision = "e4d8bc89219e8c5551bd2055f50e677e5cdbb79e"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/joblib-poc-02-rce-sklearn-model"
+url = "hxxps://huggingface[.]co/ryanwms24/joblib-poc-02-rce-sklearn-model"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/joblib-poc-02-rce-sklearn-model
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/joblib-poc-02-rce-sklearn-model`

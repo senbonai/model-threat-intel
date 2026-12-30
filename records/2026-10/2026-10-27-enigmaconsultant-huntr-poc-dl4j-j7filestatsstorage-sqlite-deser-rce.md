@@ -37,7 +37,7 @@ repo = "EnigmaConsultant/huntr-poc-dl4j-j7filestatsstorage-sqlite-deser-rce"
 revision = "fd9873377808336689c1cdad0c3ba224cf4b9def"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-j7filestatsstorage-sqlite-deser-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-j7filestatsstorage-sqlite-deser-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-j7filestatsstorage-sqlite-deser-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-j7filestatsstorage-sqlite-deser-rce`

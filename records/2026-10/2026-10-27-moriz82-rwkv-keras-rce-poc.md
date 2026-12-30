@@ -36,7 +36,7 @@ repo = "Moriz82/rwkv-keras-rce-poc"
 revision = "8e2b97934c8b24b52e4f707af457e3b565ce9caf"
 
 [[sources]]
-url = "https://huggingface.co/Moriz82/rwkv-keras-rce-poc"
+url = "hxxps://huggingface[.]co/Moriz82/rwkv-keras-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Moriz82/rwkv-keras-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Moriz82/rwkv-keras-rce-poc`

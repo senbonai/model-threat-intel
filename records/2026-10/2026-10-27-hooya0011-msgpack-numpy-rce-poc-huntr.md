@@ -37,7 +37,7 @@ repo = "hooya0011/msgpack-numpy-rce-poc-huntr"
 revision = "3cc26a7da3269afafe05e20d60376c7ef155f762"
 
 [[sources]]
-url = "https://huggingface.co/hooya0011/msgpack-numpy-rce-poc-huntr"
+url = "hxxps://huggingface[.]co/hooya0011/msgpack-numpy-rce-poc-huntr"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hooya0011/msgpack-numpy-rce-poc-huntr
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hooya0011/msgpack-numpy-rce-poc-huntr`

@@ -36,7 +36,7 @@ repo = "Vyachesss/nemo-automodel-config-exec-rce-poc"
 revision = "d0a217d6a1a999bead9d88c3bdf8012062bc0bfe"
 
 [[sources]]
-url = "https://huggingface.co/Vyachesss/nemo-automodel-config-exec-rce-poc"
+url = "hxxps://huggingface[.]co/Vyachesss/nemo-automodel-config-exec-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/nemo-automodel-config-exec-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Vyachesss/nemo-automodel-config-exec-rce-poc`

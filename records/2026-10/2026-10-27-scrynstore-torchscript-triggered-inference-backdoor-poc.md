@@ -37,7 +37,7 @@ repo = "ScrynStore/torchscript-triggered-inference-backdoor-poc"
 revision = "c20dc54df9991faa0b37fbab941ede3eeb4b0b7c"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/torchscript-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/torchscript-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/torchscript-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/torchscript-triggered-inference-backdoor-poc`

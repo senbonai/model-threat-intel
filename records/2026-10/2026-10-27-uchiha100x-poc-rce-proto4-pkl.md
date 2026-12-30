@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "uchiha100x/poc_rce_proto4.pkl"
 
 [[sources]]
-url = "https://huggingface.co/uchiha100x/poc_rce_proto4.pkl"
+url = "hxxps://huggingface[.]co/uchiha100x/poc_rce_proto4.pkl"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/uchiha100x/poc_rce_proto4.pkl
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/uchiha100x/poc_rce_proto4.pkl`

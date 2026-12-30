@@ -37,7 +37,7 @@ repo = "security-finder/joblib-rce-poc"
 revision = "141633d76fa24ee11f8ad4aaad66a63f0cc747f3"
 
 [[sources]]
-url = "https://huggingface.co/security-finder/joblib-rce-poc"
+url = "hxxps://huggingface[.]co/security-finder/joblib-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/security-finder/joblib-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/security-finder/joblib-rce-poc`

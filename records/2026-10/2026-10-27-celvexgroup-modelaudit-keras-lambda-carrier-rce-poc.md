@@ -37,7 +37,7 @@ repo = "celvexgroup/modelaudit-keras-lambda-carrier-rce-poc"
 revision = "7fe07ef7bb74ce46f22d7a63ef761f2b0ba6e076"
 
 [[sources]]
-url = "https://huggingface.co/celvexgroup/modelaudit-keras-lambda-carrier-rce-poc"
+url = "hxxps://huggingface[.]co/celvexgroup/modelaudit-keras-lambda-carrier-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/celvexgroup/modelaudit-keras-lambda-carrier-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/celvexgroup/modelaudit-keras-lambda-carrier-rce-poc`

@@ -37,7 +37,7 @@ repo = "hooya0011/gluonts-serde-locate-rce-poc-huntr"
 revision = "2a01509b91d2d6b7f9539183e9624d3f625d430e"
 
 [[sources]]
-url = "https://huggingface.co/hooya0011/gluonts-serde-locate-rce-poc-huntr"
+url = "hxxps://huggingface[.]co/hooya0011/gluonts-serde-locate-rce-poc-huntr"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hooya0011/gluonts-serde-locate-rce-poc-huntr
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hooya0011/gluonts-serde-locate-rce-poc-huntr`

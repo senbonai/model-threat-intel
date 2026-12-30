@@ -37,7 +37,7 @@ fixed = ""
 ids = []
 
 [[sources]]
-url = "https://huggingface.co/aryansriva05/TensorRT-LLM-IPC-RCE-PoC"
+url = "hxxps://huggingface[.]co/aryansriva05/TensorRT-LLM-IPC-RCE-PoC"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/aryansriva05/TensorRT-LLM-IPC-RCE-PoC
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/aryansriva05/TensorRT-LLM-IPC-RCE-PoC`

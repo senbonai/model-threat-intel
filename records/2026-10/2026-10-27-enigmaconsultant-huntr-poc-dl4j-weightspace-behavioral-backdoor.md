@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "EnigmaConsultant/huntr-poc-dl4j-weightspace-behavioral-backdoor"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-weightspace-behavioral-backdoor"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-weightspace-behavioral-backdoor"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-weightspace-behavioral-backdoor
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-weightspace-behavioral-backdoor`

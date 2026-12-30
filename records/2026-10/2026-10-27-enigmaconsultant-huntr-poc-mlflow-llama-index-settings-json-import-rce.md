@@ -37,7 +37,7 @@ repo = "EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce"
 revision = "8b5f7fb3df9a48ccb23d78c21d63a63e0c05f8a3"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-llama-index-settings-json-import-rce`

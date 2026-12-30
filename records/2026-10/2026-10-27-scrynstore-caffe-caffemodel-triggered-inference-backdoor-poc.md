@@ -37,7 +37,7 @@ repo = "ScrynStore/caffe-caffemodel-triggered-inference-backdoor-poc"
 revision = "f32d6aa6641107db1cfec379651ad44fb0224dd0"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/caffe-caffemodel-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/caffe-caffemodel-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/caffe-caffemodel-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/caffe-caffemodel-triggered-inference-backdoor-poc`

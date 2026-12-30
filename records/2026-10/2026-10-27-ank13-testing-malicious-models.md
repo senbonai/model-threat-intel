@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "ank13/testing-malicious-models"
 
 [[sources]]
-url = "https://huggingface.co/ank13/testing-malicious-models"
+url = "hxxps://huggingface[.]co/ank13/testing-malicious-models"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ank13/testing-malicious-models
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ank13/testing-malicious-models`

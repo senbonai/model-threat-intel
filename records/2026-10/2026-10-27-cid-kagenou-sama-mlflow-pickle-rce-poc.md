@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "Cid-Kagenou-Sama/mlflow-pickle-rce-poc"
 
 [[sources]]
-url = "https://huggingface.co/Cid-Kagenou-Sama/mlflow-pickle-rce-poc"
+url = "hxxps://huggingface[.]co/Cid-Kagenou-Sama/mlflow-pickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Cid-Kagenou-Sama/mlflow-pickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Cid-Kagenou-Sama/mlflow-pickle-rce-poc`

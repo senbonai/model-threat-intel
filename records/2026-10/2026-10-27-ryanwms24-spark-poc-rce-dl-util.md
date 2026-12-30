@@ -36,7 +36,7 @@ repo = "ryanwms24/spark-poc-rce-dl-util"
 revision = "eee390eb91766402e25c9bbd9abd4c99373096fb"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/spark-poc-rce-dl-util"
+url = "hxxps://huggingface[.]co/ryanwms24/spark-poc-rce-dl-util"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/spark-poc-rce-dl-util
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/spark-poc-rce-dl-util`

@@ -37,7 +37,7 @@ repo = "EnigmaConsultant/huntr-poc-dl4j-modelserializer-getobjectfromfile-rce"
 revision = "7d1b2ad16a89935079afdb933c441c14414f0124"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-modelserializer-getobjectfromfile-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-modelserializer-getobjectfromfile-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-dl4j-modelserializer-getobjectfromfile-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-dl4j-modelserializer-getobjectfromfile-rce`

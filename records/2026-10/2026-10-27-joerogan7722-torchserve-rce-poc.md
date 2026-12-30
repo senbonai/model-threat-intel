@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "joerogan7722/torchserve-rce-poc"
 
 [[sources]]
-url = "https://huggingface.co/joerogan7722/torchserve-rce-poc"
+url = "hxxps://huggingface[.]co/joerogan7722/torchserve-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/joerogan7722/torchserve-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/joerogan7722/torchserve-rce-poc`

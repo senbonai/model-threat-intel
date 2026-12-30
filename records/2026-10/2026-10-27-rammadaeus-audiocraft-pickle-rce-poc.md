@@ -37,7 +37,7 @@ repo = "Rammadaeus/audiocraft-pickle-rce-poc"
 revision = "58f45fdf36f3b87f242a45f62aa6fa43712300aa"
 
 [[sources]]
-url = "https://huggingface.co/Rammadaeus/audiocraft-pickle-rce-poc"
+url = "hxxps://huggingface[.]co/Rammadaeus/audiocraft-pickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Rammadaeus/audiocraft-pickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Rammadaeus/audiocraft-pickle-rce-poc`

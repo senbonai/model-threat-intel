@@ -43,7 +43,7 @@ published = 2026-03-02
 primary = true
 
 [[sources]]
-url = "https://huggingface.co/Trtnx/dbgpt-flow-import-rce-poc"
+url = "hxxps://huggingface[.]co/Trtnx/dbgpt-flow-import-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = false
@@ -60,4 +60,4 @@ url = "https://nvd.nist.gov/vuln/detail/CVE-2026-3409"
 ## Sources
 
 - GitHub Security Advisories, 2026-03-02: https://github.com/advisories/GHSA-3cpw-pmf6-39xg
-- Hugging Face, 2026-10-27: https://huggingface.co/Trtnx/dbgpt-flow-import-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Trtnx/dbgpt-flow-import-rce-poc`

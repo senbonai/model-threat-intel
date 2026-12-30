@@ -37,7 +37,7 @@ repo = "sr64/gluonts-serde-rce-poc"
 revision = "f2005e65da978672cdb4a0274e628117545110b9"
 
 [[sources]]
-url = "https://huggingface.co/sr64/gluonts-serde-rce-poc"
+url = "hxxps://huggingface[.]co/sr64/gluonts-serde-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/sr64/gluonts-serde-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/sr64/gluonts-serde-rce-poc`

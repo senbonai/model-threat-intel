@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "aslein1413/poc-mlflow-loader-module-rce"
 
 [[sources]]
-url = "https://huggingface.co/aslein1413/poc-mlflow-loader-module-rce"
+url = "hxxps://huggingface[.]co/aslein1413/poc-mlflow-loader-module-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/aslein1413/poc-mlflow-loader-module-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/aslein1413/poc-mlflow-loader-module-rce`

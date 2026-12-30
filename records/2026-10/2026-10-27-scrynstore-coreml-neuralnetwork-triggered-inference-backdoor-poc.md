@@ -38,7 +38,7 @@ repo = "ScrynStore/coreml-neuralnetwork-triggered-inference-backdoor-poc"
 revision = "24b3ac2e9c2822c804c1331829659ccb0c2e9acf"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/coreml-neuralnetwork-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/coreml-neuralnetwork-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/coreml-neuralnetwork-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/coreml-neuralnetwork-triggered-inference-backdoor-poc`

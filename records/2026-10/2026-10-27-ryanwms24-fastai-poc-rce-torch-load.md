@@ -36,7 +36,7 @@ repo = "ryanwms24/fastai-poc-rce-torch-load"
 revision = "aebf89e836b0d2eace1117fef0d835f76a401c89"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/fastai-poc-rce-torch-load"
+url = "hxxps://huggingface[.]co/ryanwms24/fastai-poc-rce-torch-load"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/fastai-poc-rce-torch-load
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/fastai-poc-rce-torch-load`

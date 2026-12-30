@@ -37,7 +37,7 @@ repo = "ScrynStore/joblib-compressed-pickle-rce-modelscan-bypass-poc"
 revision = "33a01f89cbafadba01714ffb3bd8da9405a49477"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/joblib-compressed-pickle-rce-modelscan-bypass-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/joblib-compressed-pickle-rce-modelscan-bypass-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/joblib-compressed-pickle-rce-modelscan-bypass-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/joblib-compressed-pickle-rce-modelscan-bypass-poc`

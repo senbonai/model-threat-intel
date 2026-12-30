@@ -37,7 +37,7 @@ repo = "ScrynStore/tensorflowjs-triggered-inference-backdoor-poc"
 revision = "29e9e8faffc619b409e61b73ab958a32a6229fd5"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/tensorflowjs-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/tensorflowjs-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/tensorflowjs-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/tensorflowjs-triggered-inference-backdoor-poc`

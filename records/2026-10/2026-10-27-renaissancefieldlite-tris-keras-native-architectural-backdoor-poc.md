@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "renaissancefieldlite/tris-keras-native-architectural-backdoor-poc"
 
 [[sources]]
-url = "https://huggingface.co/renaissancefieldlite/tris-keras-native-architectural-backdoor-poc"
+url = "hxxps://huggingface[.]co/renaissancefieldlite/tris-keras-native-architectural-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/renaissancefieldlite/tris-keras-native-architectural-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/renaissancefieldlite/tris-keras-native-architectural-backdoor-poc`

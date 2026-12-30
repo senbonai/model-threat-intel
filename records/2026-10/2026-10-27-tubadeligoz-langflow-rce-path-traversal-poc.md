@@ -37,7 +37,7 @@ repo = "tubadeligoz/langflow-rce-path-traversal-poc"
 revision = "20b2ff803e8dcf1956e046273e451e97de5db213"
 
 [[sources]]
-url = "https://huggingface.co/tubadeligoz/langflow-rce-path-traversal-poc"
+url = "hxxps://huggingface[.]co/tubadeligoz/langflow-rce-path-traversal-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/tubadeligoz/langflow-rce-path-traversal-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/tubadeligoz/langflow-rce-path-traversal-poc`

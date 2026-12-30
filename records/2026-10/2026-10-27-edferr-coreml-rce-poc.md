@@ -37,7 +37,7 @@ repo = "edferr/coreml-rce-poc"
 revision = "bc0188e1d0815fe2c364802a1bd5d1538975f6e7"
 
 [[sources]]
-url = "https://huggingface.co/edferr/coreml-rce-poc"
+url = "hxxps://huggingface[.]co/edferr/coreml-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/edferr/coreml-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/edferr/coreml-rce-poc`

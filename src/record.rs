@@ -6,6 +6,7 @@
 use toml::{Table, Value};
 
 use crate::date::Date;
+use crate::defang;
 use crate::evidence::{self, Evidence};
 use crate::fields;
 use crate::indicators::{self, Indicators};
@@ -412,7 +413,7 @@ fn count(table: &Table, key: &str) -> Result<u32, String> {
 fn reference(t: &Table) -> Result<Reference, String> {
     Ok(Reference {
         kind: fields::string(t, "type")?,
-        url: fields::string(t, "url")?,
+        url: defang::refang(&fields::string(t, "url")?),
     })
 }
 
@@ -449,7 +450,7 @@ fn affected(t: &Table) -> Result<Affected, String> {
 
 fn source(t: &Table) -> Result<Source, String> {
     Ok(Source {
-        url: fields::string(t, "url")?,
+        url: defang::refang(&fields::string(t, "url")?),
         publisher: fields::string(t, "publisher")?,
         published: fields::date(t, "published")?,
         primary: fields::boolean(t, "primary")?,

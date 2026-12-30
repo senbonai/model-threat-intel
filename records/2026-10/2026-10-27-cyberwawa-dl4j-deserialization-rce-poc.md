@@ -36,7 +36,7 @@ repo = "cyberwawa/dl4j-deserialization-rce-poc"
 revision = "19214bd3f946209a540f9cdf55f01cd3fcb81d17"
 
 [[sources]]
-url = "https://huggingface.co/cyberwawa/dl4j-deserialization-rce-poc"
+url = "hxxps://huggingface[.]co/cyberwawa/dl4j-deserialization-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/cyberwawa/dl4j-deserialization-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/cyberwawa/dl4j-deserialization-rce-poc`

@@ -36,7 +36,7 @@ repo = "Kanisia/mlflow-pytorch-pickle-module-import-rce"
 revision = "e3fd9d1970a3a5766abdda19e50c01e84adf4869"
 
 [[sources]]
-url = "https://huggingface.co/Kanisia/mlflow-pytorch-pickle-module-import-rce"
+url = "hxxps://huggingface[.]co/Kanisia/mlflow-pytorch-pickle-module-import-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Kanisia/mlflow-pytorch-pickle-module-import-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Kanisia/mlflow-pytorch-pickle-module-import-rce`

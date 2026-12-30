@@ -37,7 +37,7 @@ repo = "01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce"
 revision = "971ece76add2e84d4626b231d02bb05b3391e779"
 
 [[sources]]
-url = "https://huggingface.co/01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce"
+url = "hxxps://huggingface[.]co/01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce`

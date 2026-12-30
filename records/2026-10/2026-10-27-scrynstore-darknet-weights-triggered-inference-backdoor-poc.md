@@ -37,7 +37,7 @@ repo = "ScrynStore/darknet-weights-triggered-inference-backdoor-poc"
 revision = "b42b34fa8f1f031de1eb7a72b565aaf0788f0024"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/darknet-weights-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/darknet-weights-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/darknet-weights-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/darknet-weights-triggered-inference-backdoor-poc`

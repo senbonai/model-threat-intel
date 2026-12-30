@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce"
 revision = "50bca1bd026d8e195497174a5fa16ab0687c537b"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-joblib-logging-dictconfig-rce`

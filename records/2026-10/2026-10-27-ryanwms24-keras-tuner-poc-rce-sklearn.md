@@ -36,7 +36,7 @@ repo = "ryanwms24/keras-tuner-poc-rce-sklearn"
 revision = "73a262f2da37cd4346271a6ff1636f99c8f14c98"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/keras-tuner-poc-rce-sklearn"
+url = "hxxps://huggingface[.]co/ryanwms24/keras-tuner-poc-rce-sklearn"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/keras-tuner-poc-rce-sklearn
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/keras-tuner-poc-rce-sklearn`

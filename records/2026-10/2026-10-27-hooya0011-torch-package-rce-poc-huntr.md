@@ -37,7 +37,7 @@ repo = "hooya0011/torch-package-rce-poc-huntr"
 revision = "4a951ba22b34a3114911950f675997af086ef9b4"
 
 [[sources]]
-url = "https://huggingface.co/hooya0011/torch-package-rce-poc-huntr"
+url = "hxxps://huggingface[.]co/hooya0011/torch-package-rce-poc-huntr"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hooya0011/torch-package-rce-poc-huntr
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hooya0011/torch-package-rce-poc-huntr`

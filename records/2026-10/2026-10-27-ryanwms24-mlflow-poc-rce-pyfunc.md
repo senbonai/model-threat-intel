@@ -36,7 +36,7 @@ repo = "ryanwms24/mlflow-poc-rce-pyfunc"
 revision = "ad362961d270940a556fdb652e2dc0e8f4aa9a42"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/mlflow-poc-rce-pyfunc"
+url = "hxxps://huggingface[.]co/ryanwms24/mlflow-poc-rce-pyfunc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/mlflow-poc-rce-pyfunc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/mlflow-poc-rce-pyfunc`

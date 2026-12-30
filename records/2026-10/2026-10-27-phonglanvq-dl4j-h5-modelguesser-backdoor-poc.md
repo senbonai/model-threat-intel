@@ -36,7 +36,7 @@ repo = "phonglanvq/dl4j-h5-modelguesser-backdoor-poc"
 revision = "d2bf61cdeca2fd02b8613e355fe8ff44f076c588"
 
 [[sources]]
-url = "https://huggingface.co/phonglanvq/dl4j-h5-modelguesser-backdoor-poc"
+url = "hxxps://huggingface[.]co/phonglanvq/dl4j-h5-modelguesser-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/phonglanvq/dl4j-h5-modelguesser-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/phonglanvq/dl4j-h5-modelguesser-backdoor-poc`

@@ -37,7 +37,7 @@ repo = "ScrynStore/mleap-bundle-triggered-inference-backdoor-poc"
 revision = "1cd2e58584480bfc4745ee1f09456b8a33b9df87"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/mleap-bundle-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/mleap-bundle-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/mleap-bundle-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/mleap-bundle-triggered-inference-backdoor-poc`

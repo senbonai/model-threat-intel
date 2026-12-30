@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-tf-savedmodel-cond-backdoor"
 revision = "15932f9185437ca1908934dde9ce98fb29d04b68"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-tf-savedmodel-cond-backdoor"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-tf-savedmodel-cond-backdoor"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-tf-savedmodel-cond-backdoor
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-tf-savedmodel-cond-backdoor`

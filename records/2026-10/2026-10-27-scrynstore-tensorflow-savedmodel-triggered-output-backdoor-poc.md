@@ -38,7 +38,7 @@ repo = "ScrynStore/tensorflow-savedmodel-triggered-output-backdoor-poc"
 revision = "d72129fa592acc40f96491956fdb00ac54a4b319"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/tensorflow-savedmodel-triggered-output-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/tensorflow-savedmodel-triggered-output-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/tensorflow-savedmodel-triggered-output-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/tensorflow-savedmodel-triggered-output-backdoor-poc`

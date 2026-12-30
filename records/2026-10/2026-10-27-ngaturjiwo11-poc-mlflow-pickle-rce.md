@@ -36,7 +36,7 @@ repo = "Ngaturjiwo11/Poc-mlflow-pickle-rce"
 revision = "d527de825c96686db9ed6d023c1834ceab3b26df"
 
 [[sources]]
-url = "https://huggingface.co/Ngaturjiwo11/Poc-mlflow-pickle-rce"
+url = "hxxps://huggingface[.]co/Ngaturjiwo11/Poc-mlflow-pickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Ngaturjiwo11/Poc-mlflow-pickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Ngaturjiwo11/Poc-mlflow-pickle-rce`

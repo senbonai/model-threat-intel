@@ -37,7 +37,7 @@ repo = "ryansecuritytest-fanpierlabs/poc-xgboost-spark-cloudpickle-rce"
 revision = "8a37011e4cee3cfcc75405314b8da73cb0b7f2c1"
 
 [[sources]]
-url = "https://huggingface.co/ryansecuritytest-fanpierlabs/poc-xgboost-spark-cloudpickle-rce"
+url = "hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc-xgboost-spark-cloudpickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryansecuritytest-fanpierlabs/poc-xgboost-spark-cloudpickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc-xgboost-spark-cloudpickle-rce`

@@ -36,7 +36,7 @@ repo = "Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc"
 revision = "8adc8180d6d1fcf7c24fd4f7c751c45b556ffda0"
 
 [[sources]]
-url = "https://huggingface.co/Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc"
+url = "hxxps://huggingface[.]co/Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Faturochman13/huntr-mfv-txtai-config-json-load-rce-poc`

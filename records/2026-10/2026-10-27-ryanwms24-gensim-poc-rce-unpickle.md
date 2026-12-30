@@ -36,7 +36,7 @@ repo = "ryanwms24/gensim-poc-rce-unpickle"
 revision = "6d1d6899436f04124f0b0720436dbcdbdc0653b8"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/gensim-poc-rce-unpickle"
+url = "hxxps://huggingface[.]co/ryanwms24/gensim-poc-rce-unpickle"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/gensim-poc-rce-unpickle
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/gensim-poc-rce-unpickle`

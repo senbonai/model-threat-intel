@@ -36,7 +36,7 @@ repo = "ryanwms24/mlflow-poc-rce-sklearn"
 revision = "cd77503e02a24a9e330f198e7d9c8684d5ee1b6e"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/mlflow-poc-rce-sklearn"
+url = "hxxps://huggingface[.]co/ryanwms24/mlflow-poc-rce-sklearn"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/mlflow-poc-rce-sklearn
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/mlflow-poc-rce-sklearn`

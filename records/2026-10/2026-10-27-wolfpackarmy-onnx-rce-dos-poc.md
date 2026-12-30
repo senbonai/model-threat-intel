@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "WolfpackArmy/onnx-rce-dos-poc"
 
 [[sources]]
-url = "https://huggingface.co/WolfpackArmy/onnx-rce-dos-poc"
+url = "hxxps://huggingface[.]co/WolfpackArmy/onnx-rce-dos-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/WolfpackArmy/onnx-rce-dos-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/WolfpackArmy/onnx-rce-dos-poc`

@@ -36,7 +36,7 @@ repo = "SiggytheShark/pickle-bypass-mailcap-indirect-rce"
 revision = "5dec95c22b9eca43d58a65260c1cd2e9ffc9ebae"
 
 [[sources]]
-url = "https://huggingface.co/SiggytheShark/pickle-bypass-mailcap-indirect-rce"
+url = "hxxps://huggingface[.]co/SiggytheShark/pickle-bypass-mailcap-indirect-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/SiggytheShark/pickle-bypass-mailcap-indirect-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/SiggytheShark/pickle-bypass-mailcap-indirect-rce`

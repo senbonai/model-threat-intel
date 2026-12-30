@@ -38,7 +38,7 @@ repo = "ScrynStore/messagepack-serialized-weights-triggered-inference-backdoor-p
 revision = "4b94ff729a0b19bb6fb38b3a19a1df2c42732419"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/messagepack-serialized-weights-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/messagepack-serialized-weights-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/messagepack-serialized-weights-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/messagepack-serialized-weights-triggered-inference-backdoor-poc`

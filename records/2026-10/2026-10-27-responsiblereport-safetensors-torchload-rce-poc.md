@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "ResponsibleReport/safetensors-torchload-rce-poc"
 
 [[sources]]
-url = "https://huggingface.co/ResponsibleReport/safetensors-torchload-rce-poc"
+url = "hxxps://huggingface[.]co/ResponsibleReport/safetensors-torchload-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ResponsibleReport/safetensors-torchload-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ResponsibleReport/safetensors-torchload-rce-poc`

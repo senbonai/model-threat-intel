@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "xmd14/tensorizer-torch-compat-rce-poc"
 
 [[sources]]
-url = "https://huggingface.co/xmd14/tensorizer-torch-compat-rce-poc"
+url = "hxxps://huggingface[.]co/xmd14/tensorizer-torch-compat-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/xmd14/tensorizer-torch-compat-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/xmd14/tensorizer-torch-compat-rce-poc`
