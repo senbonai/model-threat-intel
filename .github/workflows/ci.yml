@@ -1,14 +1,16 @@
 name: ci
 
+# A push to dev runs only the quick checks: format, lint, record validation and the publication gates. The tests, the
+# generated file checks and the self tests run nightly, on a pull request and by hand.
 on:
   push:
     branches: [dev]
   pull_request:
     branches: [dev]
   schedule:
-    # The weekly full sweep checks every commit and every record. Pushes and pull requests
+    # The nightly full sweep checks every commit and every record. Pushes and pull requests
     # check only the commits after tools/ci/verified-head, as recorded by the last full sweep.
-    - cron: "41 4 * * 0"
+    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +18,7 @@ permissions:
 
 # A newer push or pull request update to the same ref makes the older run redundant, so the older run is cancelled.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -49,6 +51,7 @@ jobs:
       # A change to records alone leaves the generated files to the rebuild after the merge
       # (calendar.yml), so the two checks that compare them are left out for it.
       - name: Decide whether the generated files are due
+        if: github.event_name != 'push'
         id: outputs
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
@@ -59,9 +62,9 @@ jobs:
             due=$(tools/ci/outputs-due.sh "$BASE")
           fi
           echo "due=$due" >> "$GITHUB_OUTPUT"
-      - if: env.COLLECT_BATCH != 'true' && steps.outputs.outputs.due == 'true'
+      - if: github.event_name != 'push' && env.COLLECT_BATCH != 'true' && steps.outputs.outputs.due == 'true'
         run: cargo test --locked
-      - if: env.COLLECT_BATCH != 'true' && steps.outputs.outputs.due != 'true'
+      - if: github.event_name != 'push' && env.COLLECT_BATCH != 'true' && steps.outputs.outputs.due != 'true'
         run: cargo test --locked -- --skip the_shipped_archive_is_valid_and_its_outputs_are_current
       - name: Validate the records
         if: env.COLLECT_BATCH != 'true'
@@ -74,7 +77,7 @@ jobs:
           else
             cargo run --locked -- validate
           fi
-      - if: env.COLLECT_BATCH != 'true' && steps.outputs.outputs.due == 'true'
+      - if: github.event_name != 'push' && env.COLLECT_BATCH != 'true' && steps.outputs.outputs.due == 'true'
         run: cargo run --locked -- build --check
       - name: Infrastructure gate, tree and history
         if: env.COLLECT_BATCH != 'true'
@@ -98,20 +101,29 @@ jobs:
           tools/ci/no-public-notes_test.sh
           tools/ci/no-public-notes.sh .
       - name: Gate self-test
+        if: github.event_name != 'push'
         run: tools/infra-gate/check_test.sh
       - name: Collector push self-test
+        if: github.event_name != 'push'
         run: tools/collect/push-batch_test.sh
       - name: Collector gate self-test
+        if: github.event_name != 'push'
         run: tools/collect/run-gates_test.sh
       - name: Unfinished work self-test
+        if: github.event_name != 'push'
         run: tools/collect/keep-work_test.sh
       - name: State push self-test
+        if: github.event_name != 'push'
         run: tools/closed-recheck/push-state_test.sh
       - name: Private recheck self-test
+        if: github.event_name != 'push'
         run: tools/closed-recheck/run-private_test.sh
       - name: Batch, rebuild, ticket and commit hook self-test
+        if: github.event_name != 'push'
         run: tools/collect/batches_test.sh
       - name: Private store self-test
+        if: github.event_name != 'push'
         run: tools/collect/private-store_test.sh
       - name: Scheduled workflow checks
+        if: github.event_name != 'push'
         run: tools/collect/workflows_test.sh
