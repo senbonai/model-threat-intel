@@ -201,6 +201,7 @@ pub fn check(
     check_file_hashes(rec, &mut out);
     check_public(rec, &mut out);
     check_non_commercial(rec, &mut out);
+    check_held(rec, &mut out);
     for reason in guard::scan(text)
         .into_iter()
         .chain(guard::scan_commands(&guard::outside_descriptions(text)))
@@ -225,6 +226,24 @@ fn check_non_commercial(rec: &Record, out: &mut Vec<String>) {
         {
             out.push(format!(
                 "'{}' allows non commercial use only, so the record needs free_in_full = true",
+                subject.repo
+            ));
+        }
+    }
+}
+
+/// Repositories whose publisher asks that nothing be published about them yet. A line is
+/// taken out by hand once its publisher has released the model.
+const HELD: &str = include_str!("../taxonomy/held.txt");
+
+fn check_held(rec: &Record, out: &mut Vec<String>) {
+    for subject in rec.subjects.iter().filter(|s| s.hub == "huggingface") {
+        if HELD
+            .lines()
+            .any(|line| line.trim().eq_ignore_ascii_case(&subject.repo))
+        {
+            out.push(format!(
+                "nothing may be published about '{}' yet; see taxonomy/held.txt",
                 subject.repo
             ));
         }
@@ -1659,5 +1678,40 @@ mod non_commercial_tests {
             assert_eq!(line.trim(), line);
         }
         assert_eq!(NON_COMMERCIAL.lines().count(), 18);
+    }
+}
+
+#[cfg(test)]
+mod held_tests {
+    use super::*;
+    use crate::record::tests::GOOD;
+
+    fn held(text: &str) -> bool {
+        let taxonomy = Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap();
+        let rec = record::parse(text).unwrap();
+        let folder = rec.date.month_folder();
+        check(&rec, &rec.id, &folder, &taxonomy, text)
+            .iter()
+            .any(|r| r.contains("nothing may be published"))
+    }
+
+    #[test]
+    fn a_record_naming_a_held_model_is_refused_even_when_free_in_full() {
+        let named = GOOD
+            .replace("owner/name", "AllenAI/olmo-research-preview-72B-A4B-base")
+            .replace(
+                "disputed = false\n",
+                "disputed = false\nfree_in_full = true\n",
+            );
+        assert!(held(&named));
+    }
+
+    #[test]
+    fn other_models_and_other_hubs_are_not_held() {
+        assert!(!held(GOOD));
+        let elsewhere = GOOD
+            .replace("owner/name", "allenai/Olmo-Research-Preview-72B-A4B-Base")
+            .replace("hub = \"huggingface\"", "hub = \"github\"");
+        assert!(!held(&elsewhere));
     }
 }
