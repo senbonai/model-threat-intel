@@ -38,7 +38,7 @@ repo = "ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
 revision = "be58da254d593342b5f3e68895675168cb0c2bec"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/npy-extension-mismatch-pickle-rce-modelscan-bypass-poc`

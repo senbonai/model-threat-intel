@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "xiaoyaoes/darts-pickle-rce"
 
 [[sources]]
-url = "https://huggingface.co/xiaoyaoes/darts-pickle-rce"
+url = "hxxps://huggingface[.]co/xiaoyaoes/darts-pickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/xiaoyaoes/darts-pickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/xiaoyaoes/darts-pickle-rce`

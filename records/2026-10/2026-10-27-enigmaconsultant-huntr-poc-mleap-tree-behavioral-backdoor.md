@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "EnigmaConsultant/huntr-poc-mleap-tree-behavioral-backdoor"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-mleap-tree-behavioral-backdoor"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mleap-tree-behavioral-backdoor"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-mleap-tree-behavioral-backdoor
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mleap-tree-behavioral-backdoor`

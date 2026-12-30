@@ -36,7 +36,7 @@ repo = "ryanwms24/mlflow-poc-rce-pmdarima"
 revision = "14abbbd28424891d2b86d4fd6c4f304b42bb43cb"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/mlflow-poc-rce-pmdarima"
+url = "hxxps://huggingface[.]co/ryanwms24/mlflow-poc-rce-pmdarima"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/mlflow-poc-rce-pmdarima
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/mlflow-poc-rce-pmdarima`

@@ -37,7 +37,7 @@ repo = "gflb-hf-rce01-858c/gflb-exo-pickle-rce-91a2"
 revision = "e6890437386a89cddff46f760cfcf1c4acd6b13c"
 
 [[sources]]
-url = "https://huggingface.co/gflb-hf-rce01-858c/gflb-exo-pickle-rce-91a2"
+url = "hxxps://huggingface[.]co/gflb-hf-rce01-858c/gflb-exo-pickle-rce-91a2"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/gflb-hf-rce01-858c/gflb-exo-pickle-rce-91a2
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/gflb-hf-rce01-858c/gflb-exo-pickle-rce-91a2`

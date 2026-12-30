@@ -37,7 +37,7 @@ repo = "s05161497-SUDO/neuralguard-research-rce-poc"
 revision = "2d36082b394828319224375029a6ab2071fc347e"
 
 [[sources]]
-url = "https://huggingface.co/s05161497-SUDO/neuralguard-research-rce-poc"
+url = "hxxps://huggingface[.]co/s05161497-SUDO/neuralguard-research-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/s05161497-SUDO/neuralguard-research-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/s05161497-SUDO/neuralguard-research-rce-poc`

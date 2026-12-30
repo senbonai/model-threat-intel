@@ -37,7 +37,7 @@ repo = "Vyachesss/pytorch-tabular-joblib-rce-poc"
 revision = "a0161f27dc6e5e84734b45161a8ef607c1f9dba4"
 
 [[sources]]
-url = "https://huggingface.co/Vyachesss/pytorch-tabular-joblib-rce-poc"
+url = "hxxps://huggingface[.]co/Vyachesss/pytorch-tabular-joblib-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/pytorch-tabular-joblib-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Vyachesss/pytorch-tabular-joblib-rce-poc`

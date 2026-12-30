@@ -36,7 +36,7 @@ repo = "ryanwms24/sdwebui-poc-rce-deepbooru"
 revision = "627c19fe1fc08ab5bf355ce74a185ccb691638c0"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/sdwebui-poc-rce-deepbooru"
+url = "hxxps://huggingface[.]co/ryanwms24/sdwebui-poc-rce-deepbooru"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/sdwebui-poc-rce-deepbooru
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/sdwebui-poc-rce-deepbooru`

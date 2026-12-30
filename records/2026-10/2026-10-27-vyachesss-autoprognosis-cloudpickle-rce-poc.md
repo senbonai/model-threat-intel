@@ -36,7 +36,7 @@ repo = "Vyachesss/autoprognosis-cloudpickle-rce-poc"
 revision = "dd06b23286384b36552e0b16d7c3427ed8616810"
 
 [[sources]]
-url = "https://huggingface.co/Vyachesss/autoprognosis-cloudpickle-rce-poc"
+url = "hxxps://huggingface[.]co/Vyachesss/autoprognosis-cloudpickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/autoprognosis-cloudpickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Vyachesss/autoprognosis-cloudpickle-rce-poc`

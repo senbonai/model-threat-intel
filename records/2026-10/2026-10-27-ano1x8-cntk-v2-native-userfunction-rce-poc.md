@@ -36,7 +36,7 @@ repo = "Ano1X8/cntk-v2-native-userfunction-rce-poc"
 revision = "84aa64e52b78fe69db049b28f82cb4e07b5594dc"
 
 [[sources]]
-url = "https://huggingface.co/Ano1X8/cntk-v2-native-userfunction-rce-poc"
+url = "hxxps://huggingface[.]co/Ano1X8/cntk-v2-native-userfunction-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Ano1X8/cntk-v2-native-userfunction-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Ano1X8/cntk-v2-native-userfunction-rce-poc`

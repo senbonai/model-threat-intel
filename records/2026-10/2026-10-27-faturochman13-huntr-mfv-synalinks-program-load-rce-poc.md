@@ -36,7 +36,7 @@ repo = "Faturochman13/huntr-mfv-synalinks-program-load-rce-poc"
 revision = "6a660482535b174f24f492fc004dc6b72f8bcf59"
 
 [[sources]]
-url = "https://huggingface.co/Faturochman13/huntr-mfv-synalinks-program-load-rce-poc"
+url = "hxxps://huggingface[.]co/Faturochman13/huntr-mfv-synalinks-program-load-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Faturochman13/huntr-mfv-synalinks-program-load-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Faturochman13/huntr-mfv-synalinks-program-load-rce-poc`

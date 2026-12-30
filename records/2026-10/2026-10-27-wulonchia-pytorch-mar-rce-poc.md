@@ -36,7 +36,7 @@ repo = "wulonchia/pytorch-mar-rce-poc"
 revision = "c542d9c4347a8cb905e353a731982e5248c5ab80"
 
 [[sources]]
-url = "https://huggingface.co/wulonchia/pytorch-mar-rce-poc"
+url = "hxxps://huggingface[.]co/wulonchia/pytorch-mar-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/wulonchia/pytorch-mar-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/wulonchia/pytorch-mar-rce-poc`

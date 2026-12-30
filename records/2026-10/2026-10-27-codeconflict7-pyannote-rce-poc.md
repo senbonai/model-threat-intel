@@ -36,7 +36,7 @@ repo = "codeconflict7/pyannote-rce-poc"
 revision = "f3bdaee0c4bdb73ee1c0792c3bab6ea1bc0aa83f"
 
 [[sources]]
-url = "https://huggingface.co/codeconflict7/pyannote-rce-poc"
+url = "hxxps://huggingface[.]co/codeconflict7/pyannote-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/codeconflict7/pyannote-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/codeconflict7/pyannote-rce-poc`

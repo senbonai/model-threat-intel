@@ -37,7 +37,7 @@ repo = "Vyachesss/omlx-modelfile-rce-poc"
 revision = "fc929b68d506756b3a140e3c244a3119a8679be5"
 
 [[sources]]
-url = "https://huggingface.co/Vyachesss/omlx-modelfile-rce-poc"
+url = "hxxps://huggingface[.]co/Vyachesss/omlx-modelfile-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/omlx-modelfile-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Vyachesss/omlx-modelfile-rce-poc`

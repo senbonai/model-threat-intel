@@ -43,7 +43,7 @@ published = 2025-07-22
 primary = true
 
 [[sources]]
-url = "https://huggingface.co/Trtnx/dbgpt-plugin-upload-rce-poc"
+url = "hxxps://huggingface[.]co/Trtnx/dbgpt-plugin-upload-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = false
@@ -64,4 +64,4 @@ url = "https://github.com/eosphoros-ai/DB-GPT/pull/2649"
 ## Sources
 
 - GitHub Security Advisories, 2025-07-22: https://github.com/advisories/GHSA-qx96-w4vc-fjw9
-- Hugging Face, 2026-10-27: https://huggingface.co/Trtnx/dbgpt-plugin-upload-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Trtnx/dbgpt-plugin-upload-rce-poc`

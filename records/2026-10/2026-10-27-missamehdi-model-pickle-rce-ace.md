@@ -36,7 +36,7 @@ repo = "missamehdi/model-pickle-rce-ace"
 revision = "82f2863bc50c023938dbbda0f351a609085886c7"
 
 [[sources]]
-url = "https://huggingface.co/missamehdi/model-pickle-rce-ace"
+url = "hxxps://huggingface[.]co/missamehdi/model-pickle-rce-ace"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/missamehdi/model-pickle-rce-ace
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/missamehdi/model-pickle-rce-ace`

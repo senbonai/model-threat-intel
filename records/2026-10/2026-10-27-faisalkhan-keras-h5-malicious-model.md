@@ -37,7 +37,7 @@ repo = "faisalkhan/keras_h5_malicious_model"
 revision = "b481c6d9620d84fd645c3d6dbbc0fbeacf5bd3a6"
 
 [[sources]]
-url = "https://huggingface.co/faisalkhan/keras_h5_malicious_model"
+url = "hxxps://huggingface[.]co/faisalkhan/keras_h5_malicious_model"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/faisalkhan/keras_h5_malicious_model
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/faisalkhan/keras_h5_malicious_model`

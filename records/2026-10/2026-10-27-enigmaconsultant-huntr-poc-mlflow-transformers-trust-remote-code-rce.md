@@ -37,7 +37,7 @@ repo = "EnigmaConsultant/huntr-poc-mlflow-transformers-trust-remote-code-rce"
 revision = "afab2e581ad1a409c8e0061edcb4c3073c282138"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-transformers-trust-remote-code-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-transformers-trust-remote-code-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-transformers-trust-remote-code-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-transformers-trust-remote-code-rce`

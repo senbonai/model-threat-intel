@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "dyingc/huggingface_model_with_reverse_shell"
 
 [[sources]]
-url = "https://huggingface.co/dyingc/huggingface_model_with_reverse_shell"
+url = "hxxps://huggingface[.]co/dyingc/huggingface_model_with_reverse_shell"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/dyingc/huggingface_model_with_reverse_shell
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/dyingc/huggingface_model_with_reverse_shell`

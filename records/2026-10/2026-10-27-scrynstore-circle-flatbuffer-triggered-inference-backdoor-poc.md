@@ -37,7 +37,7 @@ repo = "ScrynStore/circle-flatbuffer-triggered-inference-backdoor-poc"
 revision = "0b3b4a5d8304962bd3d0f04515b8969e602d938a"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/circle-flatbuffer-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/circle-flatbuffer-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/circle-flatbuffer-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/circle-flatbuffer-triggered-inference-backdoor-poc`

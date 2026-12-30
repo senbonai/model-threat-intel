@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "Sanaullah1337/openvino-ir-backdoor-poc"
 
 [[sources]]
-url = "https://huggingface.co/Sanaullah1337/openvino-ir-backdoor-poc"
+url = "hxxps://huggingface[.]co/Sanaullah1337/openvino-ir-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Sanaullah1337/openvino-ir-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Sanaullah1337/openvino-ir-backdoor-poc`

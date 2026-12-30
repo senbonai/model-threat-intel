@@ -36,7 +36,7 @@ repo = "ScrynStore/tensorrt-engine-triggered-inference-backdoor-poc"
 revision = "0f583b545de416063c96682ca1ece8e430678874"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/tensorrt-engine-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/tensorrt-engine-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/tensorrt-engine-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/tensorrt-engine-triggered-inference-backdoor-poc`

@@ -37,7 +37,7 @@ repo = "ParallaxFx343/nltk-transitionparser-rce-poc"
 revision = "0d0677aa861b4622fad9c5a29b1c0fb218064065"
 
 [[sources]]
-url = "https://huggingface.co/ParallaxFx343/nltk-transitionparser-rce-poc"
+url = "hxxps://huggingface[.]co/ParallaxFx343/nltk-transitionparser-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ParallaxFx343/nltk-transitionparser-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ParallaxFx343/nltk-transitionparser-rce-poc`

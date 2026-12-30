@@ -37,7 +37,7 @@ repo = "joblib-poc/pytorch-archive-mar-pickle-rce"
 revision = "2b7fc96533dc712f5640a745110f055065e10287"
 
 [[sources]]
-url = "https://huggingface.co/joblib-poc/pytorch-archive-mar-pickle-rce"
+url = "hxxps://huggingface[.]co/joblib-poc/pytorch-archive-mar-pickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/joblib-poc/pytorch-archive-mar-pickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/joblib-poc/pytorch-archive-mar-pickle-rce`

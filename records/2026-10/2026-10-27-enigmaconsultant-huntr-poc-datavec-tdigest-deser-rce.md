@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-datavec-tdigest-deser-rce"
 revision = "23d764f443b911a5299531c9066cfab3c59c2fef"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-datavec-tdigest-deser-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-datavec-tdigest-deser-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-datavec-tdigest-deser-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-datavec-tdigest-deser-rce`

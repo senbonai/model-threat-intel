@@ -36,7 +36,7 @@ repo = "Vyachesss/torchmd-net-torchload-rce-poc"
 revision = "452536a687ff3687b69ba5b24a10ef1112ae3a6f"
 
 [[sources]]
-url = "https://huggingface.co/Vyachesss/torchmd-net-torchload-rce-poc"
+url = "hxxps://huggingface[.]co/Vyachesss/torchmd-net-torchload-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/torchmd-net-torchload-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Vyachesss/torchmd-net-torchload-rce-poc`

@@ -37,7 +37,7 @@ repo = "ScrynStore/pmml-tree-triggered-inference-backdoor-poc"
 revision = "a03b76a81ed8ffba49c1862ee0964e20b1a4f176"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/pmml-tree-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/pmml-tree-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/pmml-tree-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/pmml-tree-triggered-inference-backdoor-poc`

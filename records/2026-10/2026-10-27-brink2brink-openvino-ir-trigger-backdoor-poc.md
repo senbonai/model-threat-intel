@@ -36,7 +36,7 @@ repo = "brink2brink/openvino-ir-trigger-backdoor-poc"
 revision = "7a2c5df61faae4b8e3e0f364a3e865625dbcd052"
 
 [[sources]]
-url = "https://huggingface.co/brink2brink/openvino-ir-trigger-backdoor-poc"
+url = "hxxps://huggingface[.]co/brink2brink/openvino-ir-trigger-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/brink2brink/openvino-ir-trigger-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/brink2brink/openvino-ir-trigger-backdoor-poc`

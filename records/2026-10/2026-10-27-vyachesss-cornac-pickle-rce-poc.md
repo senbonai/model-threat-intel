@@ -36,7 +36,7 @@ repo = "Vyachesss/cornac-pickle-rce-poc"
 revision = "6662ffd4117b0ab1aefef17c7e2f8e374e968031"
 
 [[sources]]
-url = "https://huggingface.co/Vyachesss/cornac-pickle-rce-poc"
+url = "hxxps://huggingface[.]co/Vyachesss/cornac-pickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/cornac-pickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Vyachesss/cornac-pickle-rce-poc`

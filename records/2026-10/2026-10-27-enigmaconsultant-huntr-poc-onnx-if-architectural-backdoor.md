@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-onnx-if-architectural-backdoor"
 revision = "382d20c3c6dc24e62fc1126c954dfebcf06bd1e1"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-onnx-if-architectural-backdoor"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-onnx-if-architectural-backdoor"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-onnx-if-architectural-backdoor
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-onnx-if-architectural-backdoor`

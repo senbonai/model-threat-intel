@@ -37,7 +37,7 @@ hub = "huggingface"
 repo = "ryansecuritytest-fanpierlabs/intel-neural-compressor-pickle-rce-poc"
 
 [[sources]]
-url = "https://huggingface.co/ryansecuritytest-fanpierlabs/intel-neural-compressor-pickle-rce-poc"
+url = "hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/intel-neural-compressor-pickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryansecuritytest-fanpierlabs/intel-neural-compressor-pickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/intel-neural-compressor-pickle-rce-poc`

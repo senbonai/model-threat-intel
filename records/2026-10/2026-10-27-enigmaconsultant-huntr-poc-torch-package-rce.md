@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-torch-package-rce"
 revision = "bf1a83f62ac066ba3bf2a866be200e7799b7e5c3"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-torch-package-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-torch-package-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-torch-package-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-torch-package-rce`

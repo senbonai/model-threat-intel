@@ -37,7 +37,7 @@ fixed = ""
 ids = []
 
 [[sources]]
-url = "https://huggingface.co/mrw0r57/nnunet-plans-config-rce-poc"
+url = "hxxps://huggingface[.]co/mrw0r57/nnunet-plans-config-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/mrw0r57/nnunet-plans-config-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/mrw0r57/nnunet-plans-config-rce-poc`

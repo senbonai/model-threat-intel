@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "athifatharmn/keras-duplicate-weights-backdoor-poc"
 
 [[sources]]
-url = "https://huggingface.co/athifatharmn/keras-duplicate-weights-backdoor-poc"
+url = "hxxps://huggingface[.]co/athifatharmn/keras-duplicate-weights-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/athifatharmn/keras-duplicate-weights-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/athifatharmn/keras-duplicate-weights-backdoor-poc`

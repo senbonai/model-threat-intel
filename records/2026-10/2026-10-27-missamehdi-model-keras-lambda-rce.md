@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "missamehdi/model-keras-lambda-rce"
 
 [[sources]]
-url = "https://huggingface.co/missamehdi/model-keras-lambda-rce"
+url = "hxxps://huggingface[.]co/missamehdi/model-keras-lambda-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/missamehdi/model-keras-lambda-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/missamehdi/model-keras-lambda-rce`

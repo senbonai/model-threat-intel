@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-safetensors-weightspace-backdoor"
 revision = "f0fa61e41f53e56e47a032550f7a0bb09e1fbc4b"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-safetensors-weightspace-backdoor"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-safetensors-weightspace-backdoor"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-safetensors-weightspace-backdoor
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-safetensors-weightspace-backdoor`

@@ -36,7 +36,7 @@ repo = "ryanwms24/pytorch-poc-rce-hub-load"
 revision = "d174809845e6593733dcae7d152e7739783d39fb"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/pytorch-poc-rce-hub-load"
+url = "hxxps://huggingface[.]co/ryanwms24/pytorch-poc-rce-hub-load"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/pytorch-poc-rce-hub-load
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/pytorch-poc-rce-hub-load`

@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "fbindakheel/poc-joblib-rce"
 
 [[sources]]
-url = "https://huggingface.co/fbindakheel/poc-joblib-rce"
+url = "hxxps://huggingface[.]co/fbindakheel/poc-joblib-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/fbindakheel/poc-joblib-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/fbindakheel/poc-joblib-rce`

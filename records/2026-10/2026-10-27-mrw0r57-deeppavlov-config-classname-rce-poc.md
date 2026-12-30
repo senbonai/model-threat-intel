@@ -43,7 +43,7 @@ published = 2026-10-19
 primary = true
 
 [[sources]]
-url = "https://huggingface.co/mrw0r57/deeppavlov-config-classname-rce-poc"
+url = "hxxps://huggingface[.]co/mrw0r57/deeppavlov-config-classname-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = false
@@ -60,4 +60,4 @@ url = "https://nvd.nist.gov/vuln/detail/CVE-2026-112098"
 ## Sources
 
 - GitHub Security Advisories, 2026-10-19: https://github.com/advisories/GHSA-689p-q639-9r39
-- Hugging Face, 2026-10-27: https://huggingface.co/mrw0r57/deeppavlov-config-classname-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/mrw0r57/deeppavlov-config-classname-rce-poc`

@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "hzoo7zr/malicious-model"
 
 [[sources]]
-url = "https://huggingface.co/hzoo7zr/malicious-model"
+url = "hxxps://huggingface[.]co/hzoo7zr/malicious-model"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hzoo7zr/malicious-model
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hzoo7zr/malicious-model`

@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "ryansecuritytest-fanpierlabs/poc_pytorch_sympy_rce"
 
 [[sources]]
-url = "https://huggingface.co/ryansecuritytest-fanpierlabs/poc_pytorch_sympy_rce"
+url = "hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc_pytorch_sympy_rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryansecuritytest-fanpierlabs/poc_pytorch_sympy_rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc_pytorch_sympy_rce`

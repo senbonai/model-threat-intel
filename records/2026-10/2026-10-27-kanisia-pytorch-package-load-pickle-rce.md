@@ -36,7 +36,7 @@ repo = "Kanisia/pytorch-package-load-pickle-rce"
 revision = "efe74b3c8035a5cf1b53c24ea9c0bb715b3e2537"
 
 [[sources]]
-url = "https://huggingface.co/Kanisia/pytorch-package-load-pickle-rce"
+url = "hxxps://huggingface[.]co/Kanisia/pytorch-package-load-pickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Kanisia/pytorch-package-load-pickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Kanisia/pytorch-package-load-pickle-rce`

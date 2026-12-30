@@ -36,7 +36,7 @@ repo = "Vyachesss/neuralforecast-pickle-rce-poc"
 revision = "5234d91d1e617906357a41866607056c9f23b5eb"
 
 [[sources]]
-url = "https://huggingface.co/Vyachesss/neuralforecast-pickle-rce-poc"
+url = "hxxps://huggingface[.]co/Vyachesss/neuralforecast-pickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/neuralforecast-pickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Vyachesss/neuralforecast-pickle-rce-poc`

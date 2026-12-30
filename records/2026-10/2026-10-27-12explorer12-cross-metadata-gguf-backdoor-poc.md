@@ -36,7 +36,7 @@ repo = "12explorer12/cross-metadata-gguf-backdoor-poc"
 revision = "0d27e67767ccfd5326f0634d0e4f72f7e3e940a6"
 
 [[sources]]
-url = "https://huggingface.co/12explorer12/cross-metadata-gguf-backdoor-poc"
+url = "hxxps://huggingface[.]co/12explorer12/cross-metadata-gguf-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/12explorer12/cross-metadata-gguf-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/12explorer12/cross-metadata-gguf-backdoor-poc`

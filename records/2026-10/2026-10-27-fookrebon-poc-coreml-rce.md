@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "fookrebon/poc-coreml-rce"
 
 [[sources]]
-url = "https://huggingface.co/fookrebon/poc-coreml-rce"
+url = "hxxps://huggingface[.]co/fookrebon/poc-coreml-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/fookrebon/poc-coreml-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/fookrebon/poc-coreml-rce`

@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "SolarBolt/torch-export-poc-rce"
 
 [[sources]]
-url = "https://huggingface.co/SolarBolt/torch-export-poc-rce"
+url = "hxxps://huggingface[.]co/SolarBolt/torch-export-poc-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/SolarBolt/torch-export-poc-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/SolarBolt/torch-export-poc-rce`

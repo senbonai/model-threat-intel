@@ -37,7 +37,7 @@ repo = "Cyberhalifax/malicious-model-poc"
 revision = "ced59fe37084ea9682f6073d51ecdb4861983d2c"
 
 [[sources]]
-url = "https://huggingface.co/Cyberhalifax/malicious-model-poc"
+url = "hxxps://huggingface[.]co/Cyberhalifax/malicious-model-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Cyberhalifax/malicious-model-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Cyberhalifax/malicious-model-poc`

@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "tonydav41/jax-poc-serialize-executable-rce-2026-05-12"
 
 [[sources]]
-url = "https://huggingface.co/tonydav41/jax-poc-serialize-executable-rce-2026-05-12"
+url = "hxxps://huggingface[.]co/tonydav41/jax-poc-serialize-executable-rce-2026-05-12"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/tonydav41/jax-poc-serialize-executable-rce-2026-05-12
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/tonydav41/jax-poc-serialize-executable-rce-2026-05-12`

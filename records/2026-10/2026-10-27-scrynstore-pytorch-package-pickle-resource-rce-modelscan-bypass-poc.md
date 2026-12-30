@@ -38,7 +38,7 @@ repo = "ScrynStore/pytorch-package-pickle-resource-rce-modelscan-bypass-poc"
 revision = "5c8af3e73bf6d01c074eae352060920c7f32bfa8"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/pytorch-package-pickle-resource-rce-modelscan-bypass-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/pytorch-package-pickle-resource-rce-modelscan-bypass-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/pytorch-package-pickle-resource-rce-modelscan-bypass-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/pytorch-package-pickle-resource-rce-modelscan-bypass-poc`

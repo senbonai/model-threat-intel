@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "jayantkamble10000/joblib-mfv-silent-backdoor-poc"
 
 [[sources]]
-url = "https://huggingface.co/jayantkamble10000/joblib-mfv-silent-backdoor-poc"
+url = "hxxps://huggingface[.]co/jayantkamble10000/joblib-mfv-silent-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/jayantkamble10000/joblib-mfv-silent-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/jayantkamble10000/joblib-mfv-silent-backdoor-poc`

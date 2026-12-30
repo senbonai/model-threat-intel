@@ -37,7 +37,7 @@ repo = "ryansecuritytest-fanpierlabs/poc-wandb-savedmodel-cloudpickle-rce"
 revision = "6cfe29b94074b3188cb330a905a384f1e47a39ef"
 
 [[sources]]
-url = "https://huggingface.co/ryansecuritytest-fanpierlabs/poc-wandb-savedmodel-cloudpickle-rce"
+url = "hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc-wandb-savedmodel-cloudpickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryansecuritytest-fanpierlabs/poc-wandb-savedmodel-cloudpickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc-wandb-savedmodel-cloudpickle-rce`

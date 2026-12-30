@@ -36,7 +36,7 @@ repo = "penguinmiaou/tensorizer-object-dtype-rce-poc"
 revision = "a7ffba921d5865eeb6257deeb3a762390b921d1a"
 
 [[sources]]
-url = "https://huggingface.co/penguinmiaou/tensorizer-object-dtype-rce-poc"
+url = "hxxps://huggingface[.]co/penguinmiaou/tensorizer-object-dtype-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/penguinmiaou/tensorizer-object-dtype-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/penguinmiaou/tensorizer-object-dtype-rce-poc`

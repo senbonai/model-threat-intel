@@ -10,6 +10,7 @@ use toml::{Table, Value};
 
 use crate::collect::candidate::toml_string;
 use crate::date::Date;
+use crate::defang;
 use crate::evidence::FIRST_PARTY;
 use crate::record::{self, Record, SCHEMA_VERSION};
 
@@ -742,7 +743,7 @@ fn tables(r: &Record) -> String {
     }
     for s in &r.sources {
         out.push_str("\n[[sources]]\n");
-        text_line(&mut out, "url", &s.url);
+        text_line(&mut out, "url", &defang::written(r, &s.url));
         text_line(&mut out, "publisher", &s.publisher);
         date_line(&mut out, "published", Some(s.published));
         out.push_str(&format!("primary = {}\n", s.primary));
@@ -753,7 +754,7 @@ fn tables(r: &Record) -> String {
     for reference in &r.references {
         out.push_str("\n[[references]]\n");
         text_line(&mut out, "type", &reference.kind);
-        text_line(&mut out, "url", &reference.url);
+        text_line(&mut out, "url", &defang::written(r, &reference.url));
     }
     if let Some(found) = &r.indicators {
         let n = &found.network;
@@ -775,7 +776,13 @@ fn tables(r: &Record) -> String {
 pub fn render(r: &Record) -> String {
     let mut out = format!("+++\n{}{}+++\n\n## Sources\n\n", header(r), tables(r));
     for s in &r.sources {
-        out.push_str(&format!("- {}, {}: {}\n", s.publisher, s.published, s.url));
+        // Inline code keeps GitHub from turning a defanged address into a link.
+        let link = if defang::dangerous(r, &s.url) {
+            format!("`{}`", defang::defang(&s.url))
+        } else {
+            s.url.clone()
+        };
+        out.push_str(&format!("- {}, {}: {link}\n", s.publisher, s.published));
     }
     out
 }

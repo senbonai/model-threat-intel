@@ -37,7 +37,7 @@ repo = "01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce"
 revision = "a1c6fdd33e19423b521f302eab45389e001ca6f6"
 
 [[sources]]
-url = "https://huggingface.co/01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce"
+url = "hxxps://huggingface[.]co/01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce`

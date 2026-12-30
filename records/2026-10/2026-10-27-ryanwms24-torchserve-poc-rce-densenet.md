@@ -36,7 +36,7 @@ repo = "ryanwms24/torchserve-poc-rce-densenet"
 revision = "fa85ef0a89f0868fa469c7eba8ac1589d0f5a00f"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/torchserve-poc-rce-densenet"
+url = "hxxps://huggingface[.]co/ryanwms24/torchserve-poc-rce-densenet"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/torchserve-poc-rce-densenet
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/torchserve-poc-rce-densenet`

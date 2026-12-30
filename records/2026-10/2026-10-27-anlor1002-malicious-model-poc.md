@@ -37,7 +37,7 @@ repo = "Anlor1002/malicious-model-poc"
 revision = "57d7a627f2daaccbee0a9f4909a0d6c80b35267b"
 
 [[sources]]
-url = "https://huggingface.co/Anlor1002/malicious-model-poc"
+url = "hxxps://huggingface[.]co/Anlor1002/malicious-model-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Anlor1002/malicious-model-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Anlor1002/malicious-model-poc`

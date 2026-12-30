@@ -38,7 +38,7 @@ repo = "ScrynStore/dl4j-modelserializer-triggered-inference-backdoor-poc"
 revision = "6541065c0b9649fd3a986953bbbe1f60ccd603c0"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/dl4j-modelserializer-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/dl4j-modelserializer-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/dl4j-modelserializer-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/dl4j-modelserializer-triggered-inference-backdoor-poc`

@@ -37,7 +37,7 @@ repo = "mohammedix88/litgpt-chat-template-rce-poc"
 revision = "23911c16dd4d9340da77dba2880d0065cc885968"
 
 [[sources]]
-url = "https://huggingface.co/mohammedix88/litgpt-chat-template-rce-poc"
+url = "hxxps://huggingface[.]co/mohammedix88/litgpt-chat-template-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/mohammedix88/litgpt-chat-template-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/mohammedix88/litgpt-chat-template-rce-poc`

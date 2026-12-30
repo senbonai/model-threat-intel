@@ -36,7 +36,7 @@ repo = "py4y6/tensorrt-engine-rce-poc"
 revision = "5ead4094d698c083859ae79cdf4658498f4e086f"
 
 [[sources]]
-url = "https://huggingface.co/py4y6/tensorrt-engine-rce-poc"
+url = "hxxps://huggingface[.]co/py4y6/tensorrt-engine-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/py4y6/tensorrt-engine-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/py4y6/tensorrt-engine-rce-poc`

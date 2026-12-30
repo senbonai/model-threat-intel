@@ -36,7 +36,7 @@ repo = "ryanwms24/llava-poc-rce-torch-load"
 revision = "79bae15854a6da4f689a2904d53a48d8609a07db"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/llava-poc-rce-torch-load"
+url = "hxxps://huggingface[.]co/ryanwms24/llava-poc-rce-torch-load"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/llava-poc-rce-torch-load
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/llava-poc-rce-torch-load`

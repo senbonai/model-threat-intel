@@ -37,7 +37,7 @@ repo = "ScrynStore/mlflow-sklearn-triggered-inference-backdoor-poc"
 revision = "a8d285b615f42f509756ab4891d51c3100e71405"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/mlflow-sklearn-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/mlflow-sklearn-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/mlflow-sklearn-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/mlflow-sklearn-triggered-inference-backdoor-poc`

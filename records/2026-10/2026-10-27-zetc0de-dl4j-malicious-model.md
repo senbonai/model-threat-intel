@@ -36,7 +36,7 @@ repo = "zetc0de/DL4J-malicious-model"
 revision = "6fd0f833454af185d8704b44fcd024d70b7e18d6"
 
 [[sources]]
-url = "https://huggingface.co/zetc0de/DL4J-malicious-model"
+url = "hxxps://huggingface[.]co/zetc0de/DL4J-malicious-model"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/zetc0de/DL4J-malicious-model
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/zetc0de/DL4J-malicious-model`

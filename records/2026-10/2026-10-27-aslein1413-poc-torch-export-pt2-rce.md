@@ -36,7 +36,7 @@ repo = "aslein1413/poc-torch-export-pt2-rce"
 revision = "4f91d7426afab04eb12f886bc5ef8d9d9270919b"
 
 [[sources]]
-url = "https://huggingface.co/aslein1413/poc-torch-export-pt2-rce"
+url = "hxxps://huggingface[.]co/aslein1413/poc-torch-export-pt2-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/aslein1413/poc-torch-export-pt2-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/aslein1413/poc-torch-export-pt2-rce`

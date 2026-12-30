@@ -36,7 +36,7 @@ repo = "ryanwms24/mlflow-poc-rce-autolog"
 revision = "3c30d38dabb7795490d86fe9d221c43d2159034a"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/mlflow-poc-rce-autolog"
+url = "hxxps://huggingface[.]co/ryanwms24/mlflow-poc-rce-autolog"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/mlflow-poc-rce-autolog
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/mlflow-poc-rce-autolog`

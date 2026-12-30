@@ -36,7 +36,7 @@ repo = "hoanghai2110/mlflow-transformers-rce-poc"
 revision = "86da9df33897a80fa2dd486205048b1204ced9fa"
 
 [[sources]]
-url = "https://huggingface.co/hoanghai2110/mlflow-transformers-rce-poc"
+url = "hxxps://huggingface[.]co/hoanghai2110/mlflow-transformers-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hoanghai2110/mlflow-transformers-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hoanghai2110/mlflow-transformers-rce-poc`

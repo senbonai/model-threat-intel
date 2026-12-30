@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "ryansecuritytest-fanpierlabs/poc_torchexport_rce_v3"
 
 [[sources]]
-url = "https://huggingface.co/ryansecuritytest-fanpierlabs/poc_torchexport_rce_v3"
+url = "hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc_torchexport_rce_v3"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryansecuritytest-fanpierlabs/poc_torchexport_rce_v3
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc_torchexport_rce_v3`

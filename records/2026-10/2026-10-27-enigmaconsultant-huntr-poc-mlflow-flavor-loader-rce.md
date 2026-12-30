@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-mlflow-flavor-loader-rce"
 revision = "88089bb560adcb14e529de4ef29688cbd0fea470"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-flavor-loader-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-flavor-loader-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-flavor-loader-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-flavor-loader-rce`

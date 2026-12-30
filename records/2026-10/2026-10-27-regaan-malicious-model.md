@@ -37,7 +37,7 @@ repo = "regaan/malicious_model"
 revision = "c1ca86b1ec310ba798bb2d0ced7ef36bf82557ce"
 
 [[sources]]
-url = "https://huggingface.co/regaan/malicious_model"
+url = "hxxps://huggingface[.]co/regaan/malicious_model"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/regaan/malicious_model
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/regaan/malicious_model`

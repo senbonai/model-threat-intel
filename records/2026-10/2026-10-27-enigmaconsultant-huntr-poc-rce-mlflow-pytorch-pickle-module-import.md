@@ -37,7 +37,7 @@ repo = "EnigmaConsultant/huntr-poc-rce-mlflow-pytorch-pickle-module-import"
 revision = "4157b59332458caddc1706860454c75f8fa1aae8"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-rce-mlflow-pytorch-pickle-module-import"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-rce-mlflow-pytorch-pickle-module-import"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-rce-mlflow-pytorch-pickle-module-import
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-rce-mlflow-pytorch-pickle-module-import`

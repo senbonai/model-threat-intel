@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "EnigmaConsultant/pickle-mptype-makeproxytype-rce"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/pickle-mptype-makeproxytype-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/pickle-mptype-makeproxytype-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/pickle-mptype-makeproxytype-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/pickle-mptype-makeproxytype-rce`

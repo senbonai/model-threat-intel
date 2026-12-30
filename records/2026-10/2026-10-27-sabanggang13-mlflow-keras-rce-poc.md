@@ -36,7 +36,7 @@ repo = "sabanggang13/mlflow-keras-rce-poc"
 revision = "11019e8cd5a294bdd0a3bb865096c995cc8f5a52"
 
 [[sources]]
-url = "https://huggingface.co/sabanggang13/mlflow-keras-rce-poc"
+url = "hxxps://huggingface[.]co/sabanggang13/mlflow-keras-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/sabanggang13/mlflow-keras-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/sabanggang13/mlflow-keras-rce-poc`

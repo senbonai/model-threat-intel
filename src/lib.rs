@@ -11,6 +11,7 @@ pub mod charts;
 pub mod cli;
 pub mod collect;
 pub mod date;
+pub mod defang;
 pub mod drift;
 pub mod evidence;
 pub mod fields;

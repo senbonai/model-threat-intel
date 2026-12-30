@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "hoanghai2110/onnx-lut-backdoor-poc"
 
 [[sources]]
-url = "https://huggingface.co/hoanghai2110/onnx-lut-backdoor-poc"
+url = "hxxps://huggingface[.]co/hoanghai2110/onnx-lut-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hoanghai2110/onnx-lut-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hoanghai2110/onnx-lut-backdoor-poc`

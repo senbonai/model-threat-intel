@@ -36,7 +36,7 @@ repo = "ScrynStore/surrealml-triggered-output-backdoor-poc"
 revision = "3eed3552908186a4b56a5c92031e6c87977e00ac"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/surrealml-triggered-output-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/surrealml-triggered-output-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/surrealml-triggered-output-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/surrealml-triggered-output-backdoor-poc`

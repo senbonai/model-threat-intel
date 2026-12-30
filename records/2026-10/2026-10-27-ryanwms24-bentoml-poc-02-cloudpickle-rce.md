@@ -36,7 +36,7 @@ repo = "ryanwms24/bentoml-poc-02-cloudpickle-rce"
 revision = "e5ac4eaefcc10db00e39262417a66e94d6d67a11"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/bentoml-poc-02-cloudpickle-rce"
+url = "hxxps://huggingface[.]co/ryanwms24/bentoml-poc-02-cloudpickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/bentoml-poc-02-cloudpickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/bentoml-poc-02-cloudpickle-rce`

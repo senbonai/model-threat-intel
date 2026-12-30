@@ -36,7 +36,7 @@ repo = "Vyachesss/d3rlpy-pickle-rce-poc"
 revision = "2487388fdba19a651030904a48bb3f25d3a84b44"
 
 [[sources]]
-url = "https://huggingface.co/Vyachesss/d3rlpy-pickle-rce-poc"
+url = "hxxps://huggingface[.]co/Vyachesss/d3rlpy-pickle-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Vyachesss/d3rlpy-pickle-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Vyachesss/d3rlpy-pickle-rce-poc`

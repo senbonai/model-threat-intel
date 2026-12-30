@@ -37,7 +37,7 @@ repo = "plagyl/tiny-llama-gguf-chat-template-backdoor-poc"
 revision = "e8851479c04ab99a2553f57e0dae538dd12cfc2b"
 
 [[sources]]
-url = "https://huggingface.co/plagyl/tiny-llama-gguf-chat-template-backdoor-poc"
+url = "hxxps://huggingface[.]co/plagyl/tiny-llama-gguf-chat-template-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/plagyl/tiny-llama-gguf-chat-template-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/plagyl/tiny-llama-gguf-chat-template-backdoor-poc`

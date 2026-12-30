@@ -37,7 +37,7 @@ repo = "hoanghai2110/dl4j-rce-poc"
 revision = "c1c57bce87b15e26e1953a0b2986d9a3eacd4e30"
 
 [[sources]]
-url = "https://huggingface.co/hoanghai2110/dl4j-rce-poc"
+url = "hxxps://huggingface[.]co/hoanghai2110/dl4j-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/hoanghai2110/dl4j-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/hoanghai2110/dl4j-rce-poc`

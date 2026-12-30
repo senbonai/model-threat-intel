@@ -37,7 +37,7 @@ repo = "syawashere/joblib-rce-poc"
 revision = "4106db76617efcb3c689c2c20bc1f49c47f1aaef"
 
 [[sources]]
-url = "https://huggingface.co/syawashere/joblib-rce-poc"
+url = "hxxps://huggingface[.]co/syawashere/joblib-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/syawashere/joblib-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/syawashere/joblib-rce-poc`

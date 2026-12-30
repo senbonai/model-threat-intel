@@ -36,7 +36,7 @@ repo = "Faturochman13/huntr-mfv-mlx-vlm-chat-template-ssti-rce-poc"
 revision = "402b87715eca0024871f0bfe5ad0e607762849d8"
 
 [[sources]]
-url = "https://huggingface.co/Faturochman13/huntr-mfv-mlx-vlm-chat-template-ssti-rce-poc"
+url = "hxxps://huggingface[.]co/Faturochman13/huntr-mfv-mlx-vlm-chat-template-ssti-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Faturochman13/huntr-mfv-mlx-vlm-chat-template-ssti-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Faturochman13/huntr-mfv-mlx-vlm-chat-template-ssti-rce-poc`

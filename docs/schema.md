@@ -143,6 +143,10 @@ A withdrawn record is kept, never deleted. It carries `withdrawn = true`, `withd
 
 `## Sources` lists the sources from the header, and nothing else follows.
 
+## Dangerous links
+
+A record file writes a link defanged when it opens the reported artefact itself (a page of a subject, or a repository the record cites as its own source) or a host listed as an indicator. The scheme reads `hxxp` or `hxxps` and the dots of the host read `[.]`, and in `## Sources` the address is inline code. Other citations stay as normal links. The files under `dist/` hold every address raw.
+
 ## Content guard
 
 The validator refuses a file that contains a code fence, a line that starts like a shell prompt, a dunder name such as `__import__`, a shell phrase such as `curl ` or `base64 -d` outside the title and the public line, or a base64 run of 80 characters or more that is not plain hex. It also refuses a file hash in the title, the public line, the body or a source address.

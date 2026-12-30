@@ -37,7 +37,7 @@ repo = "adithyanm-defender/security-research-pickle-rce"
 revision = "aea7e26f373955098f7a928a14452c8130ab7247"
 
 [[sources]]
-url = "https://huggingface.co/adithyanm-defender/security-research-pickle-rce"
+url = "hxxps://huggingface[.]co/adithyanm-defender/security-research-pickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/adithyanm-defender/security-research-pickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/adithyanm-defender/security-research-pickle-rce`

@@ -36,7 +36,7 @@ repo = "ultrafyre/pt2-torchexport-rce-poc"
 revision = "eda629a27a4ff9ba2383fd8e11ae13c3cada78cf"
 
 [[sources]]
-url = "https://huggingface.co/ultrafyre/pt2-torchexport-rce-poc"
+url = "hxxps://huggingface[.]co/ultrafyre/pt2-torchexport-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ultrafyre/pt2-torchexport-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ultrafyre/pt2-torchexport-rce-poc`

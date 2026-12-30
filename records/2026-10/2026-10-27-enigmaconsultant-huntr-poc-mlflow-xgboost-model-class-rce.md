@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-mlflow-xgboost-model_class-rce"
 revision = "387ac0422dbb382cb99615c388a23367fff8613c"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-xgboost-model_class-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-xgboost-model_class-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-mlflow-xgboost-model_class-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-mlflow-xgboost-model_class-rce`

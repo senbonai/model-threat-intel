@@ -37,7 +37,7 @@ repo = "cyberwawa/mlflow-pickle-module-rce-poc"
 revision = "13de67b6b80ddc6813f6fd03b0894d947d6e11e9"
 
 [[sources]]
-url = "https://huggingface.co/cyberwawa/mlflow-pickle-module-rce-poc"
+url = "hxxps://huggingface[.]co/cyberwawa/mlflow-pickle-module-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/cyberwawa/mlflow-pickle-module-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/cyberwawa/mlflow-pickle-module-rce-poc`

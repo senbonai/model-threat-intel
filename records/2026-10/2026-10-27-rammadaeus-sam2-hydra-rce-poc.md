@@ -37,7 +37,7 @@ repo = "Rammadaeus/sam2-hydra-rce-poc"
 revision = "c6617300e67e4e54007eb0d96e31a3732c96dc76"
 
 [[sources]]
-url = "https://huggingface.co/Rammadaeus/sam2-hydra-rce-poc"
+url = "hxxps://huggingface[.]co/Rammadaeus/sam2-hydra-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Rammadaeus/sam2-hydra-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Rammadaeus/sam2-hydra-rce-poc`

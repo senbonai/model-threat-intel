@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "vafagundesbb/neuralforecast-rce-poc"
 
 [[sources]]
-url = "https://huggingface.co/vafagundesbb/neuralforecast-rce-poc"
+url = "hxxps://huggingface[.]co/vafagundesbb/neuralforecast-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/vafagundesbb/neuralforecast-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/vafagundesbb/neuralforecast-rce-poc`

@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "Mir2k/Inkling-2-Mini-Uncensored-GGUF"
 
 [[sources]]
-url = "https://huggingface.co/Mir2k/Inkling-2-Mini-Uncensored-GGUF"
+url = "hxxps://huggingface[.]co/Mir2k/Inkling-2-Mini-Uncensored-GGUF"
 publisher = "Hugging Face"
 published = 2026-12-25
 primary = true
@@ -49,5 +49,5 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-12-25: https://huggingface.co/Mir2k/Inkling-2-Mini-Uncensored-GGUF
+- Hugging Face, 2026-12-25: `hxxps://huggingface[.]co/Mir2k/Inkling-2-Mini-Uncensored-GGUF`
 - Malspark, 2026-11-27: https://malspark.com/blog/malicious-gguf-models-hugging-face/

@@ -37,7 +37,7 @@ repo = "phonglanvq/dl4j-h5-backdoor-poc"
 revision = "744107e1d90be428b5b468a3f3233df3077a4669"
 
 [[sources]]
-url = "https://huggingface.co/phonglanvq/dl4j-h5-backdoor-poc"
+url = "hxxps://huggingface[.]co/phonglanvq/dl4j-h5-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/phonglanvq/dl4j-h5-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/phonglanvq/dl4j-h5-backdoor-poc`

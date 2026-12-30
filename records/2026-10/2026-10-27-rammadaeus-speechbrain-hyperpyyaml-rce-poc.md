@@ -37,7 +37,7 @@ repo = "Rammadaeus/speechbrain-hyperpyyaml-rce-poc"
 revision = "5bc6dc2bb99a6eb32ded0757d7a4c9a6d93b2f45"
 
 [[sources]]
-url = "https://huggingface.co/Rammadaeus/speechbrain-hyperpyyaml-rce-poc"
+url = "hxxps://huggingface[.]co/Rammadaeus/speechbrain-hyperpyyaml-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Rammadaeus/speechbrain-hyperpyyaml-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Rammadaeus/speechbrain-hyperpyyaml-rce-poc`

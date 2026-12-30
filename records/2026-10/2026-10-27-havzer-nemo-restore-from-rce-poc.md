@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "Havzer/nemo-restore-from-rce-poc"
 
 [[sources]]
-url = "https://huggingface.co/Havzer/nemo-restore-from-rce-poc"
+url = "hxxps://huggingface[.]co/Havzer/nemo-restore-from-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/Havzer/nemo-restore-from-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/Havzer/nemo-restore-from-rce-poc`

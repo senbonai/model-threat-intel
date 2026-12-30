@@ -36,7 +36,7 @@ repo = "ryanwms24/invokeai-poc-rce-lora"
 revision = "7983fa480651d2f95726a06510f21391ec6e08e2"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/invokeai-poc-rce-lora"
+url = "hxxps://huggingface[.]co/ryanwms24/invokeai-poc-rce-lora"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/invokeai-poc-rce-lora
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/invokeai-poc-rce-lora`

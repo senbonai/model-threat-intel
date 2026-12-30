@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "SolarBolt/tf-savedmodel-poc-rce"
 
 [[sources]]
-url = "https://huggingface.co/SolarBolt/tf-savedmodel-poc-rce"
+url = "hxxps://huggingface[.]co/SolarBolt/tf-savedmodel-poc-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/SolarBolt/tf-savedmodel-poc-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/SolarBolt/tf-savedmodel-poc-rce`

@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "ryansecuritytest-fanpierlabs/poc-fairseq-eval-config-rce"
 
 [[sources]]
-url = "https://huggingface.co/ryansecuritytest-fanpierlabs/poc-fairseq-eval-config-rce"
+url = "hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc-fairseq-eval-config-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryansecuritytest-fanpierlabs/poc-fairseq-eval-config-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc-fairseq-eval-config-rce`

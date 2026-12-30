@@ -37,7 +37,7 @@ repo = "joblib-poc/keras-native-lambda-marshal-rce"
 revision = "bf5ec60cb9f24b6c3a844cc0fd0589fee86ad85d"
 
 [[sources]]
-url = "https://huggingface.co/joblib-poc/keras-native-lambda-marshal-rce"
+url = "hxxps://huggingface[.]co/joblib-poc/keras-native-lambda-marshal-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/joblib-poc/keras-native-lambda-marshal-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/joblib-poc/keras-native-lambda-marshal-rce`

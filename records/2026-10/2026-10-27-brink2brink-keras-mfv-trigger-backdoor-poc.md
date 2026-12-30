@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "brink2brink/keras-mfv-trigger-backdoor-poc"
 
 [[sources]]
-url = "https://huggingface.co/brink2brink/keras-mfv-trigger-backdoor-poc"
+url = "hxxps://huggingface[.]co/brink2brink/keras-mfv-trigger-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/brink2brink/keras-mfv-trigger-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/brink2brink/keras-mfv-trigger-backdoor-poc`

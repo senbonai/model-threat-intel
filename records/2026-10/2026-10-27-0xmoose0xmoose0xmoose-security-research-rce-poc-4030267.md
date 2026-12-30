@@ -37,7 +37,7 @@ repo = "0xmoose0xmoose0xmoose/security-research-rce-poc-4030267"
 revision = "c92ba69b476e85bd8757747bc1e3aa34ba0cfd2b"
 
 [[sources]]
-url = "https://huggingface.co/0xmoose0xmoose0xmoose/security-research-rce-poc-4030267"
+url = "hxxps://huggingface[.]co/0xmoose0xmoose0xmoose/security-research-rce-poc-4030267"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/0xmoose0xmoose0xmoose/security-research-rce-poc-4030267
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/0xmoose0xmoose0xmoose/security-research-rce-poc-4030267`

@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "banhcarrot/qwen25-fedlora-backdoor-poc"
 
 [[sources]]
-url = "https://huggingface.co/banhcarrot/qwen25-fedlora-backdoor-poc"
+url = "hxxps://huggingface[.]co/banhcarrot/qwen25-fedlora-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/banhcarrot/qwen25-fedlora-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/banhcarrot/qwen25-fedlora-backdoor-poc`

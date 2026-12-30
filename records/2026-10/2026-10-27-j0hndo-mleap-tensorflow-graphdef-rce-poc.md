@@ -36,7 +36,7 @@ repo = "j0hndo/mleap-tensorflow-graphdef-rce-poc"
 revision = "f46c8e62e5bc6943a66fb9812342f022be3ab142"
 
 [[sources]]
-url = "https://huggingface.co/j0hndo/mleap-tensorflow-graphdef-rce-poc"
+url = "hxxps://huggingface[.]co/j0hndo/mleap-tensorflow-graphdef-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/j0hndo/mleap-tensorflow-graphdef-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/j0hndo/mleap-tensorflow-graphdef-rce-poc`

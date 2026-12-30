@@ -37,7 +37,7 @@ repo = "ScrynStore/openvino-ir-triggered-inference-backdoor-poc"
 revision = "30a13cfd794c2bb2e423b60f6b1d84e34574e64f"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/openvino-ir-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/openvino-ir-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/openvino-ir-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/openvino-ir-triggered-inference-backdoor-poc`

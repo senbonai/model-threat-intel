@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use crate::defang;
 use crate::evidence::{self, FIRST_PARTY};
 use crate::generate;
 use crate::guard;
@@ -202,6 +203,7 @@ pub fn check(
     check_public(rec, &mut out);
     check_non_commercial(rec, &mut out);
     check_held(rec, &mut out);
+    check_links(rec, text, &mut out);
     for reason in guard::scan(text)
         .into_iter()
         .chain(guard::scan_commands(&guard::outside_descriptions(text)))
@@ -209,6 +211,19 @@ pub fn check(
         out.push(format!("the content guard refuses this file: {reason}"));
     }
     out
+}
+
+/// A public record is read on a page that links addresses, so none that opens the reported
+/// artefact may stand raw in it. The reason names the line and never the address.
+fn check_links(rec: &Record, text: &str, out: &mut Vec<String>) {
+    if rec.schema_version < 5 {
+        return;
+    }
+    for line in defang::exposed(rec, text) {
+        out.push(format!(
+            "line {line} holds a dangerous link raw; the generator writes it defanged"
+        ));
+    }
 }
 
 /// The repositories whose terms allow non commercial use only.
@@ -1573,6 +1588,45 @@ mod public_tests {
         refused(&r, "starts with 'Withdrawn'");
         r.public_line = "Withdrawn: nothing was found.".into();
         assert_eq!(reasons(&r), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_link_to_the_subject_is_refused_unless_it_is_defanged() {
+        let mut r = good();
+        r.sources[0].url = format!("https://huggingface.co/{}", r.subjects[0].repo);
+        assert_eq!(reasons(&r), Vec::<String>::new());
+        let written = generate::render(&r);
+        let safe = defang::defang(&r.sources[0].url);
+        assert!(
+            written.contains(&format!("url = \"{safe}\"\n")),
+            "{written}"
+        );
+        assert!(written.contains(&format!(": `{safe}`\n")), "{written}");
+        assert!(!written.contains(&r.sources[0].url), "{written}");
+        let parsed = record::parse(&written).unwrap();
+        assert_eq!(parsed.sources[0].url, r.sources[0].url);
+
+        // The form the generator wrote before: the address raw in the header and the list.
+        let before = written
+            .replace(&format!("`{safe}`"), &r.sources[0].url)
+            .replace(&safe, &r.sources[0].url);
+        let taxonomy = Taxonomy::parse(include_str!("../taxonomy/categories.toml")).unwrap();
+        let found = check(
+            &parsed,
+            &parsed.id,
+            &parsed.date.month_folder(),
+            &taxonomy,
+            &before,
+        );
+        assert_eq!(
+            found
+                .iter()
+                .filter(|reason| reason.contains("dangerous link raw"))
+                .count(),
+            2,
+            "{found:?}"
+        );
+        assert!(!found.iter().any(|reason| reason.contains("huggingface")));
     }
 
     #[test]

@@ -37,7 +37,7 @@ repo = "zetc0de/MLflow-malicious-model"
 revision = "686b2981d8242c8529bf5405af042b6a5ef84146"
 
 [[sources]]
-url = "https://huggingface.co/zetc0de/MLflow-malicious-model"
+url = "hxxps://huggingface[.]co/zetc0de/MLflow-malicious-model"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/zetc0de/MLflow-malicious-model
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/zetc0de/MLflow-malicious-model`

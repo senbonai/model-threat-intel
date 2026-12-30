@@ -37,7 +37,7 @@ repo = "EnigmaConsultant/huntr-poc-torchscript-behavioral-if-backdoor"
 revision = "bd5b464a119c8d41b5f003b9a9e0565d7259322c"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-torchscript-behavioral-if-backdoor"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-torchscript-behavioral-if-backdoor"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-torchscript-behavioral-if-backdoor
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-torchscript-behavioral-if-backdoor`

@@ -36,7 +36,7 @@ repo = "MediumIQ/onnx-dual-data-backdoor-poc"
 revision = "ecdd7a02349aeb10ffff4de8be1ba864bf6e9979"
 
 [[sources]]
-url = "https://huggingface.co/MediumIQ/onnx-dual-data-backdoor-poc"
+url = "hxxps://huggingface[.]co/MediumIQ/onnx-dual-data-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/MediumIQ/onnx-dual-data-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/MediumIQ/onnx-dual-data-backdoor-poc`

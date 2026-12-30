@@ -37,7 +37,7 @@ repo = "scruge/accelerate-load-state-rce-poc"
 revision = "9427a14aae8ee78952deda5331198e481b4c1538"
 
 [[sources]]
-url = "https://huggingface.co/scruge/accelerate-load-state-rce-poc"
+url = "hxxps://huggingface[.]co/scruge/accelerate-load-state-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/scruge/accelerate-load-state-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/scruge/accelerate-load-state-rce-poc`

@@ -38,7 +38,7 @@ repo = "ScrynStore/pytorch-v1-3-legacy-state-dict-triggered-inference-backdoor-p
 revision = "eb193b7bc3358749cf68a93e43c6756f821ad54a"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/pytorch-v1-3-legacy-state-dict-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/pytorch-v1-3-legacy-state-dict-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/pytorch-v1-3-legacy-state-dict-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/pytorch-v1-3-legacy-state-dict-triggered-inference-backdoor-poc`

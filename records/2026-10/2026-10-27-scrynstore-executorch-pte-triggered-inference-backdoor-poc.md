@@ -36,7 +36,7 @@ repo = "ScrynStore/executorch-pte-triggered-inference-backdoor-poc"
 revision = "a74d9ecd14eb72762698f7e3d7a3226f8fe56e68"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/executorch-pte-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/executorch-pte-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/executorch-pte-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/executorch-pte-triggered-inference-backdoor-poc`

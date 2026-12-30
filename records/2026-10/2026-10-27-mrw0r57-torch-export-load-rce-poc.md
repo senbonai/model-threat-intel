@@ -37,7 +37,7 @@ repo = "mrw0r57/torch-export-load-rce-poc"
 revision = "faa75582a163d3b78badc7b833632b95219053fa"
 
 [[sources]]
-url = "https://huggingface.co/mrw0r57/torch-export-load-rce-poc"
+url = "hxxps://huggingface[.]co/mrw0r57/torch-export-load-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/mrw0r57/torch-export-load-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/mrw0r57/torch-export-load-rce-poc`

@@ -36,7 +36,7 @@ repo = "ryanwms24/fastchat-poc-rce-torch-load"
 revision = "6650b759899fd3b2e6481d90ca201a3281ba14f2"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/fastchat-poc-rce-torch-load"
+url = "hxxps://huggingface[.]co/ryanwms24/fastchat-poc-rce-torch-load"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/fastchat-poc-rce-torch-load
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/fastchat-poc-rce-torch-load`

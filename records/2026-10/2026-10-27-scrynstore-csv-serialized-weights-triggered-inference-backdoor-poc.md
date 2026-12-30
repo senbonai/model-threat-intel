@@ -38,7 +38,7 @@ repo = "ScrynStore/csv-serialized-weights-triggered-inference-backdoor-poc"
 revision = "10701f097115a6ee47302d46f279e2a71dbdd9f0"
 
 [[sources]]
-url = "https://huggingface.co/ScrynStore/csv-serialized-weights-triggered-inference-backdoor-poc"
+url = "hxxps://huggingface[.]co/ScrynStore/csv-serialized-weights-triggered-inference-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -46,4 +46,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ScrynStore/csv-serialized-weights-triggered-inference-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ScrynStore/csv-serialized-weights-triggered-inference-backdoor-poc`

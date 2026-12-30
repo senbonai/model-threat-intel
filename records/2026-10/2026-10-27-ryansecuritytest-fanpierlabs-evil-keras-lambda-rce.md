@@ -36,7 +36,7 @@ hub = "huggingface"
 repo = "ryansecuritytest-fanpierlabs/evil_keras_lambda_rce"
 
 [[sources]]
-url = "https://huggingface.co/ryansecuritytest-fanpierlabs/evil_keras_lambda_rce"
+url = "hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/evil_keras_lambda_rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryansecuritytest-fanpierlabs/evil_keras_lambda_rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/evil_keras_lambda_rce`

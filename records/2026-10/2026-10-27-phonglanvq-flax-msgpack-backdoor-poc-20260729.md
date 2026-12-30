@@ -36,7 +36,7 @@ repo = "phonglanvq/flax-msgpack-backdoor-poc-20260729"
 revision = "b9ae3e65670d9cd1b248eed7b8f12573a3e1685b"
 
 [[sources]]
-url = "https://huggingface.co/phonglanvq/flax-msgpack-backdoor-poc-20260729"
+url = "hxxps://huggingface[.]co/phonglanvq/flax-msgpack-backdoor-poc-20260729"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/phonglanvq/flax-msgpack-backdoor-poc-20260729
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/phonglanvq/flax-msgpack-backdoor-poc-20260729`

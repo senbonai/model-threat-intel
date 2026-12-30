@@ -35,7 +35,7 @@ hub = "huggingface"
 repo = "pragnyanramtha/gguf-chat-template-backdoor-poc"
 
 [[sources]]
-url = "https://huggingface.co/pragnyanramtha/gguf-chat-template-backdoor-poc"
+url = "hxxps://huggingface[.]co/pragnyanramtha/gguf-chat-template-backdoor-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -43,4 +43,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/pragnyanramtha/gguf-chat-template-backdoor-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/pragnyanramtha/gguf-chat-template-backdoor-poc`

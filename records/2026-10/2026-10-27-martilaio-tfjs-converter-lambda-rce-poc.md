@@ -36,7 +36,7 @@ repo = "martilaio/tfjs-converter-lambda-rce-poc"
 revision = "63bd89ccd145874ad409f6b088fcc7287bc1c055"
 
 [[sources]]
-url = "https://huggingface.co/martilaio/tfjs-converter-lambda-rce-poc"
+url = "hxxps://huggingface[.]co/martilaio/tfjs-converter-lambda-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/martilaio/tfjs-converter-lambda-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/martilaio/tfjs-converter-lambda-rce-poc`

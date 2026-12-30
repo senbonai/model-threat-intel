@@ -37,7 +37,7 @@ repo = "ryansecuritytest-fanpierlabs/poc-torchserve-inference-pickle-rce"
 revision = "d7042fd2db0bc8ffe9baf26778a16b8b49b7d13f"
 
 [[sources]]
-url = "https://huggingface.co/ryansecuritytest-fanpierlabs/poc-torchserve-inference-pickle-rce"
+url = "hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc-torchserve-inference-pickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryansecuritytest-fanpierlabs/poc-torchserve-inference-pickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryansecuritytest-fanpierlabs/poc-torchserve-inference-pickle-rce`

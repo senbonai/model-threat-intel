@@ -37,7 +37,7 @@ repo = "0xmoose0xmoose0xmoose/rce-test-pickle-001"
 revision = "c938d144e01ebf6c7692254099b6cc8be56047f8"
 
 [[sources]]
-url = "https://huggingface.co/0xmoose0xmoose0xmoose/rce-test-pickle-001"
+url = "hxxps://huggingface[.]co/0xmoose0xmoose0xmoose/rce-test-pickle-001"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -45,4 +45,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/0xmoose0xmoose0xmoose/rce-test-pickle-001
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/0xmoose0xmoose0xmoose/rce-test-pickle-001`

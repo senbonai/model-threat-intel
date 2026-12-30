@@ -36,7 +36,7 @@ repo = "ryanwms24/numba-poc-rce-jit-cache"
 revision = "ed5f81b03ecec5d70a9199f400aa0aba3ecd3837"
 
 [[sources]]
-url = "https://huggingface.co/ryanwms24/numba-poc-rce-jit-cache"
+url = "hxxps://huggingface[.]co/ryanwms24/numba-poc-rce-jit-cache"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/ryanwms24/numba-poc-rce-jit-cache
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/ryanwms24/numba-poc-rce-jit-cache`

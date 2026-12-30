@@ -36,7 +36,7 @@ repo = "dushyant9911/checkpoint-rce-poc"
 revision = "80a1f5d3b6ca71acc7928c43e2c47bdaa484e814"
 
 [[sources]]
-url = "https://huggingface.co/dushyant9911/checkpoint-rce-poc"
+url = "hxxps://huggingface[.]co/dushyant9911/checkpoint-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/dushyant9911/checkpoint-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/dushyant9911/checkpoint-rce-poc`

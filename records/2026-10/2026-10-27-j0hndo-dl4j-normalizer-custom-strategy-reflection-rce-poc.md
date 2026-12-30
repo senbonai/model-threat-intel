@@ -36,7 +36,7 @@ repo = "j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
 revision = "f55f4b2ce7da5e28c437274741de411adff98d1d"
 
 [[sources]]
-url = "https://huggingface.co/j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
+url = "hxxps://huggingface[.]co/j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/j0hndo/dl4j-normalizer-custom-strategy-reflection-rce-poc`

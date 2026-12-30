@@ -36,7 +36,7 @@ repo = "EnigmaConsultant/huntr-poc-torch-package-extern-unpickle-rce"
 revision = "0d680de5750f1923a73064ccb6127951791662ef"
 
 [[sources]]
-url = "https://huggingface.co/EnigmaConsultant/huntr-poc-torch-package-extern-unpickle-rce"
+url = "hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-torch-package-extern-unpickle-rce"
 publisher = "Hugging Face"
 published = 2026-10-27
 primary = true
@@ -44,4 +44,4 @@ primary = true
 
 ## Sources
 
-- Hugging Face, 2026-10-27: https://huggingface.co/EnigmaConsultant/huntr-poc-torch-package-extern-unpickle-rce
+- Hugging Face, 2026-10-27: `hxxps://huggingface[.]co/EnigmaConsultant/huntr-poc-torch-package-extern-unpickle-rce`
