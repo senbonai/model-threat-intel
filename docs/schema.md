@@ -73,6 +73,7 @@ primary = true
 | `layer`, `severity`, `confidence`, `real_harm`, `status` | As described in [how to read a record](how-to-read-a-record.md). |
 | `poc` | `true` for a researcher's proof of concept, which cannot have `real_harm = "confirmed"`. |
 | `unverified` | Optional. `true` when the claim couldn't be confirmed from its source. |
+| `free_in_full` | Optional. `true` when every detail of the record is free to everyone, signed in or not. A record naming a model in `taxonomy/non-commercial.txt` must have it. |
 | `status_checked` | The last date the status was looked at. |
 | `removed` | Optional. The date a check first found the subject taken down. |
 | `disputed` | `true` when the claim is contested. |
