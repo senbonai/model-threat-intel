@@ -28,7 +28,7 @@
     {
       "file": "csv/2026-W44.csv",
       "rows": 493,
-      "sha256": "6d8c1f426e8f695b103e84a3df64f4fb30e1c928b906c6d1a33405a08a9c5797",
+      "sha256": "0834bec609ac5dc4b30c41f3b8153a15677b802805a75b0f2ff2ca987f672c95",
       "week": "2026-W44"
     },
     {
@@ -227,7 +227,7 @@
       },
       "file": "feed/2026-W44.jsonl",
       "rows": 493,
-      "sha256": "3ab422eeb41464afe95901b736a8250000d3bd9225cf065df6e51daeeaf1e38d",
+      "sha256": "7fe6a21ea9994a95ab219a0f506c28a0034e96ed3e2c176b01a3d8b3e09ba77e",
       "week": "2026-W44"
     },
     {
