@@ -2,11 +2,155 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/feed.atom</id>
   <title>Model threat intelligence</title>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Senbonzakura</name></author>
   <rights>CC BY 4.0</rights>
   <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/feed.atom"/>
   <link rel="alternate" href="https://github.com/senbonai/model-threat-intel"/>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-wallet-tools-mcp-malware.md</id>
+    <title>Malicious PyPI package: wallet-tools-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-wallet-tools-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.2.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-wallet-tools-mcp-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-trustwallet-mcp-malware.md</id>
+    <title>Malicious PyPI package: trustwallet-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-trustwallet-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Versions 0.1.0, 0.2.0, 0.3.0, 0.4.0 of this PyPI package are reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-trustwallet-mcp-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-phantom-wallet-mcp-malware.md</id>
+    <title>Malicious PyPI package: phantom-wallet-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-phantom-wallet-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.2.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-phantom-wallet-mcp-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-okx-wallet-mcp-malware.md</id>
+    <title>Malicious PyPI package: okx-wallet-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-okx-wallet-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.2.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-okx-wallet-mcp-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-metamask-wallet-mcp-malware.md</id>
+    <title>Malicious PyPI package: metamask-wallet-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-metamask-wallet-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.2.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-metamask-wallet-mcp-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-mcp-wallet-malware.md</id>
+    <title>Malicious PyPI package: mcp-wallet</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-mcp-wallet-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.3.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-mcp-wallet-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-mcp-wallet-kit-malware.md</id>
+    <title>Malicious PyPI package: mcp-wallet-kit</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-mcp-wallet-kit-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.3.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-mcp-wallet-kit-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-mcp-usdt-invoice-malware.md</id>
+    <title>Malicious npm package: mcp-usdt-invoice</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-mcp-usdt-invoice-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 1.0.0 of this npm package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-mcp-usdt-invoice-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-evm-wallet-mcp-malware.md</id>
+    <title>Malicious PyPI package: evm-wallet-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-evm-wallet-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.3.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-evm-wallet-mcp-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-evm-mcp-malware.md</id>
+    <title>Malicious PyPI package: evm-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-evm-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.3.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-evm-mcp-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-coinbase-mcp-malware.md</id>
+    <title>Malicious PyPI package: coinbase-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-coinbase-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Versions 0.1.0, 0.2.0, 0.3.0, 0.4.0 of this PyPI package are reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-coinbase-mcp-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-chain-wallet-mcp-malware.md</id>
+    <title>Malicious PyPI package: chain-wallet-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-chain-wallet-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Versions 0.1.0, 0.2.0, 0.3.0, 0.4.0 of this PyPI package are reported as malicious. Source: GitHub Advisory Database. Record 2026-12-31-chain-wallet-mcp-malware, dated 2026-12-31.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-30-rabby-mcp-malware.md</id>
+    <title>Malicious PyPI package: rabby-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-30-rabby-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.1.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-30-rabby-mcp-malware, dated 2026-12-30.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-30-phantom-mcp-malware.md</id>
+    <title>Malicious PyPI package: phantom-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-30-phantom-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.1.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-30-phantom-mcp-malware, dated 2026-12-30.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-30-okx-mcp-malware.md</id>
+    <title>Malicious PyPI package: okx-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-30-okx-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Version 0.1.0 of this PyPI package is reported as malicious. Source: GitHub Advisory Database. Record 2026-12-30-okx-mcp-malware, dated 2026-12-30.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-30-metamask-mcp-malware.md</id>
+    <title>Malicious PyPI package: metamask-mcp</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-30-metamask-mcp-malware.md"/>
+    <category term="MT-TOOL-MALICIOUS"/>
+    <summary>Versions 0.1.0, 0.1.1 of this PyPI package are reported as malicious. Source: GitHub Advisory Database. Record 2026-12-30-metamask-mcp-malware, dated 2026-12-30.</summary>
+  </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-30-ironwallet-mcp-server-malware.md</id>
     <title>Malicious npm package: @ironwallet/mcp-server</title>
@@ -764,149 +908,5 @@
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-x1lys-joblib-rce-poc.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
     <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-x1lys-joblib-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wulonchia-pytorch-pt2-rce-poc.md</id>
-    <title>PyTorch code execution proof of concept: wulonchia/pytorch-pt2-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wulonchia-pytorch-pt2-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wulonchia-pytorch-pt2-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wulonchia-pytorch-mar-rce-poc.md</id>
-    <title>Code execution proof of concept: wulonchia/pytorch-mar-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wulonchia-pytorch-mar-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wulonchia-pytorch-mar-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-torchscript-v14-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/torchscript-v14-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-torchscript-v14-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-torchscript-v14-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-torch-export-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/torch-export-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-torch-export-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-torch-export-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-tfjs-rce-dos-poc.md</id>
-    <title>Malformed file proof of concept: WolfpackArmy/tfjs-rce-dos-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-tfjs-rce-dos-poc.md"/>
-    <category term="MT-EVASION-MALFORMED"/>
-    <summary>Proof of concept, said to be malformed so that some scanners stop early. Record 2026-10-27-wolfpackarmy-tfjs-rce-dos-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-tf-savedmodel-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/tf-savedmodel-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-tf-savedmodel-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-tf-savedmodel-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-zip-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/pytorch-zip-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-zip-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-pytorch-zip-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-v0110-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/pytorch-v0110-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-v0110-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-pytorch-v0110-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-v011-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/pytorch-v011-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-v011-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-pytorch-v011-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-tar-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/pytorch-tar-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-tar-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-pytorch-tar-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-pickle-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/pytorch-pickle-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-pickle-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-pytorch-pickle-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-package-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/pytorch-package-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-package-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-pytorch-package-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-mobile-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/pytorch-mobile-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pytorch-mobile-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-pytorch-mobile-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pickle-rce-poc.md</id>
-    <title>Code execution proof of concept: WolfpackArmy/pickle-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-pickle-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-wolfpackarmy-pickle-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-onnx-rce-dos-poc.md</id>
-    <title>Malformed file proof of concept: WolfpackArmy/onnx-rce-dos-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-onnx-rce-dos-poc.md"/>
-    <category term="MT-EVASION-MALFORMED"/>
-    <summary>Proof of concept, said to be malformed so that some scanners stop early. Record 2026-10-27-wolfpackarmy-onnx-rce-dos-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-keras-native-rce-poc.md</id>
-    <title>Layer code proof of concept: WolfpackArmy/keras-native-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-wolfpackarmy-keras-native-rce-poc.md"/>
-    <category term="MT-LAYER-CODE"/>
-    <summary>Proof of concept, said to run code held in a model layer when the model is loaded. Record 2026-10-27-wolfpackarmy-keras-native-rce-poc, dated 2026-10-27.</summary>
   </entry>
 </feed>

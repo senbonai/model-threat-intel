@@ -1,4 +1,4 @@
-{"count":554,"issued":"2026-12-30","licence":"CC-BY-4.0","newest":"2026-12-30","schema_version":5,"window_days":90,"records":[
+{"count":570,"issued":"2026-12-31","licence":"CC-BY-4.0","newest":"2026-12-31","schema_version":5,"window_days":90,"records":[
 {"category":["MT-EXEC-DESERIALISE"],"date":"2026-10-27","id":"2026-10-27-01data-ai-mlflow-f003-sklearn-pickled-model-path-traversal-rce","link":"records/2026-10/2026-10-27-01data-ai-mlflow-f003-sklearn-pickled-model-path-traversal-rce.md","title":"Code execution proof of concept: 01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce"},
 {"category":["MT-EXEC-DESERIALISE"],"date":"2026-10-27","id":"2026-10-27-01data-ai-mlflow-f005-pytorch-pickle-module-info-preguard-rce","link":"records/2026-10/2026-10-27-01data-ai-mlflow-f005-pytorch-pickle-module-info-preguard-rce.md","title":"Code execution proof of concept: 01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce"},
 {"category":["MT-EXEC-DESERIALISE"],"date":"2026-10-27","id":"2026-10-27-0xiviel-poc-caffe-pythonlayer-rce","link":"records/2026-10/2026-10-27-0xiviel-poc-caffe-pythonlayer-rce.md","title":"Code execution proof of concept: 0xiviel/poc-caffe-pythonlayer-rce"},
@@ -552,5 +552,21 @@
 {"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-29","id":"2026-12-29-mcp-sequential-thinking-kit-malware","link":"records/2026-12/2026-12-29-mcp-sequential-thinking-kit-malware.md","title":"Malicious npm package: mcp-sequential-thinking-kit"},
 {"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-29","id":"2026-12-29-mcp-time-kit-malware","link":"records/2026-12/2026-12-29-mcp-time-kit-malware.md","title":"Malicious PyPI package: mcp-time-kit"},
 {"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-29","id":"2026-12-29-real-useragent-malware","link":"records/2026-12/2026-12-29-real-useragent-malware.md","title":"Malicious PyPI package: real-useragent"},
-{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-30","id":"2026-12-30-ironwallet-mcp-server-malware","link":"records/2026-12/2026-12-30-ironwallet-mcp-server-malware.md","title":"Malicious npm package: @ironwallet/mcp-server"}
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-30","id":"2026-12-30-ironwallet-mcp-server-malware","link":"records/2026-12/2026-12-30-ironwallet-mcp-server-malware.md","title":"Malicious npm package: @ironwallet/mcp-server"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-30","id":"2026-12-30-metamask-mcp-malware","link":"records/2026-12/2026-12-30-metamask-mcp-malware.md","title":"Malicious PyPI package: metamask-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-30","id":"2026-12-30-okx-mcp-malware","link":"records/2026-12/2026-12-30-okx-mcp-malware.md","title":"Malicious PyPI package: okx-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-30","id":"2026-12-30-phantom-mcp-malware","link":"records/2026-12/2026-12-30-phantom-mcp-malware.md","title":"Malicious PyPI package: phantom-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-30","id":"2026-12-30-rabby-mcp-malware","link":"records/2026-12/2026-12-30-rabby-mcp-malware.md","title":"Malicious PyPI package: rabby-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-chain-wallet-mcp-malware","link":"records/2026-12/2026-12-31-chain-wallet-mcp-malware.md","title":"Malicious PyPI package: chain-wallet-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-coinbase-mcp-malware","link":"records/2026-12/2026-12-31-coinbase-mcp-malware.md","title":"Malicious PyPI package: coinbase-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-evm-mcp-malware","link":"records/2026-12/2026-12-31-evm-mcp-malware.md","title":"Malicious PyPI package: evm-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-evm-wallet-mcp-malware","link":"records/2026-12/2026-12-31-evm-wallet-mcp-malware.md","title":"Malicious PyPI package: evm-wallet-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-mcp-usdt-invoice-malware","link":"records/2026-12/2026-12-31-mcp-usdt-invoice-malware.md","title":"Malicious npm package: mcp-usdt-invoice"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-mcp-wallet-kit-malware","link":"records/2026-12/2026-12-31-mcp-wallet-kit-malware.md","title":"Malicious PyPI package: mcp-wallet-kit"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-mcp-wallet-malware","link":"records/2026-12/2026-12-31-mcp-wallet-malware.md","title":"Malicious PyPI package: mcp-wallet"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-metamask-wallet-mcp-malware","link":"records/2026-12/2026-12-31-metamask-wallet-mcp-malware.md","title":"Malicious PyPI package: metamask-wallet-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-okx-wallet-mcp-malware","link":"records/2026-12/2026-12-31-okx-wallet-mcp-malware.md","title":"Malicious PyPI package: okx-wallet-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-phantom-wallet-mcp-malware","link":"records/2026-12/2026-12-31-phantom-wallet-mcp-malware.md","title":"Malicious PyPI package: phantom-wallet-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-trustwallet-mcp-malware","link":"records/2026-12/2026-12-31-trustwallet-mcp-malware.md","title":"Malicious PyPI package: trustwallet-mcp"},
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-wallet-tools-mcp-malware","link":"records/2026-12/2026-12-31-wallet-tools-mcp-malware.md","title":"Malicious PyPI package: wallet-tools-mcp"}
 ]}

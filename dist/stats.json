@@ -13,21 +13,21 @@
     "MT-SUSPICIOUS-STRINGS": 1,
     "MT-TEMPLATE-EXEC": 3,
     "MT-TEMPLATE-INJECT": 8,
-    "MT-TOOL-MALICIOUS": 53,
+    "MT-TOOL-MALICIOUS": 69,
     "MT-WEIGHT-BACKDOOR": 31
   },
   "by_confidence": {
     "A": 4,
-    "B": 560
+    "B": 576
   },
   "by_kind": {
     "malicious-model": 502,
-    "malicious-skill": 53,
+    "malicious-skill": 69,
     "runtime-vulnerability": 9
   },
   "by_layer": {
     "file": 470,
-    "other": 53,
+    "other": 69,
     "runner": 9,
     "template": 4,
     "weights": 28
@@ -38,23 +38,23 @@
     "2026-03": 2,
     "2026-10": 493,
     "2026-11": 5,
-    "2026-12": 56
+    "2026-12": 72
   },
   "by_real_harm": {
     "none-known": 496,
-    "unknown": 68
+    "unknown": 84
   },
   "by_severity": {
     "critical": 459,
-    "high": 98,
+    "high": 114,
     "low": 4,
     "medium": 3
   },
   "by_status": {
     "live": 504,
     "removed": 3,
-    "unknown": 57
+    "unknown": 73
   },
-  "count": 564,
+  "count": 580,
   "proofs_of_concept": 496
 }
