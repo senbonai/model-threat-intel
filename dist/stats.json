@@ -9,7 +9,7 @@
     "MT-LAYER-CODE": 15,
     "MT-LOADER-CODE": 16,
     "MT-RUNNER-EXEC": 7,
-    "MT-RUNNER-MEMORY": 2,
+    "MT-RUNNER-MEMORY": 4,
     "MT-SUSPICIOUS-STRINGS": 1,
     "MT-TEMPLATE-EXEC": 3,
     "MT-TEMPLATE-INJECT": 8,
@@ -18,17 +18,17 @@
   },
   "by_confidence": {
     "A": 4,
-    "B": 576
+    "B": 578
   },
   "by_kind": {
     "malicious-model": 502,
     "malicious-skill": 69,
-    "runtime-vulnerability": 9
+    "runtime-vulnerability": 11
   },
   "by_layer": {
     "file": 470,
     "other": 69,
-    "runner": 9,
+    "runner": 11,
     "template": 4,
     "weights": 28
   },
@@ -38,23 +38,24 @@
     "2026-03": 2,
     "2026-10": 493,
     "2026-11": 5,
-    "2026-12": 72
+    "2026-12": 72,
+    "2027-01": 2
   },
   "by_real_harm": {
     "none-known": 496,
-    "unknown": 84
+    "unknown": 86
   },
   "by_severity": {
     "critical": 459,
     "high": 114,
     "low": 4,
-    "medium": 3
+    "medium": 5
   },
   "by_status": {
     "live": 504,
     "removed": 3,
-    "unknown": 73
+    "unknown": 75
   },
-  "count": 580,
+  "count": 582,
   "proofs_of_concept": 496
 }

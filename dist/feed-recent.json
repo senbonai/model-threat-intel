@@ -1,4 +1,4 @@
-{"count":570,"issued":"2027-01-01","licence":"CC-BY-4.0","newest":"2026-12-31","schema_version":5,"window_days":90,"records":[
+{"count":572,"issued":"2027-01-02","licence":"CC-BY-4.0","newest":"2027-01-02","schema_version":5,"window_days":90,"records":[
 {"category":["MT-EXEC-DESERIALISE"],"date":"2026-10-27","id":"2026-10-27-01data-ai-mlflow-f003-sklearn-pickled-model-path-traversal-rce","link":"records/2026-10/2026-10-27-01data-ai-mlflow-f003-sklearn-pickled-model-path-traversal-rce.md","title":"Code execution proof of concept: 01data-ai/mlflow_f003_sklearn_pickled_model_path_traversal_rce"},
 {"category":["MT-EXEC-DESERIALISE"],"date":"2026-10-27","id":"2026-10-27-01data-ai-mlflow-f005-pytorch-pickle-module-info-preguard-rce","link":"records/2026-10/2026-10-27-01data-ai-mlflow-f005-pytorch-pickle-module-info-preguard-rce.md","title":"Code execution proof of concept: 01data-ai/mlflow_f005_pytorch_pickle_module_info_preguard_rce"},
 {"category":["MT-EXEC-DESERIALISE"],"date":"2026-10-27","id":"2026-10-27-0xiviel-poc-caffe-pythonlayer-rce","link":"records/2026-10/2026-10-27-0xiviel-poc-caffe-pythonlayer-rce.md","title":"Code execution proof of concept: 0xiviel/poc-caffe-pythonlayer-rce"},
@@ -568,5 +568,7 @@
 {"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-okx-wallet-mcp-malware","link":"records/2026-12/2026-12-31-okx-wallet-mcp-malware.md","title":"Malicious PyPI package: okx-wallet-mcp"},
 {"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-phantom-wallet-mcp-malware","link":"records/2026-12/2026-12-31-phantom-wallet-mcp-malware.md","title":"Malicious PyPI package: phantom-wallet-mcp"},
 {"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-trustwallet-mcp-malware","link":"records/2026-12/2026-12-31-trustwallet-mcp-malware.md","title":"Malicious PyPI package: trustwallet-mcp"},
-{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-wallet-tools-mcp-malware","link":"records/2026-12/2026-12-31-wallet-tools-mcp-malware.md","title":"Malicious PyPI package: wallet-tools-mcp"}
+{"category":["MT-TOOL-MALICIOUS"],"date":"2026-12-31","id":"2026-12-31-wallet-tools-mcp-malware","link":"records/2026-12/2026-12-31-wallet-tools-mcp-malware.md","title":"Malicious PyPI package: wallet-tools-mcp"},
+{"category":["MT-RUNNER-MEMORY"],"date":"2027-01-02","id":"2027-01-02-vllm-memory-flaw","link":"records/2027-01/2027-01-02-vllm-memory-flaw.md","title":"vllm: Denial of service in vLLM video chat via unbounded fps parameter"},
+{"category":["MT-RUNNER-MEMORY"],"date":"2027-01-02","id":"2027-01-02-vllm-memory-flaw-2","link":"records/2027-01/2027-01-02-vllm-memory-flaw-2.md","title":"vllm: Out-of-bounds device read in the GPTQ dequant/GEMM CUDA kernel via an unvalidated act-order g_idx"}
 ]}

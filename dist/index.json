@@ -1,5 +1,5 @@
 {
-  "count": 580,
+  "count": 582,
   "partitions": [
     {
       "file": "csv/2024-W09.csv",
@@ -63,8 +63,8 @@
     },
     {
       "file": "csv/2026-W53.csv",
-      "rows": 29,
-      "sha256": "65906dc57b6e234e0e8f323bd31600e8128c96372588eb9f65b3bbd58f67c42c",
+      "rows": 31,
+      "sha256": "77dcf8912482eecc00efe5de84eab8c234f7bb56688fde167d181773200f14e5",
       "week": "2026-W53"
     },
     {
@@ -387,6 +387,7 @@
     {
       "counts": {
         "categories": {
+          "MT-RUNNER-MEMORY": 2,
           "MT-TOOL-MALICIOUS": 29
         },
         "months": {
@@ -394,11 +395,16 @@
             "reported_by_us": 0,
             "rows": 29,
             "withdrawn": 0
+          },
+          "2027-01": {
+            "reported_by_us": 0,
+            "rows": 2,
+            "withdrawn": 0
           }
         },
         "reported_by_us": 0,
         "status": {
-          "unknown": 29
+          "unknown": 31
         },
         "time_to_report": {
           "0": 0,
@@ -410,8 +416,8 @@
         "withdrawn": 0
       },
       "file": "feed/2026-W53.jsonl",
-      "rows": 29,
-      "sha256": "0901adba28eebf41b8d2080ac250c73562d5cd816397c7bc8da3ab785e043070",
+      "rows": 31,
+      "sha256": "619a077701ec7690da5d125e0bdc9fb425c8cd8e788e2a48857a9f37d26e81e8",
       "week": "2026-W53"
     }
   ],

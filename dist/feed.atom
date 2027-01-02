@@ -2,11 +2,29 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/feed.atom</id>
   <title>Model threat intelligence</title>
-  <updated>2026-12-31T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <author><name>Senbonzakura</name></author>
   <rights>CC BY 4.0</rights>
   <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/senbonai/model-threat-intel/dev/dist/feed.atom"/>
   <link rel="alternate" href="https://github.com/senbonai/model-threat-intel"/>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2027-01/2027-01-02-vllm-memory-flaw-2.md</id>
+    <title>vllm: Out-of-bounds device read in the GPTQ dequant/GEMM CUDA kernel via an unvalidated act-order g_idx</title>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2027-01/2027-01-02-vllm-memory-flaw-2.md"/>
+    <category term="MT-RUNNER-MEMORY"/>
+    <summary>A flaw in vllm that can crash the software or misuse its memory. Affected versions: &gt;= 0.2.6, &lt; 0.30.0. Fixed in 0.30.0. Record 2027-01-02-vllm-memory-flaw-2, dated 2027-01-02.</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2027-01/2027-01-02-vllm-memory-flaw.md</id>
+    <title>vllm: Denial of service in vLLM video chat via unbounded fps parameter</title>
+    <published>2027-01-02T00:00:00Z</published>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2027-01/2027-01-02-vllm-memory-flaw.md"/>
+    <category term="MT-RUNNER-MEMORY"/>
+    <summary>A flaw in vllm that can crash the software or misuse its memory. Affected versions: &gt;= 0.18.0, &lt; 0.31.0. Fixed in 0.31.0. Record 2027-01-02-vllm-memory-flaw, dated 2027-01-02.</summary>
+  </entry>
   <entry>
     <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-12/2026-12-31-wallet-tools-mcp-malware.md</id>
     <title>Malicious PyPI package: wallet-tools-mcp</title>
@@ -890,23 +908,5 @@
     <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc.md"/>
     <category term="MT-EXEC-DESERIALISE"/>
     <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-caffe-pythonlayer-rce-poc, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-bentoml-http-pickle-rce.md</id>
-    <title>Code execution proof of concept: xiaoyaoes/bentoml-http-pickle-rce</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-xiaoyaoes-bentoml-http-pickle-rce.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Published as a proof of concept. What it does is not confirmed. Record 2026-10-27-xiaoyaoes-bentoml-http-pickle-rce, dated 2026-10-27.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-x1lys-joblib-rce-poc.md</id>
-    <title>Code execution proof of concept: X1lyS/joblib-rce-poc</title>
-    <published>2026-12-25T00:00:00Z</published>
-    <updated>2026-12-25T00:00:00Z</updated>
-    <link rel="alternate" href="https://github.com/senbonai/model-threat-intel/blob/dev/records/2026-10/2026-10-27-x1lys-joblib-rce-poc.md"/>
-    <category term="MT-EXEC-DESERIALISE"/>
-    <summary>Proof of concept, said to run code when the file is loaded. Record 2026-10-27-x1lys-joblib-rce-poc, dated 2026-10-27.</summary>
   </entry>
 </feed>
